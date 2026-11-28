@@ -398,21 +398,9 @@ function betCard(b){
     + modelTag(b);
   if (!on) h += "<div class=\"why\">Not placeable right now: " + esc(b.why || DATA.why || "board not live") + "</div>";
   if (b.note) h += "<div class=\"why\">" + esc(b.note) + "</div>";
-  // other books the SAME pick is live at (one card per pick, not per book)
-  var altBtns = (b.alts || []).map(function(a){
-    var anm = a.book === "betmgm" ? "BetMGM" : (a.book === "borgata" ? "Borgata"
-              : (a.book === "bet365" ? "bet365" : (a.book === "draftkings" ? "DraftKings" : "FanDuel")));
-    var acls = a.book === "betmgm" ? "mg" : (a.book === "borgata" ? "bga"
-              : (a.book === "bet365" ? "b365" : (a.book === "draftkings" ? "dk" : "fd")));
-    var h2 = "";
-    if (on && a.app) h2 += "<a class=\"btn " + acls + "\" href=\"" + esc(appHref(a)) + "\"" + appTarget() + ">" + anm + " app</a>";
-    if (on && a.web) h2 += "<a class=\"btn\" href=\"" + esc(a.web) + "\" target=\"_blank\" rel=\"noopener\">" + anm + "</a>";
-    return h2;
-  }).join("");
   h += "<div class=\"row\">"
     + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>")
     + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "<span class=\"btn\" disabled>Browser</span>")
-    + altBtns
     + "</div>";
   if (!OPEN[b.key]) {
     h += "<div class=\"row\"><button class=\"btn ok\" data-act=\"open\" data-k=\"" + k + "\">I placed it</button>"
@@ -517,31 +505,10 @@ function renderBets(){
   var tickets = todo.filter(function(b){ return b.kind === "parlay"; });
   var picks = singles.filter(function(b){ return b.armed; });
   var watch = singles.filter(function(b){ return !b.armed; });
-  // ONE CARD PER PICK: the card used to post the same pick once per book
-  // (fanduel/betmgm/borgata), which read as duplicates. Group identical
-  // picks (match+market+side+start) into a single card whose primary row
-  // (FanDuel first) carries the place buttons and whose alts add the other
-  // books' open links in the same card.
-  var _g = {}, _order = [];
-  picks.forEach(function(b){
-    var gk = [b.match, b.market, b.side, b.start].join(" || ");
-    if (!_g[gk]) { _g[gk] = []; _order.push(gk); }
-    _g[gk].push(b);
-  });
-  var _PREFB = ["fanduel", "betmgm", "borgata"];
-  picks = _order.map(function(gk){
-    var rows = _g[gk].slice().sort(function(x, y){
-      var ix = _PREFB.indexOf(x.book), iy = _PREFB.indexOf(y.book);
-      return (ix < 0 ? 9 : ix) - (iy < 0 ? 9 : iy);
-    });
-    var primary = rows[0];
-    primary.alts = rows.slice(1);
-    return primary;
-  });
   $("nb").textContent = picks.length;
   var anyFb = singles.some(function(b){ return b.league === "nfl" || b.league === "fifa"; });
   var h = (d.split ? "<p class=\"note\"><b>Each bet is split in two:</b> half on FanDuel, half on BetMGM. Place both halves and tap <b>I placed it</b> on each. BetMGM&rsquo;s line or odds can differ a little &mdash; the card shows BetMGM&rsquo;s own." + (anyFb ? " <b>Football and soccer bets are FanDuel only.</b>" : "") + "</p>" : "")
-    + "<p class=\"note\">Each pick is one card with a button for every book it&rsquo;s live at (FanDuel, BetMGM, Borgata). Open it at whichever book you like, check the <b>odds on the slip</b> match the card (the link can&rsquo;t load the bet for you), place it, then tap <b>I placed it</b> once. If the book capped your stake, tap <b>Bet was limited</b> and enter the amount it accepted. <b>bet365 picks are on their own tab.</b></p>";
+    + "<p class=\"note\">Tap the bet&rsquo;s <b>BetMGM or Borgata</b> Browser button &mdash; it opens that book&rsquo;s esoccer page. Find the <b>same match</b> there, check the <b>odds on the slip</b> match the card (the link can&rsquo;t load the bet for you), place it, then tap <b>I placed it</b>. Same game is posted at both books &mdash; bet it at one, then tap <b>Skip</b> on the other row. If the book capped your stake, tap <b>Bet was limited</b> and enter the amount it accepted. <b>bet365 bets are on their own tab.</b></p>";
   var hideTip = false; try { hideTip = localStorage.getItem("pb-alert-tip") === d.alerts; } catch (e) {}
   if (d.alertsNote) h += "<div class=\"why\" style=\"margin:0 0 12px\">" + esc(d.alertsNote) + "</div>";
   if (d.alerts && !hideTip) h += "<div class=\"card\" style=\"padding:11px 13px\"><b>Get a ping when new bets arrive</b>"
@@ -551,15 +518,9 @@ function renderBets(){
   if (d.addAll && d.live) h += "<div class=\"all\"><a class=\"btn fd sm\" href=\"" + esc(d.addAll.app) + "\"" + appTarget() + ">Add all " + d.addAll.n + " (app)</a>"
     + "<a class=\"btn sm\" href=\"" + esc(d.addAll.web) + "\" target=\"_blank\" rel=\"noopener\">browser</a><span>Keep them as singles, one stake each.</span></div>";
   var counts = {}, total = picks.length;
-  picks.forEach(function(b){
-    var ks = [b.book || "fanduel"].concat((b.alts || []).map(function(a){ return a.book; }));
-    ks.forEach(function(k){ if (k && k !== "bet365") counts[k] = (counts[k] || 0) + 1; });
-  });
+  picks.forEach(function(b){ var k = b.book || "fanduel"; counts[k] = (counts[k] || 0) + 1; });
   if (BOOKF !== "all" && !counts[BOOKF]) BOOKF = "all"; // book ran dry -> fall back
-  var shown = BOOKF === "all" ? picks : picks.filter(function(b){
-    return (b.book || "fanduel") === BOOKF
-        || (b.alts || []).some(function(a){ return a.book === BOOKF; });
-  });
+  var shown = BOOKF === "all" ? picks : picks.filter(function(b){ return (b.book || "fanduel") === BOOKF; });
   h += picks.length ? bookChips(counts, total)
     + (BOOKF === "all" ? byBook(shown) : shown.map(betCard).join(""))
     : "<div class=\"empty\"><b>No picks right now</b>The model only plays games in its profitable band, so most tracked games don&rsquo;t make the cut. New picks show up here about 10–60 minutes before tip. This page refreshes itself.</div>";
