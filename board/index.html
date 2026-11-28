@@ -347,10 +347,12 @@ function modelTag(b){
 // server-side (their getSelectionEvents endpoint 500s), so the button opens the
 // league SLATE — one tap from there to the game. Only leagues HR carries get a
 // button (dead buttons read as broken links — never render a link without a URL).
+// NOTE: Hard Rock TT carries Over/Under Total Points (live only) — NO
+// "Exactly N Games" market — so tt is deliberately NOT in this map: exact-3
+// picks must not show a Hard Rock button that can't actually take the bet.
 var HR_SLATE = {
   nba: "https://app.hardrock.bet/leagues/esports/ebasketballGgLeague",
-  fifa: "https://app.hardrock.bet/leagues/esports/esoccerGgLeague",
-  tt: "https://app.hardrock.bet/leagues/table-tennis/ttEliteSeries"
+  fifa: "https://app.hardrock.bet/leagues/esports/esoccerGgLeague"
 };
 function hrBtn(b){
   var u = HR_SLATE[(b.league || "").toLowerCase()];
@@ -414,8 +416,9 @@ function betCard(b){
   if (!on) h += "<div class=\"why\">Not placeable right now: " + esc(b.why || DATA.why || "board not live") + "</div>";
   if (b.note) h += "<div class=\"why\">" + esc(b.note) + "</div>";
   h += "<div class=\"row\">"
-    + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>")
-    + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "<span class=\"btn\" disabled>Browser</span>")
+    + (!on ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : (b.app || b.web || hrBtn(b) ? "" : "<span class=\"why\">No one-click slip for this market — search \"" + esc(b.side || "") + "\" in the book (FD carries Exact Games on TT).</span>"))
+    + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : (on && (b.web || hrBtn(b)) ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : ""))
+    + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "")
     + (on ? hrBtn(b) : "")
     + "</div>";
   if (!OPEN[b.key]) {
@@ -456,8 +459,9 @@ function parlayCard(b){
   if (!on) h += "<div class=\"why\">Not placeable right now: " + esc(b.why || DATA.why || "board not live") + "</div>";
   h += "<div class=\"hint\">The button loads all " + n + " legs. In the " + bk + " slip put <b>" + esc(usd(stake(b))) + " on the Parlay line</b> (not on the straight bets), check every leg is there, and check the parlay odds are about <b>" + esc(am(b.price)) + "</b>.</div>"
     + "<div class=\"row\">"
-    + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>")
-    + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "<span class=\"btn\" disabled>Browser</span>")
+    + (!on ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : (b.app || b.web || hrBtn(b) ? "" : "<span class=\"why\">No one-click slip for this market — search \"" + esc(b.side || "") + "\" in the book (FD carries Exact Games on TT).</span>"))
+    + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : (on && (b.web || hrBtn(b)) ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : ""))
+    + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "")
     + (on ? hrBtn(b) : "")
     + "</div>";
   if (!OPEN[b.key]) {
