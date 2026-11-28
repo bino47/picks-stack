@@ -661,6 +661,48 @@ def _b365_twin_note(q, card_price, card_line, howto):
     return frag + howto
 
 
+# ---- TT (table ping-pong) Kelly sizing ------------------------------------
+# Roy's TT mirror used to pass his flat stakes straight through ($5 exact games,
+# $10 totals). Size singles by Kelly instead, on a CALIBRATED per-market win
+# rate from Roy's own graded history (tt_grades.jsonl) — NOT the observer's
+# NBA-extrapolated model_win (reads ~90% on a +270 Exact-Games longshot, would
+# bet nearly the whole roll). Calibration snapshot (2026-11-28):
+#   Exact Games  138-264  -> 34.3%
+#   Total         72- 54  -> 57.1%
+TT_P_BY_MARKET = {'exact': 0.343, 'total': 0.571}
+TT_KELLY_FRAC = 1.0          # full Kelly
+TT_STAKE_CAP_PCT = 0.10      # hard ceiling: 10% of the TT roll
+TT_STAKE_FLOOR = 5.0
+
+
+def _tt_kelly_stake(f, tt_bank):
+    """Kelly stake for one TT row; keeps Roy's raw stake for parlays/unknown
+    markets (no clean per-leg probability)."""
+    if not tt_bank or tt_bank <= 0:
+        return f.get('stake')
+    if f.get('kind') == 'parlay':
+        return f.get('stake')
+    mkt = (f.get('market') or '').lower()
+    if 'exact' in mkt:
+        p = TT_P_BY_MARKET['exact']
+    elif 'total' in mkt or 'over' in mkt or 'under' in mkt:
+        p = TT_P_BY_MARKET['total']
+    else:
+        return f.get('stake')
+    try:
+        am = float(f.get('price'))
+    except (TypeError, ValueError):
+        return f.get('stake')
+    dec = 1 + am / 100.0 if am > 0 else 1 + 100.0 / abs(am)
+    if dec <= 1:
+        return f.get('stake')
+    kelly = (p * dec - 1.0) / (dec - 1.0)
+    if kelly <= 0:
+        return TT_STAKE_FLOOR
+    stake = tt_bank * kelly * TT_KELLY_FRAC
+    return round(max(TT_STAKE_FLOOR, min(stake, tt_bank * TT_STAKE_CAP_PCT)), 2)
+
+
 def board_bets():
     bets = []
     # partner profile: live bankrolls from the books (the board header reads these)
@@ -1147,6 +1189,10 @@ def board_bets():
     # row seen until OUR grace window below expires it.
     tt_live = [b for b in (friend.get('bets') or []) if (b.get('league') or '') == 'tt']
     tt_rows = _tt_snapshot_merge(tt_live)
+    try:
+        tt_bank = float((friend.get('partner') or {}).get('ttBankroll') or 1000.0)
+    except (TypeError, ValueError):
+        tt_bank = 1000.0
     for key, f in tt_rows.items():
         if not isinstance(f, dict):
             continue
@@ -1160,6 +1206,7 @@ def board_bets():
         now = dt.datetime.now(dt.timezone.utc)
         fd_stale = fst < now - dt.timedelta(minutes=10)
         is_parlay = (f.get('kind') == 'parlay')
+        stk = _tt_kelly_stake(f, tt_bank)
         s = None if is_parlay else tt_scored.get(key)
         if s:
             note = ('observer: model %.1f%% EV %+.1f%% — NBA-trained extrapolation, '
@@ -1178,7 +1225,7 @@ def board_bets():
                           or ('%s v %s' % (f.get('ga') or '?', f.get('gb') or '?'))),
                 'ga': f.get('ga') or '', 'gb': f.get('gb') or '',
                 'market': f.get('market'), 'side': f.get('side'),
-                'price': f.get('price'), 'stake': f.get('stake'),
+                'price': f.get('price'), 'stake': stk,
                 'start': f.get('start'), 'note': note,
                 'armed': bool(f.get('armed', True)), 'book': 'fanduel',
                 'line': (f.get('line') if f.get('line') is not None else ''),
@@ -1208,7 +1255,7 @@ def board_bets():
                           or ('%s v %s' % (f.get('ga') or '?', f.get('gb') or '?'))),
                 'ga': f.get('ga') or '', 'gb': f.get('gb') or '',
                 'market': f.get('market'), 'side': f.get('side'),
-                'price': f.get('price'), 'stake': f.get('stake'),
+                'price': f.get('price'), 'stake': stk,
                 'start': f.get('start'), 'note': dk_note,
                 'armed': bool(f.get('armed', True)), 'book': 'draftkings',
                 'line': (f.get('line') if f.get('line') is not None else ''),
