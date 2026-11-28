@@ -169,7 +169,7 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
  <div id="sel" class="sel" hidden></div>
  <nav><button data-tab="bets" class="on">To place<span class="n" id="nb">0</span></button>
  <button data-tab="b365">bet365<span class="n" id="n365">0</span></button>
- <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button>
+ <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="fanduel">FanDuel<span class="n" id="nfd">0</span></button><button data-tab="betmgm">BetMGM<span class="n" id="nmgm">0</span></button><button data-tab="borgata">Borgata<span class="n" id="nbga">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button>
  <button data-tab="placed">Placed<span class="n" id="np">0</span></button>
  <button id="nav-convert" data-tab="convert" hidden>Convert</button>
   <button id="nav-dfs" data-tab="dfs" hidden>DFS parlays</button>
@@ -177,6 +177,9 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
 </header>
 <section id="v-bets"></section>
 <section id="v-b365" hidden></section>
+ <section id="v-fd" hidden></section>
+ <section id="v-mgm" hidden></section>
+ <section id="v-bga" hidden></section>
  <section id="v-hr" hidden></section>
 <section id="v-tt" hidden></section>
 <section id="v-placed" hidden></section>
@@ -546,6 +549,22 @@ function renderBets(){
   $("v-bets").innerHTML = h;
 }
 
+function renderBookTab(book, label, bankVal, bankInputId, bcls, countId, sectionId){
+  var d = DATA, mine = d.mine || {};
+  var todo = (d.bets || []).filter(function(b){ return (b.book || "") === book && !mine[b.key]; });
+  var singles = todo.filter(function(b){ return b.kind !== "parlay"; });
+  var picks = singles.filter(function(b){ return b.armed; });
+  var watch = singles.filter(function(b){ return !b.armed; });
+  $(countId).textContent = picks.length;
+  var bval = bankVal ? usd(Number(bankVal), true) : "";
+  var bf = scaleFactor({book: book});
+  var lab = bval ? label + " bankroll: " + bval + (bf !== 1 ? " (\u00d7" + (Math.round(bf * 100) / 100) + ")" : "") : "Set " + label + " bankroll";
+  var el = $(sectionId); if (!el) return;
+  el.innerHTML = "<div class=\"empty\"><b>" + esc(label) + " picks</b>Same picks as To place, filtered to " + esc(label) + " only (" + picks.length + " live now).</div>"
+    + picks.map(betCard).join("");
+}
+
+
 function renderHR(){
   var d = DATA, mine = d.mine || {};
   var todo = (d.bets || []).filter(function(b){ return (b.book || "") === "hardrock" && !mine[b.key]; });
@@ -866,9 +885,12 @@ function render(){
   if (TAB === "dfs") renderDfs();
   if (TAB === "b365") renderB365();
    if (TAB === "hr") renderHR();
+   if (TAB === "fanduel") renderBookTab("fanduel", "FanDuel", MYBANK_FD, "fdbank", "fd", "nfd", "v-fd");
+   if (TAB === "betmgm") renderBookTab("betmgm", "BetMGM", MYBANK_MGM, "mgmbank", "mg", "nmgm", "v-mgm");
+   if (TAB === "borgata") renderBookTab("borgata", "Borgata", MYBANK_BGA, "bgabank", "bga", "nbga", "v-bga");
   if (TAB === "tt") renderTT();
   [].forEach.call(document.querySelectorAll("nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === TAB); });
-  ["bets", "b365", "hr", "tt", "placed", "convert", "dfs", "record"].forEach(function(t){ $("v-" + t).hidden = (t !== TAB); });
+  ["bets", "b365", "hr", "fanduel", "betmgm", "borgata", "tt", "placed", "convert", "dfs", "record"].forEach(function(t){ $("v-" + t).hidden = (t !== TAB); });
 }
 
 function lockOut(msg){
