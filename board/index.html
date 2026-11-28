@@ -88,6 +88,7 @@ font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;flex:1}
 .btn.mg{background:#b08d3c;border-color:#b08d3c;color:#fff}
 .btn.bga{background:#7a1f8f;border-color:#7a1f8f;color:#fff}
 .bk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:9px;margin-left:6px;background:var(--chip);color:var(--ink)}
+.btn.hr{background:#151515;border-color:#151515;color:#f2c230}
 .bk.mg{background:#b08d3c;color:#fff}
 .bk.bga{background:#7a1f8f;color:#fff}
 .bk.fb{background:#2f6b3a;color:#fff}
@@ -342,6 +343,20 @@ function modelTag(b){
   return "<div class=\"model-tag " + cls + "\" title=\"Observer model projection — advisory only, does not affect placement\">" + lab + "</div>";
 }
 
+// Hard Rock Bet carries the same H2H GG / TT slates. Slip deeplinks are broken
+// server-side (their getSelectionEvents endpoint 500s), so the button opens the
+// league SLATE — one tap from there to the game. Only leagues HR carries get a
+// button (dead buttons read as broken links — never render a link without a URL).
+var HR_SLATE = {
+  nba: "https://app.hardrock.bet/leagues/esports/ebasketballGgLeague",
+  fifa: "https://app.hardrock.bet/leagues/esports/esoccerGgLeague",
+  tt: "https://app.hardrock.bet/leagues/table-tennis/ttEliteSeries"
+};
+function hrBtn(b){
+  var u = HR_SLATE[(b.league || "").toLowerCase()];
+  return u ? "<a class=\"btn hr\" href=\"" + u + "\" target=\"_blank\" rel=\"noopener\" title=\"Opens the Hard Rock slate — tap this game, then match the line to the card\">Hard Rock</a>" : "";
+}
+
 // Android: rewrite to an intent:// link with the real package so Chrome opens
 // the installed app (packages verified via Google Play 2026-11-16);
 // browser_fallback_url keeps mobile web as the fallback.
@@ -401,6 +416,7 @@ function betCard(b){
   h += "<div class=\"row\">"
     + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>")
     + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "<span class=\"btn\" disabled>Browser</span>")
+    + (on ? hrBtn(b) : "")
     + "</div>";
   if (!OPEN[b.key]) {
     h += "<div class=\"row\"><button class=\"btn ok\" data-act=\"open\" data-k=\"" + k + "\">I placed it</button>"
@@ -442,6 +458,7 @@ function parlayCard(b){
     + "<div class=\"row\">"
     + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>")
     + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "<span class=\"btn\" disabled>Browser</span>")
+    + (on ? hrBtn(b) : "")
     + "</div>";
   if (!OPEN[b.key]) {
     h += "<div class=\"row\"><button class=\"btn ok\" data-act=\"open\" data-k=\"" + k + "\">I placed it</button>"

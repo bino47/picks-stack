@@ -155,6 +155,7 @@ JOBS = [
     ('esb_backfill', 3600, 'esb_backfill.py', []),
     ('model_book', 600, 'model_sb_paper.py', []),
     ('bb_cycle', 600, 'esb_bb_cycle.py', []),
+    ('hr_recorder', 300, 'hr_feed.py', ['--snap']),   # Hard Rock Bet odds (public feed, no key)
     ('kalshi_recorder', 7200, 'kalshi_esports_recorder.py', []),
     ('scorer_cycle', 600, '', []),
 ]
