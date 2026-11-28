@@ -890,7 +890,7 @@ function render(){
    if (TAB === "borgata") renderBookTab("borgata", "Borgata", MYBANK_BGA, "bgabank", "bga", "nbga", "v-bga");
   if (TAB === "tt") renderTT();
   [].forEach.call(document.querySelectorAll("nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === TAB); });
-  ["bets", "b365", "hr", "fanduel", "betmgm", "borgata", "tt", "placed", "convert", "dfs", "record"].forEach(function(t){ $("v-" + t).hidden = (t !== TAB); });
+  [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["placed","placed"],["convert","convert"],["dfs","dfs"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
 }
 
 function lockOut(msg){
