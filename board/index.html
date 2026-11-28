@@ -89,6 +89,7 @@ font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;flex:1}
 .btn.bga{background:#7a1f8f;border-color:#7a1f8f;color:#fff}
 .bk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border-radius:9px;margin-left:6px;background:var(--chip);color:var(--ink)}
 .btn.hr{background:#151515;border-color:#151515;color:#f2c230}
+.bk.hr{background:#151515;color:#f2c230}
 .bk.mg{background:#b08d3c;color:#fff}
 .bk.bga{background:#7a1f8f;color:#fff}
 .bk.fb{background:#2f6b3a;color:#fff}
@@ -160,6 +161,7 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
   <div class="bankbox"><label>FanDuel bankroll ($)<input id="fdbank" inputmode="decimal" autocomplete="off" placeholder="enter to scale"></label>
   <label>BetMGM bankroll ($)<input id="mgmbank" inputmode="decimal" autocomplete="off" placeholder="enter to scale"></label>
   <label>Borgata bankroll ($)<input id="bgabank" inputmode="decimal" autocomplete="off" placeholder="enter to scale"></label>
+  <label>Hard Rock bankroll ($)<input id="hrbank" inputmode="decimal" autocomplete="off" placeholder="enter to scale"></label>
   <label>bet365 bankroll ($)<input id="b365bank" inputmode="decimal" autocomplete="off" placeholder="enter to scale"></label>
     <label class="boost"><input id="boost15" type="checkbox">×1.5 suggested bets</label>
     <span id="scaleinfo" class="subb"></span></div></div>
@@ -167,7 +169,7 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
  <div id="sel" class="sel" hidden></div>
  <nav><button data-tab="bets" class="on">To place<span class="n" id="nb">0</span></button>
  <button data-tab="b365">bet365<span class="n" id="n365">0</span></button>
- <button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button>
+ <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button>
  <button data-tab="placed">Placed<span class="n" id="np">0</span></button>
  <button id="nav-convert" data-tab="convert" hidden>Convert</button>
   <button id="nav-dfs" data-tab="dfs" hidden>DFS parlays</button>
@@ -175,6 +177,7 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
 </header>
 <section id="v-bets"></section>
 <section id="v-b365" hidden></section>
+ <section id="v-hr" hidden></section>
 <section id="v-tt" hidden></section>
 <section id="v-placed" hidden></section>
 <section id="v-convert" hidden></section>
@@ -189,12 +192,13 @@ var Q = new URLSearchParams(location.search), PID = Q.get("p");
 var LM = location.pathname.match(/^\/(p|a)\/[A-Za-z0-9_-]+/), BASE = LM ? LM[0] : "";
 var QS = PID ? "?p=" + encodeURIComponent(PID) : "";
 var DATA = null, REC = null, TAB = "bets", OPEN = {}, EDIT = {}, BUSY = false, recAt = 0, LOCKED = null;
-var MYBANK_FD = null, MYBANK_MGM = null, MYBANK_BGA = null, MYBANK_B365 = null, BOOST15 = false;
+var MYBANK_FD = null, MYBANK_MGM = null, MYBANK_BGA = null, MYBANK_B365 = null, MYBANK_HR = null, BOOST15 = false;
 var CONV_FAV = "", CONV_DOG = "", CONV_K = "";
 try { MYBANK_FD = localStorage.getItem("pb-fdbank"); } catch (e) {}
 try { MYBANK_MGM = localStorage.getItem("pb-mgmbank"); } catch (e) {}
 try { MYBANK_BGA = localStorage.getItem("pb-bgabank"); } catch (e) {}
 try { MYBANK_B365 = localStorage.getItem("pb-b365bank"); } catch (e) {}
+try { MYBANK_HR = localStorage.getItem("pb-hrbank"); } catch (e) {}
 // collapsible bankroll box (phone-friendly): collapsed by default on small
 // screens; a manual toggle is remembered across visits.
 (function(){
@@ -238,6 +242,7 @@ function scaleFactor(b){
   var mine = (book === "betmgm") ? (Number(MYBANK_MGM) || 0)
            : (book === "borgata") ? (Number(MYBANK_BGA) || 0)
            : (book === "bet365") ? (Number(MYBANK_B365) || 0)
+           : (book === "hardrock") ? (Number(MYBANK_HR) || 0)
            : (Number(MYBANK_FD) || 0);
   if (!total || !mine || mine <= 0) return 1;
   return mine / total;
@@ -297,14 +302,15 @@ function head(){
     if (mg) mg.value = MYBANK_MGM || "";
     if (bga) bga.value = MYBANK_BGA || "";
     if (b365in) b365in.value = MYBANK_B365 || "";
+    if (hrin) hrin.value = MYBANK_HR || "";
     if (bst) bst.checked = !!BOOST15;
     var si = $("scaleinfo"); if (si) {
-      var fdf = scaleFactor({book: "fanduel"}), mgf = scaleFactor({book: "betmgm"}), gf = scaleFactor({book: "borgata"}), b36f = scaleFactor({book: "bet365"});
+      var fdf = scaleFactor({book: "fanduel"}), mgf = scaleFactor({book: "betmgm"}), gf = scaleFactor({book: "borgata"}), b36f = scaleFactor({book: "bet365"}), hrf = scaleFactor({book: "hardrock"});
       var parts = [];
       if (fdf !== 1) parts.push("FanDuel ×" + (Math.round(fdf * 100) / 100));
       if (mgf !== 1) parts.push("BetMGM ×" + (Math.round(mgf * 100) / 100));
       if (gf !== 1) parts.push("Borgata ×" + (Math.round(gf * 100) / 100));
-      if (b36f !== 1) parts.push("bet365 ×" + (Math.round(b36f * 100) / 100));
+      if (b36f !== 1) parts.push("bet365 ×" + (Math.round(b36f * 100) / 100)); if (hrf !== 1) parts.push("Hard Rock ×" + (Math.round(hrf * 100) / 100));
       if (BOOST15) parts.push("+×1.5");
       si.textContent = parts.length ? "stakes scaled to your bankrolls (" + parts.join(", ") + ")" : (BOOST15 ? "×1.5 boost on" : "stakes shown at source size");
     }
@@ -347,17 +353,6 @@ function modelTag(b){
 // server-side (their getSelectionEvents endpoint 500s), so the button opens the
 // league SLATE — one tap from there to the game. Only leagues HR carries get a
 // button (dead buttons read as broken links — never render a link without a URL).
-// NOTE: Hard Rock TT carries Over/Under Total Points (live only) — NO
-// "Exactly N Games" market — so tt is deliberately NOT in this map: exact-3
-// picks must not show a Hard Rock button that can't actually take the bet.
-var HR_SLATE = {
-  nba: "https://app.hardrock.bet/leagues/esports/ebasketballGgLeague",
-  fifa: "https://app.hardrock.bet/leagues/esports/esoccerGgLeague"
-};
-function hrBtn(b){
-  var u = HR_SLATE[(b.league || "").toLowerCase()];
-  return u ? "<a class=\"btn hr\" href=\"" + u + "\" target=\"_blank\" rel=\"noopener\" title=\"Opens the Hard Rock slate — tap this game, then match the line to the card\">Hard Rock</a>" : "";
-}
 
 // Android: rewrite to an intent:// link with the real package so Chrome opens
 // the installed app (packages verified via Google Play 2026-11-16);
@@ -398,9 +393,9 @@ function appTarget(){ return IS_IOS ? '' : ' target="_blank" rel="noopener"'; }
 
 function betCard(b){
   var k = esc(b.key), st = mins(b.start), ed = EDIT[b.key] || {};
-  var book = b.book, mg = book === "betmgm", bga = book === "borgata", b365 = book === "bet365", dk = book === "draftkings";
-  var bk = mg ? "BetMGM" : (bga ? "Borgata" : (b365 ? "bet365" : (dk ? "DraftKings" : "FanDuel")));
-  var bcls = mg ? "mg" : (bga ? "bga" : (b365 ? "b365" : (dk ? "dk" : "fd")));
+  var book = b.book, mg = book === "betmgm", bga = book === "borgata", b365 = book === "bet365", dk = book === "draftkings", hr = book === "hardrock";
+  var bk = mg ? "BetMGM" : (bga ? "Borgata" : (b365 ? "bet365" : (dk ? "DraftKings" : (hr ? "Hard Rock" : "FanDuel"))));
+  var bcls = mg ? "mg" : (bga ? "bga" : (hr ? "hr" : (b365 ? "b365" : (dk ? "dk" : "fd"))));
   var nfl = b.league === "nfl", soc = b.league === "fifa", ttn = b.league === "tt", own = nfl || soc || ttn;
   var tag = (nfl ? "<span class=\"bk fb\">Football</span>" : "") + (soc ? "<span class=\"bk sc\">Soccer</span>" : "") + (ttn ? "<span class=\"bk tt\">Table tennis</span>" : "") + (DATA.split ? "<span class=\"bk " + (bcls === "fd" ? "" : bcls) + "\">" + bk + "</span>" : "");
   var go = (nfl || ttn) ? "starts" : (soc ? "kicks off" : "tips");
@@ -419,7 +414,6 @@ function betCard(b){
     + (!on ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : (b.app || b.web || hrBtn(b) ? "" : "<span class=\"why\">No one-click slip for this market — search \"" + esc(b.side || "") + "\" in the book (FD carries Exact Games on TT).</span>"))
     + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : (on && (b.web || hrBtn(b)) ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : ""))
     + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "")
-    + (on ? hrBtn(b) : "")
     + "</div>";
   if (!OPEN[b.key]) {
     h += "<div class=\"row\"><button class=\"btn ok\" data-act=\"open\" data-k=\"" + k + "\">I placed it</button>"
@@ -443,9 +437,9 @@ function betCard(b){
 // button. No Line field: a ticket's lines are part of which ticket it is.
 function parlayCard(b){
   var k = esc(b.key), st = mins(b.start), ed = EDIT[b.key] || {}, legs = b.legs || [], n = legs.length;
-  var mg = b.book === "betmgm", bga = b.book === "borgata", b365 = b.book === "bet365", dk = b.book === "draftkings";
-  var bk = mg ? "BetMGM" : (bga ? "Borgata" : (b365 ? "bet365" : (dk ? "DraftKings" : "FanDuel")));
-  var bcls = mg ? "mg" : (bga ? "bga" : (b365 ? "b365" : (dk ? "dk" : "fd")));
+  var mg = b.book === "betmgm", bga = b.book === "borgata", b365 = b.book === "bet365", dk = b.book === "draftkings", hr = b.book === "hardrock";
+  var bk = mg ? "BetMGM" : (bga ? "Borgata" : (b365 ? "bet365" : (dk ? "DraftKings" : (hr ? "Hard Rock" : "FanDuel"))));
+  var bcls = mg ? "mg" : (bga ? "bga" : (hr ? "hr" : (b365 ? "b365" : (dk ? "dk" : "fd"))));
   var soc = b.league === "fifa", ttn = b.league === "tt";
   var tag = (soc ? "<span class=\"bk sc\">Soccer</span>" : "") + (ttn ? "<span class=\"bk tt\">Table tennis</span>" : "") + (DATA.split ? "<span class=\"bk " + (bcls === "fd" ? "" : bcls) + "\">" + bk + "</span>" : "");
   var when = st <= 0 ? "<span class=\"soon\">closing now</span>" : (st <= 5 ? "<span class=\"soon\">closes in " + st + " min</span>" : "closes in " + st + " min");
@@ -462,7 +456,6 @@ function parlayCard(b){
     + (!on ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : (b.app || b.web || hrBtn(b) ? "" : "<span class=\"why\">No one-click slip for this market — search \"" + esc(b.side || "") + "\" in the book (FD carries Exact Games on TT).</span>"))
     + (on && b.app ? "<a class=\"btn " + bcls + "\" href=\"" + esc(appHref(b)) + "\"" + appTarget() + ">" + bk + " app</a>" : (on && (b.web || hrBtn(b)) ? "<span class=\"btn " + bcls + "\" disabled>" + bk + " app</span>" : ""))
     + (on && b.web ? "<a class=\"btn\" href=\"" + esc(b.web) + "\" target=\"_blank\" rel=\"noopener\">Browser</a>" : "")
-    + (on ? hrBtn(b) : "")
     + "</div>";
   if (!OPEN[b.key]) {
     h += "<div class=\"row\"><button class=\"btn ok\" data-act=\"open\" data-k=\"" + k + "\">I placed it</button>"
@@ -552,6 +545,25 @@ function renderBets(){
     + tickets.map(parlayCard).join("");
   $("v-bets").innerHTML = h;
 }
+
+function renderHR(){
+  var d = DATA, mine = d.mine || {};
+  var todo = (d.bets || []).filter(function(b){ return (b.book || "") === "hardrock" && !mine[b.key]; });
+  var singles = todo.filter(function(b){ return b.kind !== "parlay"; });
+  var picks = singles.filter(function(b){ return b.armed; });
+  var watch = singles.filter(function(b){ return !b.armed; });
+  $("nhr").textContent = picks.length;
+  var hval = MYBANK_HR ? usd(Number(MYBANK_HR), true) : "";
+  var hf = scaleFactor({book: "hardrock"});
+  var lab = hval ? "Hard Rock bankroll: " + hval + (hf !== 1 ? " (\u00d7" + (Math.round(hf * 100) / 100) + ")" : "") : "Set Hard Rock bankroll";
+  var h = "<div class=\"all\"><button class=\"btn sm hr\" data-act=\"hrbank\">" + esc(lab) + "</button><span>tap to set &mdash; Hard Rock stakes scale to it</span></div>"
+    + "<p class=\"note\"><b>Hard Rock bets.</b> The same picks as To place, posted at Hard Rock Bet. The link opens the Hard Rock slate &mdash; tap the game, check the <b>odds on the slip</b> match the card, place it, then tap <b>I placed it</b>. Stakes scale with the <b>Hard Rock bankroll</b> box at the top of the page.</p>";
+  h += picks.length ? picks.map(betCard).join("")
+    : "<div class=\"empty\"><b>No Hard Rock picks right now</b>Every open pick that Hard Rock carries posts here.</div>";
+  if (watch.length) h += "<details class=\"watch\"><summary>Also tracking " + watch.length + " more (not recommended)</summary><p class=\"note\">Belo" + "w: not armed yet (line not open) — shown for reference only.</p>" + watch.map(betCard).join("") + "</details>";
+  $("v-hr").innerHTML = h;
+}
+
 
 function renderB365(){
   var d = DATA, mine = d.mine || {};
@@ -853,9 +865,10 @@ function render(){
   if (TAB === "convert") renderConvert();
   if (TAB === "dfs") renderDfs();
   if (TAB === "b365") renderB365();
+   if (TAB === "hr") renderHR();
   if (TAB === "tt") renderTT();
   [].forEach.call(document.querySelectorAll("nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === TAB); });
-  ["bets", "b365", "tt", "placed", "convert", "dfs", "record"].forEach(function(t){ $("v-" + t).hidden = (t !== TAB); });
+  ["bets", "b365", "hr", "tt", "placed", "convert", "dfs", "record"].forEach(function(t){ $("v-" + t).hidden = (t !== TAB); });
 }
 
 function lockOut(msg){
@@ -913,6 +926,16 @@ document.addEventListener("click", function(ev){
     render(); return; }
   var a = t.getAttribute("data-act"), k = t.getAttribute("data-k"), b = betBy(k);
   ev.preventDefault();
+  if (a === "hrbank") {
+    var v = prompt("Hard Rock bankroll ($)\n\nStakes on the Hard Rock tab scale by this bankroll, same EV proportion as the model's sizing. Clear the field to show source sizes.", MYBANK_HR || "");
+    if (v === null) return;
+    MYBANK_HR = String(v).trim();
+    try { if (MYBANK_HR) localStorage.setItem("pb-hrbank", MYBANK_HR); else localStorage.removeItem("pb-hrbank"); } catch (e) {}
+    var inp = document.getElementById("hrbank"); if (inp) inp.value = MYBANK_HR;
+    toast(MYBANK_HR ? "Hard Rock bankroll set: $" + MYBANK_HR : "Hard Rock bankroll cleared — source sizes shown");
+    render();
+    return;
+  }
   if (a === "b365bank") {
     var v = prompt("bet365 bankroll ($)\n\nStakes on the bet365 tab scale by this bankroll, same EV proportion as the model's sizing. Clear the field to show source sizes.", MYBANK_B365 || "");
     if (v === null) return;
@@ -960,6 +983,12 @@ document.addEventListener("input", function(ev){
   if (ev.target && ev.target.id === "bgabank") {
     MYBANK_BGA = ev.target.value.trim();
     try { if (MYBANK_BGA) localStorage.setItem("pb-bgabank", MYBANK_BGA); else localStorage.removeItem("pb-bgabank"); } catch (e) {}
+    render();
+    return;
+  }
+  if (ev.target && ev.target.id === "hrbank") {
+    MYBANK_HR = ev.target.value.trim();
+    try { if (MYBANK_HR) localStorage.setItem("pb-hrbank", MYBANK_HR); else localStorage.removeItem("pb-hrbank"); } catch (e) {}
     render();
     return;
   }

@@ -1746,6 +1746,16 @@ def _resolve_self_pick(lg, home, away, start_iso):
         out.append(('bet365', B365 + slug, B365 + slug))
     else:
         out.append(('bet365', B365, B365 + B365_H2HGGL_LEAGUE))
+
+    # Hard Rock Bet (Playtech NJ carries the same GG slates; its slip deeplinks
+    # are broken server-side, so this row carries the LEAGUE SLATE link — one
+    # tap from there to the game). TT is NOT mapped: HR TT is O/U totals, live
+    # only — no "Exactly N Games" market.
+    if lg in ('nba', 'fifa'):
+        hr_web = ('https://app.hardrock.bet/leagues/esports/ebasketballGgLeague' if lg == 'nba'
+                  else 'https://app.hardrock.bet/leagues/esports/esoccerGgLeague')
+        out.append(('hardrock', hr_web, ''))
+
     return out
 
 
