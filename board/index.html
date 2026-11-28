@@ -300,7 +300,7 @@ function head(){
     if (L) parts2.push("<b class=\"" + (L.pnl >= 0 ? "pos" : "neg") + "\">" + usd(L.h) + " " + lbl + "</b> <span class=\"" + (L.pnl >= 0 ? "pos" : "neg") + "\">(" + signed(L.pnl) + ')</span>');
   });
   if (lb) lb.innerHTML = parts2.length ? "<span class='live-tag'>LIVE:</span> " + parts2.join(" · ") : "";
-    var fd = $("fdbank"), mg = $("mgmbank"), bga = $("bgabank"), b365in = $("b365bank"), bst = $("boost15");
+    var fd = $("fdbank"), mg = $("mgmbank"), bga = $("bgabank"), b365in = $("b365bank"), bst = $("boost15"), hrin = $("hrbank");
     if (fd) fd.value = MYBANK_FD || "";
     if (mg) mg.value = MYBANK_MGM || "";
     if (bga) bga.value = MYBANK_BGA || "";
