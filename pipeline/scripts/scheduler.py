@@ -1475,6 +1475,18 @@ def graded_rows():
             for book in books:
                 out.append({'key': base + '|' + book,
                             'result': o['status'], 'pnl': o.get('pnl')})
+            # 2026-11-28: the board's card keys are ESB_<event>_<side> (the
+            # self-board ledger key format), NOT the legacy esb: format —
+            # without this twin the hosted board's placements never matched
+            # a grade and its Record tab stayed empty (the "grader not
+            # running" bug). Emit both formats; unmatched ones never show.
+            base2 = 'ESB_%s_%s' % (o.get('event_id'), (o.get('side') or '').strip().replace(' ', '_'))
+            for book in books:
+                out.append({'key': base2 + '|' + book,
+                            'result': o['status'], 'pnl': o.get('pnl')})
+            # the self-site pushes fanduel rows for the same picks too
+            out.append({'key': base2 + '|fanduel',
+                        'result': o['status'], 'pnl': o.get('pnl')})
     # our own eBasketball GG ridge picks (posted as betmgm/borgata twins plus a
     # bet365 twin)
     for o in rows(os.path.join(HIST, 'esb_bb_paper_ledger.jsonl')):
@@ -1518,6 +1530,59 @@ def graded_rows():
             # outcome is book-independent); pnl stays None so the board
             # recomputes it from the user's own DK stake/price.
             out.append({'key': k + '|draftkings', 'result': res, 'pnl': None})
+    # 2026-11-28: grade the PUSHED self-site card's bets (SELF_* / ESB_* keys)
+    # against the real-games feed — these had no grader at all; the board's
+    # Record tab only settled entries that came from the sims ledgers.
+    def _alias_of(s):
+        m = re.search(r'\(([A-Za-z0-9 ]+)\)\s*$', str(s or '').strip())
+        return m.group(1).strip().upper() if m else str(s or '').strip().upper()
+
+    def _side_norm(side):
+        side = (side or '').strip()
+        m = re.match(r'(?i)^O\s?([0-9.]+)$', side)
+        if m:
+            return 'Over %s' % m.group(1)
+        m = re.match(r'(?i)^U\s?([0-9.]+)$', side)
+        if m:
+            return 'Under %s' % m.group(1)
+        m = re.match(r'(?i)^(home|away)$', side)
+        if side.lower() in ('home', 'away'):
+            return None  # caller substitutes the alias below
+        return side
+
+    try:
+        card_payload = json.load(open(_card_path(), encoding='utf-8'))
+    except Exception:
+        card_payload = {}
+    games_for_card = games  # real-games by_date (loaded above if the file exists)
+    seen_card = {r['key'] for r in out}
+    for b in (card_payload.get('bets') or []):
+        key = str(b.get('key') or '')
+        if not key.startswith(('SELF_', 'ESB_')) or key in seen_card:
+            continue
+        st = str(b.get('start') or '')
+        ga_raw, gb_raw = str(b.get('home') or b.get('ga') or ''), str(b.get('away') or b.get('gb') or '')
+        side = (b.get('side') or '').strip()
+        # resolve ALIAS tokens out of "Club (TAG)" fields
+        al_ga, al_gb = _alias_of(ga_raw), _alias_of(gb_raw)
+        if not al_ga or not al_gb:
+            continue
+        if side.lower() == 'home':
+            side_n = '%s to win' % al_ga
+        elif side.lower() == 'away':
+            side_n = '%s to win' % al_gb
+        else:
+            side_n = _side_norm(side) or side
+        # spreads/totals reference the bare tag; _grade_fifa matches sides
+        # against (ga|gb), so grade with alias tokens
+        pseudo = {'start': st, 'ga': al_ga, 'gb': al_gb, 'fdName': '%s v %s' % (ga_raw, gb_raw),
+                  'side': side_n}
+        try:
+            res = _grade_fifa(pseudo, games_for_card)
+        except Exception:
+            res = None
+        if res:
+            out.append({'key': key, 'result': res, 'pnl': None})
     # manual/backfill grades (seeded from the repo; survives /var/data wipes).
     # Orphaned board placements whose pipeline ledger row was wiped by a
     # deploy settle from here — pnl stays None so the board recomputes it
