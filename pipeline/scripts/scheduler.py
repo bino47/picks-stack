@@ -1156,6 +1156,48 @@ def board_bets():
                 'armed': True, 'book': 'bet365', 'line': '', 'legs': [],
                 'web': (B365 + b365) if b365 else B365,
                 'app': (B365 + b365) if b365 else B365})
+    # 2026-11-29: the friend's PLACED nba/fifa picks leave his `bets[]` the
+    # instant he places them (they move to `mine`), so the mirror dropped them
+    # exactly when the user tried to follow. Mirror his recent, still-unsettled
+    # PLACED picks back onto the card as records: armed=False (no dead slip to
+    # re-place) + "result pending", kept until his board reports a result. Old
+    # entries (result null but the game long done) are his own grading gap —
+    # skip them rather than linger forever.
+    friend_mine = (friend.get('mine') or {}) if isinstance(friend, dict) else {}
+    for _mk, _mv in friend_mine.items():
+        _lg = str(_mv.get('league') or '').lower()
+        if _lg not in ('nba', 'fifa'):
+            continue
+        if str(_mv.get('status') or '') != 'placed':
+            continue
+        if _mv.get('result'):          # settled -> graded_rows()/Record handles it
+            continue
+        try:
+            _st = dt.datetime.fromisoformat(str(_mv.get('start') or '').replace('Z', '+00:00'))
+        except Exception:
+            _st = None
+        if _st is None or _st < dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=90):
+            continue                      # only recently-started games; skip stale grading gaps
+        _mk_ = _mv.get('key') or _mk or ''
+        if _mk_ in mirrored_keys:
+            continue
+        mirrored_keys.add(_mk_)
+        _parts = str(_mv.get('match') or '').split(' v ')
+        _ga = _parts[0].strip() if _parts else ''
+        _gb = _parts[1].strip() if len(_parts) > 1 else ''
+        bets.append({
+            'key': _mk_, 'kind': 'nba' if _lg == 'nba' else 'fifa', 'league': _lg,
+            'lgName': ('eBasketball H2H GG — friend already placed' if _lg == 'nba'
+                       else 'FanDuel: Soccer > Esports — friend already placed'),
+            'match': '%s v %s' % (_ga, _gb), 'ga': _ga, 'gb': _gb,
+            'fdName': _mv.get('match'),
+            'market': _mv.get('market'), 'side': _mv.get('pick'),
+            'price': _mv.get('price'), 'stake': _mv.get('stake'),
+            'start': str(_mv.get('start') or '').replace('Z', '+00:00'),
+            'note': 'friend already placed this — result pending. Follow at your own book if you want it.',
+            'armed': False, 'book': str(_mv.get('book') or 'fanduel').strip().lower(),
+            'line': '', 'legs': [],
+            'web': '', 'app': ''})
     try:
         card = json.load(open(os.path.join(HIST, 'history', 'scored_card.json')))
     except Exception:
