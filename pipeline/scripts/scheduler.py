@@ -1974,61 +1974,40 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.send_header('Cache-Control', 'no-store')
         elif self.path == '/board':
-            # 2026-11-28: the hosted board's CARD_SOURCE is THIS endpoint, and
-            # board_bets() only served the sims ledgers — the pushed self-site
-            # card (2K totals, FD slips) went to /card and never reached the
-            # board. Serve the converted pushed card when one exists; fall
-            # back to the legacy sims builder otherwise.
-            card = board_card() or {}
-            bets = list(card.get('bets') or [])
-            if bets:
-                # TT (table tennis) rows live only in board_bets()' friend-source
-                # mirror — the pushed self-site card has no TT. Merge them so
-                # TT doesn't disappear when the push card takes over.
-                try:
-                    lr_bets, _lrp = board_bets()
-                    bets = bets + [b for b in lr_bets
-                                   if (b.get('league') or '').lower() == 'tt']
-                except Exception:
-                    pass
-            if bets:
-                partner = card.get('partner') or {
-                    'id': 'model', 'name': 'The Model', 'bankroll': 0,
-                    'fifaBankroll': 0, 'nflBankroll': 0, 'cap': 700}
-                body = json.dumps({'at': card.get('at') or dt.datetime.utcnow().isoformat() + 'Z',
-                                   'live': True, 'why': card.get('why') or '',
-                                   'title': 'Picks board — The Model',
-                                   'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
-                                   'partner': partner, 'model': partner,
-                                   'partners': [partner],
-                                   'liveBankroll': card.get('liveBankroll') or {},
-                                   'esb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
-                                       lambda o: o.get('home'), lambda o: o.get('away'),
-                                       lambda o: int(o.get('time') or 0)),
-                                   'model_sb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HERE, 'model_sb_ledger.jsonl'), 400), 119,
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[0],
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[-1],
-                                       lambda o: _iso_ts(o.get('start'))),
-                                   'bets': bets}).encode()
-            else:
-                bets_lr, partner = board_bets()
-                body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
-                                   'live': True, 'why': '', 'title': 'Picks board — The Model',
-                                   'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
-                                   'partner': partner, 'model': partner,
-                                   'partners': [partner], 'liveBankroll': {},
-                                   'esb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
-                                       lambda o: o.get('home'), lambda o: o.get('away'),
-                                       lambda o: int(o.get('time') or 0)),
-                                   'model_sb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HERE, 'model_sb_ledger.jsonl'), 400), 119,
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[0],
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[-1],
-                                       lambda o: _iso_ts(o.get('start'))),
-                                   'bets': bets_lr}).encode()
+            # 2026-11-29: the board's CARD_SOURCE is THIS endpoint. board_bets()
+            # is the full native generator (NBA 2K ridge picks, esb soccer, FIFA,
+            # TT mirror). The pushed self-site card (self_site_picks.json ->
+            # SELF_*/ESB_* keys) is a SEPARATE stream that must be ADDED, never
+            # substituted — the 11-28 code replaced the whole board with the
+            # pushed card whenever it had bets, and a TT-only push collapsed the
+            # board to just table tennis. Merge: board_bets() primary, then the
+            # pushed card's bets deduped by key.
+            bets_lr, partner = board_bets()
+            bets = list(bets_lr)
+            try:
+                seen = {b.get('key') for b in bets if b.get('key')}
+                card = board_card() or {}
+                for cb in (card.get('bets') or []):
+                    if cb.get('key') and cb.get('key') not in seen:
+                        bets.append(cb)
+                        seen.add(cb.get('key'))
+            except Exception:
+                pass
+            body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
+                               'live': True, 'why': '', 'title': 'Picks board — The Model',
+                               'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
+                               'partner': partner, 'model': partner,
+                               'partners': [partner], 'liveBankroll': {},
+                               'esb_ledger': _enrich_sims(
+                                   read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
+                                   lambda o: o.get('home'), lambda o: o.get('away'),
+                                   lambda o: int(o.get('time') or 0)),
+                               'model_sb_ledger': _enrich_sims(
+                                   read_tail(os.path.join(HERE, 'model_sb_ledger.jsonl'), 400), 119,
+                                   lambda o: (o.get('match') or ' v ').split(' v ')[0],
+                                   lambda o: (o.get('match') or ' v ').split(' v ')[-1],
+                                   lambda o: _iso_ts(o.get('start'))),
+                               'bets': bets}).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Cache-Control', 'no-store')
