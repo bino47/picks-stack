@@ -1053,9 +1053,9 @@ def board_bets():
     friend_nba = [f for f in friend_snap.values() if (f.get('league') or '') == 'nba']
     best_ff = {}
     fd_ff = {}
+    best_parl = {}
+    fd_parl = {}
     for fb in friend_nba:
-        if fb.get('kind') == 'parlay':
-            continue
         if _friend_stale(fb, FRIEND_GRACE_MIN['nba']):
             continue
         try:
@@ -1063,9 +1063,20 @@ def board_bets():
                        else 100.0 / abs(float(fb.get('price'))))
         except (TypeError, ValueError):
             dec = 0
+        book = (fb.get('book') or '').strip().lower()
+        if fb.get('kind') == 'parlay':
+            # parlays carry null ga/gb — key them by their leg signature instead
+            sig = ((fb.get('side') or '').strip().upper(),
+                   (fb.get('market') or '').strip().upper())
+            if book == 'fanduel':
+                if sig not in fd_parl or dec > fd_parl[sig][0]:
+                    fd_parl[sig] = (dec, fb)
+            elif book in ('betmgm', 'borgata'):
+                if sig not in best_parl or dec > best_parl[sig][0]:
+                    best_parl[sig] = (dec, fb)
+            continue
         sig = (fb.get('ga'), fb.get('gb'), (fb.get('side') or '').strip().upper(),
                (fb.get('market') or '').strip().upper())
-        book = (fb.get('book') or '').strip().lower()
         if book == 'fanduel':
             if sig not in fd_ff or dec > fd_ff[sig][0]:
                 fd_ff[sig] = (dec, fb)
@@ -1105,6 +1116,31 @@ def board_bets():
                 'armed': True, 'book': 'bet365',
                 'line': '', 'legs': [],
                 'web': B365 + B365_NBA2K, 'app': B365 + B365_NBA2K})
+    # friend's NBA 2K PARLAYS — mirror them like the singles above, but as a
+    # single multi-leg ticket (parlayCard renders b.legs). Collapse Entain twins
+    # to best price; FanDuel keeps its own row. bet365 gets no twin: a 2-leg
+    # spread+total parlay can't be reproduced there one-for-one.
+    for dec, fb in list(fd_parl.values()) + list(best_parl.values()):
+        book = (fb.get('book') or 'fanduel').strip().lower()
+        key = fb.get('key') or ''
+        if key in mirrored_keys:
+            continue
+        mirrored_keys.add(key)
+        bets.append({
+            'key': key, 'kind': 'parlay', 'league': 'nba',
+            'lgName': ('FanDuel: Basketball > E-Basketball (eBasketball GG League)'
+                       if book == 'fanduel'
+                       else 'eBasketball H2H GG League - 4x5 mins — on the app: Basketball > E-Basketball'),
+            'match': fb.get('match') or fb.get('side') or '',
+            'ga': fb.get('ga') or '', 'gb': fb.get('gb') or '',
+            'fdName': fb.get('fdName'),
+            'market': fb.get('market'), 'side': fb.get('side'),
+            'price': fb.get('price'), 'stake': fb.get('stake'),
+            'start': (fb.get('start') or '').replace('Z', '+00:00'),
+            'note': 'friend 2K parlay — VERIFY every leg and the parlay odds on the slip before betting.',
+            'armed': True, 'book': book,
+            'line': '', 'legs': fb.get('legs') or [],
+            'web': fb.get('web') or '', 'app': fb.get('app') or fb.get('web') or ''})
     # the friend's partner profile carries his table-tennis bankroll ($1k);
     # display only — the stake scaler keeps its existing pot basis untouched.
     try:
