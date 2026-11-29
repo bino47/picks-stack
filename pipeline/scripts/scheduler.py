@@ -2078,8 +2078,11 @@ def _resolve_self_pick(lg, home, away, start_iso):
                 out.append((book, www, app))
             else:
                 out.append((book, wl, al))
-        # bet365 NBA2K listing (FRESH-only window handled by caller's start check)
-        out.append(('bet365', B365, B365 + B365_NBA2K))
+        # bet365 NBA2K listing (FRESH-only window handled by caller's start check).
+        # 2026-11-29: was passing the bare lobby (B365) as the web link while the
+        # "our ridge" twin uses the NBA2K listing — self-site picks (spreads/totals/
+        # ML) got a dead lobby URL. Use the listing for BOTH web and app.
+        out.append(('bet365', B365 + B365_NBA2K, B365 + B365_NBA2K))
         return out
     # esoccer: ESB (battle8/volta6) lives on the Entain books (sport 108); the
     # FanDuel H2H GG ('fifa') league is NOT carried by BetMGM/Borgata — a
