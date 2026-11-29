@@ -704,6 +704,90 @@ def _tt_kelly_stake(f, tt_bank):
     return round(max(TT_STAKE_FLOOR, min(stake, tt_bank * TT_STAKE_CAP_PCT)), 2)
 
 
+# ---- Hard Rock Bet deep-link resolver (public GraphQL feed, no key) --------
+# HR carries the SAME GG slates (eBasketball GG / eSoccer GG) and TT Elite.
+# Event deeplink format (verified 200): app.hardrock.bet/sports/{sport}/event/{id}
+# where sport = basketball / soccer / table_tennis. Event `id` + alias pair come
+# from the public GetEvents feed (hr_feed.py already records it). Match a pick's
+# alias pair (nba/fifa GG names carry "(ALIAS)"; TT carries real player names).
+HR_API = 'https://api.hardrocksportsbook.com'
+HR_Q = 'channel=NEW_JERSEY_ONLINE&segment=nj&region=us&language=enus'
+HR_COMP = {'nba': '2850079457773617416',   # eBasketball - GG League
+           'fifa': '1565830772516716800',  # eSoccer - GG League
+           'tt': '754964912222535699'}     # TT Elite Series
+HR_SPORT = {'nba': 'basketball', 'fifa': 'soccer', 'tt': 'table_tennis'}
+HR_SLATE = {'nba': 'https://app.hardrock.bet/leagues/esports/ebasketballGgLeague',
+            'fifa': 'https://app.hardrock.bet/leagues/esports/esoccerGgLeague',
+            'tt': 'https://app.hardrock.bet/leagues/table-tennis/ttEliteSeries'}
+_HR_CACHE = {'at': 0.0, 'data': {}}
+
+
+def _hr_events(lg):
+    """Cached Hard Rock upcoming events for one league -> [{id, name, aliases, start}].
+    5-min TTL; empty on feed failure."""
+    now = time.time()
+    if _HR_CACHE['data'].get(lg) and now - _HR_CACHE['at'] < 300:
+        return _HR_CACHE['data'][lg]
+    cid = HR_COMP.get(lg)
+    if not cid:
+        return []
+    try:
+        req = urllib.request.Request(
+            f'{HR_API}/java-graphql/operation/GetEvents?{HR_Q}&compIds={cid}&limit=40',
+            headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0',
+                     'Accept': 'application/json'})
+        d = json.loads(urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'replace'))
+        evs = d.get('data', {}).get('betSync', {}).get('events', {}).get('data', [])
+        out = []
+        for e in evs:
+            name = e.get('name') or ''
+            aliases = [a.strip().upper() for a in re.findall(r'\(([^)]+)\)', name)]
+            out.append({'id': e.get('id'), 'name': name, 'aliases': aliases,
+                        'start': float(e.get('eventTime', 0)) / 1000.0})
+        _HR_CACHE['data'][lg] = out
+        _HR_CACHE['at'] = now
+        return out
+    except Exception:
+        return _HR_CACHE['data'].get(lg, [])
+
+
+def _hr_event_link(lg, home, away):
+    """Deeplink for a pick on Hard Rock, or '' if the fixture isn't listed there.
+    nba/fifa match by the GG alias pair (extract "(ALIAS)" from either the bare
+    tag or "Brand (ALIAS)" display form); tt matches by player surname tokens."""
+    sport = HR_SPORT.get(lg)
+    if not sport:
+        return ''
+    def _alias(s):
+        m = re.search(r'\(([^)]+)\)\s*$', (s or '').strip())
+        return (m.group(1).strip().upper() if m else (s or '').strip().upper())
+    hu, au = _alias(home), _alias(away)
+    for e in _hr_events(lg):
+        if lg == 'tt':
+            nm = (e.get('name') or '').replace(' vs. ', ' vs ')
+            def _last(s):
+                t = re.sub(r'[^a-z ]', '', (s or '').lower()).split()
+                return t[-1] if t else ''
+            if _last(home) and _last(away) and _last(home) in nm.lower() and _last(away) in nm.lower():
+                return f'https://app.hardrock.bet/sports/{sport}/event/{e.get("id")}'
+        else:
+            pars = set(e.get('aliases') or [])
+            if hu and au and hu in pars and au in pars:
+                return f'https://app.hardrock.bet/sports/{sport}/event/{e.get("id")}'
+    return ''
+
+
+def _unbook(key):
+    """Strip a trailing book suffix so twins share one base key for grading."""
+    k = str(key or '')
+    for suf in ('|bet365', '|betmgm', '|borgata', '|fanduel', '|draftkings', '|hardrock',
+                '__BETMGM', '__BORGATA'):
+        if k.endswith(suf):
+            k = k[:-len(suf)]
+            break
+    return k
+
+
 def board_bets():
     bets = []
     # partner profile: live bankrolls from the books (the board header reads these)
@@ -959,7 +1043,19 @@ def board_bets():
         card = json.load(open(os.path.join(HIST, 'history', 'scored_card.json')))
     except Exception:
         card = {}
-    nba_cands = []  # Roy's NBA (2K) mirror removed: 2K flows only from our own ridge model (BB section above, incl. its FanDuel twin).
+    nba_cands = []
+    for c in card.get('card', []):
+        if c.get('league') != 'nba':
+            continue
+        # real game start parsed from the key prefix YYYY_MM_DDTHH_MM_SSSZ_...
+        m = re.match(r'^(\d{4})_(\d{2})_(\d{2})T(\d{2})_(\d{2})_(\d{2})', c.get('key') or '')
+        if not m:
+            continue
+        start = dt.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                            int(m.group(4)), int(m.group(5)), tzinfo=dt.timezone.utc)
+        if start < dt.datetime.now(dt.timezone.utc):
+            continue
+        nba_cands.append((c, start))
     # collapse book mirrors: the Entain twins (betmgm/borgata) share a
     # platform and links -> keep the better price of the two. FanDuel gets
     # its OWN row: its prices differ and it has separate slip links, and a
@@ -1263,6 +1359,51 @@ def board_bets():
                 'legs': f.get('legs') or [],
                 'web': 'https://sportsbook.draftkings.com/',
                 'app': 'https://sportsbook.draftkings.com/'})
+    # ---- Hard Rock Bet twins -------------------------------------------------
+    # HR carries the same GG slates (eBasketball/eSoccer) and TT Elite (O/U
+    # totals only — NO "Exactly N Games" market). Mirror every armed single
+    # onto a hardrock row with a real event deeplink (slate fallback when the
+    # fixture isn't listed yet). TT gets the totals twin only.
+    seen_hr = set()
+    for b in list(bets):
+        lg = (b.get('league') or '').lower()
+        if lg not in ('nba', 'fifa', 'tt'):
+            continue
+        if not b.get('armed'):
+            continue
+        if lg == 'tt':
+            # HR TT = Over/Under Total Points only; skip "Exactly N Games" picks.
+            mkt = (b.get('market') or '').lower()
+            if 'total' not in mkt and not re.match(r'(?i)^(over|under)\s', str(b.get('side') or '')):
+                continue
+        sig = (lg, b.get('match'), b.get('side'), b.get('start'))
+        if sig in seen_hr:
+            continue
+        seen_hr.add(sig)
+        link = _hr_event_link(lg, b.get('ga'), b.get('gb'))
+        hr_web = link or HR_SLATE.get(lg, '')
+        if not hr_web:
+            continue
+        hr_name = ('Hard Rock: Basketball > E-Basketball (eBasketball GG League)' if lg == 'nba'
+                   else 'Hard Rock: Soccer > Esports (eSoccer GG League)' if lg == 'fifa'
+                   else 'Hard Rock: Table Tennis — TT Elite Series (Poland)')
+        hr_note = ('Hard Rock twin of the %s pick — VERIFY the odds on the slip match '
+                   '(price/EV shown are the source book of this pick).'
+                   % {'nba': '2K', 'fifa': 'esoccer', 'tt': 'TT'}.get(lg, lg))
+        if not link:
+            hr_note += ' Opens the Hard Rock slate — tap this game, then match the line.'
+        bets.append({
+            'key': _unbook(b.get('key')) + '|hardrock',
+            'kind': b.get('kind') or 'single', 'league': lg,
+            'lgName': hr_name,
+            'match': b.get('match'), 'ga': b.get('ga') or '', 'gb': b.get('gb') or '',
+            'market': b.get('market'), 'side': b.get('side'),
+            'price': b.get('price'), 'stake': b.get('stake'),
+            'start': b.get('start'), 'note': hr_note,
+            'armed': True, 'book': 'hardrock',
+            'line': (b.get('line') if b.get('line') is not None else ''),
+            'legs': b.get('legs') or [],
+            'web': hr_web, 'app': hr_web})
     # best EV first so the top of the card is the brain's strongest conviction.
     # Notes without a parseable 'EV x%' (e.g. TT rows the observer never
     # scored) previously crashed this float(); park them at the bottom.
@@ -1540,7 +1681,7 @@ def graded_rows():
     for o in rows(os.path.join(HIST, 'esb_bb_paper_ledger.jsonl')):
         if o.get('status') == 'settled' and o.get('result') in ('win', 'loss', 'push'):
             base = 'bb:%s' % o.get('bbid')
-            for book in ('bet365', 'betmgm', 'borgata'):
+            for book in ('bet365', 'betmgm', 'borgata', 'hardrock'):
                 out.append({'key': base + '|' + book,
                             'result': o['result'], 'pnl': o.get('pnl')})
     for name in ('model_sb_ledger.jsonl', 'model_ledger.jsonl'):
@@ -1549,6 +1690,9 @@ def graded_rows():
                 out.append({'key': o['key'], 'result': o['result'], 'pnl': o.get('pnl')})
                 # the board also posts a bet365 twin of every NBA single
                 out.append({'key': o['key'] + '|bet365', 'result': o['result'],
+                            'pnl': o.get('pnl')})
+                # and a Hard Rock twin (same result, book-independent)
+                out.append({'key': o['key'] + '|hardrock', 'result': o['result'],
                             'pnl': o.get('pnl')})
     # FIFA picks posted to the board: grade against the H2H feed results
     # ($HIST/history/real_games.json, written by the scorer's feed fetcher).
@@ -1563,6 +1707,8 @@ def graded_rows():
             out.append({'key': o.get('key'), 'result': res, 'pnl': None})
             # plus the bet365 twin of the same pick
             out.append({'key': o.get('key') + '|bet365', 'result': res, 'pnl': None})
+            # and the Hard Rock twin
+            out.append({'key': o.get('key') + '|hardrock', 'result': res, 'pnl': None})
     # TABLE TENNIS: settles off the friend's own board — his `mine` rows
     # carry his settled results for the same TT_* keys (win/loss on his
     # ledger). pnl stays None so the board recomputes from the user's own
@@ -1578,6 +1724,8 @@ def graded_rows():
             # outcome is book-independent); pnl stays None so the board
             # recomputes it from the user's own DK stake/price.
             out.append({'key': k + '|draftkings', 'result': res, 'pnl': None})
+            # Hard Rock TT totals twin (O/U only) shares the same result.
+            out.append({'key': k + '|hardrock', 'result': res, 'pnl': None})
     # 2026-11-28: grade the PUSHED self-site card's bets (SELF_* / ESB_* keys)
     # against the real-games feed — these had no grader at all; the board's
     # Record tab only settled entries that came from the sims ledgers.

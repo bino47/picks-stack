@@ -352,10 +352,19 @@ function modelTag(b){
   return "<div class=\"model-tag " + cls + "\" title=\"Observer model projection — advisory only, does not affect placement\">" + lab + "</div>";
 }
 
-// Hard Rock Bet carries the same H2H GG / TT slates. Slip deeplinks are broken
-// server-side (their getSelectionEvents endpoint 500s), so the button opens the
-// league SLATE — one tap from there to the game. Only leagues HR carries get a
-// button (dead buttons read as broken links — never render a link without a URL).
+// Hard Rock Bet carries the same H2H GG / TT slates. HR rows now carry a real
+// event deeplink (app.hardrock.bet/sports/{sport}/event/{id}) emitted by the
+// backend — the button opens that exact game. hrBtn() is the slate fallback for
+// any HR row that didn't resolve a deeplink (still a valid one-tap-to-game link).
+var HR_SLATE = {
+  nba: "https://app.hardrock.bet/leagues/esports/ebasketballGgLeague",
+  fifa: "https://app.hardrock.bet/leagues/esports/esoccerGgLeague",
+  tt: "https://app.hardrock.bet/leagues/table-tennis/ttEliteSeries"
+};
+function hrBtn(b){
+  var u = HR_SLATE[(b.league || "").toLowerCase()];
+  return u ? "<a class=\"btn hr\" href=\"" + esc(u) + "\" target=\"_blank\" rel=\"noopener\" title=\"Open the Hard Rock league slate — tap this game, then match the line to the card\">Hard Rock</a>" : "";
+}
 
 // Android: rewrite to an intent:// link with the real package so Chrome opens
 // the installed app (packages verified via Google Play 2026-11-16);
@@ -576,7 +585,7 @@ function renderHR(){
   var hf = scaleFactor({book: "hardrock"});
   var lab = hval ? "Hard Rock bankroll: " + hval + (hf !== 1 ? " (\u00d7" + (Math.round(hf * 100) / 100) + ")" : "") : "Set Hard Rock bankroll";
   var h = "<div class=\"all\"><button class=\"btn sm hr\" data-act=\"hrbank\">" + esc(lab) + "</button><span>tap to set &mdash; Hard Rock stakes scale to it</span></div>"
-    + "<p class=\"note\"><b>Hard Rock bets.</b> The same picks as To place, posted at Hard Rock Bet. The link opens the Hard Rock slate &mdash; tap the game, check the <b>odds on the slip</b> match the card, place it, then tap <b>I placed it</b>. Stakes scale with the <b>Hard Rock bankroll</b> box at the top of the page.</p>";
+    + "<p class=\"note\"><b>Hard Rock bets.</b> The same picks as To place, posted at Hard Rock Bet. The link opens the exact game on Hard Rock &mdash; check the <b>odds on the slip</b> match the card, place it, then tap <b>I placed it</b>. Stakes scale with the <b>Hard Rock bankroll</b> box at the top of the page.</p>";
   h += picks.length ? picks.map(betCard).join("")
     : "<div class=\"empty\"><b>No Hard Rock picks right now</b>Every open pick that Hard Rock carries posts here.</div>";
   if (watch.length) h += "<details class=\"watch\"><summary>Also tracking " + watch.length + " more (not recommended)</summary><p class=\"note\">Belo" + "w: not armed yet (line not open) — shown for reference only.</p>" + watch.map(betCard).join("") + "</details>";
