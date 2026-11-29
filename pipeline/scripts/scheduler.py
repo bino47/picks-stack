@@ -792,6 +792,12 @@ def _unbook(key):
     return k
 
 
+# Hard bet max ($): a flat ceiling on every suggested stake, regardless of how
+# large the model's bankroll grows (2026-11-29; was uncapped since 11-15).
+# The frontend scaler then shrinks this to the follower's own bankroll.
+MAX_STAKE = 700.0
+
+
 def board_bets():
     bets = []
     # partner profile: live bankrolls from the books (the board header reads these)
@@ -801,7 +807,7 @@ def board_bets():
     except Exception: fifa_br = 1000.0
     partner = {"id": "model", "name": "The Model",
                "bankroll": round(nba_br, 2), "fifaBankroll": round(fifa_br, 2),
-               "nflBankroll": 0, "cap": round(0.025 * fifa_br, 2)}
+               "nflBankroll": 0, "cap": MAX_STAKE}
     # ESB soccer paper picks (open) — key must match /graded keys exactly
     try:
         rows = [json.loads(x) for x in (read(os.path.join(HIST, 'esb_paper_ledger.jsonl')) or '').splitlines() if x.strip()]
@@ -1220,15 +1226,16 @@ def board_bets():
     for dec, c, start in list(best.values()) + list(fd_row.values()):
         rec = bool(c.get('bet'))
         # the brain's own quarter-Kelly sizing, identical to the paper books'
-        # formula but UNCAPPED at the user's request (2026-11-15):
-        # f = (p*dec - 1)/(dec - 1), quarter-Kelly, $5 floor
+        # formula, with a $5 floor and a flat MAX_STAKE ceiling (2026-11-29:
+        # the bet max is $700 regardless of bankroll — was uncapped 11-15).
+        # f = (p*dec - 1)/(dec - 1), quarter-Kelly, clamped to [$5, MAX_STAKE]
         try:
             p = float(c.get('model_win') or 0) / 100.0
             price = float(c.get('price') or -110)
             d2 = 1 + (price / 100.0 if price > 0 else 100.0 / abs(price))
             f = (p * d2 - 1) / (d2 - 1)
             f = max(0.0, 0.25 * f)
-            kelly_stake = round(max(5.0, partner['bankroll'] * f), 2) if f > 0 else 0
+            kelly_stake = round(min(MAX_STAKE, max(5.0, partner['bankroll'] * f)), 2) if f > 0 else 0
         except Exception:
             kelly_stake = 0
         # exact eBasketball GG event link for the MGM books (shared ids);
