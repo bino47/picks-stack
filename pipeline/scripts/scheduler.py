@@ -2150,7 +2150,7 @@ def board_card():
                 'title': 'FanDuel board', 'checkedAt': at,
                 'partner': {'id': 'pipeline', 'name': 'The Model',
                             'bankroll': 0, 'fifaBankroll': 0, 'cap': 700},
-                'liveBankroll': {},
+                'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
                 'settings': {}, 'bets': []}
     # NEW shape: the LIVE :8808 self picks board payload (bets[] board-shaped).
     relays_8808 = isinstance(payload.get('bets'), list) and payload['bets']
@@ -2220,7 +2220,7 @@ def board_card():
                     'fifaBankroll': float((payload.get('bankrolls') or {}).get('betmgm') or 0),
                     'cap': 700,
                 },
-                'liveBankroll': {},
+                'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
                 'settings': {}, 'bets': bets}
     bets = []
     for row in payload.get('rows') or []:
@@ -2262,7 +2262,7 @@ def board_card():
                 'fifaBankroll': float((payload.get('bankrolls') or {}).get('betmgm') or 0),
                 'cap': 700,
             },
-            'liveBankroll': {},
+            'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
             'settings': {}, 'bets': bets}
 
 
@@ -2334,6 +2334,7 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.send_header('Cache-Control', 'no-store')
         elif self.path == '/board':
+<<<<<<< HEAD
             # 2026-11-29: the board's CARD_SOURCE is THIS endpoint. board_bets()
             # is the full native generator (NBA 2K ridge picks, esb soccer, FIFA,
             # TT mirror). The pushed self-site card (self_site_picks.json ->
@@ -2380,6 +2381,63 @@ class H(BaseHTTPRequestHandler):
                                    lambda o: (o.get('match') or ' v ').split(' v ')[-1],
                                    lambda o: _iso_ts(o.get('start'))),
                                'bets': bets}).encode()
+=======
+            # 2026-11-28: the hosted board's CARD_SOURCE is THIS endpoint, and
+            # board_bets() only served the sims ledgers — the pushed self-site
+            # card (2K totals, FD slips) went to /card and never reached the
+            # board. Serve the converted pushed card when one exists; fall
+            # back to the legacy sims builder otherwise.
+            card = board_card() or {}
+            bets = list(card.get('bets') or [])
+            if bets:
+                # TT (table tennis) rows live only in board_bets()' friend-source
+                # mirror — the pushed self-site card has no TT. Merge them so
+                # TT doesn't disappear when the push card takes over.
+                try:
+                    lr_bets, _lrp = board_bets()
+                    bets = bets + [b for b in lr_bets
+                                   if (b.get('league') or '').lower() == 'tt']
+                except Exception:
+                    pass
+            if bets:
+                partner = card.get('partner') or {
+                    'id': 'model', 'name': 'The Model', 'bankroll': 0,
+                    'fifaBankroll': 0, 'nflBankroll': 0, 'cap': 700}
+                body = json.dumps({'at': card.get('at') or dt.datetime.utcnow().isoformat() + 'Z',
+                                   'live': True, 'why': card.get('why') or '',
+                                   'title': 'Picks board — The Model',
+                                   'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
+                                   'partner': partner, 'model': partner,
+                                   'partners': [partner],
+                                   'liveBankroll': card.get('liveBankroll') or {},
+                                   'esb_ledger': _enrich_sims(
+                                       read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
+                                       lambda o: o.get('home'), lambda o: o.get('away'),
+                                       lambda o: int(o.get('time') or 0)),
+                                   'model_sb_ledger': _enrich_sims(
+                                       read_tail(os.path.join(HERE, 'model_sb_ledger.jsonl'), 400), 119,
+                                       lambda o: (o.get('match') or ' v ').split(' v ')[0],
+                                       lambda o: (o.get('match') or ' v ').split(' v ')[-1],
+                                       lambda o: _iso_ts(o.get('start'))),
+                                   'bets': bets}).encode()
+            else:
+                bets_lr, partner = board_bets()
+                body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
+                                   'live': True, 'why': '', 'title': 'Picks board — The Model',
+                                   'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
+                                   'partner': partner, 'model': partner,
+                                   'partners': [partner], 'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
+                                   'esb_ledger': _enrich_sims(
+                                       read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
+                                       lambda o: o.get('home'), lambda o: o.get('away'),
+                                       lambda o: int(o.get('time') or 0)),
+                                   'model_sb_ledger': _enrich_sims(
+                                       read_tail(os.path.join(HERE, 'model_sb_ledger.jsonl'), 400), 119,
+                                       lambda o: (o.get('match') or ' v ').split(' v ')[0],
+                                       lambda o: (o.get('match') or ' v ').split(' v ')[-1],
+                                       lambda o: _iso_ts(o.get('start'))),
+                                   'bets': bets_lr}).encode()
+>>>>>>> 5f729602 (board: Arb tab - cross-book arbitrage hits (novig vs retail) surfaced from the card payload; pipeline passes arb_hits through)
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Cache-Control', 'no-store')
