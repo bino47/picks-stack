@@ -1032,6 +1032,66 @@ def board_bets():
     # slip links, and the fifa section below reuses the same lookup)
     friend = _friend_card() or {}
     fby = {b.get('key'): b for b in (friend.get('bets') or [])}
+    # 2026-11-29: mirror the friend's LIVE nba (2K) + fifa bets directly, exactly
+    # like the TT section below. The old path read scored_card.json (observer's
+    # rescore) whose rows lag the friend's feed and dropped 2K/FIFA the moment his
+    # fixtures rotated off his own still-live card. Each friend `bets` row already
+    # carries book/price/stake/side/start + one-click links, so relay it verbatim
+    # (collapse Entain twins to best price; FanDuel + bet365 keep their own rows).
+    mirrored_keys = set()
+    friend_nba = [b for b in (friend.get('bets') or []) if (b.get('league') or '') == 'nba']
+    best_ff = {}
+    fd_ff = {}
+    for fb in friend_nba:
+        if fb.get('kind') == 'parlay':
+            continue
+        try:
+            dec = 1 + (float(fb.get('price')) / 100.0 if float(fb.get('price')) > 0
+                       else 100.0 / abs(float(fb.get('price'))))
+        except (TypeError, ValueError):
+            dec = 0
+        sig = (fb.get('ga'), fb.get('gb'), (fb.get('side') or '').strip().upper(),
+               (fb.get('market') or '').strip().upper())
+        book = (fb.get('book') or '').strip().lower()
+        if book == 'fanduel':
+            if sig not in fd_ff or dec > fd_ff[sig][0]:
+                fd_ff[sig] = (dec, fb)
+        elif book in ('betmgm', 'borgata'):
+            if sig not in best_ff or dec > best_ff[sig][0]:
+                best_ff[sig] = (dec, fb)
+    for dec, fb in list(fd_ff.values()) + list(best_ff.values()):
+        ga, gb = fb.get('ga') or '', fb.get('gb') or ''
+        book = (fb.get('book') or 'fanduel').strip().lower()
+        key = fb.get('key') or ''
+        mirrored_keys.add(key)
+        bets.append({
+            'key': key, 'kind': 'nba', 'league': 'nba',
+            'lgName': ('FanDuel: Basketball > E-Basketball (eBasketball GG League)'
+                       if book == 'fanduel'
+                       else 'eBasketball H2H GG League - 4x5 mins — on the app: Basketball > E-Basketball'),
+            'match': fb.get('fdName') or ('%s v %s' % (ga, gb)),
+            'ga': ga, 'gb': gb, 'fdName': fb.get('fdName'),
+            'market': fb.get('market'), 'side': fb.get('side'),
+            'price': fb.get('price'), 'stake': fb.get('stake'),
+            'start': (fb.get('start') or '').replace('Z', '+00:00'),
+            'note': 'friend 2K pick — VERIFY the odds on the slip match the card before betting.',
+            'armed': True, 'book': book,
+            'line': '', 'legs': [],
+            'web': fb.get('web') or '', 'app': fb.get('app') or fb.get('web') or ''})
+        if book == 'fanduel':
+            # bet365 twin of the friend's 2K pick (same pattern as the ridge 2K below)
+            bets.append({
+                'key': key + '|bet365', 'kind': 'nba', 'league': 'nba',
+                'lgName': 'bet365: Basketball — find the same game (odds may differ)',
+                'match': fb.get('fdName') or ('%s v %s' % (ga, gb)),
+                'ga': ga, 'gb': gb,
+                'market': fb.get('market'), 'side': fb.get('side'),
+                'price': fb.get('price'), 'stake': fb.get('stake'),
+                'start': (fb.get('start') or '').replace('Z', '+00:00'),
+                'note': 'friend 2K pick at bet365 — open Basketball, find the match, check the odds match.',
+                'armed': True, 'book': 'bet365',
+                'line': '', 'legs': [],
+                'web': B365 + B365_NBA2K, 'app': B365 + B365_NBA2K})
     # the friend's partner profile carries his table-tennis bankroll ($1k);
     # display only — the stake scaler keeps its existing pot basis untouched.
     try:
@@ -1039,23 +1099,53 @@ def board_bets():
             (friend.get('partner') or {}).get('ttBankroll') or 0), 2)
     except Exception:
         partner['ttBankroll'] = 0
+    # 2026-11-29: mirror the friend's LIVE fifa (eSoccer H2H) bets directly too,
+    # like nba + tt. The observer-scored fifa section below only picks up keys the
+    # rescore has already digested; mirroring `friend.bets` verbatim keeps FIFA on
+    # the board the moment he posts. Singles + parlays, with his one-click slips.
+    for fb in (friend.get('bets') or []):
+        if (fb.get('league') or '') != 'fifa':
+            continue
+        key = fb.get('key') or ''
+        if not key or key in mirrored_keys:
+            continue
+        mirrored_keys.add(key)
+        ga, gb = fb.get('ga') or '', fb.get('gb') or ''
+        is_parlay = fb.get('kind') == 'parlay'
+        match = fb.get('fdName') or ('%s v %s' % (ga, gb))
+        bets.append({
+            'key': key, 'kind': 'parlay' if is_parlay else 'fifa', 'league': 'fifa',
+            'lgName': 'FanDuel: Soccer > Esports — esoccer clubs (H2H)',
+            'match': match, 'ga': ga, 'gb': gb, 'fdName': fb.get('fdName'),
+            'market': fb.get('market'), 'side': fb.get('side'),
+            'price': fb.get('price'), 'stake': fb.get('stake'),
+            'start': (fb.get('start') or '').replace('Z', '+00:00'),
+            'note': 'friend esoccer pick — VERIFY the odds on the slip match before betting.',
+            'armed': True, 'book': (fb.get('book') or 'fanduel').strip().lower(),
+            'line': '', 'legs': fb.get('legs') or [],
+            'web': fb.get('web') or '', 'app': fb.get('app') or fb.get('web') or ''})
+        # bet365 twin of the friend's fifa single (same pattern as the observer fifa)
+        if not is_parlay:
+            b365 = _bet365_slug(ga, gb)
+            bets.append({
+                'key': key + '|bet365', 'kind': 'fifa', 'league': 'fifa',
+                'lgName': 'bet365: Soccer > Esports — find the same match (odds may differ)',
+                'match': match, 'ga': ga, 'gb': gb, 'fdName': fb.get('fdName'),
+                'market': fb.get('market'), 'side': fb.get('side'),
+                'price': fb.get('price'), 'stake': fb.get('stake'),
+                'start': (fb.get('start') or '').replace('Z', '+00:00'),
+                'note': ('friend esoccer pick at bet365 — '
+                         + ('opens the exact live game — check the odds match before betting.'
+                            if b365 else
+                            'open Soccer > Esports, find the same match, check the odds match.')),
+                'armed': True, 'book': 'bet365', 'line': '', 'legs': [],
+                'web': (B365 + b365) if b365 else B365,
+                'app': (B365 + b365) if b365 else B365})
     try:
         card = json.load(open(os.path.join(HIST, 'history', 'scored_card.json')))
     except Exception:
         card = {}
-    nba_cands = []
-    for c in card.get('card', []):
-        if c.get('league') != 'nba':
-            continue
-        # real game start parsed from the key prefix YYYY_MM_DDTHH_MM_SSSZ_...
-        m = re.match(r'^(\d{4})_(\d{2})_(\d{2})T(\d{2})_(\d{2})_(\d{2})', c.get('key') or '')
-        if not m:
-            continue
-        start = dt.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)),
-                            int(m.group(4)), int(m.group(5)), tzinfo=dt.timezone.utc)
-        if start < dt.datetime.now(dt.timezone.utc):
-            continue
-        nba_cands.append((c, start))
+    nba_cands = []  # friend's 2K is now mirrored directly from `friend.bets` above (2026-11-29); the old scored_card path lags his live card and double-emitted.
     # collapse book mirrors: the Entain twins (betmgm/borgata) share a
     # platform and links -> keep the better price of the two. FanDuel gets
     # its OWN row: its prices differ and it has separate slip links, and a
@@ -1202,6 +1292,8 @@ def board_bets():
     for c in card.get('card', []):
         if c.get('league') != 'fifa' or not c.get('bet'):
             continue
+        if c.get('key') in mirrored_keys:
+            continue  # already relayed verbatim from friend.bets above
         f = fby.get(c.get('key'))
         if not f or not f.get('start'):
             continue  # friend's card rotated: nothing to link -> off the board
