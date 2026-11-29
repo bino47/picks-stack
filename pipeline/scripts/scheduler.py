@@ -44,6 +44,10 @@ LEDGER_FILES = {                      # remote path -> local path
     # Snapshot seen TT rows here so they survive Roy's card rotation AND our own
     # redeploys; the board grace window is then applied against this snapshot.
     'pipeline/ledgers/tt_picks.json':             os.path.join(HIST, 'tt_picks.json'),
+    # friend's NBA (2K) + FIFA picks drop off his LIVE card the moment the game
+    # tips off — snapshot them so they survive his rotation AND our redeploys,
+    # exactly like tt_picks.json (the board grace window applies against this).
+    'pipeline/ledgers/friend_picks.json':         os.path.join(HIST, 'friend_picks.json'),
 }
 _last_pushed = {}
 
@@ -1039,11 +1043,20 @@ def board_bets():
     # carries book/price/stake/side/start + one-click links, so relay it verbatim
     # (collapse Entain twins to best price; FanDuel + bet365 keep their own rows).
     mirrored_keys = set()
-    friend_nba = [b for b in (friend.get('bets') or []) if (b.get('league') or '') == 'nba']
+    # merge friend nba+fifa rows into the snapshot FIRST, then mirror from the
+    # SNAPSHOT (not the live list): his card drops a match the instant it tips,
+    # so reading his live `bets` made a fresh pick vanish on tip-off. The
+    # snapshot keeps every row seen until FRIEND_GRACE_MIN expires it.
+    friend_gg = [b for b in (friend.get('bets') or [])
+                 if (b.get('league') or '') in ('nba', 'fifa')]
+    friend_snap = _friend_snapshot_merge(friend_gg)
+    friend_nba = [f for f in friend_snap.values() if (f.get('league') or '') == 'nba']
     best_ff = {}
     fd_ff = {}
     for fb in friend_nba:
         if fb.get('kind') == 'parlay':
+            continue
+        if _friend_stale(fb, FRIEND_GRACE_MIN['nba']):
             continue
         try:
             dec = 1 + (float(fb.get('price')) / 100.0 if float(fb.get('price')) > 0
@@ -1103,8 +1116,10 @@ def board_bets():
     # like nba + tt. The observer-scored fifa section below only picks up keys the
     # rescore has already digested; mirroring `friend.bets` verbatim keeps FIFA on
     # the board the moment he posts. Singles + parlays, with his one-click slips.
-    for fb in (friend.get('bets') or []):
+    for fb in friend_snap.values():
         if (fb.get('league') or '') != 'fifa':
+            continue
+        if _friend_stale(fb, FRIEND_GRACE_MIN['fifa']):
             continue
         key = fb.get('key') or ''
         if not key or key in mirrored_keys:
@@ -1928,6 +1943,54 @@ def _tt_snapshot_merge(live_rows):
     except Exception as e:
         print('tt_snapshot write failed:', e)
     return snap
+
+
+def _friend_snapshot_path():
+    return os.path.join(HIST, 'friend_picks.json')
+
+
+def _friend_snapshot_load():
+    """{key: row} of every friend NBA (2K) + FIFA row we've seen."""
+    try:
+        return json.load(open(_friend_snapshot_path(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def _friend_snapshot_merge(live_rows):
+    """Same contract as _tt_snapshot_merge, for the friend's NBA/FIFA picks.
+    The friend's live card drops a match the instant it tips off, so mirroring
+    it live made the pick vanish exactly when the user tries to live-bet it;
+    the snapshot keeps every row seen until the grace window expires it."""
+    snap = _friend_snapshot_load()
+    for f in live_rows:
+        key = f.get('key')
+        if not key:
+            continue
+        snap[key] = f
+    try:
+        with open(_friend_snapshot_path(), 'w', encoding='utf-8') as fh:
+            json.dump(snap, fh)
+    except Exception as e:
+        print('friend_snapshot write failed:', e)
+    return snap
+
+
+# How long a friend NBA/FIFA pick stays on the board after its game tips off.
+# NBA 2K (GG 4x5) runs ~20 min; friend esoccer (2x4) runs ~8 min. A pick is
+# dropped only once it has been LIVE past this window (the friend's own card
+# drops it the instant it tips, so without this the pick vanishes on tip-off).
+FRIEND_GRACE_MIN = {'nba': 25, 'fifa': 15}
+
+
+def _friend_stale(f, grace_min):
+    """True once a friend pick's game has been live past grace_min -> drop it.
+    Unparseable start returns False (keep; never silently drop a pick)."""
+    try:
+        st = dt.datetime.fromisoformat((f.get('start') or '').replace('Z', '+00:00'))
+    except Exception:
+        return False
+    return st < dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=grace_min)
 
 
 def _resolve_self_pick(lg, home, away, start_iso):
