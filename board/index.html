@@ -169,14 +169,14 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
  <div id="sel" class="sel" hidden></div>
  <nav><button data-tab="bets" class="on">To place<span class="n" id="nb">0</span></button>
  <button data-tab="b365">bet365<span class="n" id="n365">0</span></button>
- <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="fanduel">FanDuel<span class="n" id="nfd">0</span></button><button data-tab="betmgm">BetMGM<span class="n" id="nmgm">0</span></button><button data-tab="borgata">Borgata<span class="n" id="nbga">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button>
+ <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="fanduel">FanDuel<span class="n" id="nfd">0</span></button><button data-tab="betmgm">BetMGM<span class="n" id="nmgm">0</span></button><button data-tab="borgata">Borgata<span class="n" id="nbga">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button><button data-tab="arb">Arb<span class="n" id="narb">0</span></button>
  <button data-tab="placed">Placed<span class="n" id="np">0</span></button>
  <button id="nav-convert" data-tab="convert" hidden>Convert</button>
   <button id="nav-dfs" data-tab="dfs" hidden>DFS parlays</button>
  <button data-tab="record">Record</button></nav>
 </header>
 <section id="v-bets"></section>
-<section id="v-b365" hidden></section>
+<section id="v-b365" hidden></section><section id="v-arb" hidden></section>
  <section id="v-fd" hidden></section>
  <section id="v-mgm" hidden></section>
  <section id="v-bga" hidden></section>
@@ -599,6 +599,23 @@ function renderHR(){
 }
 
 
+function renderArb(){
+  var hits = (DATA && DATA.arb_hits) || [];
+  var narb = $("narb"); if (narb) narb.textContent = String(hits.length);
+  var h = "<p class=\"note\"><b>Cross-book arbitrage scanner.</b> Watches the same money line across Novig (exchange) and retail books. A hit means buying both sides returns profit after Novig\u2019s 6% win fee. Runs every 10 minutes; hits log here.</p>";
+  if (!hits.length) {
+    h += "<div class=\"empty\"><b>Armed and watching</b>No arbitrage right now \u2014 that is the normal state. Live on CS2 cross-book pricing; logs here the moment an inversion appears.</div>";
+  } else {
+    h += hits.map(function(x){
+      return "<div class=\"card\"><div class=\"top\"><span class=\"teams\">" + esc(x.match || "") + "</span><span class=\"ev pos\">+" + esc(String(x.profit_pct)) + "%</span></div>"
+        + "<div class=\"line\">" + esc(x.label || "") + " @ " + esc(x.book || "") + "</div>"
+        + "<div class=\"meta\">" + esc(x.ts || "") + "</div></div>";
+    }).join("");
+  }
+  var el = $("v-arb"); if (el) el.innerHTML = h;
+}
+
+
 function renderB365(){
   var d = DATA, mine = d.mine || {};
   var todo = (d.bets || []).filter(function(b){ return (b.book || "") === "bet365" && !mine[b.key]; });
@@ -904,6 +921,7 @@ function render(){
    if (TAB === "betmgm") renderBookTab("betmgm", "BetMGM", MYBANK_MGM, "mgmbank", "mg", "nmgm", "v-mgm");
    if (TAB === "borgata") renderBookTab("borgata", "Borgata", MYBANK_BGA, "bgabank", "bga", "nbga", "v-bga");
   if (TAB === "tt") renderTT();
+  if (TAB === "arb") renderArb();
   [].forEach.call(document.querySelectorAll("nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === TAB); });
   [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["placed","placed"],["convert","convert"],["dfs","dfs"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
 }
