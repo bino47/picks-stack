@@ -2346,6 +2346,18 @@ class H(BaseHTTPRequestHandler):
                 card = board_card() or {}
                 for cb in (card.get('bets') or []):
                     if cb.get('key') and cb.get('key') not in seen:
+                        # 2026-11-29: the self-site card can carry STALE picks the
+                        # desktop model never cleared (e.g. a fifa total that
+                        # tipped an hour ago) — drop anything started >30 min ago
+                        # so the board doesn't linger dead rows (the "1pm bet" bug).
+                        if _friend_stale(cb, 30):
+                            continue
+                        # cap the self-site suggested stake at the flat $700 max too.
+                        try:
+                            if float(cb.get('stake') or 0) > MAX_STAKE:
+                                cb['stake'] = MAX_STAKE
+                        except (TypeError, ValueError):
+                            pass
                         bets.append(cb)
                         seen.add(cb.get('key'))
             except Exception:

@@ -237,22 +237,28 @@ function totalPot(p){
        + (Number(p && p.fifaBankroll) || 0)
        + (Number(p && p.nflBankroll) || 0);
 }
-// Scale by BOOK, not league. Each bet's suggested stake is shrunk by the bankroll
-// you stored for THAT book (FanDuel vs BetMGM vs Borgata), over the same total pot.
+// 2026-11-29: the suggested stake is now capped at a flat $700 (backend), and
+// the scaler shrinks that $700 by YOUR bankroll over a FIXED source pot. Using
+// the live model bankroll (totalPot) was wrong — it fluctuates and post-deploy
+// it defaults down to ~$1.7k, which inflated every stake (a $700 max on a $200
+// bankroll suggested $50 = 25% of the roll). Fixed $7000 source pot => the
+// $700 max is 10% of bankroll, so $200 -> $20. NEVER scale above the $700 cap.
+// Scale by BOOK, not league (FanDuel vs BetMGM vs Borgata vs bet365 vs Hard Rock).
+var SOURCE_POT = 7000;
 function scaleFactor(b){
-  var total = totalPot(DATA && DATA.partner || {});
   var book = b && b.book;
   var mine = (book === "betmgm") ? (Number(MYBANK_MGM) || 0)
            : (book === "borgata") ? (Number(MYBANK_BGA) || 0)
            : (book === "bet365") ? (Number(MYBANK_B365) || 0)
            : (book === "hardrock") ? (Number(MYBANK_HR) || 0)
            : (Number(MYBANK_FD) || 0);
-  if (!total || !mine || mine <= 0) return 1;
-  return mine / total;
+  if (!mine || mine <= 0) return 1;
+  return mine / SOURCE_POT;
 }
 function stake(b){
   var s = (Number(b.stake) || 0) * scaleFactor(b);
   if (BOOST15) s = s * 1.5;
+  s = Math.min(s, 700);   // hard ceiling: never suggest above the $700 max
   return Math.round(s * 100) / 100;
 }
 // Show the scaled stake prominently, with the real source stake alongside when
