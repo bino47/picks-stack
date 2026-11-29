@@ -671,7 +671,7 @@ def _b365_twin_note(q, card_price, card_line, howto):
 #   Exact Games  138-264  -> 34.3%
 #   Total         72- 54  -> 57.1%
 TT_P_BY_MARKET = {'exact': 0.343, 'total': 0.571}
-TT_KELLY_FRAC = 1.0          # full Kelly
+TT_KELLY_FRAC = 0.25         # quarter-Kelly (matches the user's standing preference)
 TT_STAKE_CAP_PCT = 0.10      # hard ceiling: 10% of the TT roll
 TT_STAKE_FLOOR = 5.0
 
