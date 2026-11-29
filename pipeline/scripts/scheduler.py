@@ -1591,6 +1591,17 @@ def board_bets():
         _seen[sig] = b
         _out.append(b)
     bets = _out
+    # 2026-11-29: cap EVERY suggested stake at the flat $700 max (MAX_STAKE).
+    # The ledgers carry uncapped quarter-Kelly sizes (the friend's raw stake,
+    # "our ridge" bb stakes, ESB/FIFA model stakes) that can reach $3k+; the
+    # board must never suggest more than $700 regardless of bankroll. The
+    # frontend scaler then shrinks this to each viewer's own bankroll.
+    for b in bets:
+        try:
+            if float(b.get('stake') or 0) > MAX_STAKE:
+                b['stake'] = MAX_STAKE
+        except (TypeError, ValueError):
+            pass
     return bets, partner
 
 
