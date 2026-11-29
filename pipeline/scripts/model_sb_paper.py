@@ -77,6 +77,8 @@ def main(report_only=False):
         for c in uniq:
             if c['key'] in known:
                 continue
+            if c['_start'] <= now:      # PRE-GAME ONLY: skip picks whose start time has already passed
+                continue
             try:
                 price = float(c['price'])
                 if price >= 0:      # longshots: model edge unreliable — same rule as the kalshi book
