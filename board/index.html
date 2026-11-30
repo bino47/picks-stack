@@ -173,6 +173,7 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
  <button data-tab="placed">Placed<span class="n" id="np">0</span></button>
  <button id="nav-convert" data-tab="convert" hidden>Convert</button>
   <button id="nav-dfs" data-tab="dfs" hidden>DFS parlays</button>
+  <button id="nav-pm" data-tab="pm" hidden>PM scan<span class="n" id="npm">0</span></button>
  <button data-tab="record">Record</button></nav>
 </header>
 <section id="v-bets"></section>
@@ -184,6 +185,7 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
 <section id="v-tt" hidden></section>
 <section id="v-placed" hidden></section>
 <section id="v-convert" hidden></section>
+<section id="v-pm" hidden></section>
 <section id="v-dfs" hidden></section>
 <section id="v-record" hidden></section>
 </main><div id="toast"></div>
@@ -343,6 +345,8 @@ function head(){
   var dev = (d.role === "developer" || d.role === "admin");
   var nc = $("nav-convert"); if (nc) nc.hidden = !dev;
   var nd = $("nav-dfs"); if (nd) nd.hidden = !dev;
+  var npm2 = $("nav-pm"); if (npm2) npm2.hidden = (d.role !== "admin");
+  if (d.role !== "admin" && TAB === "pm") { TAB = "bets"; }
   if (!dev && (TAB === "convert" || TAB === "dfs")) { TAB = "bets"; }
 }
 
@@ -911,6 +915,56 @@ function renderDfs(){
   dfsCalc();
 }
 
+// ---- PM scan (admin-only): Polymarket "free money" board ----
+var PMD = null, PM_AT = 0;
+function loadPM(force){
+  var now = Date.now();
+  if (!force && PM_AT && now - PM_AT < 5000) return;
+  PM_AT = now;
+  fetch(BASE + "/admin/pm_scan" + QS + (QS ? "&" : "?") + (force ? "refresh=1" : "t=" + now),
+    {cache: "no-store", credentials: "same-origin"}).then(function(r){ return r.json(); })
+    .then(function(j){ PMD = j; if (TAB === "pm") renderPM(); }).catch(function(){});
+}
+function pmTag(wo){
+  var c = /live risk|still live|NOT calendar/.test(wo) ? "var(--badbg);color:var(--bad)"
+        : /holder-at-date/.test(wo) ? "var(--warnbg);color:var(--warn)"
+        : "var(--okbg);color:var(--ok)";
+  return "<span class=\"bk\" style=\"background:" + c + "\">" + esc(wo) + "</span>";
+}
+function renderPM(){
+  if (!PMD) loadPM(false);
+  var rows = (PMD && PMD.rows) || [], scanning = !!(PMD && PMD.status === "scanning");
+  if (scanning && Date.now() - PM_AT > 5000) loadPM(false);   // poll until the crawl lands
+  var npmn = $("npm"); if (npmn) npmn.textContent = String(rows.length);
+  var h = "<p class=\"note\"><b>Polymarket &ldquo;dollar below par&rdquo; scan &mdash; admin only.</b> "
+    + "Open markets ending within 45 days where YES already bids 90&cent;+ and the ask is below 99.5&cent; — "
+    + "the Gaethje class: outcome effectively decided, the residual pays for tail risk. "
+    + "The board re-scans itself <b>once a month</b> (whenever this tab is first opened after 30 days)."
+    + (PMD && PMD.at ? " Last scan <b>" + esc(PMD.at) + "</b> &middot; " + esc(String(PMD.scanned || 0)) + " markets swept"
+      + (PMD.cached_age_h != null ? " &middot; cache " + esc(String(PMD.cached_age_h)) + "h old" : "") + "." : scanning ? " Scanning (takes ~30s on first open)&hellip;" : "")
+    + "</p>"
+    + "<p class=\"note\"><b>Read before buying anything:</b> the <b>ask is what you pay</b> (the bid is noise). "
+    + "Tags — <span class=\"bk\" style=\"background:var(--okbg);color:var(--ok)\">calendar-locked</span>: nothing left to happen, tail is strip/vacate/withdraw; "
+    + "<span class=\"bk\" style=\"background:var(--warnbg);color:var(--warn)\">holder-at-date</span>: the resolution <i>wording</i> decides, not the headlines "
+    + "(a 91&cent; &ldquo;Maduro is leader&rdquo; market was correct — he was never formally deposed); "
+    + "<span class=\"bk\" style=\"background:var(--badbg);color:var(--bad)\">red tags</span>: live event/price/policy risk, this is not free money. "
+    + "Open each market&rsquo;s rules link before placing a dollar.</p>"
+    + "<div style=\"margin:0 2px 10px\"><button class=\"btn sm\" data-act=\"pmrescan\"" + (scanning ? " disabled" : "") + ">" + (scanning ? "Scanning&hellip;" : "Rescan now") + "</button></div>";
+  h += rows.length ? rows.map(function(r){
+    return "<div class=\"card\"><div class=\"top\"><span class=\"teams\">" + esc(r.q) + "</span>"
+      + "<span class=\"ev pos\">+" + esc(r.yld.toFixed ? r.yld.toFixed(2) : r.yld) + "%</span></div>"
+      + "<div class=\"line\">" + esc(String((r.ask * 100).toFixed(1))) + "&cent; ask / " + esc(String((r.bid * 100).toFixed(1))) + "&cent; bid &middot; ends " + esc(r.end)
+      + " (" + esc(String(r.days)) + "d &asymp; " + esc(String(r.ann)) + "%/yr) &middot; vol $" + esc(Number(r.vol).toLocaleString())
+      + " &middot; liq $" + esc(Number(r.liq).toLocaleString()) + "</div>"
+      + "<div class=\"meta\">" + pmTag(r.wo) + " "
+      + (r.url ? "<a class=\"btn sm\" href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">Rules &amp; orderbook</a>" : "")
+      + "</div></div>";
+  }).join("")
+    : "<div class=\"empty\"><b>" + (scanning ? "Scanning Polymarket&hellip;" : "No rows yet") + "</b>"
+    + (scanning ? "The first sweep can take half a minute — this fills in by itself." : "Nothing past the filters right now.") + "</div>";
+  var el = $("v-pm"); if (el) el.innerHTML = h;
+}
+
 function render(){
   if (!DATA) return;
   head(); renderBets(); renderPlaced();
@@ -924,8 +978,9 @@ function render(){
    if (TAB === "borgata") renderBookTab("borgata", "Borgata", MYBANK_BGA, "bgabank", "bga", "nbga", "v-bga");
   if (TAB === "tt") renderTT();
   if (TAB === "arb") renderArb();
+  if (TAB === "pm") renderPM();
   [].forEach.call(document.querySelectorAll("nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === TAB); });
-  [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["placed","placed"],["convert","convert"],["dfs","dfs"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
+  [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["placed","placed"],["convert","convert"],["dfs","dfs"],["pm","pm"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
 }
 
 function lockOut(msg){
@@ -1004,6 +1059,7 @@ document.addEventListener("click", function(ev){
     return;
   }
   if (a === "hidetip") { try { localStorage.setItem("pb-alert-tip", k); } catch (e) {} render(); return; }
+  if (a === "pmrescan") { toast("Rescanning Polymarket — results land here when done"); PMD = null; loadPM(true); render(); return; }
   if (a === "open" || a === "limited") { OPEN[k] = a === "limited" ? "limited" : true; if (a === "limited") EDIT[k] = Object.assign({}, EDIT[k] || {}, {amount: "", limited: true}); render(); var f = document.querySelector("form.place[data-k=\"" + CSS.escape(k) + "\"] input"); if (f) f.focus(); return; }
   if (a === "close") { delete OPEN[k]; delete EDIT[k]; if (document.activeElement) document.activeElement.blur(); render(); return; }
   if (a === "place") {

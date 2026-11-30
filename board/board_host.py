@@ -580,6 +580,137 @@ def compute_record(uid):
             'days': days, 'rows': rec_rows}
 
 
+# ---------------- admin: Polymarket calendar-locked scan ----------------
+# "Free-money" scan: open markets ending within 45 days whose YES ask is >90c —
+# the Gaethje class (outcome already effectively determined; the residual is
+# compensation for resolution-wording tail risk). Admin-only, cached for 30
+# days ("search once a month"); ?refresh=1 forces a re-scan in a background
+# thread so no request ever blocks on the 24-page crawl.
+
+PM_TTL = 30 * 86400           # re-scan cadence: once a month
+PM_MONTHS_BACK = 0
+_pm = {"at": 0.0, "data": None, "running": False}
+_pm_mu = threading.Lock()
+
+
+def _gamma(path):
+    req = urllib.request.Request('https://gamma-api.polymarket.com' + path,
+        headers={'User-Agent': 'board-host-pmscan/1.0'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def _pm_watchout(q):
+    """Crude honesty tag: most 90c+ markets are NOT risk-free. The wording of
+    the resolution rules — not the headline — decides these (a 91c 'Maduro is
+    leader' market was CORRECT: the government never formally deposed him)."""
+    s = ' ' + (q or '').lower() + ' '
+    if any(k in s for k in (' price', 'bitcoin', ' btc ', 'eth ', 'solana', 'market cap',
+                            'richest', 'largest company', 'best performance', 'ipo')):
+        return 'market-move risk — NOT calendar-locked'
+    if any(k in s for k in ('fed ', 'rate', 'bank of', 'ecb', 'selic', 'rba', 'interest',
+                            'hike', 'cut', 'bps')):
+        return 'policy decision still live'
+    if any(k in s for k in (' win', ' vs ', 'match', 'election', 'seats', 'vote', 'mvp',
+                            'song', 'artist', 'album', 'box office', 'gross', 'awards',
+                            'premiere', 'opening', 'meet ', ' summit', 'strike', 'ceasefire',
+                            'testify', 'announce')):
+        return 'event still to happen — live risk'
+    if any(k in s for k in ('champion', 'leader', 'president', 'head of state',
+                            'prime minister', ' be the ', 'of the year', 'end of 2026')):
+        return 'holder-at-date — read the resolution rules (title vs. de facto)'
+    return 'calendar-locked — main tail is strip/vacate/withdraw'
+
+
+def pm_scan_rows():
+    """Crawl gamma (top PM_PAGES*100 markets by lifetime volume, ending within
+    45d). Returns (rows, scanned_count). Stdlib only."""
+    import concurrent.futures
+    import datetime
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    hi = today + datetime.timedelta(days=45)
+    PM_PAGES = 24
+
+    def page(off):
+        try:
+            return _gamma('/markets?closed=false&active=true'
+                          '&end_date_min=%s&end_date_max=%s&order=volumeNum'
+                          '&ascending=false&limit=100&offset=%d' % (today.isoformat(), hi.isoformat(), off))
+        except Exception:
+            return []                      # one bad page never kills the scan
+
+    rows, scanned = [], 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        for ms in ex.map(page, range(0, PM_PAGES * 100, 100)):
+            scanned += len(ms)
+            for m in ms:
+                try:
+                    bb = float(m.get('bestBid') or 0)
+                    ba = float(m.get('bestAsk') or 0)
+                except (TypeError, ValueError):
+                    continue
+                if not (bb >= 0.90 and 0 < ba < 0.995):
+                    continue               # no book / already at par / not a favorite
+                try:
+                    end = (m.get('endDate') or '')[:10]
+                    days = max(0, (datetime.date.fromisoformat(end) - today).days)
+                    vol = float(m.get('volumeNum') or 0)
+                    liq = float(m.get('liquidityNum') or 0)
+                except ValueError:
+                    continue
+                q = m.get('question') or ''
+                evs = m.get('events')
+                ev_slug = (evs[0].get('slug') if evs and isinstance(evs, list) and evs and
+                           isinstance(evs[0], dict) else None) or m.get('slug') or ''
+                rows.append({
+                    'q': q[:160], 'bid': round(bb, 4), 'ask': round(ba, 4),
+                    'yld': round((1 - ba) / ba * 100, 2),          # net % to the ask
+                    'ann': round((1 - ba) / ba * 100 / days * 365, 1) if days else 0,
+                    'end': end, 'days': days,
+                    'vol': int(vol), 'liq': int(liq),
+                    'wo': _pm_watchout(q),
+                    'url': ('https://polymarket.com/event/' + ev_slug) if ev_slug else '',
+                })
+    rows.sort(key=lambda r: -r['yld'])
+    return rows, scanned, today.isoformat()
+
+
+def pm_scan_serve(kick=False):
+    """Return the cached scan; if it's empty or older than PM_TTL (or kick=True),
+    start a fresh scan in a daemon thread and return whatever we have now."""
+    now = time.time()
+    with _pm_mu:
+        fresh = _pm['data'] is not None and now - _pm['at'] < PM_TTL and not kick
+        if not fresh and not _pm['running']:
+            _pm['running'] = True
+
+            def _run():
+                try:
+                    rows, scanned, day = pm_scan_rows()
+                    _pm['data'] = {'ok': True, 'scanned': scanned, 'as_of': day,
+                                   'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                                   'rows': rows}
+                    _pm['at'] = time.time()
+                    print('pm_scan: %d rows from %d markets' % (len(rows), scanned))
+                except Exception as e:
+                    print('pm_scan failed:', e)
+                    if _pm['data'] is None:
+                        _pm['data'] = {'ok': False, 'error': str(e), 'rows': []}
+                finally:
+                    with _pm_mu:
+                        _pm['running'] = False
+
+            threading.Thread(target=_run, daemon=True).start()
+        d = _pm['data']
+        if d is None:
+            return {'ok': True, 'status': 'scanning', 'as_of': None, 'scanned': 0, 'rows': []}
+        out = dict(d)
+        out['cached_age_h'] = round((now - _pm['at']) / 3600, 1) if _pm['at'] else None
+        if _pm['running']:
+            out['status'] = 'scanning'
+        return out
+
+
 # ---------------- http ----------------
 
 LOGIN_PAGE = """<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -683,6 +814,11 @@ class H(BaseHTTPRequestHandler):
                      for r in c.execute("SELECT * FROM users").fetchall()]
             c.close()
             self._send(200, (json.dumps(users, indent=1)).encode(), 'application/json')
+            return
+        if path == '/admin/pm_scan' and user['role'] == 'admin':
+            qs = parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
+            data = pm_scan_serve(kick=bool(int((qs.get('refresh') or ['0'])[0])))
+            self._send(200, json.dumps(data).encode(), 'application/json')
             return
         self._send(404, b'not found')
 
