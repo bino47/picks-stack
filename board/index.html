@@ -584,6 +584,7 @@ function renderHR(){
   var d = DATA, mine = d.mine || {};
   var todo = (d.bets || []).filter(function(b){ return (b.book || "") === "hardrock" && !mine[b.key]; });
   var singles = todo.filter(function(b){ return b.kind !== "parlay"; });
+  var tickets = todo.filter(function(b){ return b.kind === "parlay"; });
   var picks = singles.filter(function(b){ return b.armed; });
   var watch = singles.filter(function(b){ return !b.armed; });
   $("nhr").textContent = picks.length;
@@ -595,6 +596,7 @@ function renderHR(){
   h += picks.length ? picks.map(betCard).join("")
     : "<div class=\"empty\"><b>No Hard Rock picks right now</b>Every open pick that Hard Rock carries posts here.</div>";
   if (watch.length) h += "<details class=\"watch\"><summary>Also tracking " + watch.length + " more (not recommended)</summary><p class=\"note\">Belo" + "w: not armed yet (line not open) — shown for reference only.</p>" + watch.map(betCard).join("") + "</details>";
+  if (tickets.length) h += "<h2>Parlays &middot; " + tickets.length + "</h2><p class=\"note\">Hard Rock parlays — the source tickets posted at Hard Rock Bet. Place each on the Parlay line, not as straights.</p>" + tickets.map(parlayCard).join("");
   $("v-hr").innerHTML = h;
 }
 
