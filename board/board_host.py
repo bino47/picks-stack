@@ -815,7 +815,7 @@ class H(BaseHTTPRequestHandler):
             c.close()
             self._send(200, (json.dumps(users, indent=1)).encode(), 'application/json')
             return
-        if path == '/admin/pm_scan' and user['role'] == 'admin':
+        if path == '/admin/pm_scan' and user['role'] in ('admin', 'developer'):
             qs = parse_qs(self.path.split('?', 1)[1]) if '?' in self.path else {}
             data = pm_scan_serve(kick=bool(int((qs.get('refresh') or ['0'])[0])))
             self._send(200, json.dumps(data).encode(), 'application/json')

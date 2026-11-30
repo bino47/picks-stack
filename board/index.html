@@ -345,8 +345,9 @@ function head(){
   var dev = (d.role === "developer" || d.role === "admin");
   var nc = $("nav-convert"); if (nc) nc.hidden = !dev;
   var nd = $("nav-dfs"); if (nd) nd.hidden = !dev;
-  var npm2 = $("nav-pm"); if (npm2) npm2.hidden = (d.role !== "admin");
-  if (d.role !== "admin" && TAB === "pm") { TAB = "bets"; }
+  var isadm = (d.role === "admin" || d.role === "developer");
+  var npm2 = $("nav-pm"); if (npm2) npm2.hidden = !isadm;
+  if (!isadm && TAB === "pm") { TAB = "bets"; }
   if (!dev && (TAB === "convert" || TAB === "dfs")) { TAB = "bets"; }
 }
 
