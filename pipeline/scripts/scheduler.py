@@ -678,6 +678,11 @@ TT_P_BY_MARKET = {'exact': 0.343, 'total': 0.571}
 TT_KELLY_FRAC = 0.25         # quarter-Kelly (matches the user's standing preference)
 TT_STAKE_CAP_PCT = 0.10      # hard ceiling: 10% of the TT roll
 TT_STAKE_FLOOR = 5.0
+# Per-market HARD dollar caps = the user's actual book limits (2026-11-29):
+#   Exact Games ("3 games")  -> ~$37.5
+#   Over/Under (total)       -> ~$30 (matches the 2K O/U limit)
+# These override the 10%-of-roll ceiling when lower.
+TT_STAKE_CAP = {'exact': 37.5, 'total': 30.0}
 
 
 def _tt_kelly_stake(f, tt_bank):
@@ -690,8 +695,10 @@ def _tt_kelly_stake(f, tt_bank):
     mkt = (f.get('market') or '').lower()
     if 'exact' in mkt:
         p = TT_P_BY_MARKET['exact']
+        hard_cap = TT_STAKE_CAP['exact']
     elif 'total' in mkt or 'over' in mkt or 'under' in mkt:
         p = TT_P_BY_MARKET['total']
+        hard_cap = TT_STAKE_CAP['total']
     else:
         return f.get('stake')
     try:
@@ -705,7 +712,8 @@ def _tt_kelly_stake(f, tt_bank):
     if kelly <= 0:
         return TT_STAKE_FLOOR
     stake = tt_bank * kelly * TT_KELLY_FRAC
-    return round(max(TT_STAKE_FLOOR, min(stake, tt_bank * TT_STAKE_CAP_PCT)), 2)
+    cap = min(hard_cap, tt_bank * TT_STAKE_CAP_PCT)
+    return round(max(TT_STAKE_FLOOR, min(stake, cap)), 2)
 
 
 # ---- Hard Rock Bet deep-link resolver (public GraphQL feed, no key) --------
@@ -2334,7 +2342,6 @@ class H(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.send_header('Cache-Control', 'no-store')
         elif self.path == '/board':
-<<<<<<< HEAD
             # 2026-11-29: the board's CARD_SOURCE is THIS endpoint. board_bets()
             # is the full native generator (NBA 2K ridge picks, esb soccer, FIFA,
             # TT mirror). The pushed self-site card (self_site_picks.json ->
@@ -2342,12 +2349,17 @@ class H(BaseHTTPRequestHandler):
             # substituted — the 11-28 code replaced the whole board with the
             # pushed card whenever it had bets, and a TT-only push collapsed the
             # board to just table tennis. Merge: board_bets() primary, then the
-            # pushed card's bets deduped by key.
+            # pushed card's bets deduped by key. (Arb tab hits ride on the card
+            # payload via board_card()['arb_hits'] — passed through below.)
             bets_lr, partner = board_bets()
             bets = list(bets_lr)
             try:
-                seen = {b.get('key') for b in bets if b.get('key')}
                 card = board_card() or {}
+            except Exception:
+                card = {}
+            arb_hits = card.get('arb_hits') or []
+            try:
+                seen = {b.get('key') for b in bets if b.get('key')}
                 for cb in (card.get('bets') or []):
                     if cb.get('key') and cb.get('key') not in seen:
                         # 2026-11-29: the self-site card can carry STALE picks the
@@ -2371,6 +2383,7 @@ class H(BaseHTTPRequestHandler):
                                'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
                                'partner': partner, 'model': partner,
                                'partners': [partner], 'liveBankroll': {},
+                               'arb_hits': arb_hits,
                                'esb_ledger': _enrich_sims(
                                    read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
                                    lambda o: o.get('home'), lambda o: o.get('away'),
@@ -2381,63 +2394,6 @@ class H(BaseHTTPRequestHandler):
                                    lambda o: (o.get('match') or ' v ').split(' v ')[-1],
                                    lambda o: _iso_ts(o.get('start'))),
                                'bets': bets}).encode()
-=======
-            # 2026-11-28: the hosted board's CARD_SOURCE is THIS endpoint, and
-            # board_bets() only served the sims ledgers — the pushed self-site
-            # card (2K totals, FD slips) went to /card and never reached the
-            # board. Serve the converted pushed card when one exists; fall
-            # back to the legacy sims builder otherwise.
-            card = board_card() or {}
-            bets = list(card.get('bets') or [])
-            if bets:
-                # TT (table tennis) rows live only in board_bets()' friend-source
-                # mirror — the pushed self-site card has no TT. Merge them so
-                # TT doesn't disappear when the push card takes over.
-                try:
-                    lr_bets, _lrp = board_bets()
-                    bets = bets + [b for b in lr_bets
-                                   if (b.get('league') or '').lower() == 'tt']
-                except Exception:
-                    pass
-            if bets:
-                partner = card.get('partner') or {
-                    'id': 'model', 'name': 'The Model', 'bankroll': 0,
-                    'fifaBankroll': 0, 'nflBankroll': 0, 'cap': 700}
-                body = json.dumps({'at': card.get('at') or dt.datetime.utcnow().isoformat() + 'Z',
-                                   'live': True, 'why': card.get('why') or '',
-                                   'title': 'Picks board — The Model',
-                                   'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
-                                   'partner': partner, 'model': partner,
-                                   'partners': [partner],
-                                   'liveBankroll': card.get('liveBankroll') or {},
-                                   'esb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
-                                       lambda o: o.get('home'), lambda o: o.get('away'),
-                                       lambda o: int(o.get('time') or 0)),
-                                   'model_sb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HERE, 'model_sb_ledger.jsonl'), 400), 119,
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[0],
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[-1],
-                                       lambda o: _iso_ts(o.get('start'))),
-                                   'bets': bets}).encode()
-            else:
-                bets_lr, partner = board_bets()
-                body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
-                                   'live': True, 'why': '', 'title': 'Picks board — The Model',
-                                   'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
-                                   'partner': partner, 'model': partner,
-                                   'partners': [partner], 'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
-                                   'esb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
-                                       lambda o: o.get('home'), lambda o: o.get('away'),
-                                       lambda o: int(o.get('time') or 0)),
-                                   'model_sb_ledger': _enrich_sims(
-                                       read_tail(os.path.join(HERE, 'model_sb_ledger.jsonl'), 400), 119,
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[0],
-                                       lambda o: (o.get('match') or ' v ').split(' v ')[-1],
-                                       lambda o: _iso_ts(o.get('start'))),
-                                   'bets': bets_lr}).encode()
->>>>>>> 5f729602 (board: Arb tab - cross-book arbitrage hits (novig vs retail) surfaced from the card payload; pipeline passes arb_hits through)
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Cache-Control', 'no-store')
