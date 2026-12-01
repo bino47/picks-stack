@@ -1461,7 +1461,11 @@ def board_bets():
         now = dt.datetime.now(dt.timezone.utc)
         fd_stale = fst < now - dt.timedelta(minutes=10)
         is_parlay = (f.get('kind') == 'parlay')
-        stk = _tt_kelly_stake(f, tt_bank)
+        # 2026-12-01 user: mirror the friend board EXACTLY — his raw stake
+        # and price pass through untouched (the old Kelly recompute over-
+        # sized TT vs the 2K lane's stakes; no model prior here can beat
+        # beating the source verbatim).
+        stk = f.get('stake') if f.get('stake') is not None else _tt_kelly_stake(f, tt_bank)
         s = None if is_parlay else tt_scored.get(key)
         if s:
             note = ('observer: model %.1f%% EV %+.1f%% — NBA-trained extrapolation, '
