@@ -316,6 +316,11 @@ def _esb_iso(ts):
 # friend's live /data, which carries the addToBetslip URLs, real club names and
 # tip time. Bettable-only: no friend row = nothing to point at = no row.
 FRIEND_BASE = "https://picks.001msk001.cc/p/ZKHxK1Wrkl88RjbayhBkSaUspEjM_fqw"
+# 2026-12-01: the board mirrors the FRIEND board ONLY — the native 'brain'
+# lanes (observer-model nba 2K, esb esoccer) are OFF; flip to False to
+# restore model-generated rows.
+FRIEND_MIRROR_ONLY = True
+
 _FRIEND = {'at': 0.0, 'data': None}
 
 
@@ -2388,6 +2393,12 @@ class H(BaseHTTPRequestHandler):
                         seen.add(cb.get('key'))
             except Exception:
                 pass
+            # 2026-12-01: friend-mirror-only mode — drop every row that did
+            # not come from the friend board (friend 2K / friend esoccer / TT).
+            if FRIEND_MIRROR_ONLY:
+                bets = [b for b in bets
+                        if (b.get('note') or '').startswith('friend ')
+                        or (b.get('league') or '') == 'tt']
             body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
                                'live': True, 'why': '', 'title': 'Picks board — The Model',
                                'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
