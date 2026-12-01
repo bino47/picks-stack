@@ -589,6 +589,165 @@ def compute_record(uid):
 
 PM_TTL = 30 * 86400           # re-scan cadence: once a month
 PM_MONTHS_BACK = 0
+# Kelly-on-favorites: you buy at the ask; the tail (1-ask) is what the crowd
+# prices as "this does NOT resolve YES". The thesis is that the crowd OVER-
+# discounts calendar risk, so assumed fair = ask + BELIEF*(1-ask), where BELIEF
+# is the share of the tail you think is mispricing. Under that prior, full-Kelly
+# fraction = edge/(1-ask) = BELIEF exactly — so the sizing rule is simply
+# "quarter-Kelly = BELIEF/4 of bankroll", scaled down by risk class.
+PM_BELIEF = (
+    ('market-move risk', 0.25),
+    ('policy decision', 0.40),
+    ('event still to happen', 0.35),
+    ('holder-at-date', 0.50),
+    ('calendar-locked', 0.70),
+)
+PM_KELLY_CAP = 700.0          # same $700 absolute cap as every other stake
+
+
+def _pm_belief(wo):
+    for frag, k in PM_BELIEF:
+        if frag in (wo or ''):
+            return k
+    return 0.35
+
+
+def _pm_kelly_row(r):
+    """Attach the sizing fields to a row dict (mutates + returns it)."""
+    ask = float(r.get('ask') or 0)
+    k = float(r.get('belief') or 0.35)
+    r['ev_c'] = round(k * (1 - ask) * 100, 1)        # edge cents per $1 contract
+    r['qk_frac'] = round(k / 4, 4)                   # quarter-Kelly fraction
+    return r
+
+
+def _kalshi_scan_rows():
+    """Same 'dollar-below-par' filter on Kalshi's public feed (no key):
+    YES bid >= 90c, ask < 99.5c, closes within 45d. The naked /markets listing
+    is flooded with KXMVE cross-category parlays (bids ~3c) and newest-first
+    long-tenor longshots, so sweep by the close-time window and drop KXMVE.
+    Strike ladders one market per rung (CPI 2.2c, 2.3c, 2.4c...) — cap 4 rows
+    per event so one ladder can't flood the board. Stdlib only."""
+    import datetime
+    now_ts = int(time.time())
+    hi_ts = now_ts + 45 * 86400
+    out, scanned = [], 0
+    for off in (0, 1000, 2000):
+        try:
+            req = urllib.request.Request(
+                'https://api.elections.kalshi.com/trade-api/v2/markets?status=open'
+                '&min_close_ts=%d&max_close_ts=%d&limit=1000&offset=%d' % (now_ts, hi_ts, off),
+                headers={'User-Agent': 'board-host-pmscan/1.0'})
+            ms = json.loads(urllib.request.urlopen(req, timeout=40).read().decode()).get('markets') or []
+        except Exception:
+            continue
+        scanned += len(ms)
+        for m in ms:
+            try:
+                if (m.get('ticker') or '').startswith('KXMVE'):
+                    continue
+                bid = float(m.get('yes_bid_dollars') or 0)
+                ask = float(m.get('yes_ask_dollars') or 0)
+                if not (bid >= 0.90 and 0 < ask < 0.995):
+                    continue
+                ct = (m.get('close_time') or '').replace('Z', '+00:00')
+                if not ct:
+                    continue
+                days = max(0, (datetime.datetime.fromisoformat(ct) - datetime.datetime.now(datetime.timezone.utc)).days)
+            except Exception:
+                continue
+            q = (m.get('title') or m.get('yes_sub_title') or '')[:160]
+            sub = (m.get('yes_sub_title') or '').strip()
+            out.append({
+                'q': ((q + ' — ' + sub) if sub and sub.lower() not in q.lower() else q)[:160],
+                'bid': round(bid, 4), 'ask': round(ask, 4),
+                'yld': round((1 - ask) / ask * 100, 2),
+                'ann': round((1 - ask) / ask * 100 / days * 365, 1) if days else 0,
+                'end': (m.get('close_time') or '')[:10], 'days': days,
+                'vol': int(float(m.get('volume_24h_fp') or m.get('volume_fp') or 0)),
+                'liq': int(float(m.get('open_interest_fp') or 0)),
+                'wo': _pm_watchout(q), 'belief': _pm_belief(_pm_watchout(q)),
+                'url': 'https://kalshi.com/markets/' + (m.get('ticker') or ''),
+                'venue': 'kalshi', 'evt': m.get('event_ticker') or '',
+            })
+        if len(out) >= 120:
+            break
+    out.sort(key=lambda r: -r['yld'])
+    seen_ev, pruned = {}, []
+    for r in out:
+        if seen_ev.get(r['evt'], 0) >= 4:
+            continue
+        seen_ev[r['evt']] = seen_ev.get(r['evt'], 0) + 1
+        pruned.append(r)
+    return pruned[:40], scanned
+
+
+def _novig_scan_rows():
+    """Novig has no political/calendar markets (sports-only exchange), so the
+    same filter applied to its pregame moneylines: a MONEY market whose book
+    shows one outcome bid at 90c+. Book orders are keyed by OUTPUT id (two
+    outcomes per money market); the favorite's ask = 1 - best bid on the other
+    outcome. Tag = 'event still to happen' class."""
+    import time as _t
+    base = 'https://api.novig.com/v3/public/catalog'
+    UA = {'User-Agent': 'board-host-pmscan/1.0'}
+
+    def _get(url):
+        for i in range(3):
+            try:
+                return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read().decode())
+            except Exception:
+                _t.sleep(2 + i)          # Novig 429s hard — pace, don't hammer
+        return {}
+
+    def _levels(d):
+        o = (d or {}).get('orders') or {}
+        out = {}
+        for k, levels in o.items():
+            try:
+                out[k] = max(float(str(l.get('price') or 0)) for l in (levels or []))
+            except Exception:
+                out[k] = 0.0
+        return out
+
+    out = []
+    for lg in ('NBA', 'NFL'):
+        evs = (_get(base + '/events?league=%s&status=OPEN_PREGAME&limit=15' % lg) or {}).get('items') or []
+        _t.sleep(0.5)
+        for ev in evs[:15]:
+            evd = ev.get('description') or ''
+            sid = int((ev.get('startsTs') or 0) / 1000)
+            end = time.strftime('%Y-%m-%d', time.gmtime(sid)) if sid else ''
+            mks = (_get(base + '/markets?event=%s&limit=50' % (ev.get('eventId') or '')) or {}).get('items') or []
+            _t.sleep(0.45)
+            for m in mks:
+                if m.get('marketType') != 'MONEY':
+                    continue
+                lv = _levels(_get(base + '/markets/%s/book?depth=5' % (m.get('marketId') or '')))
+                _t.sleep(0.45)
+                bids = sorted(lv.values(), reverse=True)
+                if len(bids) < 2:
+                    continue
+                bid = round(max(0.0, min(1.0, bids[0])), 4)
+                other = round(max(0.0, min(1.0, bids[1])), 4)
+                ask = round(1 - other, 4)
+                if not (bid >= 0.90 and 0.02 < ask < 0.995):
+                    continue
+                out.append({
+                    'q': ('%s — favorite %s' % (evd, m.get('description') or 'side'))[:160],
+                    'bid': bid, 'ask': ask,
+                    'yld': round((1 - ask) / ask * 100, 2), 'ann': 0,
+                    'end': end, 'days': 0,
+                    'vol': 0, 'liq': 0,
+                    'wo': 'event still to happen — live risk', 'belief': 0.35,
+                    'url': 'https://novig.com', 'venue': 'novig',
+                })
+                _t.sleep(0.1)
+                if len(out) >= 25:
+                    return out, len(out)
+    return out, len(out)
+
+
 _pm = {"at": 0.0, "data": None, "running": False}
 _pm_mu = threading.Lock()
 
@@ -662,14 +821,16 @@ def pm_scan_rows():
                 evs = m.get('events')
                 ev_slug = (evs[0].get('slug') if evs and isinstance(evs, list) and evs and
                            isinstance(evs[0], dict) else None) or m.get('slug') or ''
+                wo = _pm_watchout(q)
                 rows.append({
                     'q': q[:160], 'bid': round(bb, 4), 'ask': round(ba, 4),
                     'yld': round((1 - ba) / ba * 100, 2),          # net % to the ask
                     'ann': round((1 - ba) / ba * 100 / days * 365, 1) if days else 0,
                     'end': end, 'days': days,
                     'vol': int(vol), 'liq': int(liq),
-                    'wo': _pm_watchout(q),
+                    'wo': wo, 'belief': _pm_belief(wo),
                     'url': ('https://polymarket.com/event/' + ev_slug) if ev_slug else '',
+                    'venue': 'polymarket',
                 })
     rows.sort(key=lambda r: -r['yld'])
     return rows, scanned, today.isoformat()
@@ -687,11 +848,26 @@ def pm_scan_serve(kick=False):
             def _run():
                 try:
                     rows, scanned, day = pm_scan_rows()
+                    rows = [_pm_kelly_row(r) for r in rows]
+                    venues = {'polymarket': rows}
+                    try:
+                        ks, _n1 = _kalshi_scan_rows()
+                        venues['kalshi'] = [_pm_kelly_row(r) for r in ks]
+                    except Exception as e:
+                        print('kalshi_scan failed:', e)
+                        venues['kalshi'] = []
+                    try:
+                        nv, _n2 = _novig_scan_rows()
+                        venues['novig'] = [_pm_kelly_row(r) for r in nv]
+                    except Exception as e:
+                        print('novig_scan failed:', e)
+                        venues['novig'] = []
                     _pm['data'] = {'ok': True, 'scanned': scanned, 'as_of': day,
                                    'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-                                   'rows': rows}
+                                   'rows': rows, 'venues': venues}
                     _pm['at'] = time.time()
-                    print('pm_scan: %d rows from %d markets' % (len(rows), scanned))
+                    print('pm_scan: %d pm rows, %d kalshi, %d novig from %d markets'
+                          % (len(rows), len(venues['kalshi']), len(venues['novig']), scanned))
                 except Exception as e:
                     print('pm_scan failed:', e)
                     if _pm['data'] is None:
@@ -703,7 +879,8 @@ def pm_scan_serve(kick=False):
             threading.Thread(target=_run, daemon=True).start()
         d = _pm['data']
         if d is None:
-            return {'ok': True, 'status': 'scanning', 'as_of': None, 'scanned': 0, 'rows': []}
+            return {'ok': True, 'status': 'scanning', 'as_of': None, 'scanned': 0, 'rows': [],
+                    'venues': {'polymarket': [], 'kalshi': [], 'novig': []}}
         out = dict(d)
         out['cached_age_h'] = round((now - _pm['at']) / 3600, 1) if _pm['at'] else None
         if _pm['running']:
