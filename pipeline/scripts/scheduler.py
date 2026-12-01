@@ -2321,6 +2321,9 @@ def board_card():
                 'cap': 700,
             },
             'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
+            'kalshi_edges': (payload.get('kalshi_edges') or []),
+            'bestbook_edges': (payload.get('bestbook_edges') or []),
+            'bestbook_parlay': (payload.get('bestbook_parlay') or {}),
             'settings': {}, 'bets': bets}
 
 
@@ -2438,8 +2441,10 @@ class H(BaseHTTPRequestHandler):
             # not come from the friend board (friend 2K / friend esoccer / TT).
             if FRIEND_MIRROR_ONLY:
                 bets = [b for b in bets
-                        if (b.get('note') or '').startswith('friend ')
-                        or (b.get('league') or '') == 'tt']
+                        if (b.get('note') or '').startswith(('friend ', 'Hard Rock twin',
+                                                             'DraftKings equivalent'))
+                        or (b.get('league') or '') == 'tt'
+                        or (b.get('book') or '').lower() in ('betmgm', 'borgata')]
             body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
                                'live': True, 'why': '', 'title': 'Picks board — The Model',
                                'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
