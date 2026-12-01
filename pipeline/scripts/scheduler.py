@@ -1977,6 +1977,42 @@ def graded_rows():
 # empty one, so the file is only rewritten when the push parses.
 CARD_FILE = None  # resolved lazily against HIST
 
+# 2026-12-01: lane persistence — multiple pushers share the card slot (the
+# desktop self-picks pusher AND the BestBook +EV pusher). Whichever pushes
+# and fall back to the last stored value when a payload omits it.
+LANE_KEYS = ('arb_hits', 'kalshi_edges', 'bestbook_edges', 'bestbook_parlay')
+
+def _lanes_path():
+    return os.path.join(HIST, 'card_lanes.json')
+
+def _load_lanes():
+    try:
+        return json.load(open(_lanes_path(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+def _save_lanes(payload):
+    try:
+        cur = _load_lanes()
+        for k in LANE_KEYS:
+            if k in payload:
+                cur[k] = payload[k]
+        with open(_lanes_path(), 'w', encoding='utf-8') as fh:
+            json.dump(cur, fh)
+    except Exception as e:
+        print('lane persistence failed:', e)
+
+def _lane_payload(payload):
+    """Card payload with lane keys filled from the persisted side-file when
+    the pusher omitted them (old pushers don't carry BestBook/Kalshi)."""
+    out = dict(payload or {})
+    lanes = _load_lanes()
+    for k in LANE_KEYS:
+        if k not in out:
+            out[k] = lanes.get(k)
+    return out
+
+
 
 def _card_path():
     global CARD_FILE
@@ -2171,6 +2207,7 @@ def board_card():
                 'settings': {}, 'bets': []}
     # NEW shape: the LIVE :8808 self picks board payload (bets[] board-shaped).
     relays_8808 = isinstance(payload.get('bets'), list) and payload['bets']
+    payload = _lane_payload(payload)
     if relays_8808:
         bets = []
         for b in payload['bets']:
@@ -2274,6 +2311,7 @@ def board_card():
                 'web': None, 'app': None, 'legs': [],
                 'armed': True, 'why': 'self model +EV', 'note': None,
             })
+    payload = _lane_payload(payload)
     return {'at': payload.get('at') or at, 'live': True, 'why': '',
             'title': 'FanDuel board', 'checkedAt': at,
             'partner': {
@@ -2309,6 +2347,7 @@ def self_site_card_push(token, raw):
             fh.write(raw.decode('utf-8'))
     except Exception as e:
         return False, 'write failed: %s' % e
+    _save_lanes(payload)
     # snapshot immediately so a restart before the 10-min loop tick doesn't
     # wipe the card (board-db branch is the only persistent store on free tier)
     _backup_one('pipeline/ledgers/self_site_picks.json', _card_path())
