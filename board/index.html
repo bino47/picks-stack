@@ -698,10 +698,10 @@ function bbPairCard(pr, isArb){
   var badge = isArb
     ? '<span class="ev pos">ARB &middot; locks ' + esc(pr.lock.toFixed(1)) + '%</span>'
     : '<span class="ev pos">+' + esc(Number(pr.ev).toFixed(1)) + '%</span>';
-  var typehead = isArb
-    ? 'buy BOTH sides on this line'
-    : esc(bbType(g.type)) + (g.line != null && g.line !== "" ? ' ' + esc(String(g.line)) : '') +
-      (g.period && g.period !== 'full' ? ' &middot; ' + esc(g.period) : '');
+  var typehead = (isArb ? 'buy BOTH sides — ' : '') +
+    (g.subject ? esc(g.subject) + ' &middot; ' : '') + esc(bbType(g.type)) +
+    (g.line != null && g.line !== "" ? ' ' + esc(String(g.line)) : '') +
+    (g.period && g.period !== 'full' ? ' &middot; ' + esc(g.period) : '');
   var rowlegs = pr.legs.map(function(e){
     var am = Number(e.bet_american) || 0;
     var px = am > 0 ? "+" + Math.round(am) : String(Math.round(am));
