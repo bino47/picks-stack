@@ -712,12 +712,20 @@ function bbPairCard(pr, isArb, mid){
     : '<div class="meta"><input type="number" min="1" step="1" value="100" class="bb-stake" ' +
       'id="bbstake-' + idn + '" style="width:90px;margin-right:6px">' +
       '<button class="btn sm" onclick="bbPlace(' + "'" + idn + "'" + ', this)">I placed it</button></div>';
-  var rowlegs = pr.legs.map(function(e){
+  var stakeNow = Number((document.getElementById('bbstake-' + esc(String(mid).replace(/[^a-z0-9]/gi, ""))) || {}).value) || 0;
+  var shA = bbImplied(pr.legs[0].bet_american);
+  var shB = bbImplied(pr.legs[1] ? pr.legs[1].bet_american : 0);
+  var sumI = shA + shB; shA /= sumI; shB /= sumI;
+  function bbAmt(sh){ return '$' + (Math.round(sh * stakeNow * 100) / 100).toFixed(2); }
+  var rowlegs = pr.legs.map(function(e, ix){
     var am = Number(e.bet_american) || 0;
     var px = am > 0 ? "+" + Math.round(am) : String(Math.round(am));
-    return '<div class="leg"><span class="lt"><b>' + esc(bbBook(e.bet_book)) + '</b> ' +
-      esc(e.bet_side || "") + ' @ ' + esc(px) + '</span><span class="px">fair ' +
-      esc(String(Math.round((Number(e.fair_prob) || 0) * 100))) + '%</span></div>';
+    var sh = pr.arb && pr.legs.length >= 2 ? (ix === 0 ? shA : shB) : null;
+    var right = sh != null
+      ? esc((Math.round(sh * 1000) / 10).toFixed(1)) + '% &middot; <b class="bb-amt" data-sh="' + sh + '" style="color:var(--ink)">' + bbAmt(sh) + '</b>'
+      : 'fair ' + esc(String(Math.round((Number(e.fair_prob) || 0) * 100))) + '%';
+    return '<div class="leg"><span class="lt"><b>' + esc(bbBook(e.bet_book)) + '</b> ' + esc(e.bet_side || "") +
+      ' @ ' + esc(px) + '</span><span class="px">' + right + '</span></div>';
   }).join("");
   return '<div class="card"><div class="top"><span class="teams">' + esc(g.game || "") +
     (isArb ? ' &middot; arb' : '') + '</span>' + badge + '</div>' +
@@ -789,6 +797,17 @@ function renderBBook(){
   h += favPairs.map(function(pr){ return bbPairCard(pr, false, pr.mid); }).join("") ||
        '<div class="empty"><b>No favorable bets right now</b>Rescans every 30 minutes.</div>';
   var el = $("v-bbook"); if (el) el.innerHTML = h;
+  setTimeout(function(){
+    [].forEach.call(document.querySelectorAll('.bb-stake'), function(inp){
+      inp.oninput = function(){
+        var v = Number(inp.value) || 0;
+        [].forEach.call(document.querySelectorAll('.bb-amt'), function(sp){
+          sp.textContent = '$' + (Math.round(v * Number(sp.getAttribute('data-sh') || 0) * 100) / 100).toFixed(2);
+        });
+      };
+      inp.setAttribute('data-linked', '1');
+    });
+  }, 0);
 }
 
 function renderB365(){
