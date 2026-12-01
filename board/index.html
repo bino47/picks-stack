@@ -686,34 +686,90 @@ function bestbookParlayHtml(p){
     return '<div class="leg"><span class="lt"><b>' + esc(bbBook(l.book)) + '</b> ' + esc(l.bet) +
       ' @ ' + esc(px) + '</span><span class="px">+' + esc(Number(l.ev_pct).toFixed(1)) + '%</span></div>';
   }).join("");
+  var placed = (DATA && DATA.bestbook_placed || {})[p.ticket_id || ""];
+  var pidn = esc(String(p.ticket_id || "").replace(/[^a-z0-9]/gi, ""));
+  var placeUI = placed
+    ? '<div class="meta">PLACED $' + esc(String(placed.stake)) +
+      (placed.at ? ' &middot; recorded ' + esc(String(placed.at).slice(0, 16).replace("T", " ")) : '') + '</div>'
+    : '<div class="meta"><input type="number" min="1" step="1" value="100" class="bb-stake" ' +
+      'id="bbstakep' + pidn + '" style="width:90px;margin-right:6px">' +
+      '<button class="btn sm" onclick="bbPlaceTicket(' + "'" + pidn + "'" + ', this)">I placed it</button></div>';
   return '<div class="card"><div class="top"><span class="teams">Best ' + p.legs.length +
     '-leg parlay &middot; ' + esc(bbBook(p.book)) + '</span><span class="ev pos">+' +
     esc(Number(p.ev_pct).toFixed(1)) + '%</span></div>' +
     '<div class="line">one ticket on ' + esc(bbBook(p.book)) + ' &middot; pays ' +
     esc(String(Math.round(Number(p.payout_multiplier)*100)/100)) + 'x &middot; fair hit ' +
-    esc((Number(p.parlay_fair_prob)*100).toFixed(2)) + '%</div>' + rows + '</div>';
+    esc((Number(p.parlay_fair_prob)*100).toFixed(2)) + '%</div>' + rows + placeUI + '</div>';
 }
-function bbPairCard(pr, isArb){
+
+function bbPlaceTicket(tid, btn){
+  var inp = document.getElementById('bbstakep' + String(tid || "").replace(/[^a-z0-9]/gi, ""));
+  var base = (DATA && DATA.bb_act_base) || "";
+  var stake = inp ? Number(inp.value) || 0 : 0;
+  if (!base || !stake) { alert("no placement endpoint / stake"); return; }
+  btn.disabled = true;
+  fetch(base + '/placed', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({key: tid, stake: stake})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j.ok) { if (!DATA.bestbook_placed) DATA.bestbook_placed = {};
+        DATA.bestbook_placed[tid] = {stake: stake, at: new Date().toISOString()};
+        renderBBook(); }
+      else { alert(j.message || 'failed'); btn.disabled = false; }
+    })
+    .catch(function(e){ alert('network: ' + e); btn.disabled = false; });
+}
+function bbPairCard(pr, isArb, mid){
+  mid = mid || (pr.legs[0] && pr.legs[0].market_id) || "";
   var g = pr.legs[0];
   var badge = isArb
     ? '<span class="ev pos">ARB &middot; locks ' + esc(pr.lock.toFixed(1)) + '%</span>'
     : '<span class="ev pos">+' + esc(Number(pr.ev).toFixed(1)) + '%</span>';
-  var typehead = (isArb ? 'buy BOTH sides — ' : '') +
+  var typehead = (isArb ? 'buy BOTH sides &mdash; ' : '') +
     (g.subject ? esc(g.subject) + ' &middot; ' : '') + esc(bbType(g.type)) +
     (g.line != null && g.line !== "" ? ' ' + esc(String(g.line)) : '') +
     (g.period && g.period !== 'full' ? ' &middot; ' + esc(g.period) : '');
+  var idn = esc(String(mid).replace(/[^a-z0-9]/gi, ""));
+  var placed = (DATA && DATA.bestbook_placed || {})[mid];
+  var placeUI = placed
+    ? '<div class="meta">PLACED $' + esc(String(placed.stake)) +
+      (placed.at ? ' &middot; recorded ' + esc(String(placed.at).slice(0, 16).replace("T", " ")) : '') +
+      '</div>'
+    : '<div class="meta"><input type="number" min="1" step="1" value="100" class="bb-stake" ' +
+      'id="bbstake-' + idn + '" style="width:90px;margin-right:6px">' +
+      '<button class="btn sm" onclick="bbPlace(' + "'" + idn + "'" + ', this)">I placed it</button></div>';
   var rowlegs = pr.legs.map(function(e){
     var am = Number(e.bet_american) || 0;
     var px = am > 0 ? "+" + Math.round(am) : String(Math.round(am));
-    return '<div class="leg"><span class="lt"><b>' + esc(bbBook(e.bet_book)) + '</b> ' + esc(e.bet_side || "") +
-      ' @ ' + esc(px) + '</span><span class="px">fair ' +
+    return '<div class="leg"><span class="lt"><b>' + esc(bbBook(e.bet_book)) + '</b> ' +
+      esc(e.bet_side || "") + ' @ ' + esc(px) + '</span><span class="px">fair ' +
       esc(String(Math.round((Number(e.fair_prob) || 0) * 100))) + '%</span></div>';
   }).join("");
   return '<div class="card"><div class="top"><span class="teams">' + esc(g.game || "") +
     (isArb ? ' &middot; arb' : '') + '</span>' + badge + '</div>' +
     '<div class="line">' + typehead + '</div>' + rowlegs +
     '<div class="meta">' + esc((g.league || "").toUpperCase()) +
-    (bbWhen(g.start) ? ' &middot; ' + esc(bbWhen(g.start)) : '') + '</div></div>';
+    (bbWhen(g.start) ? ' &middot; ' + esc(bbWhen(g.start)) : '') + '</div>' + placeUI + '</div>';
+}
+var _rawMid = {};
+function mw(idn){ return _rawMid[idn] || idn; }
+function bbPlace(idn, btn){
+  var mid = mw(idn);
+  var inp = document.getElementById('bbstake-' + idn);
+  var base = (DATA && DATA.bb_act_base) || "";
+  var stake = inp ? Number(inp.value) || 0 : 0;
+  if (!base || !stake) { alert("no placement endpoint / stake"); return; }
+  btn.disabled = true;
+  fetch(base + '/placed', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({key: mid, stake: stake})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j.ok) { if (!DATA.bestbook_placed) DATA.bestbook_placed = {};
+        DATA.bestbook_placed[mid] = {stake: stake, at: new Date().toISOString()};
+        renderBBook(); }
+      else { alert(j.message || 'failed'); btn.disabled = false; }
+    })
+    .catch(function(e){ alert('network: ' + e); btn.disabled = false; });
 }
 function renderBBook(){
   var edges = (DATA && DATA.bestbook_edges) || [];
@@ -724,7 +780,8 @@ function renderBBook(){
   var bym = {}, order = [];
   edges.forEach(function(e){
     var k = e.market_id || (String(e.game) + "|" + String(e.bet_side));
-    if (!bym[k]) { bym[k] = {sides:{}}; order.push(k); }
+    if (!bym[k]) { bym[k] = {sides:{}}; order.push(k);
+      _rawMid[esc(String(k).replace(/[^a-z0-9]/gi, ""))] = k; }
     var sd = bym[k].sides;
     if (!sd[e.bet_side] || Number(e.ev_pct) > Number(sd[e.bet_side].ev_pct)) sd[e.bet_side] = e;
   });
@@ -734,7 +791,7 @@ function renderBBook(){
     // arb check: best two IMPLIED prices; sum under 100c locks risk-free
     var sum_imp = legs.reduce(function(t, e){ return t + bbImplied(e.bet_american); }, 0);
     var arb = legs.length >= 2 && sum_imp < 1;
-    return {legs: legs, ev: Number(legs[0].ev_pct) || 0,
+    return {legs: legs, ev: Number(legs[0].ev_pct) || 0, mid: k,
             arb: arb, lock: arb ? (1 - sum_imp) * 100 : 0};
   });
   pairs.sort(function(a,b){
@@ -752,10 +809,10 @@ function renderBBook(){
   var arbPairs = show.filter(function(pr){ return pr.arb; });
   var favPairs = show.filter(function(pr){ return !pr.arb; });
   h += '<h2>Risk-free arbs &middot; ' + arbPairs.length + '</h2>';
-  h += arbPairs.map(function(pr){ return bbPairCard(pr, true); }).join("") ||
+  h += arbPairs.map(function(pr){ return bbPairCard(pr, true, pr.mid); }).join("") ||
        '<div class="empty"><b>No arbs right now</b>Checked on every sweep across all books and leagues.</div>';
   h += '<h2>Favorable bets &middot; ' + favPairs.length + '</h2>';
-  h += favPairs.map(function(pr){ return bbPairCard(pr, false); }).join("") ||
+  h += favPairs.map(function(pr){ return bbPairCard(pr, false, pr.mid); }).join("") ||
        '<div class="empty"><b>No favorable bets right now</b>Rescans every 30 minutes.</div>';
   var el = $("v-bbook"); if (el) el.innerHTML = h;
 }

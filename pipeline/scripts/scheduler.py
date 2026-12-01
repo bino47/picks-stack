@@ -39,6 +39,7 @@ LEDGER_FILES = {                      # remote path -> local path
     # the desktop-pushed self-site card must survive redeploys too (else every
     # pipeline restart wipes /var/data/self_site_picks.json and empties the board)
     'pipeline/ledgers/self_site_picks.json':      os.path.join(HIST, 'self_site_picks.json'),
+    'pipeline/ledgers/bestbook_placed.json':      os.path.join(HIST, 'bestbook_placed.json'),
     # TT rows mirror Roy's LIVE card, which drops a match the moment it goes
     # live/finishes — so the pick vanishes exactly when the user live-bets it.
     # Snapshot seen TT rows here so they survive Roy's card rotation AND our own
@@ -1996,6 +1997,25 @@ CARD_FILE = None  # resolved lazily against HIST
 # desktop self-picks pusher AND the BestBook +EV pusher). Whichever pushes
 # and fall back to the last stored value when a payload omits it.
 LANE_KEYS = ('arb_hits', 'kalshi_edges', 'bestbook_edges', 'bestbook_parlay')
+BB_ACT_BASE = 'https://picks-pipeline-e1ac.onrender.com'  # embedded in /board for the UI buttons
+
+def _placed_path():
+    return os.path.join(HIST, 'bestbook_placed.json')
+
+def _load_placed():
+    try:
+        return json.load(open(_placed_path(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+def _save_placed(pl):
+    try:
+        with open(_placed_path(), 'w', encoding='utf-8') as fh:
+            json.dump(pl, fh)
+        _backup_one('pipeline/ledgers/bestbook_placed.json', _placed_path())
+    except Exception as e:
+        print('placed save failed:', e)
+
 
 def _lanes_path():
     return os.path.join(HIST, 'card_lanes.json')
@@ -2377,7 +2397,34 @@ def self_site_card_push(token, raw):
 
 class H(BaseHTTPRequestHandler):
     def do_POST(self):
-        if self.path.split('?')[0] == '/card':
+        if self.path.split('?')[0] == '/placed':
+            # BBook tab 'I placed it' — writes ONLY to the placed ledger.
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                body = json.loads(self.rfile.read(n).decode('utf-8') if n else '{}')
+            except Exception:
+                body = {}
+            key = str(body.get('key') or '')[:120]
+            try:
+                stake = round(float(body.get('stake') or 0), 2)
+            except (TypeError, ValueError):
+                stake = 0.0
+            if key and stake > 0:
+                pl = _load_placed()
+                pl[key] = {'stake': stake, 'at': dt.datetime.utcnow().isoformat() + 'Z',
+                           'status': 'placed'}
+                _save_placed(pl)
+                out = {'ok': True, 'message': 'placed recorded: %s $%s' % (key[:30], stake)}
+            else:
+                out = {'ok': False, 'message': 'need key + stake'}
+            body_ = json.dumps(out).encode()
+            self.send_response(200 if out['ok'] else 400)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Content-Length', str(len(body_)))
+            self.end_headers(); self.wfile.write(body_)
+        elif self.path.split('?')[0] == '/card':
             qs = {}
             if '?' in self.path:
                 for part in self.path.split('?', 1)[1].split('&'):
@@ -2432,6 +2479,7 @@ class H(BaseHTTPRequestHandler):
             kalshi_edges = card.get('kalshi_edges') or []
             bestbook_edges = card.get('bestbook_edges') or []
             bestbook_parlay = card.get('bestbook_parlay') or {}
+            bestbook_placed = _load_placed()
             try:
                 seen = {b.get('key') for b in bets if b.get('key')}
                 for cb in (card.get('bets') or []):
@@ -2469,6 +2517,8 @@ class H(BaseHTTPRequestHandler):
                                'kalshi_edges': kalshi_edges,
                                'bestbook_edges': bestbook_edges,
                                'bestbook_parlay': bestbook_parlay,
+                               'bestbook_placed': bestbook_placed,
+                               'bb_act_base': BB_ACT_BASE,
                                'esb_ledger': _enrich_sims(
                                    read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
                                    lambda o: o.get('home'), lambda o: o.get('away'),
@@ -2481,6 +2531,7 @@ class H(BaseHTTPRequestHandler):
                                'bets': bets}).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*')
             self.send_header('Cache-Control', 'no-store')
         elif self.path == '/graded':
             body = json.dumps(graded_rows()).encode()
