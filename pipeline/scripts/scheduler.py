@@ -2229,6 +2229,7 @@ def board_card():
                     'cap': 700,
                 },
                 'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
+                'kalshi_edges': (payload.get('kalshi_edges') or []),
                 'settings': {}, 'bets': bets}
     bets = []
     for row in payload.get('rows') or []:
@@ -2358,6 +2359,7 @@ class H(BaseHTTPRequestHandler):
             except Exception:
                 card = {}
             arb_hits = card.get('arb_hits') or []
+            kalshi_edges = card.get('kalshi_edges') or []
             try:
                 seen = {b.get('key') for b in bets if b.get('key')}
                 for cb in (card.get('bets') or []):
@@ -2384,6 +2386,7 @@ class H(BaseHTTPRequestHandler):
                                'partner': partner, 'model': partner,
                                'partners': [partner], 'liveBankroll': {},
                                'arb_hits': arb_hits,
+                               'kalshi_edges': kalshi_edges,
                                'esb_ledger': _enrich_sims(
                                    read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
                                    lambda o: o.get('home'), lambda o: o.get('away'),
