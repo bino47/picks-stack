@@ -170,7 +170,6 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
  <nav><button data-tab="bets" class="on">To place<span class="n" id="nb">0</span></button>
  <button data-tab="b365">bet365<span class="n" id="n365">0</span></button>
  <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="fanduel">FanDuel<span class="n" id="nfd">0</span></button><button data-tab="betmgm">BetMGM<span class="n" id="nmgm">0</span></button><button data-tab="borgata">Borgata<span class="n" id="nbga">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button><button data-tab="arb">Arb<span class="n" id="narb">0</span></button>
-  <button data-tab="kalshi">Kalshi<span class="n" id="nkalshi">0</span></button>
   <button data-tab="bbook">BBook EV<span class="n" id="nbbook">0</span></button>
  <button data-tab="placed">Placed<span class="n" id="np">0</span></button>
  <button id="nav-convert" data-tab="convert" hidden>Convert</button>
@@ -179,7 +178,7 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
  <button data-tab="record">Record</button></nav>
 </header>
 <section id="v-bets"></section>
-<section id="v-b365" hidden></section><section id="v-arb" hidden></section><section id="v-kalshi" hidden></section>
+<section id="v-b365" hidden></section><section id="v-arb" hidden></section>
  <section id="v-bbook" hidden></section>
  <section id="v-fd" hidden></section>
  <section id="v-mgm" hidden></section>
@@ -623,31 +622,6 @@ function renderArb(){
     }).join("");
   }
   var el = $("v-arb"); if (el) el.innerHTML = h;
-}
-
-
-function renderKalshi(){
-  var edges = (DATA && DATA.kalshi_edges) || [];
-  var nk = $("nkalshi"); if (nk) nk.textContent = String(edges.length);
-  var h = "<p class=\"note\"><b>Kalshi edge picks.</b> Shooter esports (CS2 / DOTA / VAL / COD) where Kalshi&rsquo;s YES price trails the de-vigged bet365 fair price. Edge = fair &minus; ask &minus; 7% fee; stake is &frac14;-Kelly. Tap <b>Open on Kalshi</b> to buy YES on the named side.</p>";
-  if (!edges.length) {
-    h += "<div class=\"empty\"><b>No Kalshi edge right now</b>Scans every 30 min — logs the moment a Kalshi YES price misprices against the book.</div>";
-  } else {
-    h += edges.map(function(e){
-      var m = Math.round(Number(e.mins_to_start) || 0);
-      var when = m >= 1440 ? Math.round(m/1440) + "d" : (m >= 60 ? Math.floor(m/60) + "h " + (m % 60) + "m" : m + "m");
-      var ask = Math.round((Number(e.yes_ask) || 0) * 100);
-      var fair = Math.round((Number(e.p_fair) || 0) * 100);
-      var edge = Number(e.edge_pct) || 0;
-      var stake = (e.kelly_stake != null) ? (Math.round(Number(e.kelly_stake) * 100) / 100) : "";
-      var url = "https://kalshi.com/markets/" + encodeURIComponent(e.ticker || "");
-      return "<div class=\"card\"><div class=\"top\"><span class=\"teams\">" + esc(e.match || "") + "</span><span class=\"ev " + (edge >= 0 ? "pos" : "neg") + "\">" + (edge >= 0 ? "+" : "") + edge.toFixed(1) + "%</span></div>"
-        + "<div class=\"line\">YES " + esc(e.kalshi_team || "") + " &middot; ask " + ask + "&cent; vs fair " + fair + "&cent;</div>"
-        + "<div class=\"meta\">starts in " + esc(when) + " &middot; &frac14;-Kelly $" + esc(String(stake)) + "</div>"
-        + "<div class=\"row\"><a class=\"btn\" href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener\">Open on Kalshi</a></div></div>";
-    }).join("");
-  }
-  var el = $("v-kalshi"); if (el) el.innerHTML = h;
 }
 
 
@@ -1199,10 +1173,9 @@ function render(){
   if (TAB === "tt") renderTT();
   if (TAB === "arb") renderArb();
   if (TAB === "pm") renderPM();
-  if (TAB === "kalshi") renderKalshi();
   if (TAB === "bbook") renderBBook();
   [].forEach.call(document.querySelectorAll("nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === TAB); });
-  [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["arb","arb"],["kalshi","kalshi"],["bbook","bbook"],["placed","placed"],["convert","convert"],["dfs","dfs"],["pm","pm"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
+  [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["arb","arb"],["bbook","bbook"],["placed","placed"],["convert","convert"],["dfs","dfs"],["pm","pm"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
 }
 
 function lockOut(msg){
