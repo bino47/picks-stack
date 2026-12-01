@@ -1571,6 +1571,21 @@ def board_bets():
             'line': (b.get('line') if b.get('line') is not None else ''),
             'legs': b.get('legs') or [],
             'web': hr_web, 'app': hr_web})
+    # 2026-12-01: Borgata twins of every BetMGM row (nba 2K + fifa) — same odds
+    # and slip as BetMGM (shared Entain platform); user asked both skins.
+    for b in [x for x in list(bets) if x.get('book') == 'betmgm']:
+        bets.append({
+            'key': _unbook(b.get('key')) + '|borgata',
+            'kind': b.get('kind') or 'single', 'league': b.get('league'),
+            'lgName': b.get('lgName'),
+            'match': b.get('match'), 'ga': b.get('ga') or '', 'gb': b.get('gb') or '',
+            'market': b.get('market'), 'side': b.get('side'),
+            'price': b.get('price'), 'stake': b.get('stake'),
+            'start': b.get('start'), 'note': 'Borgata twin of the BetMGM pick — same odds and slip.',
+            'armed': True, 'book': 'borgata',
+            'line': (b.get('line') if b.get('line') is not None else ''),
+            'legs': b.get('legs') or [],
+            'web': b.get('web') or '', 'app': b.get('app') or b.get('web') or ''})
     # best EV first so the top of the card is the brain's strongest conviction.
     # Notes without a parseable 'EV x%' (e.g. TT rows the observer never
     # scored) previously crashed this float(); park them at the bottom.
@@ -2442,9 +2457,9 @@ class H(BaseHTTPRequestHandler):
             if FRIEND_MIRROR_ONLY:
                 bets = [b for b in bets
                         if (b.get('note') or '').startswith(('friend ', 'Hard Rock twin',
-                                                             'DraftKings equivalent'))
-                        or (b.get('league') or '') == 'tt'
-                        or (b.get('book') or '').lower() in ('betmgm', 'borgata')]
+                                                             'DraftKings equivalent',
+                                                             'Borgata twin'))
+                        or (b.get('league') or '') == 'tt']
             body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
                                'live': True, 'why': '', 'title': 'Picks board — The Model',
                                'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
