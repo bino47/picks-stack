@@ -2338,8 +2338,10 @@ def self_site_card_push(token, raw):
         # two push generations are valid: the standalone self_site_picks.json
         # (rows[].picks[]) and the LIVE :8808 self board /data payload (bets[],
         # already board-shaped). Either is accepted; the host converts.
+        has_lanes = any(k in payload for k in LANE_KEYS)
         assert (isinstance(rows, list) and rows) or \
-            (isinstance(bets, list) and bets), 'payload has no rows[]/bets[]'
+            (isinstance(bets, list) and bets) or has_lanes, \
+            'payload has no rows[]/bets[] and no lane keys'
     except Exception as e:
         return False, 'bad payload: %s' % e
     try:
