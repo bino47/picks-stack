@@ -2230,6 +2230,8 @@ def board_card():
                 },
                 'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
                 'kalshi_edges': (payload.get('kalshi_edges') or []),
+                'bestbook_edges': (payload.get('bestbook_edges') or []),
+                'bestbook_parlay': (payload.get('bestbook_parlay') or {}),
                 'settings': {}, 'bets': bets}
     bets = []
     for row in payload.get('rows') or []:
@@ -2360,6 +2362,8 @@ class H(BaseHTTPRequestHandler):
                 card = {}
             arb_hits = card.get('arb_hits') or []
             kalshi_edges = card.get('kalshi_edges') or []
+            bestbook_edges = card.get('bestbook_edges') or []
+            bestbook_parlay = card.get('bestbook_parlay') or {}
             try:
                 seen = {b.get('key') for b in bets if b.get('key')}
                 for cb in (card.get('bets') or []):
@@ -2387,6 +2391,8 @@ class H(BaseHTTPRequestHandler):
                                'partners': [partner], 'liveBankroll': {},
                                'arb_hits': arb_hits,
                                'kalshi_edges': kalshi_edges,
+                               'bestbook_edges': bestbook_edges,
+                               'bestbook_parlay': bestbook_parlay,
                                'esb_ledger': _enrich_sims(
                                    read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
                                    lambda o: o.get('home'), lambda o: o.get('away'),
