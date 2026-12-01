@@ -651,37 +651,80 @@ function renderKalshi(){
 }
 
 
+var BB_BOOKS = {fd:"FanDuel", mgm:"BetMGM", dkp:"DraftKings", dk:"DraftKings", s888:"888sport",
+  px:"ProphetX", pb:"PointsBet", parx:"Parx", fan:"Fanatics", tsb:"theScore Bet", onyx:"Onyx",
+  novig:"Novig", stake:"Stake", czr:"Caesars", br:"BetRivers", b365:"bet365", hr:"Hard Rock"};
+function bbBook(c){ var k = (c || "").toLowerCase(); return BB_BOOKS[k] || (c || ""); }
+function bbType(t){ var M = {total:"Game total", money:"Moneyline", player_points:"Player points",
+  player_rebounds:"Player rebounds", player_assists:"Player assists", player_threes:"Player threes",
+  player_points_rebounds_assists:"Points+Rebounds+Assists", player_steals_blocks:"Steals+Blocks",
+  player_saves:"Player saves", player_shots:"Player shots", player_goals:"Player goals",
+  player_hits:"Player hits", player_rbis:"Player RBIs", player_strikeouts:"Player strikeouts"};
+  return M[(t||"").toLowerCase()] || (t || "").replace(/_/g, " "); }
+function bbWhen(start){
+  if (!start) return "";
+  var t = Date.parse(String(start).replace(" ", "T"));
+  if (isNaN(t)) return "";
+  var d = t - Date.now();
+  if (d <= 0) return "live / started";
+  var m = Math.round(d / 60000);
+  var w = m >= 1440 ? Math.round(m/1440) + "d" : (m >= 60 ? Math.floor(m/60) + "h " + (m%60) + "m" : m + "m");
+  return "starts in " + w;
+}
 function bestbookParlayHtml(p){
-  if (!p) return "";
+  if (!p || !p.legs || !p.legs.length || !(Number(p.ev_pct) > 0)) return "";
   var rows = (p.legs || []).map(function(l){
-    return "<div class=\"leg\"><span class=\"lt\"><b>+" + esc(String(Math.round(Number(l.ev_pct)*10)/10)) + "%</b> " + esc(l.bet) + " @ " + esc(String(l.american)) + " (" + esc(l.book) + ")</span><span class=\"px\">fair " + esc(String(Math.round(Number(l.fair)*100))) + "%</span></div>";
+    var am = Number(l.american) || 0;
+    var px = am > 0 ? "+" + Math.round(am) : String(Math.round(am));
+    return "<div class=\"leg\"><span class=\"lt\"><b>" + esc(bbBook(l.book)) + "</b> " + esc(l.bet) + " @ " + esc(px) + "</span><span class=\"px\">+" + esc(String((Number(l.ev_pct)).toFixed(1))) + "%</span></div>";
   }).join("");
-  return "<div class=\"card\"><div class=\"top\"><span class=\"teams\">Best 4-leg +EV parlay</span><span class=\"ev pos\">+" + esc(String(Math.round(Number(p.ev_pct)*10)/10)) + "%</span></div>"
-    + "<div class=\"line\">pays " + esc(String(Math.round(Number(p.payout_multiplier)*100)/100)) + "x &middot; fair hit " + esc(String((Number(p.parlay_fair_prob)*100).toFixed(2))) + "%</div>"
+  return "<div class=\"card\"><div class=\"top\"><span class=\"teams\">Best 4-leg +EV parlay</span><span class=\"ev pos\">+" + esc(String(Number(p.ev_pct).toFixed(1))) + "%</span></div>"
+    + "<div class=\"line\">one ticket &middot; pays " + esc(String(Math.round(Number(p.payout_multiplier)*100)/100)) + "x &middot; fair hit " + esc(String((Number(p.parlay_fair_prob)*100).toFixed(2))) + "%</div>"
     + rows + "</div>";
 }
-
-
 function renderBBook(){
   var edges = (DATA && DATA.bestbook_edges) || [];
   var par = (DATA && DATA.bestbook_parlay) || null;
-  var nb = $("nbbook"); if (nb) nb.textContent = String(edges.length);
-  var h = "<p class=\"note\"><b>BestBook +EV legs.</b> Cross-book devig over every BestBook price: a leg is listed when some book pays more than the sharpest opposite-side fair probability. Fair hit is the de-vigged probability; EV is per $1 staked. Legs from the same game are never parlayed together. Edges above ~10% are usually stale quotes &mdash; check the price is still live before betting.</p>";
-  if (par && (par.legs || []).length && Number(par.ev_pct) > 0) h += bestbookParlayHtml(par);
-  if (!edges.length) {
-    h += "<div class=\"empty\"><b>No +EV legs right now</b>BestBook sweep compares every market across books.</div>";
+  var nb = $("nbbook");
+  // one card per market: the two sides of the same line are one opportunity,
+  // not two — group by market_id and keep each side's best price/book.
+  var bym = {}, order = [];
+  (edges || []).forEach(function(e){
+    var k = e.market_id || (String(e.game) + "|" + String(e.bet_side));
+    if (!bym[k]) { bym[k] = {sides:{}, sample:e}; order.push(k); }
+    var sd = bym[k].sides;
+    var cur = sd[e.bet_side];
+    if (!cur || Number(e.ev_pct) > Number(cur.ev_pct)) sd[e.bet_side] = e;
+  });
+  var pairs = order.map(function(k){
+    var g = bym[k];
+    var legs = Object.keys(g.sides).map(function(x){ return g.sides[x]; });
+    legs.sort(function(a,b){ return Number(b.ev_pct) - Number(a.ev_pct); });
+    return {legs: legs, ev: Number(legs[0].ev_pct) || 0};
+  });
+  pairs.sort(function(a,b){ return b.ev - a.ev; });
+  var show = pairs.slice(0, 25);
+  if (nb) nb.textContent = String(pairs.length);
+  var h = "<p class=\"note\"><b>BestBook +EV scanner.</b> Every market, every book &mdash; a side is listed when its price beats the sharpest cross-book fair probability. Same-game legs are never combined into one parlay ticket. Edges above ~10% are usually stale quotes &mdash; verify the price before betting.</p>";
+  if (par) h += bestbookParlayHtml(par);
+  if (!show.length) {
+    h += "<div class=\"empty\"><b>No +EV lines right now</b>Rescans every 30 minutes across all books and leagues.</div>";
   } else {
-    h += edges.map(function(e){
-      var am = Number(e.bet_american) || 0;
-      var px = am > 0 ? "+" + Math.round(am) : String(Math.round(am));
-      return "<div class=\"card\"><div class=\"top\"><span class=\"teams\">" + esc(e.game || "") + "</span><span class=\"ev pos\">+" + esc(String(Number(e.ev_pct).toFixed(1))) + "%</span></div>"
-        + "<div class=\"line\">" + esc(e.bet_side || "") + " @ <b>" + esc(px) + "</b> (" + esc(e.bet_book || "") + ") &middot; fair " + esc(String(Math.round((Number(e.fair_prob) || 0) * 100))) + "%</div>"
-        + "<div class=\"meta\">" + esc((e.league || "") + " " + (e.type || "") + " " + (e.period || "")) + " &middot; scanned " + esc(String(e.scraped_at || "").replace("T", " ").replace("+00:00", "Z")) + "</div></div>";
+    h += show.map(function(pr){
+      var g = pr.legs[0];
+      var rowlegs = pr.legs.map(function(e){
+        var am = Number(e.bet_american) || 0;
+        var px = am > 0 ? "+" + Math.round(am) : String(Math.round(am));
+        return "<div class=\"leg\"><span class=\"lt\"><b>" + esc(String(Number(e.ev_pct).toFixed(1))) + "%</b> " + esc(e.bet_side || "") + " @ " + esc(px) + " <span class=\"s\">(" + esc(bbBook(e.bet_book)) + ")</span></span><span class=\"px\">fair " + esc(String(Math.round((Number(e.fair_prob) || 0) * 100))) + "%</span></div>";
+      }).join("");
+      return "<div class=\"card\"><div class=\"top\"><span class=\"teams\">" + esc(g.game || "") + "</span><span class=\"ev pos\">+" + esc(pr.ev.toFixed(1)) + "%</span></div>"
+        + "<div class=\"line\">" + esc(bbType(g.type)) + (g.line != null && g.line !== "" ? " " + esc(String(g.line)) : "") + (g.period && g.period !== "full" ? " &middot; " + esc(g.period) : "") + "</div>"
+        + rowlegs
+        + "<div class=\"meta\">" + esc((g.league || "").toUpperCase()) + (bbWhen(g.start) ? " &middot; " + esc(bbWhen(g.start)) : "") + "</div></div>";
     }).join("");
   }
   var el = $("v-bbook"); if (el) el.innerHTML = h;
 }
-
 
 
 function renderB365(){
