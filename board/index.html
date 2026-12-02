@@ -677,7 +677,9 @@ function bestbookParlayHtml(p){
       (l.line != null && l.line !== "" ? esc(String(l.line)) + ' ' : '') +
       (l.mtype ? esc(bbType(l.mtype)) : '') +
       (l.period && l.period !== 'full' ? ' &middot; ' + esc(l.period) : '');
-    var det = (prop ? prop + ' &mdash; ' : '');
+    var det = (prop ? prop + ' &mdash; ' : '') +
+      (l.nj_ok === false ? '<b style="color:var(--neg,#c0392b)">NJ: can&rsquo;t place</b> &mdash; ' : '') +
+      (l.status === 'live' ? '<b style="color:var(--neg,#c0392b)">STARTED</b> &mdash; ' : '');
     return '<div class="leg"><span class="lt"><b>' + esc(bbBook(l.book)) + '</b> ' + esc(l.bet) +
       ' @ ' + esc(px) + (gsee ? '<br><span style="opacity:.75;font-size:.85em">' + det + esc(gsee) +
       (when ? ' &middot; ' + when : '') + '</span>' : '') +
@@ -719,9 +721,13 @@ function bbPlaceTicket(tid, btn){
 function bbPairCard(pr, isArb, mid){
   mid = mid || (pr.legs[0] && pr.legs[0].market_id) || "";
   var g = pr.legs[0];
+  var njBad = (pr.legs || []).some(function(e){ return e.nj_ok === false; });
+  var live = (pr.legs || []).some(function(e){ return e.status === "live"; });
   var badge = isArb
     ? '<span class="ev pos">ARB &middot; locks ' + esc(pr.lock.toFixed(1)) + '%</span>'
-    : '<span class="ev pos">+' + esc(Number(pr.ev).toFixed(1)) + '%</span>';
+    : '<span class="ev pos">+' + esc(Number(pr.ev).toFixed(1)) + '%</span>' +
+      (njBad ? ' <span class="ev neg">NJ-RESTRICTED</span>' : '') +
+      (live ? ' <span class="ev neg">STARTED</span>' : '');
   var typehead = (isArb ? 'buy BOTH sides &mdash; ' : '') +
     (g.subject ? esc(g.subject) + ' &middot; ' : '') + esc(bbType(g.type)) +
     (g.line != null && g.line !== "" ? ' ' + esc(String(g.line)) : '') +
