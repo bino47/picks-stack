@@ -636,6 +636,14 @@ function bbType(t){ var M = {total:"Game total", money:"Moneyline", player_point
   player_hits:"Player hits", player_rbis:"Player RBIs", player_strikeouts:"Strikeouts",
   player_runs:"Player runs", player_blocks:"Player blocks", player_pra:"Points+Rebounds+Assists"};
   return M[(t||"").toLowerCase()] || (t || "").replace(/_/g, " "); }
+function bbWhenAbs(start){
+  if (!start) return "";
+  var t = Date.parse(String(start).replace(" ", "T"));
+  if (isNaN(t)) return "";
+  var txt = new Date(t).toLocaleString(undefined,
+    {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+  return t <= Date.now() ? "LIVE/final &mdash; started " + txt : txt;
+}
 function bbWhen(start){
   if (!start) return "";
   var t = Date.parse(String(start).replace(" ", "T"));
@@ -741,7 +749,7 @@ function bbPairCard(pr, isArb, mid){
     (isArb ? ' &middot; arb' : '') + '</span>' + badge + '</div>' +
     '<div class="line">' + typehead + '</div>' + rowlegs +
     '<div class="meta">' + esc((g.league || "").toUpperCase()) +
-    (bbWhen(g.start) ? ' &middot; ' + esc(bbWhen(g.start)) : '') + '</div>' + placeUI + '</div>';
+    (bbWhenAbs(g.start) ? ' &middot; ' + bbWhenAbs(g.start) : '') + '</div>' + placeUI + '</div>';
 }
 var _rawMid = {};
 function mw(idn){ return _rawMid[idn] || idn; }
