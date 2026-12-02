@@ -673,8 +673,13 @@ function bestbookParlayHtml(p){
       if (t <= Date.now()) when = 'LIVE/final &mdash; started ' + when;
     }
     var gsee = l.game || l.event || "";
+    var prop = (l.subject ? esc(l.subject) + ' ' : '') +
+      (l.line != null && l.line !== "" ? esc(String(l.line)) + ' ' : '') +
+      (l.mtype ? esc(bbType(l.mtype)) : '') +
+      (l.period && l.period !== 'full' ? ' &middot; ' + esc(l.period) : '');
+    var det = (prop ? prop + ' &mdash; ' : '');
     return '<div class="leg"><span class="lt"><b>' + esc(bbBook(l.book)) + '</b> ' + esc(l.bet) +
-      ' @ ' + esc(px) + (gsee ? '<br><span style="opacity:.75;font-size:.85em">' + esc(gsee) +
+      ' @ ' + esc(px) + (gsee ? '<br><span style="opacity:.75;font-size:.85em">' + det + esc(gsee) +
       (when ? ' &middot; ' + when : '') + '</span>' : '') +
       '</span><span class="px">+' + esc(Number(l.ev_pct).toFixed(1)) + '%</span></div>';
   }).join("");
