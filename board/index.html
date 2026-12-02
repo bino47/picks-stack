@@ -657,8 +657,18 @@ function bestbookParlayHtml(p){
   var rows = (p.legs || []).map(function(l){
     var am = Number(l.american) || 0;
     var px = am > 0 ? "+" + Math.round(am) : String(Math.round(am));
+    var when = "";
+    if (l.start) {
+      var t = Date.parse(String(l.start).replace(" ", "T"));
+      if (!isNaN(t)) when = new Date(t).toLocaleString(undefined,
+        {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+      if (t <= Date.now()) when = 'LIVE/final &mdash; started ' + when;
+    }
+    var gsee = l.game || l.event || "";
     return '<div class="leg"><span class="lt"><b>' + esc(bbBook(l.book)) + '</b> ' + esc(l.bet) +
-      ' @ ' + esc(px) + '</span><span class="px">+' + esc(Number(l.ev_pct).toFixed(1)) + '%</span></div>';
+      ' @ ' + esc(px) + (gsee ? '<br><span style="opacity:.75;font-size:.85em">' + esc(gsee) +
+      (when ? ' &middot; ' + when : '') + '</span>' : '') +
+      '</span><span class="px">+' + esc(Number(l.ev_pct).toFixed(1)) + '%</span></div>';
   }).join("");
   var placed = (DATA && DATA.bestbook_placed || {})[p.ticket_id || ""];
   var pidn = esc(String(p.ticket_id || "").replace(/[^a-z0-9]/gi, ""));
