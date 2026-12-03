@@ -20,6 +20,7 @@ Env: DB_PATH, CARD_SOURCE, SETTLE_SOURCE (a URL returning the graded ledger
 """
 import base64
 import hashlib
+import urllib.parse
 import hmac
 import json
 import os
@@ -836,6 +837,176 @@ def pm_scan_rows():
     return rows, scanned, today.isoformat()
 
 
+PM_PAPER_PATH = os.path.join(os.path.dirname(os.path.abspath(DB_PATH)), 'paper_pm.json')
+PAPER_PMBANK = 1000.0            # paper bankroll for quarter-Kelly sizing
+
+
+def _pm_tier(wo):
+    w = (wo or '').lower()
+    if 'live risk' in w or 'still live' in w or 'not calendar' in w or 'market-move' in w:
+        return 'market-move'
+    if 'policy' in w:
+        return 'policy'
+    if 'holder-at-date' in w:
+        return 'holder-at-date'
+    if 'calendar' in w:
+        return 'calendar-locked'
+    return 'other'
+
+
+def _pm_paper_load():
+    try:
+        with open(PM_PAPER_PATH, encoding='utf-8') as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def _pm_paper_save(d):
+    try:
+        with open(PM_PAPER_PATH, 'w', encoding='utf-8') as fh:
+            json.dump(d, fh)
+    except Exception as e:
+        print('pm_paper save failed:', e)
+
+
+def pm_paper_record(venues):
+    """Record every scanned row once at entry. Key = venue + market url/q."""
+    d = _pm_paper_load()
+    recs = d.setdefault('records', {})
+    added = 0
+    for venue, rows in (venues or {}).items():
+        for r in (rows or []):
+            url = str(r.get('url') or '')
+            key = venue + '|' + hashlib.sha1((url + '|' + str(r.get('q') or '')).encode()).hexdigest()[:12]
+            if key in recs:
+                recs[key]['last_seen'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+                continue
+            added += 1
+            recs[key] = {
+                'key': key, 'venue': venue, 'q': str(r.get('q') or '')[:120],
+                'url': url, 'ticker': str(r.get('ticker') or ''),
+                'belief': float(r.get('belief') or 0),
+                'tier': _pm_tier(r.get('wo')),
+                'wo': str(r.get('wo') or '')[:80],
+                'ask': float(r.get('ask') or 0),
+                'qk_frac': float(r.get('qk_frac') or 0),
+                'stake': round(float(r.get('qk_frac') or 0) * PAPER_PMBANK, 2),
+                'end': str(r.get('end') or ''),
+                'status': 'open', 'result': None, 'pnl': None, 'settled_at': None,
+                'first_seen': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                'last_seen': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+            }
+    d['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    _pm_paper_save(d)
+    return added
+
+
+def _pm_resolve_kalshi(ticker):
+    """Kalshi public market endpoint -> 'yes'/'no' settlement (or None if not yet)."""
+    try:
+        req = urllib.request.Request(
+            'https://api.elections.kalshi.com/trade-api/v2/markets/' + urllib.parse.quote(ticker),
+            headers={'User-Agent': 'board-pmpaper/1.0'})
+        m = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
+        m = m.get('market') or m          # single-market endpoint nests under 'market'
+    except Exception:
+        return None
+    status = (m.get('status') or '').lower()
+    result = (m.get('result') or '').lower()
+    if status == 'finalized' or (m.get('settled_time') or result):
+        return 'win' if result == 'yes' else 'loss' if result == 'no' else None
+    return None
+
+
+def _pm_resolve_polymarket(url):
+    """Polymarket gamma API by market slug. Returns 'win'/'loss'/'pending'."""
+    slug = url.rstrip('/').split('/')[-1]
+    if not slug:
+        return None
+    try:
+        req = urllib.request.Request(
+            'https://gamma-api.polymarket.com/markets?slug=' + urllib.parse.quote(slug),
+            headers={'User-Agent': 'board-pmpaper/1.0'})
+        ms = json.loads(urllib.request.urlopen(req, timeout=20).read())
+    except Exception:
+        return None
+    m = (ms or [None])[0]
+    if not m or not m.get('closed'):
+        return None
+    try:
+        prices = json.loads(m.get('outcomePrices') or '[]')
+        # order matches outcomes ("Yes"/"No")
+        yes_px = float(prices[0]) if prices else None
+    except Exception:
+        return None
+    if yes_px is None:
+        return None
+    return 'win' if yes_px >= 0.999 else 'loss' if yes_px <= 0.001 else None
+
+
+def pm_paper_settle(limit=10):
+    """Resolve 'open' paper rows whose end date has passed (plus 48h for the
+    venue to finalize). Novig has no public resolution API -> stays manual."""
+    d = _pm_paper_load()
+    recs = d.get('records', {})
+    now = time.time()
+    done = 0
+    for key, r in recs.items():
+        if r.get('status') != 'open' or done >= limit:
+            continue
+        try:
+            end_ts = time.mktime(time.strptime(r['end'][:10], '%Y-%m-%d')) + 48 * 3600 \
+                if r.get('end') else 0
+        except ValueError:
+            end_ts = 0
+        if not end_ts or now < end_ts:
+            continue
+        venue, res = r.get('venue'), None
+        if venue == 'kalshi' and r.get('ticker'):
+            res = _pm_resolve_kalshi(r['ticker'])
+        elif venue == 'polymarket' and r.get('url'):
+            res = _pm_resolve_polymarket(r['url'])
+        else:
+            r['result'] = 'manual'; r['status'] = 'manual-settle'
+            done += 1
+            continue
+        if res in ('win', 'loss'):
+            ask = float(r.get('ask') or 0.99)
+            stake = float(r.get('stake') or 0)
+            r['status'] = 'settled'
+            r['result'] = res
+            r['pnl'] = round(stake * ((1 / ask) - 1), 2) if res == 'win' else -stake
+            r['settled_at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+            done += 1
+    _pm_paper_save(d)
+    return done
+
+
+def pm_paper_summary():
+    d = _pm_paper_load()
+    recs = d.get('records', {})
+    tiers = {}
+    open_n = settled_n = wins = 0
+    pnl = 0.0
+    for r in recs.values():
+        st = r.get('status')
+        tier = r.get('tier') or 'other'
+        t = tiers.setdefault(tier, {'open': 0, 'settled': 0, 'wins': 0, 'pnl': 0.0})
+        if st == 'open':
+            open_n += 1; t['open'] += 1
+        else:
+            settled_n += 1; t['settled'] += 1
+            res = r.get('result')
+            if res == 'win':
+                wins += 1; t['wins'] += 1
+            pnl += float(r.get('pnl') or 0); t['pnl'] += float(r.get('pnl') or 0)
+    return {'open': open_n, 'settled': settled_n, 'wins': wins, 'pnl': round(pnl, 2),
+            'tiers': tiers, 'bank': PAPER_PMBANK}
+
+
+
+
 def pm_scan_serve(kick=False):
     """Return the cached scan; if it's empty or older than PM_TTL (or kick=True),
     start a fresh scan in a daemon thread and return whatever we have now."""
@@ -866,6 +1037,12 @@ def pm_scan_serve(kick=False):
                                    'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                                    'rows': rows, 'venues': venues}
                     _pm['at'] = time.time()
+                    try:
+                        pm_paper_record(venues)
+                        pm_paper_settle()
+                        _pm['paper'] = pm_paper_summary()
+                    except Exception as pe:
+                        print('pm_paper failed:', pe)
                     print('pm_scan: %d pm rows, %d kalshi, %d novig from %d markets'
                           % (len(rows), len(venues['kalshi']), len(venues['novig']), scanned))
                 except Exception as e:
@@ -882,6 +1059,10 @@ def pm_scan_serve(kick=False):
             return {'ok': True, 'status': 'scanning', 'as_of': None, 'scanned': 0, 'rows': [],
                     'venues': {'polymarket': [], 'kalshi': [], 'novig': []}}
         out = dict(d)
+        try:
+            out['paper'] = pm_paper_summary()
+        except Exception:
+            pass
         out['cached_age_h'] = round((now - _pm['at']) / 3600, 1) if _pm['at'] else None
         if _pm['running']:
             out['status'] = 'scanning'
