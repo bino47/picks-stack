@@ -2503,11 +2503,15 @@ class H(BaseHTTPRequestHandler):
             # 2026-12-01: friend-mirror-only mode — drop every row that did
             # not come from the friend board (friend 2K / friend esoccer / TT).
             if FRIEND_MIRROR_ONLY:
+                # 2026-12-01 (pm): friend board is quiet on FIFA/esoccer, so the
+                # brain's own esoccer lanes (battle8/volta6/esb) are back ON;
+                # the NBA 2K native lane stays off — friend rows + twins only.
                 bets = [b for b in bets
                         if (b.get('note') or '').startswith(('friend ', 'Hard Rock twin',
                                                              'DraftKings equivalent',
                                                              'Borgata twin'))
-                        or (b.get('league') or '') == 'tt']
+                        or (b.get('league') or '') in ('tt', 'battle8', 'volta6')
+                        or (b.get('kind') or '') == 'esb']
             body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
                                'live': True, 'why': '', 'title': 'Picks board — The Model',
                                'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
