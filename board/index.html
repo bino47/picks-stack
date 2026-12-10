@@ -418,9 +418,9 @@ function appTarget(){ return IS_IOS ? '' : ' target="_blank" rel="noopener"'; }
 
 function betCard(b){
   var k = esc(b.key), st = mins(b.start), ed = EDIT[b.key] || {};
-  var book = b.book, mg = book === "betmgm", bga = book === "borgata", b365 = book === "bet365", dk = book === "draftkings", hr = book === "hardrock";
-  var bk = mg ? "BetMGM" : (bga ? "Borgata" : (b365 ? "bet365" : (dk ? "DraftKings" : (hr ? "Hard Rock" : "FanDuel"))));
-  var bcls = mg ? "mg" : (bga ? "bga" : (hr ? "hr" : (b365 ? "b365" : (dk ? "dk" : "fd"))));
+  var book = b.book, mg = book === "betmgm", bga = book === "borgata", b365 = book === "bet365", dk = book === "draftkings", hr = book === "hardrock", bapi = book === "betsapi";
+  var bk = mg ? "BetMGM" : (bga ? "Borgata" : (b365 ? "bet365" : (dk ? "DraftKings" : (hr ? "Hard Rock" : (bapi ? "BetsAPI" : "FanDuel")))));
+  var bcls = mg ? "mg" : (bga ? "bga" : (hr ? "hr" : (b365 ? "b365" : (dk ? "dk" : (bapi ? "dk" : "fd")))));
   var nfl = b.league === "nfl", soc = b.league === "fifa", ttn = b.league === "tt", own = nfl || soc || ttn;
   var tag = (nfl ? "<span class=\"bk fb\">Football</span>" : "") + (soc ? "<span class=\"bk sc\">Soccer</span>" : "") + (ttn ? "<span class=\"bk tt\">Table tennis</span>" : "") + (DATA.split ? "<span class=\"bk " + (bcls === "fd" ? "" : bcls) + "\">" + bk + "</span>" : "");
   var go = (nfl || ttn) ? "starts" : (soc ? "kicks off" : "tips");

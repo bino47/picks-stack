@@ -1786,6 +1786,17 @@ def board_bets():
     for o in dtt:
         if o.get('status') != 'open':
             continue
+        # drop stale: TT Elite matches run ~20 min; hide rows that tipped off
+        try:
+            _st = dt.datetime.fromisoformat((o.get('start') or '').replace('Z', '+00:00'))
+            if _st < dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30):
+                continue
+        except Exception:
+            pass
+        # price: required by the UI (no more bare "0"); fall back to a neutral -110
+        price = o.get('price_am')
+        if price is None:
+            price = -110
         note = ('DeuceLab: model %.0f pts vs line %.1f (gap %+.1f) -> %s'
                 % (float(o.get('model_total') or 0), float(o.get('book_line') or 0),
                    float(o.get('gap') or 0), o.get('side')))\
@@ -1793,17 +1804,23 @@ def board_bets():
             ('DeuceLab: sweep prob %.1f%% vs price %s (EV %+.1f%%)'
              % (100 * (o.get('sweep_prob') or 0), o.get('price_am'),
                 100 * (o.get('ev') or 0)))
-        note += (' | FanDuel: opens the exact selection — check the odds match.'
-                 if o.get('web') else
-                 ' | FanDuel: find the match and match the line.')
+        if o.get('book') == 'betsapi':
+            note += (' | books: %s (via BetsAPI) — placeable on DK/BWin/CloudBet, '
+                     'or check FanDuel for a similar line.' % o.get('source_book'))
+        else:
+            note += (' | FanDuel: opens the exact selection — check the odds match.'
+                     if o.get('web') else
+                     ' | FanDuel: find the match and match the line.')
         bets.append({
             'key': o['key'], 'kind': 'tt', 'league': 'tt',
-            'lgName': 'FanDuel: Table Tennis — TT Elite Series (DeuceLab model)',
+            'lgName': ('FanDuel: Table Tennis — TT Elite Series (DeuceLab model)'
+                       if o.get('book') != 'betsapi' else
+                       'Table Tennis — TT Elite Series (DeuceLab model, %s)' % o.get('source_book')),
             'match': o.get('match'), 'ga': o.get('ga'), 'gb': o.get('gb'),
             'market': o.get('market'), 'side': o.get('side'),
-            'price': o.get('price_am'), 'stake': 5.0,
+            'price': price, 'stake': 5.0,
             'start': (o.get('start') or '').replace('Z', '+00:00'),
-            'note': note, 'armed': True, 'book': 'fanduel',
+            'note': note, 'armed': True, 'book': o.get('book') or 'fanduel',
             'line': '', 'legs': [],
             'web': o.get('web') or 'https://nj.sportsbook.fanduel.com/table-tennis',
             'app': o.get('app') or o.get('web') or 'https://nj.sportsbook.fanduel.com/table-tennis'})

@@ -33,6 +33,7 @@ FD_EVENTPAGE = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
 DEU_PAGE = 'https://deucelab.io/tt-elite?_rsc=1vx91'
 TIP_API = 'https://h2h-api.tipmanager.net/v3/s/sports/table-tennis/fixtures/day'
 TIP_TOURNAMENT = 34
+BETSAPI_KEY = (os.environ.get('BETSAPI_KEY') or '').strip()
 
 FD_TOT_GAP = 2.0      # min |pred_total - line| to take an O/U side
 FD_EXACT_EV = 0.02    # min EV on the exact-games sweep
@@ -134,16 +135,24 @@ def _norm(s):
 
 # ---- FanDuel TT markets ----------------------------------------------------
 def fd_tt_events():
-    """FanDuel TT Elite events -> {eventId: {'players':[a,b]}} via the Moneyline market."""
+    """FanDuel TT Elite events -> {eventId: {'players':[a,b], 'start', 'in_play'}}
+    via the Moneyline market. Pre-match only (drop inPlay rows) — live-shifted
+    total lines compared against DeuceLab's pre-match pred_total fabricate the
+    phantom 'Over 59.5' edges."""
     d = _get(FD_SPORT % DEU_ACC)
     mkts = (d.get('attachments') or {}).get('markets') or {}
     events = {}
     for mid, mm in mkts.items():
         if mm.get('marketName') != 'Moneyline':
             continue
+        if mm.get('inPlay'):
+            continue  # live line: skip (pre-match pricing only)
         rn = [r.get('runnerName') for r in mm.get('runners') or []]
         if len(rn) >= 2:
-            events[mm.get('eventId')] = {'players': rn[:2], 'ml_market_id': mid}
+            events[mm.get('eventId')] = {
+                'players': rn[:2], 'start': mm.get('marketTime'),
+                'ml_market_id': mid,
+            }
     return events
 
 
@@ -152,6 +161,7 @@ def fd_event_markets(event_id):
     ep = _get(FD_EVENTPAGE % (DEU_ACC, event_id), FD_HDR)
     em = (ep.get('attachments') or {}).get('markets') or {}
     total_line = None
+    total_odds = None  # (over_am, under_am)
     exact = []  # list of (n, americanOdds, marketId, selectionId)
     for mid, mm in em.items():
         nm = mm.get('marketName') or ''
@@ -159,11 +169,22 @@ def fd_event_markets(event_id):
             hcs = [r.get('handicap') for r in mm.get('runners') or []]
             if hcs:
                 total_line = hcs[0]
+            # capture the Over/Under prices for the display price
+            ods = {}
+            for r in mm.get('runners') or []:
+                rn = (r.get('runnerName') or '').lower()
+                am = (r.get('winRunnerOdds') or {}).get('americanDisplayOdds', {}).get('americanOdds')
+                if rn == 'over':
+                    ods['over'] = am
+                elif rn == 'under':
+                    ods['under'] = am
+            if 'over' in ods and 'under' in ods:
+                total_odds = (ods['over'], ods['under'])
         elif nm == 'Exact Number of Games':
             for r in mm.get('runners') or []:
                 am = (r.get('winRunnerOdds') or {}).get('americanDisplayOdds', {}).get('americanOdds')
                 exact.append((r.get('runnerName'), am, mid, r.get('selectionId')))
-    return {'total_line': total_line, 'exact': exact}
+    return {'total_line': total_line, 'total_odds': total_odds, 'exact': exact}
 
 
 def _am_to_dec(am):
@@ -173,9 +194,77 @@ def _am_to_dec(am):
     return 1 + (am / 100.0 if am > 0 else 100.0 / abs(am))
 
 
+def _dec_to_am(dec):
+    if not dec:
+        return None
+    dec = float(dec)
+    if dec >= 2.0:
+        return int(round((dec - 1.0) * 100))
+    return int(round(-100.0 / (dec - 1.0)))
+
+
 def _fd_link(market_id, selection_id):
     return ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
             % (market_id, selection_id))
+
+
+# ---- BetsAPI total-points pricing (DK/BWin/CloudBet, key-required) ----------
+def betsapi_tt_events():
+    """Upcoming PRE-MATCH TT Elite Series events from BetsAPI sport_id 92 -> {id, players}."""
+    if not BETSAPI_KEY:
+        return []
+    d = _get('https://api.betsapi.com/v1/events/upcoming?token=%s&sport_id=92' % BETSAPI_KEY)
+    out = []
+    for e in (d.get('results') or []):
+        if e.get('time_status') != '0':
+            continue  # 0 = pre-match, anything else is live/ended
+        lg = (e.get('league') or {}).get('name') or ''
+        if 'Elite' not in lg:
+            continue
+        out.append({
+            'id': str(e.get('id')),
+            'home': (e.get('home') or {}).get('name'),
+            'away': (e.get('away') or {}).get('name'),
+        })
+    return out
+
+
+def betsapi_total_line(event_id):
+    """Latest PRE-MATCH total-points line (92_3) for a TT event from any covered book.
+
+    BetsAPI 92_3 rows carry `ss` (live set score) once in-play, and the handicap
+    collapses with the remaining points — so only trust rows with ss is None.
+    Returns (handicap, over_od, under_od, source_book) or None."""
+    if not BETSAPI_KEY:
+        return None
+    d = _get('https://api.betsapi.com/v1/event/odds?token=%s&event_id=%s' % (BETSAPI_KEY, event_id))
+    res = d.get('results') or {}
+    best = None
+    for src in res:
+        blk = res[src]
+        if not isinstance(blk, dict) or not blk.get('92_3'):
+            continue
+        # take the most recent PRE-MATCH row (ss is None)
+        rows = blk['92_3']
+        prematch = [r for r in rows if r.get('ss') is None]
+        if not prematch:
+            continue
+        latest = prematch[-1]
+        try:
+            line = float(latest.get('handicap') or 0)
+            over = float(latest.get('over_od') or 0)
+            under = float(latest.get('under_od') or 0)
+        except (TypeError, ValueError):
+            continue
+        if line <= 0 or not over or not under:
+            continue
+        # total-points lines under ~40 are collapsed in-play artifacts; skip
+        if line < 40:
+            continue
+        # prefer the tightest-vig (highest implied sum) book
+        if best is None or (1/over + 1/under) < (1/best[1] + 1/best[2]):
+            best = (line, over, under, src)
+    return best
 
 
 # ---- pick ------------------------------------------------------------------
@@ -194,12 +283,24 @@ def pick():
         ledger = [json.loads(l) for l in open(LEDGER, encoding='utf-8') if l.strip()]
     known = {o['key'] for o in ledger}
 
+    def _prematch_ok(iso):
+        """True if the given ISO start is in the future (game hasn't tipped off)."""
+        if not iso:
+            return False
+        try:
+            t = dt.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+            return t > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=-2)
+        except Exception:
+            return False
+
     new = 0
     rows = []
     for evid, ev in events.items():
+        if not _prematch_ok(ev.get('start')):
+            continue  # game tipped off or missing start — skip (pre-match pricing only)
         key = frozenset([_norm(ev['players'][0]), _norm(ev['players'][1])])
         o = du_by_pair.get(key)
-        if not o:
+        if not o or not _prematch_ok(o.get('start')):
             continue
         m = fd_event_markets(evid)
         # --- total points O/U ---
@@ -221,12 +322,17 @@ def pick():
                         for r in mm.get('runners') or []:
                             if (r.get('runnerName') or '').lower() == want.lower():
                                 fd_link = _fd_link(mid, r.get('selectionId'))
+                    # display price from the captured O/U odds (no more "0")
+                    am = None
+                    if m.get('total_odds'):
+                        am = m['total_odds'][0 if side == 'over' else 1]
                     rows.append({
                         'key': tkey, 'event_id': evid, 'league': 'tt',
                         'match': '%s v %s' % (o['player1'], o['player2']),
                         'ga': o['player1'], 'gb': o['player2'],
                         'market': 'Total Points', 'side': ('Under %s' if side == 'under' else 'Over %s') % line,
                         'model_total': pred, 'book_line': line, 'gap': round(gap, 1),
+                        'price_am': am,
                         'model': 'deucelab', 'status': 'open',
                         'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                         'start': o.get('start'),
@@ -268,6 +374,45 @@ def pick():
                             'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                             'start': o.get('start'),
                         })
+
+    # ---- BetsAPI pricing pass (DK/BWin/CloudBet total-points) ---------------
+    # The user's placement path: if the edge shows on BetsAPI's aggregated 92_3
+    # line too (not just FanDuel), the pick is placeable on DK/BWin/CloudBet via
+    # the key. Tag the book so the board shows where it's tradable.
+    if BETSAPI_KEY:
+        ba_events = betsapi_tt_events()
+        for ev in ba_events:
+            home, away = ev['home'], ev['away']
+            if not (home and away):
+                continue
+            key = frozenset([_norm(home), _norm(away)])
+            o = du_by_pair.get(key)
+            if not o or o.get('pred_total') is None:
+                continue
+            line_info = betsapi_total_line(ev['id'])
+            if not line_info:
+                continue
+            line, over, under, book = line_info
+            pred = float(o['pred_total'])
+            gap = pred - line
+            if abs(gap) >= FD_TOT_GAP:
+                side = 'under' if gap < 0 else 'over'
+                bkey = 'tt_ba:%s:%s' % (ev['id'], side)
+                if bkey not in known:
+                    am = _dec_to_am(over if side == 'over' else under)
+                    rows.append({
+                        'key': bkey, 'event_id': ev['id'], 'league': 'tt',
+                        'match': '%s v %s' % (o['player1'], o['player2']),
+                        'ga': o['player1'], 'gb': o['player2'],
+                        'market': 'Total Points',
+                        'side': ('Under %s' if side == 'under' else 'Over %s') % line,
+                        'model_total': pred, 'book_line': line, 'gap': round(gap, 1),
+                        'price_am': am,
+                        'model': 'deucelab', 'status': 'open', 'book': 'betsapi',
+                        'source_book': book, 'over_od': over, 'under_od': under,
+                        'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                        'start': o.get('start'),
+                    })
 
     if rows:
         for r in rows:
