@@ -204,8 +204,13 @@ def _dec_to_am(dec):
 
 
 def _fd_link(market_id, selection_id):
-    return ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
-            % (market_id, selection_id))
+    # mirror scheduler.py's two-part link: `app` uses the account.* host with
+    # bracket-index params so it deep-links into the installed FanDuel app.
+    web = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
+           % (market_id, selection_id))
+    app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
+           '?marketId[0]=%s&selectionId[0]=%s' % (market_id, selection_id))
+    return web, app
 
 
 # ---- BetsAPI total-points pricing (DK/BWin/CloudBet, key-required) ----------
@@ -313,7 +318,7 @@ def pick():
                 tkey = 'tt_total:%s:%s' % (evid, side)
                 if tkey not in known:
                     # resolve the exact O/U slip link (Over/Under runner on the Total Points market)
-                    fd_link = None
+                    fd_link = (None, None)
                     ep = _get(FD_EVENTPAGE % (DEU_ACC, evid), FD_HDR)
                     for mid, mm in ((ep.get('attachments') or {}).get('markets') or {}).items():
                         if (mm.get('marketName') or '') != 'Total Points':
@@ -336,7 +341,7 @@ def pick():
                         'model': 'deucelab', 'status': 'open',
                         'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                         'start': o.get('start'),
-                        'web': fd_link, 'app': fd_link,
+                        'web': fd_link[0], 'app': fd_link[1],
                     })
         # --- exact number of games (sweep 3-0) ---
         # model's either-side sweep prob ~ P(pred_score ends 3-0). We don't get the
@@ -364,6 +369,7 @@ def pick():
                 if ev >= FD_EXACT_EV:
                     ekey = 'tt_exact:%s:3' % evid
                     if ekey not in known:
+                        w, a = _fd_link(mid, sel)
                         rows.append({
                             'key': ekey, 'event_id': evid, 'league': 'tt',
                             'match': '%s v %s' % (o['player1'], o['player2']),
@@ -373,6 +379,7 @@ def pick():
                             'model': 'deucelab', 'status': 'open',
                             'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                             'start': o.get('start'),
+                            'web': w, 'app': a,
                         })
 
     # ---- BetsAPI pricing pass (DK/BWin/CloudBet total-points) ---------------
