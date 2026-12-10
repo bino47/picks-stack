@@ -100,6 +100,74 @@ def _get_text(url, headers=None, tries=3, timeout=30):
 
 
 # ---- DeuceLab model extraction ---------------------------------------------
+def _deuce_refs(data):
+    """Parse RSC flight records -> {ref_id: value}. Keys are hex-ish (9, a, 12, 1a);
+    values are flat JSON objects or ref arrays."""
+    recs = {}
+    for m in re.finditer(r'\b([0-9a-zA-Z]+):(\{([^{}]*)\}|\[([^\[\]]*)\])', data):
+        key = m.group(1)
+        try:
+            if m.group(3) is not None:
+                recs[key] = json.loads('{' + m.group(3) + '}')
+            else:
+                recs[key] = json.loads('[' + m.group(4) + ']')
+        except Exception:
+            continue
+    return recs
+
+
+def _deuce_resolve(ref, recs, depth=0):
+    if depth > 12:
+        return None
+    r = str(ref or '').lstrip('$')
+    v = recs.get(r)
+    if isinstance(v, list):
+        return [_deuce_resolve(x, recs, depth + 1) for x in v]
+    return v
+
+
+def _deuce_score_probs(match_obj, recs):
+    """Resolve score_probs -> 6-outcome set-score dict {score: pct}.
+
+    Two shapes in the payload:
+      - inline:  "score_probs":[{"score":"1-3","pct":22}, ...]  (most matches)
+      - ref:     "score_probs":"$a" -> a:["$b",...] -> b:{"score":..,"pct":..}
+    DeuceLab lists 5 of the 6 best-of-5 outcomes; the omitted 6th (underdog's
+    3-0 sweep) gets the residual = 100 - sum(shown)."""
+    ref = match_obj.get('score_probs')
+    if not ref:
+        return {}
+    sp = ref if isinstance(ref, list) else _deuce_resolve(ref, recs)
+    dist = {}
+    if isinstance(sp, list):
+        for x in sp:
+            if isinstance(x, dict) and x.get('score'):
+                try:
+                    dist[x['score']] = float(x.get('pct') or 0)
+                except (TypeError, ValueError):
+                    pass
+    residual = max(0.0, 100.0 - sum(dist.values()))
+    for sc in ('0-3', '3-0'):
+        if sc not in dist:
+            dist[sc] = residual
+            break
+    return dist
+
+
+def _exact_n_games_probs(scores):
+    """Exact-number-of-games probs from a 6-outcome set-score dist.
+
+    Best-of-5: exactly 3 = 3-0/0-3; exactly 4 = 3-1/1-3; exactly 5 = 3-2/2-3.
+    Returns {'3': p, '4': p, '5': p} as 0-1 fractions."""
+    s3 = (scores.get('3-0') or 0) + (scores.get('0-3') or 0)
+    s4 = (scores.get('3-1') or 0) + (scores.get('1-3') or 0)
+    s5 = (scores.get('3-2') or 0) + (scores.get('2-3') or 0)
+    tot = s3 + s4 + s5
+    if tot <= 0:
+        return {}
+    return {'3': s3 / tot, '4': s4 / tot, '5': s5 / tot}
+
+
 def deuce_predictions():
     """Pull + parse the DeuceLab TT Elite prediction payload.
 
@@ -108,6 +176,7 @@ def deuce_predictions():
     data = _get_text(DEU_PAGE, UA_RSC)
     if not data:
         return []
+    recs = _deuce_refs(data)
     out = []
     for m in re.finditer(r'\{"id":(\d+),"time"', data):
         start = m.start()
@@ -126,11 +195,16 @@ def deuce_predictions():
             continue
 
         def g(k, default=None):
-            mm = re.search(r'"%s":("([^"]+)"|(-?\d+(?:\.\d+)?))' % re.escape(k), obj)
+            mm = re.search(r'"%s":("([^"]+)"|(-?\d+(?:\.\d+)?)|(\[.*?\]))' % re.escape(k), obj)
             if not mm:
                 return default
             if mm.group(2) is not None:
                 return mm.group(2)
+            if mm.group(4) is not None:
+                try:
+                    return json.loads(mm.group(4))
+                except Exception:
+                    return default
             v = mm.group(3)
             return float(v) if '.' in (v or '') else int(v or 0)
 
@@ -142,6 +216,7 @@ def deuce_predictions():
             'elo1': g('elo1'), 'elo2': g('elo2'), 'prob1': g('prob1'), 'prob2': g('prob2'),
             'pred_score': g('pred_score'), 'pred_total': g('pred_total'),
             'h2h': g('h2h'), 'signal': g('signal'), 'confidence': g('confidence'),
+            'scores': _deuce_score_probs({'score_probs': g('score_probs')}, recs),
         })
     # dedupe by (id, start)
     seen, uni = set(), []
@@ -393,45 +468,36 @@ def pick():
                         'start': o.get('start'),
                         'web': fd_link[0], 'app': fd_link[1],
                     })
-        # --- exact number of games (sweep 3-0) ---
-        # model's either-side sweep prob ~ P(pred_score ends 3-0). We don't get the
-        # full distribution from pred_total alone; approximate sweep prob from pred_score.
+        # --- exact number of games (3/4/5) ---
+        # Use DeuceLab's FULL set-score distribution (6 outcomes) to compute the
+        # exact-N-games probability, instead of the old pred_score==3-0 proxy.
+        ex_probs = _exact_n_games_probs(o.get('scores') or {})
         for n, am, mid, sel in m.get('exact') or []:
-            if n != '3':
+            if n not in ('3', '4', '5'):
+                continue
+            p = ex_probs.get(n)
+            if not p:
                 continue
             dec = _am_to_dec(am)
             if not dec:
                 continue
-            # DeuceLab sweep probability: use the predicted score's chance of a 3-0.
-            # Without the full set-distribution in this payload, gate on pred_score==3-0
-            # AND a strong favourite margin (Elo gap) as a proxy.
-            elo_gap = (o.get('elo1') or 0) - (o.get('elo2') or 0)
-            is_sweep_pred = (o.get('pred_score') or '').startswith('3-0') or (o.get('pred_score') or '').startswith('0-3')
-            if not is_sweep_pred or abs(elo_gap) < 150:
-                continue
-            imp = 1.0 / dec
-            # base sweep rate ~32.8% (either-side 3-0); favourite-only is ~20% and a loser,
-            # so only play this when DeuceLab calls a sweep on a clear favourite AND the
-            # price implies less than the base rate.
-            if imp < 0.30:
-                p = 0.328
-                ev = p * dec - 1
-                if ev >= FD_EXACT_EV:
-                    ekey = 'tt_exact:%s:3' % evid
-                    if ekey not in known:
-                        w, a = _fd_link(mid, sel)
-                        rows.append({
-                            'key': ekey, 'event_id': evid, 'league': 'tt',
-                            'match': '%s v %s' % (o['player1'], o['player2']),
-                            'ga': o['player1'], 'gb': o['player2'],
-                            'market': 'Exact Number of Games', 'side': 'Exactly 3 games',
-                            'price_am': am, 'sweep_prob': 0.328, 'ev': round(ev, 4),
-                            'stake': _kelly_stake(0.328, am),
-                            'model': 'deucelab', 'status': 'open',
-                            'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-                            'start': o.get('start'),
-                            'web': w, 'app': a,
-                        })
+            ev = p * dec - 1.0
+            if ev >= FD_EXACT_EV:
+                ekey = 'tt_exact:%s:%s' % (evid, n)
+                if ekey not in known:
+                    w, a = _fd_link(mid, sel)
+                    rows.append({
+                        'key': ekey, 'event_id': evid, 'league': 'tt',
+                        'match': '%s v %s' % (o['player1'], o['player2']),
+                        'ga': o['player1'], 'gb': o['player2'],
+                        'market': 'Exact Number of Games', 'side': 'Exactly %s games' % n,
+                        'price_am': am, 'sweep_prob': round(p, 4), 'ev': round(ev, 4),
+                        'stake': _kelly_stake(p, am),
+                        'model': 'deucelab', 'status': 'open',
+                        'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                        'start': o.get('start'),
+                        'web': w, 'app': a,
+                    })
 
     # ---- BetsAPI pricing pass (per-book rows + Kelly staking) ---------------
     # The user plays DK / Bet365 (and Fanatics/Caesars via browser). BetsAPI
@@ -580,7 +646,14 @@ def settle():
                 o['status'] = 'win' if w == m.group(1) else 'loss'
                 o['pnl'] = win_pnl if o['status'] == 'win' else -stake
         elif o['market'] == 'Exact Number of Games':
-            o['status'] = 'win' if games == 3 else 'loss'
+            # side is 'Exactly N games'; win iff total games played == N
+            mN = re.search(r'Exactly\s+(\d)\s+games', o.get('side') or '')
+            if mN:
+                want = int(mN.group(1))
+                o['status'] = 'win' if games == want else 'loss'
+            else:
+                # legacy 'Exactly 3 games' rows without the number parse
+                o['status'] = 'win' if games == 3 else 'loss'
             o['pnl'] = win_pnl if o['status'] == 'win' else -stake
         elif o['market'] == 'Moneyline':
             # win if the player we bet (side) won the match

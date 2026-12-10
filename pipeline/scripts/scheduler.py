@@ -805,7 +805,7 @@ def _unbook(key):
     """Strip a trailing book suffix so twins share one base key for grading."""
     k = str(key or '')
     for suf in ('|bet365', '|betmgm', '|borgata', '|fanduel', '|draftkings', '|hardrock',
-                '__BETMGM', '__BORGATA'):
+                '|caesars', '__BETMGM', '__BORGATA'):
         if k.endswith(suf):
             k = k[:-len(suf)]
             break
@@ -1890,6 +1890,38 @@ def board_bets():
             'line': (b.get('line') if b.get('line') is not None else ''),
             'legs': b.get('legs') or [],
             'web': hr_web, 'app': hr_web})
+    # ---- Caesars twins (TT Elite) -------------------------------------------
+    # User asked for a Caesars mirror slip in the TT tab. Caesars carries the
+    # same TT Elite slate (competition 5db929b0…) with "Match Correct Score"
+    # (directional exact score) + "Total" (O/U) — all LIVE-only. Mirror every
+    # armed TT single (totals + exact games + moneyline) onto a caesars row
+    # that opens the TT Elite listing; the user matches the line on the slip.
+    CZR_TT = 'https://sportsbook.caesars.com/sport/tabletennis?competitionId=5db929b0-bb35-4258-ab28-e9aa11af0a99'
+    seen_czr = set()
+    for b in list(bets):
+        if (b.get('league') or '').lower() != 'tt':
+            continue
+        if not b.get('armed'):
+            continue
+        sig = (b.get('match'), b.get('side'), b.get('start'))
+        if sig in seen_czr:
+            continue
+        seen_czr.add(sig)
+        bets.append({
+            'key': _unbook(b.get('key')) + '|caesars',
+            'kind': 'tt', 'league': 'tt',
+            'lgName': 'Caesars: Table Tennis — TT Elite Series',
+            'match': b.get('match'), 'ga': b.get('ga') or '', 'gb': b.get('gb') or '',
+            'market': b.get('market'), 'side': b.get('side'),
+            'price': b.get('price'), 'stake': b.get('stake'),
+            'start': b.get('start'),
+            'note': ('Caesars twin of the %s pick — find this match in the TT Elite '
+                     'listing and match the line (Correct Score for exact games, '
+                     'Total for O/U). Price/EV shown are the source book, not Caesars.'
+                     % b.get('book') or 'TT'),
+            'armed': True, 'book': 'caesars',
+            'line': (b.get('line') if b.get('line') is not None else ''),
+            'legs': [], 'web': CZR_TT, 'app': CZR_TT})
     # 2026-12-01: Borgata twins of every BetMGM row (nba 2K + fifa) — same odds
     # and slip as BetMGM (shared Entain platform); user asked both skins.
     for b in [x for x in list(bets) if x.get('book') == 'betmgm']:
@@ -2211,13 +2243,17 @@ def graded_rows():
     for o in rows(os.path.join(HIST, 'deucelab_tt_ledger.jsonl')):
         if o.get('status') in ('win', 'loss', 'push'):
             out.append({'key': o['key'], 'result': o['status'], 'pnl': o.get('pnl')})
-            # the board mirrors every TT totals pick onto Hard Rock with a
-            # '|hardrock' suffixed key (the HR twin loop below) — emit its grade
-            # too or an HR-placed bet never settles.
+            # the board mirrors every TT pick onto Hard Rock (totals only) and
+            # Caesars (totals + exact + moneyline) with suffixed keys — emit each
+            # twin's grade too or a bet placed on that book never settles.
             mkt = (o.get('market') or '').lower()
-            if 'total' in mkt or re.match(r'(?i)^(over|under)\s', str(o.get('side') or '')):
+            is_total = ('total' in mkt or re.match(r'(?i)^(over|under)\s', str(o.get('side') or '')))
+            if is_total:
                 out.append({'key': _unbook(o['key']) + '|hardrock',
                             'result': o['status'], 'pnl': o.get('pnl')})
+            # Caesars twin mirrors ALL TT singles
+            out.append({'key': _unbook(o['key']) + '|caesars',
+                        'result': o['status'], 'pnl': o.get('pnl')})
 
     # FIFA picks posted to the board: grade against the H2H feed results
     # ($HIST/history/real_games.json, written by the scorer's feed fetcher).
