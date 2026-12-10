@@ -1797,16 +1797,21 @@ def board_bets():
         price = o.get('price_am')
         if price is None:
             price = -110
-        note = ('DeuceLab: model %.0f pts vs line %.1f (gap %+.1f) -> %s'
-                % (float(o.get('model_total') or 0), float(o.get('book_line') or 0),
-                   float(o.get('gap') or 0), o.get('side')))\
-            if o.get('market') == 'Total Points' else \
-            ('DeuceLab: sweep prob %.1f%% vs price %s (EV %+.1f%%)'
-             % (100 * (o.get('sweep_prob') or 0), o.get('price_am'),
-                100 * (o.get('ev') or 0)))
+        if o.get('market') == 'Total Points':
+            note = ('DeuceLab: model %.0f pts vs line %.1f (gap %+.1f) -> %s'
+                    % (float(o.get('model_total') or 0), float(o.get('book_line') or 0),
+                       float(o.get('gap') or 0), o.get('side')))
+        elif o.get('market') == 'Moneyline':
+            note = ('DeuceLab Elo: %s (Elo %d) vs market (edge %+.1f%%)'
+                    % (o.get('side'), o.get('elo') or 0, 100 * (o.get('edge') or 0)))
+        else:
+            note = ('DeuceLab: sweep prob %.1f%% vs price %s (EV %+.1f%%)'
+                    % (100 * (o.get('sweep_prob') or 0), o.get('price_am'),
+                       100 * (o.get('ev') or 0)))
         if o.get('book') == 'betsapi':
-            note += (' | books: %s (via BetsAPI) — placeable on DK/BWin/CloudBet, '
-                     'or check FanDuel for a similar line.' % o.get('source_book'))
+            note += (' | books: %s (via BetsAPI) — placeable on DK/Bet365/10Bet/'
+                     'FonBet/BWin/CloudBet, or check FanDuel for a similar line.'
+                     % o.get('source_book'))
         else:
             note += (' | FanDuel: opens the exact selection — check the odds match.'
                      if o.get('web') else
