@@ -262,7 +262,7 @@ function scaleFactor(b){
 function stake(b){
   var s = (Number(b.stake) || 0) * scaleFactor(b);
   if (BOOST15) s = s * 1.5;
-  s = Math.min(s, 700);   // hard ceiling: never suggest above the $700 max
+  s = Math.min(s, 50);   // hard ceiling: match the backend $50 max (was $700)
   return Math.round(s * 100) / 100;
 }
 // Show the scaled stake prominently, with the real source stake alongside when

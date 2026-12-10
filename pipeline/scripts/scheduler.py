@@ -812,10 +812,12 @@ def _unbook(key):
     return k
 
 
-# Hard bet max ($): a flat ceiling on every suggested stake, regardless of how
-# large the model's bankroll grows (2026-11-29; was uncapped since 11-15).
-# The frontend scaler then shrinks this to the follower's own bankroll.
-MAX_STAKE = 700.0
+# Max suggested stake ($): flat ceiling on every bet. The user can't stake
+# $700 (their real per-bet limits are tens of dollars — 2K O/U capped at ~$30),
+# and a $700 top end is useless weighting to them, so keep the whole spread
+# inside a bettable range. Higher-conviction picks still size above lower ones
+# — just capped here instead of at $700.
+MAX_STAKE = 50.0
 
 # ---- FanDuel exact-event resolver (public, unauthenticated feed) ------------
 # 2026-12-10: FanDuel esoccer/eBasketball exact-event links ARE cloud-buildable.
