@@ -40,6 +40,30 @@ FD_EXACT_EV = 0.02    # min EV on the exact-games sweep
 FD_ML_EDGE = 0.05     # min de-vigged model edge (5 pct-pts) to take a moneyline
 STALE_HOURS = 12
 
+# Staking (quarter-Kelly, same convention as the friend-board TT lane).
+TT_BANK = 1000.0      # paper TT bankroll the stakes are sized against
+TT_KELLY_FRAC = 0.25
+TT_STAKE_FLOOR = 5.0
+TT_STAKE_CAP = 40.0   # hard cap per pick
+TT_P_TOTAL = 0.571    # calibrated total-points win rate
+TT_P_EXACT = 0.343    # calibrated exact-3-games win rate
+
+
+def _kelly_stake(p_win, am):
+    """Quarter-Kelly stake (>= floor, <= cap) for a pick with win prob p and
+    American price am. p must be a fraction (0-1)."""
+    if not am or not p_win:
+        return TT_STAKE_FLOOR
+    dec = _am_to_dec(am)
+    if not dec or dec <= 1:
+        return TT_STAKE_FLOOR
+    b = dec - 1.0
+    q = (p_win * dec - 1.0) / b if b > 0 else 0.0
+    if q <= 0:
+        return TT_STAKE_FLOOR
+    stake = TT_BANK * q * TT_KELLY_FRAC
+    return round(max(TT_STAKE_FLOOR, min(stake, TT_STAKE_CAP)), 2)
+
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0'}
 UA_RSC = {'RSC': '1', 'Accept': 'text/x-component', 'User-Agent': UA['User-Agent']}
 FD_HDR = {'User-Agent': UA['User-Agent'], 'x-sportsbook-region': 'nj'}
@@ -235,15 +259,19 @@ def betsapi_tt_events():
     return out
 
 
-def _betsapi_odds(event_id):
+def _betsapi_odds(event_id, source=None):
     """Raw /v1/event/odds results, flattened to {market: latest pre-match row}.
 
     BetsAPI returns {'92_1': [rows], '92_2': [rows], '92_3': [rows]} — keyed by
-    MARKET, not book (the `source=` param narrows to one book, but the aggregate
-    endpoint already carries DK/Bet365/10Bet/FonBet/BWin/CloudBet lines)."""
+    MARKET. With `source=<book>` it narrows to that one book's line; without, it
+    returns the aggregate. We query PER-BOOK so each book gets its own slip."""
     if not BETSAPI_KEY:
         return {}
-    d = _get('https://api.betsapi.com/v1/event/odds?token=%s&event_id=%s' % (BETSAPI_KEY, event_id))
+    url = ('https://api.betsapi.com/v1/event/odds?token=%s&event_id=%s'
+           % (BETSAPI_KEY, event_id))
+    if source:
+        url += '&source=%s' % urllib.parse.quote(source)
+    d = _get(url)
     res = d.get('results') or {}
     out = {}
     if not isinstance(res, dict):
@@ -258,12 +286,10 @@ def _betsapi_odds(event_id):
     return out
 
 
-def betsapi_total_line(event_id):
-    """Latest PRE-MATCH total-points line (92_3) for a TT event.
-
-    Returns (handicap, over_od, under_od) or None. No per-book split — the
-    aggregate line is the tradable DK/Bet365/BWin/CloudBet number."""
-    o = _betsapi_odds(event_id)
+def betsapi_total_line(event_id, source=None):
+    """Latest PRE-MATCH total-points line (92_3) for a TT event, optionally from
+    one book (`source`). Returns (handicap, over_od, under_od) or None."""
+    o = _betsapi_odds(event_id, source)
     row = o.get('92_3')
     if not row:
         return None
@@ -278,11 +304,11 @@ def betsapi_total_line(event_id):
     return (line, over, under)
 
 
-def betsapi_moneyline(event_id):
+def betsapi_moneyline(event_id, source=None):
     """Latest PRE-MATCH moneyline (92_1) -> {'home': odds, 'away': odds} or None.
 
-    Decimal odds. This is the aggregate DK/Bet365/10Bet/FonBet 2-way line."""
-    o = _betsapi_odds(event_id)
+    Decimal odds. `source` narrows to one book (e.g. DraftKings, Bet365)."""
+    o = _betsapi_odds(event_id, source)
     row = o.get('92_1')
     if not row:
         return None
@@ -361,7 +387,7 @@ def pick():
                         'ga': o['player1'], 'gb': o['player2'],
                         'market': 'Total Points', 'side': ('Under %s' if side == 'under' else 'Over %s') % line,
                         'model_total': pred, 'book_line': line, 'gap': round(gap, 1),
-                        'price_am': am,
+                        'price_am': am, 'stake': _kelly_stake(TT_P_TOTAL, am),
                         'model': 'deucelab', 'status': 'open',
                         'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                         'start': o.get('start'),
@@ -400,16 +426,18 @@ def pick():
                             'ga': o['player1'], 'gb': o['player2'],
                             'market': 'Exact Number of Games', 'side': 'Exactly 3 games',
                             'price_am': am, 'sweep_prob': 0.328, 'ev': round(ev, 4),
+                            'stake': _kelly_stake(0.328, am),
                             'model': 'deucelab', 'status': 'open',
                             'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                             'start': o.get('start'),
                             'web': w, 'app': a,
                         })
 
-    # ---- BetsAPI pricing pass (DK/Bet365/BWin/CloudBet totals + moneyline) --
-    # The user's placement path: if the edge shows on BetsAPI's aggregated line
-    # (92_3 totals, 92_1 moneyline), the pick is placeable on DK/Bet365/10Bet/
-    # FonBet/BWin/CloudBet — books the user actually has.
+    # ---- BetsAPI pricing pass (per-book rows + Kelly staking) ---------------
+    # The user plays DK / Bet365 (and Fanatics/Caesars via browser). BetsAPI
+    # aggregates their TT lines keyed by `source=`. Emit ONE ROW PER BOOK so
+    # each book gets its own slip to mark placed — never a fused "BetsAPI" row.
+    # Stakes are quarter-Kelly on DeuceLab's de-vigged edge, floored at $5.
     if BETSAPI_KEY:
         ba_events = betsapi_tt_events()
         for ev in ba_events:
@@ -420,76 +448,75 @@ def pick():
             o = du_by_pair.get(key)
             if not o:
                 continue
-            # --- total points O/U (92_3) ---
-            if o.get('pred_total') is not None:
-                line_info = betsapi_total_line(ev['id'])
-                if line_info:
-                    line, over, under = line_info
-                    pred = float(o['pred_total'])
-                    gap = pred - line
-                    if abs(gap) >= FD_TOT_GAP:
-                        side = 'under' if gap < 0 else 'over'
-                        bkey = 'tt_ba:%s:%s' % (ev['id'], side)
-                        if bkey not in known:
-                            am = _dec_to_am(over if side == 'over' else under)
-                            rows.append({
-                                'key': bkey, 'event_id': ev['id'], 'league': 'tt',
-                                'match': '%s v %s' % (o['player1'], o['player2']),
-                                'ga': o['player1'], 'gb': o['player2'],
-                                'market': 'Total Points',
-                                'side': ('Under %s' if side == 'under' else 'Over %s') % line,
-                                'model_total': pred, 'book_line': line, 'gap': round(gap, 1),
-                                'price_am': am,
-                                'model': 'deucelab', 'status': 'open', 'book': 'betsapi',
-                                'source_book': 'DK/Bet365/BWin (aggregate)',
-                                'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-                                'start': o.get('start'),
-                            })
-            # --- moneyline (92_1): DeuceLab Elo winner vs implied prob ---
-            if o.get('prob1') is not None and o.get('prob2') is not None:
-                ml = betsapi_moneyline(ev['id'])
-                if ml:
-                    # match DeuceLab player order to BetsAPI home/away
-                    if _norm(home) == _norm(o['player1']) and _norm(away) == _norm(o['player2']):
-                        d_home, d_away = float(o['prob1']), float(o['prob2'])
-                        b_home, b_away = ml['home'], ml['away']
-                    elif _norm(home) == _norm(o['player2']) and _norm(away) == _norm(o['player1']):
-                        d_home, d_away = float(o['prob2']), float(o['prob1'])
-                        b_home, b_away = ml['home'], ml['away']
-                    else:
-                        continue
-                    # de-vig implied market prob for each side
-                    ip_home = 1.0 / b_home
-                    ip_away = 1.0 / b_away
-                    tot = ip_home + ip_away
-                    m_home = ip_home / tot
-                    m_away = ip_away / tot
-                    # model edge (percentage points) — take the side DeuceLab favours
-                    # beyond the vig-cleaned market. p_de = DeuceLab prob (0-100).
-                    p_home = d_home / 100.0
-                    p_away = d_away / 100.0
-                    edge_home = p_home - m_home
-                    edge_away = p_away - m_away
-                    side, edge, pick_odds = None, 0.0, None
-                    if edge_home >= FD_ML_EDGE and edge_home >= edge_away:
-                        side, edge, pick_odds = o['player1'], edge_home, b_home
-                    elif edge_away >= FD_ML_EDGE and edge_away > edge_home:
-                        side, edge, pick_odds = o['player2'], edge_away, b_away
-                    if side:
-                        bkey = 'tt_ba_ml:%s:%s' % (ev['id'], _norm(side))
-                        if bkey not in known:
-                            rows.append({
-                                'key': bkey, 'event_id': ev['id'], 'league': 'tt',
-                                'match': '%s v %s' % (o['player1'], o['player2']),
-                                'ga': o['player1'], 'gb': o['player2'],
-                                'market': 'Moneyline', 'side': side,
-                                'elo': max(o.get('elo1') or 0, o.get('elo2') or 0),
-                                'edge': round(edge, 4), 'price_am': _dec_to_am(pick_odds),
-                                'model': 'deucelab', 'status': 'open', 'book': 'betsapi',
-                                'source_book': 'DK/Bet365/10Bet/FonBet (aggregate)',
-                                'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-                                'start': o.get('start'),
-                            })
+            for bk_src, bk_key in (('DraftKings', 'draftkings'), ('Bet365', 'bet365')):
+                # --- total points O/U (92_3) ---
+                if o.get('pred_total') is not None:
+                    line_info = betsapi_total_line(ev['id'], bk_src)
+                    if line_info:
+                        line, over, under = line_info
+                        pred = float(o['pred_total'])
+                        gap = pred - line
+                        if abs(gap) >= FD_TOT_GAP:
+                            side = 'under' if gap < 0 else 'over'
+                            bkey = 'tt_ba:%s:%s:%s' % (ev['id'], bk_key, side)
+                            if bkey not in known:
+                                dec = over if side == 'over' else under
+                                am = _dec_to_am(dec)
+                                rows.append({
+                                    'key': bkey, 'event_id': ev['id'], 'league': 'tt',
+                                    'match': '%s v %s' % (o['player1'], o['player2']),
+                                    'ga': o['player1'], 'gb': o['player2'],
+                                    'market': 'Total Points',
+                                    'side': ('Under %s' if side == 'under' else 'Over %s') % line,
+                                    'model_total': pred, 'book_line': line,
+                                    'gap': round(gap, 1), 'price_am': am,
+                                    'stake': _kelly_stake(TT_P_TOTAL, am),
+                                    'model': 'deucelab', 'status': 'open', 'book': bk_key,
+                                    'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                                    'start': o.get('start'),
+                                })
+                # --- moneyline (92_1): DeuceLab Elo winner vs implied prob ---
+                if o.get('prob1') is not None and o.get('prob2') is not None:
+                    ml = betsapi_moneyline(ev['id'], bk_src)
+                    if ml:
+                        if _norm(home) == _norm(o['player1']) and _norm(away) == _norm(o['player2']):
+                            d_home, d_away = float(o['prob1']), float(o['prob2'])
+                            b_home, b_away = ml['home'], ml['away']
+                        elif _norm(home) == _norm(o['player2']) and _norm(away) == _norm(o['player1']):
+                            d_home, d_away = float(o['prob2']), float(o['prob1'])
+                            b_home, b_away = ml['home'], ml['away']
+                        else:
+                            continue
+                        ip_home = 1.0 / b_home
+                        ip_away = 1.0 / b_away
+                        tot = ip_home + ip_away
+                        m_home = ip_home / tot
+                        m_away = ip_away / tot
+                        p_home = d_home / 100.0
+                        p_away = d_away / 100.0
+                        edge_home = p_home - m_home
+                        edge_away = p_away - m_away
+                        side, edge, pick_prob, pick_odds = None, 0.0, None, None
+                        if edge_home >= FD_ML_EDGE and edge_home >= edge_away:
+                            side, edge, pick_prob, pick_odds = o['player1'], edge_home, p_home, b_home
+                        elif edge_away >= FD_ML_EDGE and edge_away > edge_home:
+                            side, edge, pick_prob, pick_odds = o['player2'], edge_away, p_away, b_away
+                        if side:
+                            bkey = 'tt_ba_ml:%s:%s:%s' % (ev['id'], bk_key, _norm(side))
+                            if bkey not in known:
+                                am = _dec_to_am(pick_odds)
+                                rows.append({
+                                    'key': bkey, 'event_id': ev['id'], 'league': 'tt',
+                                    'match': '%s v %s' % (o['player1'], o['player2']),
+                                    'ga': o['player1'], 'gb': o['player2'],
+                                    'market': 'Moneyline', 'side': side,
+                                    'elo': max(o.get('elo1') or 0, o.get('elo2') or 0),
+                                    'edge': round(edge, 4), 'price_am': am,
+                                    'stake': _kelly_stake(pick_prob, am),
+                                    'model': 'deucelab', 'status': 'open', 'book': bk_key,
+                                    'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                                    'start': o.get('start'),
+                                })
 
     if rows:
         for r in rows:
@@ -537,8 +564,10 @@ def settle():
             continue
         total = (pa or 0) + (pb or 0)
         games = (sa or 0) + (sb or 0)
-        # pnl is computed at $5 flat stake (board stake) for the paper record
-        stake = o.get('stake') or 5.0
+        stake = float(o.get('stake') or 5.0)
+        # pnl uses the real American price, not an even-money assumption
+        dec = _am_to_dec(o.get('price_am'))
+        win_pnl = round(stake * (dec - 1.0), 2) if dec else round(stake, 2)
         if o['market'] == 'Total Points':
             import re as _re
             m = _re.match(r'(Under|Over)\s+([\d.]+)', o['side'])
@@ -549,11 +578,22 @@ def settle():
                 o['status'] = 'push'; o['pnl'] = 0
             else:
                 o['status'] = 'win' if w == m.group(1) else 'loss'
-                # paper pnl at $5 flat stake (even-money assumption for the record)
-                o['pnl'] = round(stake, 2) if o['status'] == 'win' else -round(stake, 2)
+                o['pnl'] = win_pnl if o['status'] == 'win' else -stake
         elif o['market'] == 'Exact Number of Games':
             o['status'] = 'win' if games == 3 else 'loss'
-            o['pnl'] = round(stake, 2) if o['status'] == 'win' else -round(stake, 2)
+            o['pnl'] = win_pnl if o['status'] == 'win' else -stake
+        elif o['market'] == 'Moneyline':
+            # win if the player we bet (side) won the match
+            picked = _norm(o.get('side'))
+            a, b = _norm(f.get('player_a')), _norm(f.get('player_b'))
+            if picked == a:
+                won = sa > sb
+            elif picked == b:
+                won = sb > sa
+            else:
+                continue  # can't map the picked player to the result
+            o['status'] = 'win' if won else 'loss'
+            o['pnl'] = win_pnl if won else -stake
         o['final'] = '%d-%d (%d pts)' % (sa, sb, total)
         changed += 1
     if changed:

@@ -1808,27 +1808,35 @@ def board_bets():
             note = ('DeuceLab: sweep prob %.1f%% vs price %s (EV %+.1f%%)'
                     % (100 * (o.get('sweep_prob') or 0), o.get('price_am'),
                        100 * (o.get('ev') or 0)))
-        if o.get('book') == 'betsapi':
-            note += (' | books: %s (via BetsAPI) — placeable on DK/Bet365/10Bet/'
-                     'FonBet/BWin/CloudBet, or check FanDuel for a similar line.'
-                     % o.get('source_book'))
+        bk = o.get('book')
+        if bk == 'draftkings':
+            note += (" | DraftKings TT: find this match and match the line "
+                     "(DK's own price may differ — verify the slip).")
+        elif bk == 'bet365':
+            note += (" | bet365 TT: find this match and match the line "
+                     "(bet365's own price may differ — verify the slip).")
         else:
             note += (' | FanDuel: opens the exact selection — check the odds match.'
                      if o.get('web') else
                      ' | FanDuel: find the match and match the line.')
+        book_label = {'draftkings': 'DraftKings', 'bet365': 'bet365'}.get(bk, 'FanDuel')
         bets.append({
             'key': o['key'], 'kind': 'tt', 'league': 'tt',
-            'lgName': ('FanDuel: Table Tennis — TT Elite Series (DeuceLab model)'
-                       if o.get('book') != 'betsapi' else
-                       'Table Tennis — TT Elite Series (DeuceLab model, %s)' % o.get('source_book')),
+            'lgName': ('%s: Table Tennis — TT Elite Series (DeuceLab model)' % book_label),
             'match': o.get('match'), 'ga': o.get('ga'), 'gb': o.get('gb'),
             'market': o.get('market'), 'side': o.get('side'),
-            'price': price, 'stake': 5.0,
+            'price': price, 'stake': float(o.get('stake') or 5.0),
             'start': (o.get('start') or '').replace('Z', '+00:00'),
             'note': note, 'armed': True, 'book': o.get('book') or 'fanduel',
             'line': '', 'legs': [],
-            'web': o.get('web') or 'https://nj.sportsbook.fanduel.com/table-tennis',
-            'app': o.get('app') or o.get('web') or 'https://nj.sportsbook.fanduel.com/table-tennis'})
+            'web': (o.get('web')
+                    or ('https://sportsbook.draftkings.com/table-tennis' if bk == 'draftkings'
+                        else 'https://www.nj.bet365.com' if bk == 'bet365'
+                        else 'https://nj.sportsbook.fanduel.com/table-tennis')),
+            'app': (o.get('app') or o.get('web')
+                    or ('https://sportsbook.draftkings.com/table-tennis' if bk == 'draftkings'
+                        else 'https://www.nj.bet365.com' if bk == 'bet365'
+                        else 'https://nj.sportsbook.fanduel.com/table-tennis'))})
     # ---- Hard Rock Bet twins -------------------------------------------------
     # HR carries the same GG slates (eBasketball/eSoccer) and TT Elite (O/U
     # totals only — NO "Exactly N Games" market). Mirror every armed single
