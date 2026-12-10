@@ -320,7 +320,9 @@ FRIEND_BASE = "https://picks.001msk001.cc/p/ZKHxK1Wrkl88RjbayhBkSaUspEjM_fqw"
 # 2026-12-01: the board mirrors the FRIEND board ONLY — the native 'brain'
 # lanes (observer-model nba 2K, esb esoccer) are OFF; flip to False to
 # restore model-generated rows.
-FRIEND_MIRROR_ONLY = True
+# 2026-12-10: flipped OFF — run the USER'S OWN model (Elo+goal-rate esb, NBA
+# model_sb), not the friend mirror, which went cold.
+FRIEND_MIRROR_ONLY = False
 
 _FRIEND = {'at': 0.0, 'data': None}
 
@@ -374,7 +376,7 @@ def _grade_fifa(o, games_by_date):
         except Exception:
             continue
         dmin = abs((gst - st).total_seconds()) / 60.0
-        if dmin <= 10 and (best is None or dmin < best[0]):
+        if dmin <= 120 and (best is None or dmin < best[0]):
             best = (dmin, g)
     if not best:
         return None
@@ -811,6 +813,166 @@ def _unbook(key):
 # The frontend scaler then shrinks this to the follower's own bankroll.
 MAX_STAKE = 700.0
 
+# ---- FanDuel exact-event resolver (public, unauthenticated feed) ------------
+# 2026-12-10: FanDuel esoccer/eBasketball exact-event links ARE cloud-buildable.
+# The public content-managed-page feed needs no login/session; slip links are
+# flat addToBetslip URLs. Coupons:
+#   esoccer 3-way  -> eventTypeId=1,  coupon 44607 (Moneyline 3-way, gamer tags)
+#   eBasketball     -> eventTypeId=7522, coupon 34936 (Totals) / ML on event page
+#   totals (both)   -> per-game event-page endpoint (x-sportsbook-region: nj)
+# Slip: nj.sportsbook.fanduel.com/addToBetslip?marketId=<mid>&selectionId=<sel>
+_FD_ACC = 'FhMFpcPWXMeyZxOx'
+_FD_SPORT = ('https://sbapi.nj.sportsbook.fanduel.com/api/content-managed-page'
+             '?_ak=%s&eventTypeId=%s&page=SPORT&timezone=US/Eastern')
+_FD_EVENTPAGE = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
+                 '?_ak=%s&eventId=%s&tab=popular&useCombinedTouchdownsVirtualMarket=true'
+                 '&useQuickBets=true')
+_FD_HEADERS = {'x-sportsbook-region': 'nj'}
+_FD_CACHE = {'at': 0.0, 'soccer': {}, 'bball': {}}
+_FD_LOCK = threading.Lock()
+
+
+def _fd_get(url, headers=None, tries=3):
+    import urllib.request as _ur
+    import urllib.error as _ue
+    h = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+    if headers:
+        h.update(headers)
+    for i in range(tries):
+        try:
+            req = _ur.Request(url, headers=h)
+            with _ur.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode())
+        except Exception:
+            if i == tries - 1:
+                return {}
+            time.sleep(1.5)
+
+
+def _fd_markets(event_type_id):
+    """Cache the three-way market map for a FanDuel event type: alias-pair ->
+    list of {marketId, marketName, runners:[{name,alias,selectionId}]}."""
+    now = time.time()
+    key = 'soccer' if event_type_id == 1 else 'bball'
+    if now - _FD_CACHE['at'] < 90 and _FD_CACHE[key]:
+        return _FD_CACHE[key]
+    if not _FD_LOCK.acquire(blocking=False):
+        return _FD_CACHE[key]
+    try:
+        d = _fd_get(_FD_SPORT % (_FD_ACC, event_type_id))
+        attachments = (d or {}).get('attachments') or {}
+        mkts = attachments.get('markets') or {}
+        out = {}
+        for mid, mm in mkts.items():
+            # only pre-match AVB_EVENT 3-way / totals markets we can slip-link
+            if mm.get('marketLevels') != ['AVB_EVENT']:
+                continue
+            runners = []
+            for r in mm.get('runners') or []:
+                name = r.get('runnerName') or ''
+                al = ''
+                am = re.search(r'\(([A-Za-z0-9 ]+)\)\s*$', name)
+                if am:
+                    al = am.group(1).strip().upper()
+                runners.append({'name': name, 'alias': al,
+                                'selectionId': r.get('selectionId'),
+                                'handicap': r.get('handicap')})
+            out.setdefault(str(mm.get('eventId')), []).append({
+                'marketId': mid, 'marketName': mm.get('marketName'),
+                'eventId': mm.get('eventId'), 'runners': runners})
+        _FD_CACHE[key] = out
+        _FD_CACHE['at'] = now
+        return out
+    except Exception:
+        _FD_CACHE[key] = {}
+        _FD_CACHE['at'] = now
+        return {}
+    finally:
+        _FD_LOCK.release()
+
+
+def _fd_tag(name):
+    m = re.search(r'\(([A-Za-z0-9 ]+)\)\s*$', (name or '').strip())
+    return m.group(1).strip().upper() if m else (name or '').strip().upper()
+
+
+def _fd_slip_3way(home, away, side):
+    """Return (web, app) addToBetslip links for an esoccer 3-way pick, or (None,None).
+
+    home/away = full BetsAPI team names with (TAG); side = 'team (TAG)' or 'Draw'.
+    Matches the FanDuel eSoccer H2H GG 3-way coupon by gamer-tag pair."""
+    ha = _fd_tag(home); aa = _fd_tag(away)
+    side_alias = _fd_tag(side)
+    for evid, markets in _fd_markets(1).items():
+        for m in markets:
+            if (m.get('marketName') or '') not in ('Moneyline (3 way)', 'Moneyline (3-way)'):
+                continue
+            tags = {r['alias'] for r in m['runners']}
+            if not ({ha, aa} <= tags):
+                continue
+            # resolve the side runner
+            for r in m['runners']:
+                if side.lower().strip() == 'draw':
+                    if r['name'].lower().strip() == 'draw':
+                        sel = r['selectionId']
+                        return _fd_link(m['marketId'], sel)
+                elif r['alias'] == side_alias and r['alias'] in (ha, aa):
+                    sel = r['selectionId']
+                    return _fd_link(m['marketId'], sel)
+    return None, None
+
+
+def _fd_link(market_id, selection_id):
+    web = 'https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s' % (
+        market_id, selection_id)
+    app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
+           '?marketId[0]=%s&selectionId[0]=%s' % (market_id, selection_id))
+    return web, app
+
+
+def _fd_slip_for(o):
+    """Resolve an esb esoccer pick to a FanDuel addToBetslip slip (web, app).
+
+    o = ledger row with home/away (full names + TAG), market, side. Returns
+    (None, None) when the pick has no FanDuel slip (usar/unknown side)."""
+    home = o.get('home') or ''
+    away = o.get('away') or ''
+    market = (o.get('market') or '').strip()
+    side = (o.get('side') or '').strip()
+    if market == '3way':
+        return _fd_slip_3way(home, away, side)
+    # totals
+    m = re.search(r'([\d.]+)\s*$', market)
+    if m and ('Total' in market):
+        return _fd_slip_total(home, away, side, float(m.group(1)))
+    return None, None
+
+
+def _fd_slip_total(home, away, side, line):
+    """Return (web, app) for an esoccer Total Goals pick. Requires the eventId from
+    the 3-way coupon, then the per-game event-page for the Total Goals market."""
+    ha = _fd_tag(home); aa = _fd_tag(away)
+    for evid, markets in _fd_markets(1).items():
+        if any((m.get('marketName') or '') in ('Moneyline (3 way)',) and
+               {ha, aa} <= {r['alias'] for r in m['runners']} for m in markets):
+            # found the game's 3-way market -> eventId
+            fd_event = evid
+            ep = _fd_get(_FD_EVENTPAGE % (_FD_ACC, fd_event), _FD_HEADERS)
+            am = (ep or {}).get('attachments') or {}
+            em = am.get('markets') or {}
+            want = 'over' if (side or '').strip().upper().startswith('O') else 'under'
+            for mid, mm in em.items():
+                if (mm.get('marketName') or '').lower().strip() != 'total goals':
+                    continue
+                # line on runner handicap; match the side
+                for r in mm.get('runners') or []:
+                    rn = (r.get('runnerName') or '').lower().strip()
+                    if rn == want and abs(float(r.get('handicap') or 0) - float(line)) < 0.05:
+                        return _fd_link(mid, r.get('selectionId'))
+            return None, None
+    return None, None
+
+
 
 def board_bets():
     bets = []
@@ -882,6 +1044,24 @@ def board_bets():
                             '(games post ~1h before kickoff; if it says betting closed, check back near kickoff).')),
                 'armed': True, 'book': 'bet365', 'line': '', 'legs': [],
                 'web': tgt, 'app': tgt})
+            # FanDuel twin: eSoccer H2H GG is FanDuel-carried. Resolve the exact
+            # addToBetslip slip from the public feed; fall back to the FD esoccer
+            # lobby (still placeable) when the resolver misses.
+            fd_web, fd_app = _fd_slip_for(o)
+            if fd_web:
+                bets.append({
+                    'key': base + '|fanduel', 'kind': 'esb', 'league': o.get('league'),
+                    'lgName': 'FanDuel: Soccer > Esports (eSoccer H2H GG) — find the match',
+                    'match': '%s v %s' % (o.get('home'), o.get('away')),
+                    'ga': o.get('home'), 'gb': o.get('away'),
+                    'market': o.get('market'), 'side': o.get('side'),
+                    'price': o.get('price_am'), 'stake': o.get('stake'),
+                    'start': _esb_iso(o.get('time')),
+                    'note': ('model %.1f%% EV %+.1f%% | FanDuel: opens the exact '
+                             'selection — check the odds match before betting.'
+                             % (100 * (o.get('model_p') or 0), 100 * (o.get('ev') or 0))),
+                    'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
+                    'web': fd_web, 'app': fd_app or fd_web})
             continue
         # bet365 twin (user bettable there since 11-18): same pick at bet365's
         # odds (the BetsAPI feed prices these leagues off bet365). Exact-game

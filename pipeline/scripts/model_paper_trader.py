@@ -29,7 +29,7 @@ KELLY_FRACTION = 0.25          # quarter-Kelly on the model's edge
 MAX_BET_FRAC = 0.02            # never more than 2% of current paper bankroll
 MIN_STAKE = 5.0
 SETTLE_AFTER_MIN = 180
-TOL = dt.timedelta(minutes=10)
+TOL = dt.timedelta(minutes=120)
 
 
 def load_ledger():

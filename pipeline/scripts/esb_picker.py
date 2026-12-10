@@ -9,7 +9,7 @@ Isolated self-owned stream (skill rule): writes ONLY history/esb_* files.
 import json, os, re, sys, time, urllib.request, urllib.error
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import esb_model
+import esb_model_elo as m
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
@@ -28,6 +28,7 @@ LEAGUES = {22614: 'battle8', 38439: 'volta6', 37298: 'h2hggl8'}
 # game approaches start.
 PICK_LEAGUES = dict(LEAGUES)
 EV_BAR = 0.05
+EDGE_BAR = 0.03        # min model-edge over no-vig market to take a side
 STATE = os.path.join(HIST, 'esb_paper_state.json')
 KELLY_FRAC = 0.25     # quarter-Kelly
 MIN_STAKE = 5.0
@@ -94,16 +95,6 @@ def dec_to_am(d):
     return round(100 * (d - 1)) if d >= 2 else round(-100 / (d - 1))
 
 
-def league_fit(league):
-    games = [g for g in esb_model.load_games() if g['league'] == league]
-    enc = esb_model.Enc(games)
-    w = esb_model.fit_ridge(enc, games)
-    pool = [(g['sa'] - esb_model.predict_side(w, enc, g['a'], g['b'], g['ta'], g['tb']),
-             g['sb'] - esb_model.predict_side(w, enc, g['b'], g['a'], g['tb'], g['ta']))
-            for g in games]
-    return enc, w, pool
-
-
 def pick():
     open_rows = {}
     if os.path.exists(LEDGER):
@@ -111,7 +102,8 @@ def pick():
             r = json.loads(l)
             if r.get('status') == 'open':
                 open_rows[r['event_id']] = r
-    fits = {}
+    # load Elo state (two-signal model)
+    st = m._load_state()
     n_new = 0
     with open(LEDGER, 'a', encoding='utf-8') as f:
         for lid, lname in PICK_LEAGUES.items():
@@ -120,13 +112,6 @@ def pick():
             res = [e for e in (d.get('results') or []) if e.get('time_status') == '0']
             if not res:
                 continue
-            if lname not in fits:
-                try:
-                    fits[lname] = league_fit(lname)
-                except Exception as e:
-                    print(f'fit fail {lname}: {e}')
-                    continue
-            enc, w, pool = fits[lname]
             for e in res:
                 eid = str(e.get('id'))
                 if eid in open_rows:
@@ -136,11 +121,7 @@ def pick():
                 tb, pb = parse_team(a.get('name'))
                 if not (pa and pb and ta and tb):
                     continue
-                fc = esb_model.forecast(w, enc, {'a': pa, 'b': pb, 'ta': ta, 'tb': tb}, pool)
-                if fc is None:
-                    continue
-                mu_a, mu_b, sa, sb = fc
-                p = esb_model.probs_from_scores(sa, sb)
+                fc = m.forecast(st, lname, pa, pb, ta, tb)
                 od = get(f'https://api.betsapi.com/v1/event/odds?token={TOK}&event_id={eid}')
                 odds = od.get('results') or {}
                 # full odds snapshot for the card (American odds, bet365 feed line)
@@ -157,44 +138,48 @@ def pick():
                         odds_snap['under'] = dec_to_am(s['under_od'])
                     except ValueError:
                         pass
-                # 1X2: latest snapshot of source 1_1
+                # ---- SELECTION: 3-way (Elo winner) + totals (goal-rate) ----
                 cands = []
-                for snap in (odds.get('1_1') or [])[-1:]:
-                    cands.append(('home', '3way', float(snap['home_od']), p['home'], h.get('name')))
-                    cands.append(('draw', '3way', float(snap['draw_od']), p['draw'], 'Draw'))
-                    cands.append(('away', '3way', float(snap['away_od']), p['away'], a.get('name')))
-                # totals: latest snapshot of 1_3 (handicap can be a split line "4.0,4.5")
-                for snap in (odds.get('1_3') or [])[-1:]:
-                    try:
-                        parts = [float(x) for x in (snap.get('handicap') or '').split(',')]
-                        line = sum(parts) / len(parts)
-                    except ValueError:
-                        continue
-                    po, pp = p['total'](line)
-                    cands.append(('over', f'Total Over {line}', float(snap['over_od']), po, f'O{line}'))
-                    cands.append(('under', f'Total Under {line}', float(snap['under_od']),
-                                  1 - po - pp, f'U{line}'))
-                # --- selection gates (2026-11-14, from 107-pick calibration audit) ---
-                # (1) SKIP TOTALS: the ratings->totals conversion is miscalibrated
-                #     (model claimed .641 on picks realizing .250; -63% ROI on 20 bets).
-                # (2) model_p must beat the NO-VIG market by >= 0.15, not just the raw
-                #     vig: realized outcomes matched no-vig exactly (0.374 vs 0.375),
-                #     so beating the vig alone is fantasy edge. Historical: +36.5% ROI
-                #     (n=14, positive in both time halves) vs -13.6% unfiltered.
-                # EV_BAR and Kelly sizing are unchanged.
-                cands = [c for c in cands if c[0] not in ('over', 'under')]
+                # 3-way: Elo win prob vs no-vig market
                 s11 = (odds.get('1_1') or [])[-1:]
                 if s11:
+                    sn0 = s11[0]
                     try:
-                        sn0 = s11[0]
                         iv = [1.0 / float(sn0['home_od']), 1.0 / float(sn0['draw_od']),
                               1.0 / float(sn0['away_od'])]
                         tot_iv = sum(iv)
                         novig = {'home': iv[0] / tot_iv, 'draw': iv[1] / tot_iv,
                                  'away': iv[2] / tot_iv}
-                        cands = [c for c in cands if c[3] - novig[c[0]] >= 0.15]
+                        for kind, key, price_key in (('home', 'p_home', 'home_od'),
+                                                     ('draw', 'p_draw', 'draw_od'),
+                                                     ('away', 'p_away', 'away_od')):
+                            p = fc[key]
+                            dec = float(sn0[price_key])
+                            if p - novig[kind] >= EDGE_BAR:
+                                cands.append((kind, '3way', dec, p,
+                                              h.get('name') if kind == 'home' else (
+                                                  a.get('name') if kind == 'away' else 'Draw')))
                     except (KeyError, TypeError, ValueError, ZeroDivisionError):
-                        pass  # odds feed malformed this tick: skip gating, EV_BAR still applies
+                        pass
+                # totals: goal-rate expected total vs the book line (the O/U edge)
+                s13 = (odds.get('1_3') or [])[-1:]
+                if s13 and fc.get('xg_total') is not None:
+                    sn1 = s13[0]
+                    try:
+                        parts = [float(x) for x in (sn1.get('handicap') or '').split(',')]
+                        line = sum(parts) / len(parts)
+                        over_od = float(sn1['over_od']); under_od = float(sn1['under_od'])
+                        iv_over = 1.0 / over_od; iv_under = 1.0 / under_od
+                        t = iv_over + iv_under
+                        mk_over = iv_over / t; mk_under = iv_under / t
+                        po = m.p_over_line(fc, line)
+                        pu = m.p_under_line(fc, line)
+                        if po is not None and po - mk_over >= EDGE_BAR:
+                            cands.append(('over', f'Total Over {line}', over_od, po, f'O{line}'))
+                        if pu is not None and pu - mk_under >= EDGE_BAR:
+                            cands.append(('under', f'Total Under {line}', under_od, pu, f'U{line}'))
+                    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+                        pass
                 for kind, market, dec, prob, label in cands:
                     if not dec or dec <= 1 or prob <= 0:
                         continue
@@ -205,7 +190,7 @@ def pick():
                                'home': h.get('name'), 'away': a.get('name'),
                                'market': market, 'side': label, 'price_dec': dec,
                                'price_am': dec_to_am(dec), 'model_p': round(prob, 4),
-                               'ev': round(ev, 4), 'stake': stake,
+                               'model': 'elo-goalrate', 'ev': round(ev, 4), 'stake': stake,
                                'odds_snapshot': odds_snap,
                                'status': 'open', 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
                         f.write(json.dumps(row) + '\n')
