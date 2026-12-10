@@ -160,6 +160,7 @@ JOBS = [
     ('esb_backfill', 3600, 'esb_backfill.py', []),
     ('model_book', 600, 'model_sb_paper.py', []),
     ('bb_cycle', 600, 'esb_bb_cycle.py', []),
+    ('deucelab_tt', 600, 'deucelab_tt_picker.py', ['cycle']),
     ('hr_recorder', 300, 'hr_feed.py', ['--snap']),   # Hard Rock Bet odds (public feed, no key)
     ('kalshi_recorder', 7200, 'kalshi_esports_recorder.py', []),
     ('scorer_cycle', 600, '', []),
@@ -1773,6 +1774,39 @@ def board_bets():
                 'legs': f.get('legs') or [],
                 'web': 'https://sportsbook.draftkings.com/',
                 'app': 'https://sportsbook.draftkings.com/'})
+    # ---- DeuceLab TT (reverse-engineered model -> FanDuel exact slips) ------
+    # 2026-12-10: our OWN TT Elite picker. DeuceLab's calibrated Elo + predicted
+    # total points / set score, traded against FanDuel's Total Points + Exact
+    # Number of Games markets. Independent of the friend mirror (FRIEND_PICKS).
+    # Rows carry `web`/`app` = FanDuel addToBetslip links resolved at pick time.
+    try:
+        dtt = [json.loads(x) for x in (read(os.path.join(HIST, 'deucelab_tt_ledger.jsonl')) or '').splitlines() if x.strip()]
+    except Exception:
+        dtt = []
+    for o in dtt:
+        if o.get('status') != 'open':
+            continue
+        note = ('DeuceLab: model %.0f pts vs line %.1f (gap %+.1f) -> %s'
+                % (float(o.get('model_total') or 0), float(o.get('book_line') or 0),
+                   float(o.get('gap') or 0), o.get('side')))\
+            if o.get('market') == 'Total Points' else \
+            ('DeuceLab: sweep prob %.1f%% vs price %s (EV %+.1f%%)'
+             % (100 * (o.get('sweep_prob') or 0), o.get('price_am'),
+                100 * (o.get('ev') or 0)))
+        note += (' | FanDuel: opens the exact selection — check the odds match.'
+                 if o.get('web') else
+                 ' | FanDuel: find the match and match the line.')
+        bets.append({
+            'key': o['key'], 'kind': 'tt', 'league': 'tt',
+            'lgName': 'FanDuel: Table Tennis — TT Elite Series (DeuceLab model)',
+            'match': o.get('match'), 'ga': o.get('ga'), 'gb': o.get('gb'),
+            'market': o.get('market'), 'side': o.get('side'),
+            'price': o.get('price_am'), 'stake': 5.0,
+            'start': (o.get('start') or '').replace('Z', '+00:00'),
+            'note': note, 'armed': True, 'book': 'fanduel',
+            'line': '', 'legs': [],
+            'web': o.get('web') or 'https://nj.sportsbook.fanduel.com/table-tennis',
+            'app': o.get('app') or o.get('web') or 'https://nj.sportsbook.fanduel.com/table-tennis'})
     # ---- Hard Rock Bet twins -------------------------------------------------
     # HR carries the same GG slates (eBasketball/eSoccer) and TT Elite (O/U
     # totals only — NO "Exactly N Games" market). Mirror every armed single
@@ -2140,6 +2174,12 @@ def graded_rows():
                 # and a Hard Rock twin (same result, book-independent)
                 out.append({'key': o['key'] + '|hardrock', 'result': o['result'],
                             'pnl': o.get('pnl')})
+    # DeuceLab TT Elite picks (our own reverse-engineered model): settle from the
+    # picker's own ledger (it grades against tipmanager in `settle`).
+    for o in rows(os.path.join(HIST, 'deucelab_tt_ledger.jsonl')):
+        if o.get('status') in ('win', 'loss', 'push'):
+            out.append({'key': o['key'], 'result': o['status'], 'pnl': o.get('pnl')})
+
     # FIFA picks posted to the board: grade against the H2H feed results
     # ($HIST/history/real_games.json, written by the scorer's feed fetcher).
     try:
