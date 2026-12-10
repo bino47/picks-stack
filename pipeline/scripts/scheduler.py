@@ -323,6 +323,9 @@ FRIEND_BASE = "https://picks.001msk001.cc/p/ZKHxK1Wrkl88RjbayhBkSaUspEjM_fqw"
 # 2026-12-10: flipped OFF — run the USER'S OWN model (Elo+goal-rate esb, NBA
 # model_sb), not the friend mirror, which went cold.
 FRIEND_MIRROR_ONLY = False
+# 2026-12-10: user asked to take the friend's picks OFF the board entirely.
+# Gate every friend-mirror block (NBA singles/parlays, FIFA, TT) behind this.
+FRIEND_PICKS = False
 
 _FRIEND = {'at': 0.0, 'data': None}
 
@@ -1297,7 +1300,7 @@ def board_bets():
     # observer's verdict attached (armed = in the profitable >=64% band).
     # (friend card fetched once here: FD nba rows join it by key for exact
     # slip links, and the fifa section below reuses the same lookup)
-    friend = _friend_card() or {}
+    friend = (_friend_card() if FRIEND_PICKS else {}) or {}
     fby = {b.get('key'): b for b in (friend.get('bets') or [])}
     # 2026-11-29: mirror the friend's LIVE nba (2K) + fifa bets directly, exactly
     # like the TT section below. The old path read scored_card.json (observer's
@@ -1312,7 +1315,7 @@ def board_bets():
     # snapshot keeps every row seen until FRIEND_GRACE_MIN expires it.
     friend_gg = [b for b in (friend.get('bets') or [])
                  if (b.get('league') or '') in ('nba', 'fifa')]
-    friend_snap = _friend_snapshot_merge(friend_gg)
+    friend_snap = _friend_snapshot_merge(friend_gg) if FRIEND_PICKS else {}
     friend_nba = [f for f in friend_snap.values() if (f.get('league') or '') == 'nba']
     best_ff = {}
     fd_ff = {}
@@ -1692,7 +1695,7 @@ def board_bets():
     # vanishes exactly when the user live-bets it. The snapshot keeps every
     # row seen until OUR grace window below expires it.
     tt_live = [b for b in (friend.get('bets') or []) if (b.get('league') or '') == 'tt']
-    tt_rows = _tt_snapshot_merge(tt_live)
+    tt_rows = _tt_snapshot_merge(tt_live) if FRIEND_PICKS else {}
     try:
         tt_bank = float((friend.get('partner') or {}).get('ttBankroll') or 1000.0)
     except (TypeError, ValueError):
@@ -2156,7 +2159,7 @@ def graded_rows():
     # carry his settled results for the same TT_* keys (win/loss on his
     # ledger). pnl stays None so the board recomputes from the user's own
     # stake/price. Picks he never places carry no result (known gap).
-    friend = _friend_card() or {}
+    friend = (_friend_card() if FRIEND_PICKS else {}) or {}
     for k, v in (friend.get('mine') or {}).items():
         if str(v.get('league') or '').lower() != 'tt':
             continue

@@ -35,7 +35,10 @@ LEAGUE = 25067
 MIN_TRAIN = 200
 REFIT_EVERY = 100
 LAM = 8.0
-EV_BAR = 0.05          # min EV to log a pick
+EV_BAR = 0.05          # min EV to log a side (ML/spread) pick
+EV_BAR_TOTAL = 0.03    # min EV for the over/under slot — the model's O/U edge
+                        # is its strongest signal, so take a looser bar there to
+                        # surface more points totals (2026-12-10, user request).
 MAX_DEC = 4.0          # longshot cap: skip anything worse than +300
 KELLY_FRAC = 0.25
 MIN_STAKE = 5.0
@@ -196,7 +199,8 @@ def pick():
         best_side = None
         best_total = None
         for e in r['edges']:
-            if (e.get('ev') or 0) < EV_BAR:
+            bar = EV_BAR_TOTAL if e['mkt'] in ('TOTAL', 'Total') else EV_BAR
+            if (e.get('ev') or 0) < bar:
                 continue
             dec = am_to_dec(e.get('am') or 0)
             if not dec or dec < 1.01 or dec > MAX_DEC:
