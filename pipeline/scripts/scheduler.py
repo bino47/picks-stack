@@ -2209,6 +2209,13 @@ def graded_rows():
     for o in rows(os.path.join(HIST, 'deucelab_tt_ledger.jsonl')):
         if o.get('status') in ('win', 'loss', 'push'):
             out.append({'key': o['key'], 'result': o['status'], 'pnl': o.get('pnl')})
+            # the board mirrors every TT totals pick onto Hard Rock with a
+            # '|hardrock' suffixed key (the HR twin loop below) — emit its grade
+            # too or an HR-placed bet never settles.
+            mkt = (o.get('market') or '').lower()
+            if 'total' in mkt or re.match(r'(?i)^(over|under)\s', str(o.get('side') or '')):
+                out.append({'key': _unbook(o['key']) + '|hardrock',
+                            'result': o['status'], 'pnl': o.get('pnl')})
 
     # FIFA picks posted to the board: grade against the H2H feed results
     # ($HIST/history/real_games.json, written by the scorer's feed fetcher).
