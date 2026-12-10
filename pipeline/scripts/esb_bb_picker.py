@@ -170,9 +170,15 @@ def pick():
         print('bb pick: no edges scan available')
         return
     ledger = load_ledger()
-    # one pick per fixture EVER (event+start); the tag pair rematches all day,
-    # so (event, start) is the fixture identity across scans
-    known = {(o.get('event'), o.get('start')) for o in ledger}
+    # emit up to TWO picks per fixture: the best side (ML/Spread) AND the best
+    # over/under (TOTAL). The user is limit-capped on 2K O/U at FanDuel ($30) and
+    # the model's O/U edge is the strong one, so O/U gets its own slot instead of
+    # losing every tie-break to the ML edge. Dedup key includes the market so the
+    # two slots don't collide.
+    # dedup key: (event, start, 'side'|'TOTAL') — 'side' covers ML and Spread.
+    known = {(o.get('event'), o.get('start'),
+              'side' if o.get('market') in ('ML', 'SPREAD') else o.get('market'))
+             for o in ledger}
     bank = bankroll(ledger)
     new = 0
     for r in scan['rows']:
@@ -185,71 +191,86 @@ def pick():
             st = time.mktime(time.strptime((r['start'] or '')[:19], '%Y-%m-%dT%H:%M:%S')) - time.timezone
         except Exception:
             continue
-        if (r['event'], r['start']) in known:
+        if (r['event'], r['start'], 'side') in known and (r['event'], r['start'], 'TOTAL') in known:
             continue
-        best = None
+        best_side = None
+        best_total = None
         for e in r['edges']:
             if (e.get('ev') or 0) < EV_BAR:
                 continue
             dec = am_to_dec(e.get('am') or 0)
             if not dec or dec < 1.01 or dec > MAX_DEC:
                 continue        # longshot cap / malformed price
-            if best is None or e['ev'] > best[0]['ev']:
-                best = (e, dec)
-        if not best:
-            continue
-        e, dec = best
-        # parse the MGM option name into a gradable structure
-        row = None
-        if e['mkt'] == 'ML':
-            team, tag = _tags(e['side'])
-            if not tag:
-                continue
-            row = {'market': 'ML', 'side': e['side'], 'side_tag': tag, 'line': None, 'ou': None}
-        elif e['mkt'] == 'SPREAD':
-            m = re.match(r'^(.*)\s+\(([+-]?\d+(?:\.\d+)?)\)$', (e['side'] or '').strip())
-            if not m:
-                continue
-            team, tag = _tags(m.group(1))
-            if not tag:
-                continue
-            row = {'market': 'SPREAD', 'side': e['side'], 'side_tag': tag,
-                   'line': float(m.group(2)), 'ou': None}
-        elif e['mkt'] in ('TOTAL', 'Total'):
-            m = re.match(r'^([OU])\s*([\d.]+)$', (e['side'] or '').strip())
-            if not m:
-                continue
-            row = {'market': 'TOTAL', 'side': '%s %s pts' % (
-                       'Over' if m.group(1) == 'O' else 'Under', m.group(2)),
-                   'side_tag': None, 'line': float(m.group(2)), 'ou': m.group(1)}
-        else:
-            continue
-        p = float(e['p'])
-        f = 0.25 * max(0.0, (p * dec - 1) / (dec - 1))
-        stake = round(min(MAX_STAKE_PCT * bank, max(MIN_STAKE, f * bank)), 2)
-        ta = _tags(sides[0]); tb = _tags(sides[1])
-        row.update({
-            'bbid': '%d_%s_%s' % (int(st), (ta[1] or 'x').lower(), (tb[1] or 'y').lower()),
-            'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-            'event': r['event'], 'start': r['start'], 'start_ts': int(st),
-            'home': sides[0].strip(), 'away': sides[1].strip(),
-            'tag_a': ta[1], 'tag_b': tb[1],
-            'price_am': e['am'], 'dec_odds': round(dec, 3),
-            'p_model': round(p, 4), 'ev': round(float(e['ev']), 4),
-            'stake': stake, 'status': 'open',
-            'fid': r.get('fid'), 'mu': r.get('mu'), 'book': 'betmgm',
-        })
-        ledger.append(row)
-        known.add((r['event'], r['start']))
-        new += 1
-        print("NEW bb | %s | %s %s @%s | p=%.3f EV=%+.1f%% | stake $%.2f"
-              % (r['event'], row['market'], row['side'], row['price_am'],
-                 p, 100 * row['ev'], stake))
+            if e['mkt'] in ('TOTAL', 'Total'):
+                if best_total is None or e['ev'] > best_total[0]['ev']:
+                    best_total = (e, dec)
+            else:
+                if best_side is None or e['ev'] > best_side[0]['ev']:
+                    best_side = (e, dec)
+        candidates = []
+        if best_side and (r['event'], r['start'], 'side') not in known:
+            candidates.append(best_side)
+        if best_total and (r['event'], r['start'], 'TOTAL') not in known:
+            candidates.append(best_total)
+        for best in candidates:
+            e, dec = best
+            _emit_bb_row(r, sides, e, dec, st, bank, ledger, known)
+            new += 1
     if new:
         with open(LEDGER, 'w', encoding='utf-8') as f:
             for o in ledger:
                 f.write(json.dumps(o) + '\n')
     print('bb new picks: %d (scan rows: %d)' % (new, len(scan['rows'])))
+
+
+def _emit_bb_row(r, sides, e, dec, st, bank, ledger, known):
+    # parse the MGM option name into a gradable structure
+    row = None
+    if e['mkt'] == 'ML':
+        team, tag = _tags(e['side'])
+        if not tag:
+            return
+        row = {'market': 'ML', 'side': e['side'], 'side_tag': tag, 'line': None, 'ou': None}
+    elif e['mkt'] == 'SPREAD':
+        m = re.match(r'^(.*)\s+\(([+-]?\d+(?:\.\d+)?)\)$', (e['side'] or '').strip())
+        if not m:
+            return
+        team, tag = _tags(m.group(1))
+        if not tag:
+            return
+        row = {'market': 'SPREAD', 'side': e['side'], 'side_tag': tag,
+               'line': float(m.group(2)), 'ou': None}
+    elif e['mkt'] in ('TOTAL', 'Total'):
+        m = re.match(r'^([OU])\s*([\d.]+)$', (e['side'] or '').strip())
+        if not m:
+            return
+        row = {'market': 'TOTAL', 'side': '%s %s pts' % (
+                   'Over' if m.group(1) == 'O' else 'Under', m.group(2)),
+               'side_tag': None, 'line': float(m.group(2)), 'ou': m.group(1)}
+    else:
+        return
+    p = float(e['p'])
+    f = 0.25 * max(0.0, (p * dec - 1) / (dec - 1))
+    stake = round(min(MAX_STAKE_PCT * bank, max(MIN_STAKE, f * bank)), 2)
+    ta = _tags(sides[0]); tb = _tags(sides[1])
+    row.update({
+        'bbid': '%d_%s_%s_%s' % (int(st), (ta[1] or 'x').lower(), (tb[1] or 'y').lower(),
+                                 (row['market'] or 'x').lower()),
+        'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'event': r['event'], 'start': r['start'], 'start_ts': int(st),
+        'home': sides[0].strip(), 'away': sides[1].strip(),
+        'tag_a': ta[1], 'tag_b': tb[1],
+        'price_am': e['am'], 'dec_odds': round(dec, 3),
+        'p_model': round(p, 4), 'ev': round(float(e['ev']), 4),
+        'stake': stake, 'status': 'open',
+        'fid': r.get('fid'), 'mu': r.get('mu'), 'book': 'betmgm',
+    })
+    ledger.append(row)
+    known.add((r['event'], r['start'],
+               'side' if row['market'] in ('ML', 'SPREAD') else row['market']))
+    print("NEW bb | %s | %s %s @%s | p=%.3f EV=%+.1f%% | stake $%.2f"
+          % (r['event'], row['market'], row['side'], row['price_am'],
+             p, 100 * row['ev'], stake))
 
 
 def fetch_ended(depth_pages=4):

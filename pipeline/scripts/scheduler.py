@@ -973,6 +973,63 @@ def _fd_slip_total(home, away, side, line):
     return None, None
 
 
+# ---- eBasketball (2K) FanDuel resolver --------------------------------------
+# eventTypeId=7522 carries the eBasketball H2H GG League (tag-named teams like
+# "OKC Thunder (CHARM)"). ML/Spread markets are ON the SPORT page; "Total Points"
+# (O/U) lives on the per-game event-page (tab=all). Same flat addToBetslip slip.
+_FD_EVENTPAGE_ALL = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
+                     '?_ak=%s&eventId=%s&tab=all&useCombinedTouchdownsVirtualMarket=true'
+                     '&useQuickBets=true')
+
+
+def _fd_bb_event(home, away):
+    """Find the FanDuel eventId + a marketId for an eBasketball GG tag pair, else None."""
+    ha = _fd_tag(home); aa = _fd_tag(away)
+    for evid, markets in _fd_markets(7522).items():
+        for m in markets:
+            if (m.get('marketName') or '') not in ('Moneyline', 'Spread'):
+                continue
+            if {ha, aa} <= {r['alias'] for r in m['runners']}:
+                return evid
+    return None
+
+
+def _fd_slip_bb(o):
+    """Resolve a bb (2K / eBasketball GG) pick to a FanDuel addToBetslip slip.
+
+    o has home/away (full 'Brand (TAG)' names), market ('Moneyline'/'Spread'/'Total',
+    from mkt map), side ('team (TAG)' / 'Over N pts' / 'Under N pts'), line, ou.
+    Returns (web, app) or (None, None)."""
+    home = o.get('home') or ''
+    away = o.get('away') or ''
+    evid = _fd_bb_event(home, away)
+    if not evid:
+        return None, None
+    ep = _fd_get(_FD_EVENTPAGE_ALL % (_FD_ACC, evid), _FD_HEADERS)
+    am = (ep or {}).get('attachments') or {}
+    em = am.get('markets') or {}
+    mkt = (o.get('market') or '')  # 'Moneyline' / 'Spread' / 'Total'
+    side = (o.get('side') or '').strip()
+    for mid, mm in em.items():
+        nm = (mm.get('marketName') or '')
+        if mkt in ('Total', 'TOTAL') and nm.lower().strip() != 'total points':
+            continue
+        if mkt == 'Moneyline' and nm not in ('Moneyline',):
+            continue
+        if mkt == 'Spread' and nm not in ('Spread',):
+            continue
+        for r in mm.get('runners') or []:
+            rn = r.get('runnerName') or ''
+            if mkt in ('Total', 'TOTAL'):
+                want = 'over' if side.upper().startswith('O') else 'under'
+                if rn.lower().strip() == want:
+                    return _fd_link(mid, r.get('selectionId'))
+            else:
+                if _fd_tag(rn) and _fd_tag(rn) == _fd_tag(side):
+                    return _fd_link(mid, r.get('selectionId'))
+    return None, None
+
+
 
 def board_bets():
     bets = []
@@ -1214,9 +1271,12 @@ def board_bets():
                                            'listing — find the same match.')),
                 'armed': True, 'book': 'bet365', 'line': '', 'legs': [],
                 'web': tgt, 'app': tgt})
-        # FanDuel twin: OUR OWN ridge 2K pick at FanDuel's eBasketball lobby.
-        # No FD event resolver yet, so link the lobby and flag verify-odds;
-        # price/EV shown are the MGM line the ridge model priced against.
+        # FanDuel twin: OUR OWN ridge 2K pick at FanDuel's eBasketball H2H GG.
+        # Resolve the exact addToBetslip slip from the public feed (tag-pair ->
+        # event-page -> Total Points / Moneyline / Spread); fall back to the lobby
+        # when the fixture isn't listed yet. price/EV shown are the MGM line the
+        # ridge model priced against.
+        fd_web, fd_app = _fd_slip_bb(o)
         bets.append({
             'key': base + '|fanduel', 'kind': 'nba', 'league': 'nba',
             'lgName': 'FanDuel: Basketball > E-Basketball (eBasketball H2H GG) — find the match',
@@ -1225,11 +1285,14 @@ def board_bets():
             'market': mkt, 'side': o.get('side'),
             'price': o.get('price_am'), 'stake': o.get('stake'),
             'start': o.get('start'),
-            'note': ('our ridge: model %.1f%% EV %+.1f%% vs the MGM line — FanDuel: '
-                     'VERIFY the odds on the slip before betting (price shown is the MGM line).'
-                     % (100 * (o.get('p_model') or 0), 100 * (o.get('ev') or 0))),
+            'note': ('our ridge: model %.1f%% EV %+.1f%% vs the MGM line%s'
+                     % (100 * (o.get('p_model') or 0), 100 * (o.get('ev') or 0),
+                        ' — FanDuel: opens the exact selection, VERIFY the line/odds on the slip match (price shown is the MGM line).'
+                        if fd_web else
+                        ' — FanDuel: opens the eBasketball lobby, find the match and match the line (no exact-event link yet; price shown is the MGM line).')),
             'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
-            'web': NBA_BOOK_LINKS['fanduel'], 'app': NBA_BOOK_APPS['fanduel']})
+            'web': fd_web or NBA_BOOK_LINKS['fanduel'],
+            'app': (fd_app or fd_web) or NBA_BOOK_APPS['fanduel']})
     # NBA: mirror ALL upcoming singles from the user's own board, with the
     # observer's verdict attached (armed = in the profitable >=64% band).
     # (friend card fetched once here: FD nba rows join it by key for exact
@@ -1715,6 +1778,12 @@ def board_bets():
     seen_hr = set()
     for b in list(bets):
         lg = (b.get('league') or '').lower()
+        # esb esoccer's FanDuel-carried league (BetsAPI 'h2hggl8' = "Esoccer H2H GG
+        # League - 8 mins play") maps to Hard Rock's eSoccer GG League = fifa.
+        # (battle8/volta6 are EsportsBattle's own formats; FanDuel doesn't carry
+        # them, so neither does the HR mirror.)
+        if lg == 'h2hggl8':
+            lg = 'fifa'
         if lg not in ('nba', 'fifa', 'tt'):
             continue
         if not b.get('armed'):
