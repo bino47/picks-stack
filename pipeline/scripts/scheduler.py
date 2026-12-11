@@ -163,6 +163,7 @@ JOBS = [
     ('hr_recorder', 300, 'hr_feed.py', ['--snap']),   # Hard Rock Bet odds (public feed, no key)
     ('kalshi_recorder', 7200, 'kalshi_esports_recorder.py', []),
     ('scorer_cycle', 600, '', []),
+    ('fd_h2h_picks', 600, 'fd_h2h_picks.py', ['pick']),
 ]
 
 def scorer_cycle():
@@ -1048,6 +1049,30 @@ def _fd_slip_bb(o):
 
 def board_bets():
     bets = []
+    # ---- FanDuel H2H GG model picks (fd_h2h_picks) ----
+    try:
+        fh_rows = [json.loads(x) for x in (read(os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl')) or '').splitlines() if x.strip()]
+    except Exception:
+        fh_rows = []
+    for o in fh_rows:
+        if o.get('status') != 'open':
+            continue
+        dec = o.get('price_dec') or 0
+        try:
+            am = round(100 * (dec - 1)) if dec >= 2 else round(-100 / (dec - 1))
+        except Exception:
+            am = 0
+        mt = {'underdog_3way': 'Moneyline (3 way)', 'favorite_spread': '2 Way Spread (-0.5)',
+              'totals_over': 'Total Goals', 'totals_under': 'Total Goals'}.get(o.get('type'), o.get('type'))
+        bets.append({'key': 'fdh2h:%s' % o.get('key'), 'kind': 'fd_h2h', 'league': 'fifa',
+                     'lgName': 'FanDuel eSoccer H2H GG — model picks',
+                     'match': '%s v %s' % (o.get('home'), o.get('away')),
+                     'ga': o.get('home'), 'gb': o.get('away'),
+                     'market': mt, 'side': o.get('side'),
+                     'price': am, 'stake': 5, 'start': '',
+                     'note': 'model edge %+.1f%%' % (100 * (o.get('edge') or 0)),
+                     'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
+                     'web': o.get('deeplink') or '', 'app': o.get('deeplink') or ''})
     # partner profile: live bankrolls from the books (the board header reads these)
     try: nba_br = json.load(open(os.path.join(HERE, 'model_paper_state.json'))).get('bankroll_now', 1000.0)
     except Exception: nba_br = 1000.0

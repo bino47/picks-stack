@@ -150,7 +150,9 @@ def picks():
     out = []
     for eid in esoccer_events():
         m = event_markets(eid)
-        names = ''  # event name not parsed here; alias keys suffice
+        tw = m.get('three_way') or []
+        home_nm = next((r['name'] for r in tw if r['name'].lower() != 'draw'), '')
+        away_nm = next((r['name'] for r in tw if r['name'].lower() != 'draw' and r['name'] != home_nm), '')
         # ---------------- 1. underdog fade (3-way) ----------------
         tw = m.get('three_way') or []
         if len(tw) == 3:
@@ -177,6 +179,7 @@ def picks():
                 edge = 0.40 - und_impl                       # good team wins ~40% vs implied
                 if is_good and is_heavy_dog:
                     out.append({'type': 'underdog_3way', 'eventId': eid,
+                                'home': home_nm, 'away': away_nm,
                                 'side': und_alias, 'dec': und_dec, 'edge': edge,
                                 'implied': und_impl, 'skill': round(und_skill, 2),
                                 'deeplink': _link(und['marketId'], und['sel'])})
@@ -193,6 +196,7 @@ def picks():
             if f['dec'] and fav3 and fav3['dec'] and f['dec'] > fav3['dec'] * 1.005:
                 better = (f['dec'] - fav3['dec']) / fav3['dec']
                 out.append({'type': 'favorite_spread', 'eventId': eid,
+                            'home': home_nm, 'away': away_nm,
                             'side': f['alias'], 'dec': f['dec'], 'edge': better,
                             'hl3': fav3['dec'], 'handicap': f['handicap'],
                             'deeplink': _link(f['marketId'], f['sel'])})
@@ -212,12 +216,14 @@ def picks():
                 iv = [1/over['dec'], 1/under['dec']]; s = sum(iv)
                 mk_over, mk_under = iv[0]/s, iv[1]/s
                 if po - mk_over >= TOTALS_BAR:
-                    out.append({'type': 'totals_over', 'eventId': eid, 'side': f'Over {line}',
+                    out.append({'type': 'totals_over', 'eventId': eid,
+                                'home': home_nm, 'away': away_nm, 'side': f'Over {line}',
                                 'line': line,
                                 'dec': over['dec'], 'edge': po - mk_over, 'p': po,
                                 'deeplink': _link(over['marketId'], over['sel'])})
                 elif (1 - po) - mk_under >= TOTALS_BAR:
-                    out.append({'type': 'totals_under', 'eventId': eid, 'side': f'Under {line}',
+                    out.append({'type': 'totals_under', 'eventId': eid,
+                                'home': home_nm, 'away': away_nm, 'side': f'Under {line}',
                                 'line': line,
                                 'dec': under['dec'], 'edge': (1 - po) - mk_under, 'p': 1 - po,
                                 'deeplink': _link(under['marketId'], under['sel'])})
@@ -248,6 +254,7 @@ def main():
                 row = {'key': key, 'book': 'fanduel', 'league': 'h2hggl8',
                        'eventId': p['eventId'], 'model': 'fd_h2h_all',
                        'type': p['type'], 'side': p['side'], 'price_dec': p['dec'],
+                       'home': p.get('home'), 'away': p.get('away'),
                        'edge': round(p['edge'], 4), 'deeplink': p.get('deeplink'),
                        'status': 'open',
                        'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
