@@ -8,6 +8,10 @@ services:
     envVars:
       - key: BETSAPI_KEY
         sync: false   # set in the Render dashboard — NEVER commit the key
+      - key: GH_BACKUP_TOKEN
+        sync: false   # GitHub PAT (repo scope) for the 10-min ledger backup loop ->
+                      # board-db branch + boot restore. Set in the Render dashboard
+                      # (same value as the GH_TOKEN in /opt/data/pipeline-data/.env).
       # SCORER_HISTORY_DIR is set by start.sh (= $DATA_ROOT); do not override here —
       # model_paper_trader appends /history itself (double-history path bug, fixed 2026-11-14)
     disk:

@@ -36,9 +36,11 @@ MIN_TRAIN = 200
 REFIT_EVERY = 100
 LAM = 8.0
 EV_BAR = 0.05          # min EV to log a side (ML/spread) pick
-EV_BAR_TOTAL = 0.03    # min EV for the over/under slot — the model's O/U edge
-                        # is its strongest signal, so take a looser bar there to
-                        # surface more points totals (2026-12-10, user request).
+EV_BAR_TOTAL = 0.01    # min EV for the over/under slot. 2K O/U is the user's real edge
+                       # (bet at FanDuel's SOFTER $30-capped lines, not MGM's sharp ones),
+                       # and the walk-forward ridge's honest probs make the O/U EV vs MGM
+                       # thin but real -> a 3% bar starved the slot to zero. 1% surfaces
+                       # the volume the user bets for $hundreds/day.
 MAX_DEC = 4.0          # longshot cap: skip anything worse than +300
 KELLY_FRAC = 0.25
 MIN_STAKE = 5.0
