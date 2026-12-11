@@ -35,7 +35,10 @@ LEAGUE = 25067
 MIN_TRAIN = 200
 REFIT_EVERY = 100
 LAM = 8.0
-EV_BAR = 0.05          # min EV to log a side (ML/spread) pick
+# SPREAD graded forward 2026-12-11: -1.8% ROI (n=835) — the 2K bleed. User is
+# also limit-capped ($10) on 2K. Gated OFF; keep ML + TOTAL only.
+SPREAD_ON = False
+EV_BAR = 0.05          # min EV to log a side (ML) pick
 EV_BAR_TOTAL = 0.01    # min EV for the over/under slot. 2K O/U is the user's real edge
                        # (bet at FanDuel's SOFTER $30-capped lines, not MGM's sharp ones),
                        # and the walk-forward ridge's honest probs make the O/U EV vs MGM
@@ -226,6 +229,8 @@ def pick():
             if e['mkt'] in ('TOTAL', 'Total'):
                 if best_total is None or e['ev'] > best_total[0]['ev']:
                     best_total = (e, dec)
+            elif e['mkt'] == 'SPREAD' and not SPREAD_ON:
+                continue        # spread gated off (forward -1.8%, user limited)
             else:
                 if best_side is None or e['ev'] > best_side[0]['ev']:
                     best_side = (e, dec)
