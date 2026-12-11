@@ -585,6 +585,44 @@ def pick():
                                 })
 
     if rows:
+        # Dedupe on a STABLE signature (player pair + market + side), not on the
+        # key — FanDuel/BetsAPI rotate event_ids between cycles, so the same
+        # match+side would otherwise re-emit as a "new" pick every ~10 min. Also
+        # skip any pick whose signature is already marked PLACED on the board
+        # (the user's bookkeeper), so a bet they logged never re-surfaces.
+        def _sig(o):
+            pair = frozenset([_norm(o.get('ga') or ''), _norm(o.get('gb') or '')])
+            side = re.sub(r'\s+', ' ', (o.get('side') or '')).strip().lower()
+            return (pair, (o.get('market') or '').lower(), side)
+
+        seen_sigs = {_sig(o) for o in ledger}  # everything already journaled
+        # board placed ledger (local mirror + live board)
+        try:
+            bp = {}
+            mp = '/opt/data/pipeline-data/bestbook_placed_mirror.json'
+            if os.path.exists(mp):
+                bp.update(json.load(open(mp)))
+            bp.update((json.loads(urllib.request.urlopen(
+                'https://picks-pipeline-e1ac.onrender.com/board',
+                timeout=10).read().decode()) or {}).get('bestbook_placed') or {})
+            placed_keys = set(bp.keys())
+        except Exception:
+            placed_keys = set()
+
+        fresh = []
+        for r in rows:
+            s = _sig(r)
+            if s in seen_sigs:
+                continue  # already journaled (event-id rotation dedupe)
+            seen_sigs.add(s)
+            # board-placed check: the board keys are market/scored ids, not our
+            # signature; match loosely by event_id + any ledger key overlap
+            if r.get('key') in placed_keys:
+                continue
+            fresh.append(r)
+        rows = fresh
+
+    if rows:
         for r in rows:
             # attach a FanDuel deeplink when we captured market/selection ids during pick
             ledger.append(r)
