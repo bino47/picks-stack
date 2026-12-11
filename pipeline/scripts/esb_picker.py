@@ -10,6 +10,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import esb_model_elo as m
+import esb_model_v2 as v2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
@@ -101,6 +102,39 @@ def dec_to_am(d):
     return round(100 * (d - 1)) if d >= 2 else round(-100 / (d - 1))
 
 
+_RIDGE = {}
+
+
+def _ridge_totals(league, pa, pb, ta, tb, line):
+    """P(over)/P(under) from the v2-wfpool ridge residual pool — the TESTED totals
+    edge (+13.2% ROI forward on 105 settled, OVER +29.4%). The Dec 9-10 switch
+    replaced this with the goal-rate average which settled -26% forward (untested
+    backtest). Restore the ridge; keep Elo for 3-way only."""
+    try:
+        if league not in _RIDGE:
+            games = v2.load_games()
+            gs = [g for g in games if g['league'] == league]
+            if len(gs) < 100:
+                _RIDGE[league] = None
+                return None, None
+            enc = v2.Enc(gs)
+            w = v2.fit_ridge(enc, gs)
+            _RIDGE[league] = (enc, w, gs)
+        r = _RIDGE[league]
+        if r is None:
+            return None, None
+        enc, w, gs = r
+        fc = v2.forecast(w, enc, {'a': pa, 'b': pb, 'ta': ta, 'tb': tb}, gs)
+        if fc is None:
+            return None, None
+        pr = v2.probs_from_scores(fc[2], fc[3])
+        po, ppush = pr['total'](line)
+        pu = 1.0 - po - ppush
+        return float(po), float(pu)
+    except Exception:
+        return None, None
+
+
 def pick():
     open_rows = {}
     if os.path.exists(LEDGER):
@@ -164,12 +198,13 @@ def pick():
                             if p - novig[kind] >= EDGE_BAR_3WAY:
                                 cands.append((kind, '3way', dec, p,
                                               h.get('name') if kind == 'home' else (
-                                                  a.get('name') if kind == 'away' else 'Draw')))
+                                                  a.get('name') if kind == 'away' else 'Draw'),
+                                              'elo-goalrate'))
                     except (KeyError, TypeError, ValueError, ZeroDivisionError):
                         pass
-                # totals: goal-rate expected total vs the book line (the O/U edge)
+                # totals: v2-wfpool RIDGE residual-pool — the TESTED edge (+13.2% fwd).
                 s13 = (odds.get('1_3') or [])[-1:]
-                if s13 and fc.get('xg_total') is not None:
+                if s13:
                     sn1 = s13[0]
                     try:
                         parts = [float(x) for x in (sn1.get('handicap') or '').split(',')]
@@ -178,15 +213,14 @@ def pick():
                         iv_over = 1.0 / over_od; iv_under = 1.0 / under_od
                         t = iv_over + iv_under
                         mk_over = iv_over / t; mk_under = iv_under / t
-                        po = m.p_over_line(fc, line)
-                        pu = m.p_under_line(fc, line)
+                        po, pu = _ridge_totals(lname, pa, pb, ta, tb, line)
                         if po is not None and po - mk_over >= EDGE_BAR:
-                            cands.append(('over', f'Total Over {line}', over_od, po, f'O{line}'))
+                            cands.append(('over', f'Total Over {line}', over_od, po, f'O{line}', 'v2-wfpool'))
                         if pu is not None and pu - mk_under >= EDGE_BAR:
-                            cands.append(('under', f'Total Under {line}', under_od, pu, f'U{line}'))
+                            cands.append(('under', f'Total Under {line}', under_od, pu, f'U{line}', 'v2-wfpool'))
                     except (KeyError, TypeError, ValueError, ZeroDivisionError):
                         pass
-                for kind, market, dec, prob, label in cands:
+                for kind, market, dec, prob, label, mtag in cands:
                     if not dec or dec <= 1 or prob <= 0:
                         continue
                     ev = prob * dec - 1
@@ -196,7 +230,7 @@ def pick():
                                'home': h.get('name'), 'away': a.get('name'),
                                'market': market, 'side': label, 'price_dec': dec,
                                'price_am': dec_to_am(dec), 'model_p': round(prob, 4),
-                               'model': 'elo-goalrate', 'ev': round(ev, 4), 'stake': stake,
+                               'model': mtag, 'ev': round(ev, 4), 'stake': stake,
                                'odds_snapshot': odds_snap,
                                'status': 'open', 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
                         f.write(json.dumps(row) + '\n')

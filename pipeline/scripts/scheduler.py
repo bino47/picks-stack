@@ -328,6 +328,10 @@ FRIEND_MIRROR_ONLY = False
 # 2026-12-10: user asked to take the friend's picks OFF the board entirely.
 # Gate every friend-mirror block (NBA singles/parlays, FIFA, TT) behind this.
 FRIEND_PICKS = False
+# 2026-12-11: the desktop self-picks model is DEAD (goal-rate decay + new teams).
+# Stop relaying its self_site_picks onto the board — the cloud models (elo 3-way,
+# ridge totals) are the source now. Lane data (arb/kalshi/bestbook) is unaffected.
+SELF_PICKS = False
 
 _FRIEND = {'at': 0.0, 'data': None}
 
@@ -2883,7 +2887,7 @@ class H(BaseHTTPRequestHandler):
             bestbook_placed = _load_placed()
             try:
                 seen = {b.get('key') for b in bets if b.get('key')}
-                for cb in (card.get('bets') or []):
+                for cb in ((card.get('bets') or []) if SELF_PICKS else []):
                     if cb.get('key') and cb.get('key') not in seen:
                         # 2026-11-29: the self-site card can carry STALE picks the
                         # desktop model never cleared (e.g. a fifa total that
