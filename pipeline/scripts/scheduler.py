@@ -1047,6 +1047,41 @@ def _fd_slip_bb(o):
 
 
 
+def _fd_slip_fd_h2h(o):
+    """LIVE-resolve an fd_h2h pick to a FanDuel slip (web, app). Re-fetches the
+    event-page so marketId/selectionId are CURRENT — the stored link goes stale as
+    the 8-min esoccer games move/finish, which is why FIFA links 'didn't work' while
+    the live-resolved 2K slips did. Returns (None,None) for a closed/moved market."""
+    eid = o.get('eventId'); typ = o.get('type'); side = o.get('side') or ''
+    if not eid or not typ:
+        return None, None
+    try:
+        ep = _fd_get(_FD_EVENTPAGE % (_FD_ACC, eid), _FD_HEADERS)
+    except Exception:
+        return None, None
+    em = (ep or {}).get('attachments', {}).get('markets', {})
+    if typ in ('totals_over', 'totals_under'):
+        want = 'over' if typ == 'totals_over' else 'under'
+        for mid, mm in em.items():
+            if (mm.get('marketName') or '').lower().strip() != 'total goals':
+                continue
+            for r in mm.get('runners') or []:
+                if (r.get('runnerName') or '').lower().strip() == want:
+                    return _fd_link(mid, r.get('selectionId'))
+        return None, None
+    target = {'underdog_3way': 'Moneyline (3 way)', 'favorite_spread': '2 Way Spread'}.get(typ)
+    if not target:
+        return None, None
+    alias = _fd_tag(side)
+    for mid, mm in em.items():
+        if (mm.get('marketName') or '') != target:
+            continue
+        for r in mm.get('runners') or []:
+            if _fd_tag(r.get('runnerName')) == alias:
+                return _fd_link(mid, r.get('selectionId'))
+    return None, None
+
+
 def board_bets():
     bets = []
     # ---- FanDuel H2H GG model picks (fd_h2h_picks) ----
@@ -1064,6 +1099,11 @@ def board_bets():
             am = 0
         mt = {'underdog_3way': 'Moneyline (3 way)', 'favorite_spread': '2 Way Spread (-0.5)',
               'totals_over': 'Total Goals', 'totals_under': 'Total Goals'}.get(o.get('type'), o.get('type'))
+        web = app = None
+        try:
+            web, app = _fd_slip_fd_h2h(o)
+        except Exception:
+            web = app = None
         bets.append({'key': 'fdh2h:%s' % o.get('key'), 'kind': 'fd_h2h', 'league': 'fifa',
                      'lgName': 'FanDuel eSoccer H2H GG — model picks',
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
@@ -1072,7 +1112,7 @@ def board_bets():
                      'price': am, 'stake': 5, 'start': '',
                      'note': 'model edge %+.1f%%' % (100 * (o.get('edge') or 0)),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
-                     'web': o.get('deeplink') or '', 'app': o.get('deeplink') or ''})
+                     'web': web or '', 'app': app or ''})
     # partner profile: live bankrolls from the books (the board header reads these)
     try: nba_br = json.load(open(os.path.join(HERE, 'model_paper_state.json'))).get('bankroll_now', 1000.0)
     except Exception: nba_br = 1000.0
