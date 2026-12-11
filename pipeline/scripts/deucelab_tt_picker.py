@@ -485,8 +485,8 @@ def pick():
             dec = _am_to_dec(am)
             if not dec:
                 continue
-            ev = p * dec - 1.0
-            if ev >= FD_EXACT_EV:
+            exev = p * dec - 1.0
+            if exev >= FD_EXACT_EV:
                 ekey = 'tt_exact:%s:%s' % (evid, n)
                 if ekey not in known:
                     w, a = _fd_link(mid, sel)
@@ -495,7 +495,7 @@ def pick():
                         'match': '%s v %s' % (o['player1'], o['player2']),
                         'ga': o['player1'], 'gb': o['player2'],
                         'market': 'Exact Number of Games', 'side': 'Exactly %s games' % n,
-                        'price_am': am, 'sweep_prob': round(p, 4), 'ev': round(ev, 4),
+                        'price_am': am, 'sweep_prob': round(p, 4), 'ev': round(exev, 4),
                         'stake': _kelly_stake(p, am),
                         'model': 'deucelab', 'status': 'open',
                         'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
