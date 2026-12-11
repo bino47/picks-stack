@@ -20,7 +20,7 @@ import json, os, re, datetime as dt
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAMES = os.path.join(HERE, 'history', 'real_games.json')
+GAMES = os.path.join(os.environ.get('SCORER_HISTORY_DIR', os.path.join(HERE, 'history')), 'real_games.json')
 
 MIN_TRAIN = 400      # games before the first forecast
 REFIT_EVERY = 50     # refit cadence (games)

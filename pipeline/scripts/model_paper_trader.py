@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kalshi_econ import implied_price, fee_per_contract, kelly_fraction
 
 A = os.environ.get('SCORER_HISTORY_DIR', os.path.dirname(os.path.abspath(__file__)))
-CARD = A + '/history/scored_card.json'
+CARD = A + '/history/ridge_card.json'
 FEED = A + '/history/real_games.json'
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.join(HERE, 'model_ledger.jsonl')

@@ -192,6 +192,32 @@ def load_model():
         return None
 
 
+# Breakeven win rate for the ~-120 lines the source board posts (120/220).
+BREAKEVEN_WINRATE = 54.5
+
+
+def band_is_alive():
+    """True while the meta-model's flagged band still clears the book's breakeven
+    in RECENT self-graded results.
+
+    The source_observer model is a 6-feature logistic regression over
+    [price, market, over/under, stake, book] — no matchup/player/brand features —
+    so its output collapses to a flat ~69% base rate and can't rank games. The
+    'historically profitable band' it mirrors decays forward (the realized win
+    rate on model_sb_ledger settled to ~47% vs the 54.5% breakeven at -120).
+    Once the model's OWN recent suggested-win-rate drops under breakeven, stop
+    betting the flat base rate rather than over-bet a dead band. Resume
+    automatically if it recovers. No graded data yet -> trade until evidence."""
+    try:
+        acc = json.load(open(GRADE_HIST, encoding="utf-8"))
+    except Exception:
+        return True
+    swr = acc.get("suggested_win_rate_30", acc.get("suggested_win_rate"))
+    if swr is None:
+        return True
+    return swr >= BREAKEVEN_WINRATE
+
+
 def score_live_card():
     """Fetch the source board's CURRENT card and score each suggestion."""
     import urllib.request, http.cookiejar
@@ -210,6 +236,7 @@ def score_live_card():
     w = m["weights"]
     bets = card.get("bets") if isinstance(card, dict) else (card or [])
     out = []
+    band_alive = band_is_alive()
     for b in bets or []:
         if b.get("kind") != "single":
             continue
@@ -221,7 +248,7 @@ def score_live_card():
                     "market": b.get("market"), "book": b.get("book"), "league": b.get("league"),
                     "price": b.get("price"), "stake": b.get("stake"),
                     "model_win": round(p * 100, 1), "ev": (round(ev * 100, 1) if ev is not None else None),
-                    "bet": p >= 0.64})   # historically-profitable band
+                    "bet": band_alive and p >= 0.64})   # historically-profitable band (gated on recency)
     out.sort(key=lambda x: -float(x.get("model_win") or 0))
     with open(SCORED_FILE, "w", encoding="utf-8") as f:
         json.dump({"at": dtm.datetime.now(dtm.timezone.utc).isoformat(),
@@ -299,11 +326,16 @@ def grade_model(m):
     right = sum(1 for v in vals if v.get("was_right"))
     wins = sum(1 for v in vals if v.get("actual") == 1 and v.get("suggested_bet"))
     bets = sum(1 for v in vals if v.get("suggested_bet"))
+    # recent-window (last 30) suggested-bet win rate -> feeds band_is_alive() decay gate
+    recent = vals[-30:]
+    rbets = sum(1 for v in recent if v.get("suggested_bet"))
+    rwins = sum(1 for v in recent if v.get("actual") == 1 and v.get("suggested_bet"))
     # calibration: model said win>=0.64 -> how often right
     summary = {
         "graded": n, "accuracy": round(100.0 * right / n, 1),
         "suggested_bets": bets,
         "suggested_win_rate": (round(100.0 * wins / bets, 1) if bets else None),
+        "suggested_win_rate_30": (round(100.0 * rwins / rbets, 1) if rbets else None),
         "last": vals[-1] if vals else None,
         "at": dtm.datetime.now(dtm.timezone.utc).isoformat(timespec="seconds"),
     }

@@ -179,7 +179,8 @@ def scorer_cycle():
                PYTHONPATH='', PYTHONHOME='')
     for script, args in (('h2hggl_recorder.py', ['--days', '3']),
                          ('betsapi_feed.py', ['--days', '3', '--pages', '3']),
-                         ('source_observer.py', ['--live'])):
+                         ('source_observer.py', ['--live']),
+                         ('ridge_card_rater.py', [])):
         try:
             r = subprocess.run([PY, '-I', os.path.join(HERE, 'scorer', script)] + args,
                                capture_output=True, text=True, timeout=280, env=env)

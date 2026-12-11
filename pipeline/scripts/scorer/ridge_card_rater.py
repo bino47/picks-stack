@@ -17,7 +17,7 @@ import ridge_engine as re_in
 import source_observer as so
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "history", "ridge_card.json")
+OUT = os.path.join(os.environ.get('SCORER_HISTORY_DIR', os.path.join(HERE, 'history')), 'ridge_card.json')
 SOURCE_BASE = so.SOURCE_BASE
 UA = so.UA or {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
                "Referer": "https://h2hggl.com/", "Origin": "https://h2hggl.com/"}

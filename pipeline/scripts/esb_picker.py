@@ -28,7 +28,13 @@ LEAGUES = {22614: 'battle8', 38439: 'volta6', 37298: 'h2hggl8'}
 # game approaches start.
 PICK_LEAGUES = dict(LEAGUES)
 EV_BAR = 0.05
-EDGE_BAR = 0.03        # min model-edge over no-vig market to take a side
+EDGE_BAR = 0.03        # min model-edge over no-vig market for TOTALS (goal-rate: strong signal)
+EDGE_BAR_3WAY = 0.10   # Elo win-prob is weak (rank-corr +0.23) AND overconfident (+9.6pt gap),
+                       # so demand a larger no-vig edge before taking a 3-way side. Backtest on the
+                       # settled elo-goalrate ledger (proper 3-way no-vig edge): +2.2% @0.03 (326),
+                       # +6.7% @0.08 (258), +19.7% @0.10 (203), +29.8% @0.12 (162). The edge signal
+                       # ranks (monotone); the flat 0.03 bar let in the +219 dog tail that diluted
+                       # the good picks to ~breakeven.
 STATE = os.path.join(HIST, 'esb_paper_state.json')
 KELLY_FRAC = 0.25     # quarter-Kelly
 MIN_STAKE = 5.0
@@ -155,7 +161,7 @@ def pick():
                                                      ('away', 'p_away', 'away_od')):
                             p = fc[key]
                             dec = float(sn0[price_key])
-                            if p - novig[kind] >= EDGE_BAR:
+                            if p - novig[kind] >= EDGE_BAR_3WAY:
                                 cands.append((kind, '3way', dec, p,
                                               h.get('name') if kind == 'home' else (
                                                   a.get('name') if kind == 'away' else 'Draw')))
