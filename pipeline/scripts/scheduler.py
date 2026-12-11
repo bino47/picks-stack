@@ -1028,10 +1028,16 @@ def _fd_slip_bb(o):
         if mkt == 'Spread' and nm not in ('Spread',):
             continue
         for r in mm.get('runners') or []:
-            rn = r.get('runnerName') or ''
+            rn = (r.get('runnerName') or '').lower().strip()
             if mkt in ('Total', 'TOTAL'):
                 want = 'over' if side.upper().startswith('O') else 'under'
-                if rn.lower().strip() == want:
+                if rn == want:
+                    # FanDuel totals is MOVING_HANDICAP — the line moves. Only link
+                    # when the runner's handicap still matches the pick's line; a
+                    # moved line would otherwise deep-link to the wrong total.
+                    hc = r.get('handicap'); line = o.get('line')
+                    if line is not None and hc is not None and abs(float(hc) - float(line)) > 0.5:
+                        continue
                     return _fd_link(mid, r.get('selectionId'))
             else:
                 if _fd_tag(rn) and _fd_tag(rn) == _fd_tag(side):
