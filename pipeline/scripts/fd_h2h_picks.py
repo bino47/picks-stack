@@ -42,6 +42,15 @@ BASE = 1500.0
 UNDERDOG_BAR = 0.06   # min base-rate edge (0.40 - implied) to fade the underdog
 TOTALS_BAR = 0.04     # min gpg edge vs no-vig before taking over/under
 MIN_STAKE = 5.0
+EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
+
+
+def _ts(s):
+    """ISO 'YYYY-MM-DDTHH:MM:SS...' -> unix ts (0 on parse failure)."""
+    try:
+        return time.mktime(time.strptime((s or '')[:19], '%Y-%m-%dT%H:%M:%S')) - time.timezone
+    except Exception:
+        return 0
 
 
 def _get(url):
@@ -55,11 +64,11 @@ def _alias(name):
 
 
 def esoccer_events():
-    """-> list of eventIds for the esoccer competition (fresh/pre-match)."""
+    """-> {eventId: openDate} for the esoccer competition (fresh/pre-match)."""
     d = _get(FD_SPORT)
     evs = (d.get('attachments') or {}).get('events') or {}
-    return [eid for eid, e in evs.items()
-            if isinstance(e, dict) and str(e.get('competitionId')) == ESOC_CID]
+    return {eid: (e.get('openDate') or '') for eid, e in evs.items()
+            if isinstance(e, dict) and str(e.get('competitionId')) == ESOC_CID}
 
 
 def _parse_market(m):
@@ -240,28 +249,46 @@ def h2h_p_over(gpg, pa, pb, line):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
-    ps = picks()
     if mode == 'pick':
-        seen = set()
+        starts = esoccer_events()      # {eventId: openDate}
+        now = time.time()
+        rows = []
         if os.path.exists(LEDGER):
-            seen = {json.loads(l).get('key') for l in open(LEDGER, encoding='utf-8') if l.strip()}
+            rows = [json.loads(l) for l in open(LEDGER, encoding='utf-8') if l.strip()]
+        seen = {r.get('key') for r in rows}
+        expired = 0
+        for r in rows:
+            if r.get('status') != 'open':
+                continue
+            st = _ts(r.get('start') or '')
+            if not st:
+                st = _ts(r.get('placed') or '')   # legacy row: fall back to pick age
+            if st and now - st > EXPIRE_AFTER_S:
+                r['status'] = 'expired'
+                expired += 1
         n = 0
-        with open(LEDGER, 'a', encoding='utf-8') as f:
-            for p in ps:
-                key = f"{p['eventId']}:{p['type']}:{p['side']}"
-                if key in seen:
-                    continue
-                row = {'key': key, 'book': 'fanduel', 'league': 'h2hggl8',
-                       'eventId': p['eventId'], 'model': 'fd_h2h_all',
-                       'type': p['type'], 'side': p['side'], 'price_dec': p['dec'],
-                       'home': p.get('home'), 'away': p.get('away'),
-                       'edge': round(p['edge'], 4), 'deeplink': p.get('deeplink'),
-                       'status': 'open',
-                       'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
-                f.write(json.dumps(row) + '\n')
-                n += 1
-        print(f"fd_h2h_picks pick: {n} new")
+        ps = picks()
+        for p in ps:
+            key = f"{p['eventId']}:{p['type']}:{p['side']}"
+            if key in seen:
+                continue
+            row = {'key': key, 'book': 'fanduel', 'league': 'h2hggl8',
+                   'eventId': p['eventId'], 'model': 'fd_h2h_all',
+                   'type': p['type'], 'side': p['side'], 'price_dec': p['dec'],
+                   'home': p.get('home'), 'away': p.get('away'),
+                   'start': starts.get(p['eventId'], ''),
+                   'edge': round(p['edge'], 4), 'deeplink': p.get('deeplink'),
+                   'status': 'open',
+                   'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+            rows.append(row)
+            seen.add(key)
+            n += 1
+        with open(LEDGER, 'w', encoding='utf-8') as f:
+            for r in rows:
+                f.write(json.dumps(r) + '\n')
+        print(f"fd_h2h_picks pick: {n} new, {expired} expired")
     else:
+        ps = picks()
         print(f"esoccer events: {len({p['eventId'] for p in ps})}, picks: {len(ps)}")
         for p in ps:
             print(f"  {p['type']:18} {p['side']:10} @ {p['dec']:.2f}  edge={p['edge']:+.2f}  {p.get('deeplink') or ''}")
