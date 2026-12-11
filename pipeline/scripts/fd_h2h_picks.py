@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""fd_h2h_picks.py — FanDuel FIFA/esoccer picks: underdog fade + favorite -0.5 + totals.
+
+Three edges, all off the same per-game event-page (tab=popular) feed
+(competition 12730404 = eSoccer H2H GG League 2x4mins, under the Esports
+eventTypeId 27454571):
+
+1. UNDERDOG FADE (Moneyline 3 way): the h2h winner market mean-reverts —
+   higher-Elo (recent-winning) players win <40% walk-forward (n=3842). Bet the
+   underdog when FanDuel prices it far below the ~40% base rate.
+2. FAVORITE -0.5 (2 Way Spread): bet the favorite at -0.5 instead of the 3-way
+   moneyline — same "favorite wins" outcome, better odds (2-way market carries
+   no draw juice).
+3. TOTALS (Total Goals): player goals-per-game (gpg) predicts over/under;
+   h2h totals carry a real edge (67% at the 3.5 line). Uses esb_model_h2h.
+
+Each pick emits a Flat addToBetslip deeplink (marketId + selectionId).
+
+Usage:
+  python fd_h2h_picks.py            # print current value
+  python fd_h2h_picks.py pick       # append to ledger (paper)
+"""
+import json, os, re, sys, time, math
+import urllib.request
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
+REAL = os.path.join(HIST, 'real_games.json')
+LEDGER = os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl')
+
+FD_ACC = 'FhMFpcPWXMeyZxOx'
+FD_HDRS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'x-sportsbook-region': 'nj'}
+FD_SPORT = ('https://sbapi.nj.sportsbook.fanduel.com/api/content-managed-page'
+            '?_ak=%s&eventTypeId=27454571&page=SPORT&timezone=US/Eastern' % FD_ACC)
+FD_EV = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
+         '?_ak=%s&eventId=%s&tab=popular&useCombinedTouchdownsVirtualMarket=true&useQuickBets=true')
+ESOC_CID = '12730404'
+ALIAS = re.compile(r'\(([A-Za-z0-9 ]+)\)\s*$')
+
+BASE = 1500.0
+UNDERDOG_BAR = 0.06   # min base-rate edge (0.40 - implied) to fade the underdog
+TOTALS_BAR = 0.04     # min gpg edge vs no-vig before taking over/under
+MIN_STAKE = 5.0
+
+
+def _get(url):
+    req = urllib.request.Request(url, headers=FD_HDRS)
+    return json.loads(urllib.request.urlopen(req, timeout=25).read().decode())
+
+
+def _alias(name):
+    m = ALIAS.search(name or '')
+    return m.group(1).strip().upper() if m else (name or '').strip().upper()
+
+
+def esoccer_events():
+    """-> list of eventIds for the esoccer competition (fresh/pre-match)."""
+    d = _get(FD_SPORT)
+    evs = (d.get('attachments') or {}).get('events') or {}
+    return [eid for eid, e in evs.items()
+            if isinstance(e, dict) and str(e.get('competitionId')) == ESOC_CID]
+
+
+def _parse_market(m):
+    """-> list of {name, alias, handicap, dec, sel} for a market."""
+    out = []
+    for r in m.get('runners') or []:
+        dec = None
+        try:
+            dec = float(r['winRunnerOdds']['trueOdds']['decimalOdds']['decimalOdds'])
+        except Exception:
+            dec = None
+        out.append({'name': r.get('runnerName') or '', 'alias': _alias(r.get('runnerName')),
+                    'handicap': r.get('handicap'), 'dec': dec,
+                    'sel': r.get('selectionId'), 'marketId': m.get('marketId')})
+    return out
+
+
+def event_markets(event_id):
+    """-> {'three_way': [...], 'total_goals': [...], 'spread3': [...] }"""
+    ep = _get(FD_EV % (FD_ACC, event_id))
+    mk = (ep.get('attachments') or {}).get('markets') or {}
+    out = {}
+    for mid, m in mk.items():
+        nm = (m.get('marketName') or '')
+        if nm == 'Moneyline (3 way)':
+            out['three_way'] = _parse_market(m)
+        elif nm == 'Total Goals':
+            out['total_goals'] = _parse_market(m)
+        elif nm == '2 Way Spread':
+            out['spread2'] = _parse_market(m)
+    return out
+
+
+def mean_reversion_elo():
+    """-> {alias: Elo} from h2hggl history (win/loss; the LOWER Elo = fade target)."""
+    if not os.path.exists(REAL):
+        return {}
+    real = json.load(open(REAL, encoding='utf-8'))
+    hist = []
+    for day, gs in real.get('by_date', {}).items():
+        for g in gs:
+            if g.get('league') != 'fifa':
+                continue
+            al = g.get('aliases') or []; sc = g.get('score') or []
+            if len(al) != 2 or len(sc) != 2:
+                continue
+            hist.append((al[0], al[1], int(sc[0]), int(sc[1]), g.get('start') or ''))
+    hist.sort(key=lambda x: x[4])
+    K = 24.0
+    elo = {}
+    for a, b, sa, sb, _ in hist:
+        ra = elo.get(a, BASE); rb = elo.get(b, BASE)
+        ea = 1.0 / (1.0 + 10.0 ** ((rb - ra) / 400.0))
+        if sa > sb:      xa, xb = 1.0, 0.0
+        elif sa < sb:    xa, xb = 0.0, 1.0
+        else:            xa, xb = 0.5, 0.5
+        kg = K * (1.0 + min(abs(sa - sb), 5.0) / 5.0)
+        elo[a] = ra + kg * (xa - ea)
+        elo[b] = rb + kg * (xb - (1.0 - ea))
+    return elo
+
+
+def _gpg():
+    """Load h2h gpg state (via esb_model_h2h) for the totals model."""
+    try:
+        sys.path.insert(0, HERE)
+        import esb_model_h2h as h2h
+        st = h2h.load_state()
+        if st is None:
+            h2h.build()
+            st = h2h.load_state()
+        return st
+    except Exception:
+        return None
+
+
+def _link(market_id, sel):
+    if not sel:
+        return None
+    return ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
+            % (market_id, sel))
+
+
+def picks():
+    """-> list of pick dicts {type, side, dec, edge, deeplink, ...}"""
+    elo = mean_reversion_elo()
+    gpg = _gpg()
+    out = []
+    for eid in esoccer_events():
+        m = event_markets(eid)
+        names = ''  # event name not parsed here; alias keys suffice
+        # ---------------- 1. underdog fade (3-way) ----------------
+        tw = m.get('three_way') or []
+        if len(tw) == 3:
+            home = next((r for r in tw if r['name'].lower() != 'draw'), None)
+            away = next((r for r in tw if r['name'].lower() != 'draw' and r is not home), None)
+            draw = next((r for r in tw if r['name'].lower() == 'draw'), None)
+            if home and away and draw and home['dec'] and away['dec'] and draw['dec']:
+                iv = [1/home['dec'], 1/draw['dec'], 1/away['dec']]; t = sum(iv)
+                ph, pd, pa = iv[0]/t, iv[1]/t, iv[2]/t
+                # underdog = home/away side with lower implied
+                if ph <= pa:
+                    und, und_dec, und_impl, und_alias = home, home['dec'], ph, home['alias']
+                    fav_alias = away['alias']
+                else:
+                    und, und_dec, und_impl, und_alias = away, away['dec'], pa, away['alias']
+                    fav_alias = home['alias']
+                edge = 0.40 - und_impl          # mean-reversion base edge
+                elo_gap = elo.get(fav_alias, BASE) - elo.get(und_alias, BASE)
+                if edge >= UNDERDOG_BAR:
+                    out.append({'type': 'underdog_3way', 'eventId': eid,
+                                'side': und_alias, 'dec': und_dec, 'edge': edge,
+                                'elo_gap': elo_gap, 'implied': und_impl,
+                                'deeplink': _link(und['marketId'], und['sel'])})
+        # ---------------- 2. favorite -0.5 (2 Way Spread) ----------------
+        sp = m.get('spread2') or []
+        fav_spread = [r for r in sp if r['handicap'] is not None and r['handicap'] < 0]
+        if fav_spread and tw:
+            f = fav_spread[0]  # the -0.5 runner (favorite)
+            # compare -0.5 odds vs the 3-way favorite (same 'wins' outcome)
+            fav3 = None
+            for r in tw:
+                if r['alias'] and r['alias'] == f['alias']:
+                    fav3 = r
+            if f['dec'] and fav3 and fav3['dec'] and f['dec'] > fav3['dec'] * 1.005:
+                better = (f['dec'] - fav3['dec']) / fav3['dec']
+                out.append({'type': 'favorite_spread', 'eventId': eid,
+                            'side': f['alias'], 'dec': f['dec'], 'edge': better,
+                            'hl3': fav3['dec'], 'handicap': f['handicap'],
+                            'deeplink': _link(f['marketId'], f['sel'])})
+        # ---------------- 3. totals (Total Goals) ----------------
+        tg = m.get('total_goals') or []
+        if gpg and len(tg) == 2 and tw:
+            home_a = next((r['alias'] for r in tw if r['name'].lower() != 'draw'), '')
+            away_a = None
+            for r in tw:
+                if r['name'].lower() != 'draw' and r['alias'] != home_a:
+                    away_a = r['alias']
+            over = next((r for r in tg if r['name'].lower() == 'over'), None)
+            under = next((r for r in tg if r['name'].lower() == 'under'), None)
+            if over and under and over['dec'] and under['dec'] and over['handicap'] is not None:
+                line = float(over['handicap'])
+                po = h2h_p_over(gpg, home_a, away_a, line)
+                iv = [1/over['dec'], 1/under['dec']]; s = sum(iv)
+                mk_over, mk_under = iv[0]/s, iv[1]/s
+                if po - mk_over >= TOTALS_BAR:
+                    out.append({'type': 'totals_over', 'eventId': eid, 'side': f'Over {line}',
+                                'line': line,
+                                'dec': over['dec'], 'edge': po - mk_over, 'p': po,
+                                'deeplink': _link(over['marketId'], over['sel'])})
+                elif (1 - po) - mk_under >= TOTALS_BAR:
+                    out.append({'type': 'totals_under', 'eventId': eid, 'side': f'Under {line}',
+                                'line': line,
+                                'dec': under['dec'], 'edge': (1 - po) - mk_under, 'p': 1 - po,
+                                'deeplink': _link(under['marketId'], under['sel'])})
+    return out
+
+
+def h2h_p_over(gpg, pa, pb, line):
+    g = gpg['gpg']; sd = gpg.get('resid_sd', 1.4)
+    default = sum(g.values()) / len(g) if g else 1.6
+    mu = g.get(pa, default) + g.get(pb, default)
+    z = (line - mu) / sd
+    return 1.0 - 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else ''
+    ps = picks()
+    if mode == 'pick':
+        seen = set()
+        if os.path.exists(LEDGER):
+            seen = {json.loads(l).get('key') for l in open(LEDGER, encoding='utf-8') if l.strip()}
+        n = 0
+        with open(LEDGER, 'a', encoding='utf-8') as f:
+            for p in ps:
+                key = f"{p['eventId']}:{p['type']}:{p['side']}"
+                if key in seen:
+                    continue
+                row = {'key': key, 'book': 'fanduel', 'league': 'h2hggl8',
+                       'eventId': p['eventId'], 'model': 'fd_h2h_all',
+                       'type': p['type'], 'side': p['side'], 'price_dec': p['dec'],
+                       'edge': round(p['edge'], 4), 'deeplink': p.get('deeplink'),
+                       'status': 'open',
+                       'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+                f.write(json.dumps(row) + '\n')
+                n += 1
+        print(f"fd_h2h_picks pick: {n} new")
+    else:
+        print(f"esoccer events: {len({p['eventId'] for p in ps})}, picks: {len(ps)}")
+        for p in ps:
+            print(f"  {p['type']:18} {p['side']:10} @ {p['dec']:.2f}  edge={p['edge']:+.2f}  {p.get('deeplink') or ''}")
+
+
+if __name__ == '__main__':
+    main()
