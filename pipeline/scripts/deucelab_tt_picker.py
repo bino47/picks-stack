@@ -249,9 +249,13 @@ def fd_tt_events():
             continue  # live line: skip (pre-match pricing only)
         rn = [r.get('runnerName') for r in mm.get('runners') or []]
         if len(rn) >= 2:
+            runners = []
+            for r in mm.get('runners') or []:
+                am = (r.get('winRunnerOdds') or {}).get('americanDisplayOdds', {}).get('americanOdds')
+                runners.append({'name': r.get('runnerName'), 'am': am, 'sel': r.get('selectionId')})
             events[mm.get('eventId')] = {
                 'players': rn[:2], 'start': mm.get('marketTime'),
-                'ml_market_id': mid,
+                'ml_market_id': mid, 'ml_runners': runners,
             }
     return events
 
@@ -498,6 +502,50 @@ def pick():
                         'start': o.get('start'),
                         'web': w, 'app': a,
                     })
+        # --- FanDuel moneyline (winner): DeuceLab prob1/prob2 vs FD win odds ---
+        # DeuceLab publishes calibrated win % (prob1/prob2, ~60.5% pick accuracy),
+        # already traded for DK/Bet365 via BetsAPI. FanDuel's moneyline odds are on
+        # the SPORT feed; trade the winner when the de-vigged model edge clears the
+        # same 5-pt bar (FD_ML_EDGE). Same row shape as the BetsAPI moneyline.
+        if o.get('prob1') is not None and o.get('prob2') is not None and ev.get('ml_runners'):
+            r0, r1 = ev['ml_runners'][0], ev['ml_runners'][1]
+            odds1 = odds2 = None; d1 = d2 = None; sel1 = sel2 = None
+            if _norm(r0['name']) == _norm(o['player1']) and _norm(r1['name']) == _norm(o['player2']):
+                d1, d2 = float(o['prob1']), float(o['prob2'])
+                odds1, odds2, sel1, sel2 = r0['am'], r1['am'], r0['sel'], r1['sel']
+            elif _norm(r0['name']) == _norm(o['player2']) and _norm(r1['name']) == _norm(o['player1']):
+                d1, d2 = float(o['prob2']), float(o['prob1'])
+                odds1, odds2, sel1, sel2 = r0['am'], r1['am'], r0['sel'], r1['sel']
+            if odds1 and odds2 and d1 is not None and d2 is not None:
+                dec1, dec2 = _am_to_dec(odds1), _am_to_dec(odds2)
+                if dec1 and dec2:
+                    ip1, ip2 = 1.0 / dec1, 1.0 / dec2
+                    tot = ip1 + ip2
+                    m1, m2 = ip1 / tot, ip2 / tot
+                    p1, p2 = d1 / 100.0, d2 / 100.0
+                    e1, e2 = p1 - m1, p2 - m2
+                    side = edge = pick_p = pick_am = sel = None
+                    if e1 >= FD_ML_EDGE and e1 >= e2:
+                        side, edge, pick_p, pick_am, sel = o['player1'], e1, p1, odds1, sel1
+                    elif e2 >= FD_ML_EDGE and e2 > e1:
+                        side, edge, pick_p, pick_am, sel = o['player2'], e2, p2, odds2, sel2
+                    if side:
+                        mkey = 'tt_fd_ml:%s:%s' % (evid, _norm(side))
+                        if mkey not in known:
+                            w, a = _fd_link(ev['ml_market_id'], sel)
+                            rows.append({
+                                'key': mkey, 'event_id': evid, 'league': 'tt',
+                                'match': '%s v %s' % (o['player1'], o['player2']),
+                                'ga': o['player1'], 'gb': o['player2'],
+                                'market': 'Moneyline', 'side': side,
+                                'elo': max(o.get('elo1') or 0, o.get('elo2') or 0),
+                                'edge': round(edge, 4), 'price_am': pick_am,
+                                'stake': _kelly_stake(pick_p, pick_am),
+                                'model': 'deucelab', 'status': 'open',
+                                'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                                'start': o.get('start'),
+                                'web': w, 'app': a,
+                            })
 
     # ---- BetsAPI pricing pass (per-book rows + Kelly staking) ---------------
     # The user plays DK / Bet365 (and Fanatics/Caesars via browser). BetsAPI
