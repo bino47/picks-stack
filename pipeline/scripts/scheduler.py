@@ -1922,6 +1922,38 @@ def board_bets():
             'armed': True, 'book': 'caesars',
             'line': (b.get('line') if b.get('line') is not None else ''),
             'legs': [], 'web': CZR_TT, 'app': CZR_TT})
+    # ---- DraftKings twins (TT Elite) ----------------------------------------
+    # User's favorite TT bet is the Exact Number of Games market, which DK
+    # carries (LIVE-only). DK's API is bot-walled to the cloud, so no automated
+    # line — mirror every armed TT single (totals + exact games + moneyline)
+    # onto a draftkings row that opens the DK TT Elite listing; the user matches
+    # the line on the slip once it's live.
+    DK_TT = 'https://sportsbook.draftkings.com/leagues/tabletennis/tt-elite-series'
+    seen_dk = set()
+    for b in list(bets):
+        if (b.get('league') or '').lower() != 'tt':
+            continue
+        if not b.get('armed'):
+            continue
+        sig = (b.get('match'), b.get('side'), b.get('start'))
+        if sig in seen_dk:
+            continue
+        seen_dk.add(sig)
+        bets.append({
+            'key': _unbook(b.get('key')) + '|draftkings',
+            'kind': 'tt', 'league': 'tt',
+            'lgName': 'DraftKings: Table Tennis — TT Elite Series',
+            'match': b.get('match'), 'ga': b.get('ga') or '', 'gb': b.get('gb') or '',
+            'market': b.get('market'), 'side': b.get('side'),
+            'price': b.get('price'), 'stake': b.get('stake'),
+            'start': b.get('start'),
+            'note': ('DraftKings twin of the %s pick — once the match is LIVE, find it in '
+                     'the TT Elite series and match the line (Exact Number of Games is '
+                     'the exact-games market). Price/EV shown are the source book, not DK.'
+                     % b.get('book') or 'TT'),
+            'armed': True, 'book': 'draftkings',
+            'line': (b.get('line') if b.get('line') is not None else ''),
+            'legs': [], 'web': DK_TT, 'app': DK_TT})
     # 2026-12-01: Borgata twins of every BetMGM row (nba 2K + fifa) — same odds
     # and slip as BetMGM (shared Entain platform); user asked both skins.
     for b in [x for x in list(bets) if x.get('book') == 'betmgm']:
@@ -2243,17 +2275,18 @@ def graded_rows():
     for o in rows(os.path.join(HIST, 'deucelab_tt_ledger.jsonl')):
         if o.get('status') in ('win', 'loss', 'push'):
             out.append({'key': o['key'], 'result': o['status'], 'pnl': o.get('pnl')})
-            # the board mirrors every TT pick onto Hard Rock (totals only) and
-            # Caesars (totals + exact + moneyline) with suffixed keys — emit each
-            # twin's grade too or a bet placed on that book never settles.
+            # the board mirrors every TT pick onto Hard Rock (totals only),
+            # Caesars + DraftKings (totals + exact + moneyline) with suffixed
+            # keys — emit each twin's grade too or a bet on that book never settles.
             mkt = (o.get('market') or '').lower()
             is_total = ('total' in mkt or re.match(r'(?i)^(over|under)\s', str(o.get('side') or '')))
             if is_total:
                 out.append({'key': _unbook(o['key']) + '|hardrock',
                             'result': o['status'], 'pnl': o.get('pnl')})
-            # Caesars twin mirrors ALL TT singles
-            out.append({'key': _unbook(o['key']) + '|caesars',
-                        'result': o['status'], 'pnl': o.get('pnl')})
+            # Caesars + DraftKings twins mirror ALL TT singles
+            for bk in ('caesars', 'draftkings'):
+                out.append({'key': _unbook(o['key']) + '|' + bk,
+                            'result': o['status'], 'pnl': o.get('pnl')})
 
     # FIFA picks posted to the board: grade against the H2H feed results
     # ($HIST/history/real_games.json, written by the scorer's feed fetcher).
