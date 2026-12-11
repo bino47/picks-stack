@@ -115,11 +115,27 @@ def side_pred(w, enc, own, opp, t_own, t_opp):
 
 
 def forecast(games):
+    """Walk-forward ridge: refit every REFIT_EVERY games on STRICTLY-prior games
+    and collect OUT-OF-SAMPLE residuals for the pool. The old single static pool
+    computed every residual with the FINAL fit — in-sample, so it understated the
+    error and over-inflated the probabilities (the v1 overconfidence leak). The
+    final w is still fit on all games (a live fixture is upcoming, so every corpus
+    game is strictly prior). Mirrors esb_model_v2's walk-forward (+13.2% soccer)."""
     enc = Enc(games)
-    w = fit(enc, games)
-    pool = [(g['sa'] - side_pred(w, enc, g['a'], g['b'], g['ta'], g['tb']),
-             g['sb'] - side_pred(w, enc, g['b'], g['a'], g['tb'], g['ta'])) for g in games]
-    return enc, w, pool
+    w = None
+    pool = []
+    next_fit = 0
+    for i, g in enumerate(games):
+        if i >= MIN_TRAIN and (w is None or i >= next_fit):
+            w = fit(enc, games[:i])
+            next_fit = i + REFIT_EVERY
+        if w is None:
+            continue
+        ra = g['sa'] - side_pred(w, enc, g['a'], g['b'], g['ta'], g['tb'])
+        rb = g['sb'] - side_pred(w, enc, g['b'], g['a'], g['tb'], g['ta'])
+        pool.append((ra, rb))
+    w_final = fit(enc, games)
+    return enc, w_final, pool
 
 
 def prob_home(enc, w, pool, a, b, ta, tb):

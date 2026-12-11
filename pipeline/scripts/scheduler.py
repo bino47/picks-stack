@@ -158,7 +158,6 @@ JOBS = [
     # 40-page deep walk was burning the 3600-req/hr BetsAPI budget). Hourly
     # keeps the training corpus fresh without hammering.
     ('esb_backfill', 3600, 'esb_backfill.py', []),
-    ('model_book', 600, 'model_sb_paper.py', []),
     ('bb_cycle', 600, 'esb_bb_cycle.py', []),
     ('deucelab_tt', 600, 'deucelab_tt_picker.py', ['cycle']),
     ('hr_recorder', 300, 'hr_feed.py', ['--snap']),   # Hard Rock Bet odds (public feed, no key)
@@ -179,8 +178,7 @@ def scorer_cycle():
                PYTHONPATH='', PYTHONHOME='')
     for script, args in (('h2hggl_recorder.py', ['--days', '3']),
                          ('betsapi_feed.py', ['--days', '3', '--pages', '3']),
-                         ('source_observer.py', ['--live']),
-                         ('ridge_card_rater.py', [])):
+                         ('source_observer.py', ['--live'])):
         try:
             r = subprocess.run([PY, '-I', os.path.join(HERE, 'scorer', script)] + args,
                                capture_output=True, text=True, timeout=280, env=env)
