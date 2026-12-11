@@ -585,15 +585,28 @@ def pick():
                                 })
 
     if rows:
-        # Dedupe on a STABLE signature (player pair + market + side), not on the
-        # key — FanDuel/BetsAPI rotate event_ids between cycles, so the same
-        # match+side would otherwise re-emit as a "new" pick every ~10 min. Also
-        # skip any pick whose signature is already marked PLACED on the board
-        # (the user's bookkeeper), so a bet they logged never re-surfaces.
+        # Dedupe on a STABLE signature, not on the key — FanDuel/BetsAPI rotate
+        # event_ids between cycles, so the same match+side would otherwise
+        # re-emit as a "new" pick every ~10 min. Also skip any pick whose key is
+        # already marked PLACED on the board (the user's bookkeeper), so a bet
+        # they logged never re-surfaces.
+        # Signature = (player pair, market, side, ~start time). Including start
+        # time means a LATER rematch between the same two players on the same
+        # side is still treated as a fresh pick, not wrongly suppressed.
+        def _start_bucket(iso):
+            """ISO start -> 30-min bucket. Book times drift a couple minutes
+            between pulls, so bucket to ~30 min so the same fixture stays one
+            identity while a genuinely later rematch gets a different bucket."""
+            try:
+                t = dt.datetime.fromisoformat((iso or '').replace('Z', '+00:00'))
+                return int(t.timestamp() // 1800)
+            except Exception:
+                return None
+
         def _sig(o):
             pair = frozenset([_norm(o.get('ga') or ''), _norm(o.get('gb') or '')])
             side = re.sub(r'\s+', ' ', (o.get('side') or '')).strip().lower()
-            return (pair, (o.get('market') or '').lower(), side)
+            return (pair, (o.get('market') or '').lower(), side, _start_bucket(o.get('start')))
 
         seen_sigs = {_sig(o) for o in ledger}  # everything already journaled
         # board placed ledger (local mirror + live board)
