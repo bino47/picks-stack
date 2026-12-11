@@ -11,6 +11,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import esb_model_elo as m
 import esb_model_v2 as v2
+import esb_model_h2h as h2h
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
@@ -139,6 +140,29 @@ def _ridge_totals(league, pa, pb, ta, tb, line):
         return None, None
 
 
+_H2H = {}
+
+
+def _h2h_totals(pa, pb, line):
+    """P(over)/P(under) for h2hggl8 from the player-gpg model (TOTALS edge:
+    67.4% correct at 3.5 vs 62% blind — esb_model_h2h.calibrate). Loads state
+    once from real_games.json (built if missing)."""
+    try:
+        if 'st' not in _H2H:
+            st = h2h.load_state()
+            if st is None:
+                h2h.build()
+                st = h2h.load_state()
+            _H2H['st'] = st
+        st = _H2H['st']
+        if st is None:
+            return None, None
+        po = h2h.p_over(st, pa, pb, line)
+        return float(po), float(1.0 - po)
+    except Exception:
+        return None, None
+
+
 def pick():
     open_rows = {}
     if os.path.exists(LEDGER):
@@ -217,11 +241,16 @@ def pick():
                         iv_over = 1.0 / over_od; iv_under = 1.0 / under_od
                         t = iv_over + iv_under
                         mk_over = iv_over / t; mk_under = iv_under / t
-                        po, pu = _ridge_totals(lname, pa, pb, ta, tb, line)
+                        if lname == 'h2hggl8':
+                            po, pu = _h2h_totals(pa, pb, line)
+                            mtag = 'h2h-gpg'
+                        else:
+                            po, pu = _ridge_totals(lname, pa, pb, ta, tb, line)
+                            mtag = 'v2-wfpool'
                         if po is not None and po - mk_over >= EDGE_BAR:
-                            cands.append(('over', f'Total Over {line}', over_od, po, f'O{line}', 'v2-wfpool'))
+                            cands.append(('over', f'Total Over {line}', over_od, po, f'O{line}', mtag))
                         if pu is not None and pu - mk_under >= EDGE_BAR:
-                            cands.append(('under', f'Total Under {line}', under_od, pu, f'U{line}', 'v2-wfpool'))
+                            cands.append(('under', f'Total Under {line}', under_od, pu, f'U{line}', mtag))
                     except (KeyError, TypeError, ValueError, ZeroDivisionError):
                         pass
                 for kind, market, dec, prob, label, mtag in cands:
