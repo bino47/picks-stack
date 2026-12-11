@@ -163,16 +163,22 @@ def picks():
                 # underdog = home/away side with lower implied
                 if ph <= pa:
                     und, und_dec, und_impl, und_alias = home, home['dec'], ph, home['alias']
-                    fav_alias = away['alias']
                 else:
                     und, und_dec, und_impl, und_alias = away, away['dec'], pa, away['alias']
-                    fav_alias = home['alias']
-                edge = 0.40 - und_impl          # mean-reversion base edge
-                elo_gap = elo.get(fav_alias, BASE) - elo.get(und_alias, BASE)
-                if edge >= UNDERDOG_BAR:
+                # "good team at +300": a side scoring above the league average
+                # (from the good historical data) priced as a heavy underdog.
+                # New players/teams get the league-average prior (the rotation fix),
+                # so an unknown only fires once it's genuinely raised above the prior.
+                gpg_map = gpg['gpg'] if gpg else {}
+                gpg_default = sum(gpg_map.values()) / len(gpg_map) if gpg_map else 1.6
+                und_skill = gpg_map.get(und_alias, gpg_default)
+                is_good = und_skill >= gpg_default * 1.05   # above-average scoring side
+                is_heavy_dog = und_impl <= 0.30             # +233 or better (~+300)
+                edge = 0.40 - und_impl                       # good team wins ~40% vs implied
+                if is_good and is_heavy_dog:
                     out.append({'type': 'underdog_3way', 'eventId': eid,
                                 'side': und_alias, 'dec': und_dec, 'edge': edge,
-                                'elo_gap': elo_gap, 'implied': und_impl,
+                                'implied': und_impl, 'skill': round(und_skill, 2),
                                 'deeplink': _link(und['marketId'], und['sel'])})
         # ---------------- 2. favorite -0.5 (2 Way Spread) ----------------
         sp = m.get('spread2') or []
