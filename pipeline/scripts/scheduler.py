@@ -1552,6 +1552,20 @@ def board_bets():
             if f:
                 web_link = f.get('web') or web_link
                 app_link = f.get('app') or f.get('web') or app_link
+            # FRIEND_PICKS is off so the friend card no longer supplies the exact
+            # slip ids; resolve them directly from the H2H GG feed via the same
+            # tag-match resolver the 2K lane uses. Strip the trailing spread line
+            # ("(2.5)") — _fd_slip_bb keys off the runner TAG, and the spread side
+            # carries the handicap as a second parenthesized suffix.
+            if 'addToBetslip' not in (web_link or ''):
+                _side = re.sub(r'\s*\(\s*[+-]?[\d.]+\s*\)\s*$', '',
+                               (c.get('side') or '').strip())
+                _o = {'home': mparts[0] if len(mparts) else '',
+                      'away': mparts[1] if len(mparts) > 1 else '',
+                      'market': c.get('market'), 'side': _side}
+                _fw, _fa = _fd_slip_bb(_o)
+                if _fw:
+                    web_link, app_link = _fw, _fa
         bets.append({
             'key': c.get('key'), 'kind': 'nba', 'league': 'nba',
             'lgName': ('eBasketball H2H GG League - 4x5 mins — on the app: Basketball > E-Basketball'
