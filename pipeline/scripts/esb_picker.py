@@ -30,6 +30,10 @@ LEAGUES = {22614: 'battle8', 38439: 'volta6', 37298: 'h2hggl8'}
 PICK_LEAGUES = dict(LEAGUES)
 EV_BAR = 0.05
 EDGE_BAR = 0.03        # min model-edge over no-vig market for TOTALS (goal-rate: strong signal)
+# 3-way graded FORWARD 2026-12-11: confirmed loser — 70W-132L (35%), -8.9% ROI
+# (n=202). The +19.7% backtest was leakage (same decay as every other lane).
+# Gated OFF; flip to True only with a new forward-confirmed signal.
+THREE_WAY_ON = False
 EDGE_BAR_3WAY = 0.10   # Elo win-prob is weak (rank-corr +0.23) AND overconfident (+9.6pt gap),
                        # so demand a larger no-vig edge before taking a 3-way side. Backtest on the
                        # settled elo-goalrate ledger (proper 3-way no-vig edge): +2.2% @0.03 (326),
@@ -180,9 +184,9 @@ def pick():
                         pass
                 # ---- SELECTION: 3-way (Elo winner) + totals (goal-rate) ----
                 cands = []
-                # 3-way: Elo win prob vs no-vig market
+                # 3-way: Elo win prob vs no-vig market (gated by THREE_WAY_ON)
                 s11 = (odds.get('1_1') or [])[-1:]
-                if s11:
+                if THREE_WAY_ON and s11:
                     sn0 = s11[0]
                     try:
                         iv = [1.0 / float(sn0['home_od']), 1.0 / float(sn0['draw_od']),
