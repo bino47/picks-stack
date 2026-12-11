@@ -39,7 +39,7 @@ LAM = 8.0
 # also limit-capped ($10) on 2K. Gated OFF; keep ML + TOTAL only.
 SPREAD_ON = False
 EV_BAR = 0.05          # min EV to log a side (ML) pick
-EV_BAR_TOTAL = 0.01    # min EV for the over/under slot. 2K O/U is the user's real edge
+EV_BAR_TOTAL = 0.0     # min EV for the over/under slot. 2K O/U is the user's real edge
                        # (bet at FanDuel's SOFTER $30-capped lines, not MGM's sharp ones),
                        # and the walk-forward ridge's honest probs make the O/U EV vs MGM
                        # thin but real -> a 3% bar starved the slot to zero. 1% surfaces

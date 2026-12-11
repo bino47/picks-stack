@@ -932,11 +932,14 @@ def _fd_slip_3way(home, away, side):
     return None, None
 
 
-def _fd_link(market_id, selection_id):
-    web = 'https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s' % (
-        market_id, selection_id)
-    app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
-           '?marketId[0]=%s&selectionId[0]=%s' % (market_id, selection_id))
+def _fd_link(market_id, selection_id, handicap=None):
+    q = 'marketId=%s&selectionId=%s' % (market_id, selection_id)
+    aq = 'marketId[0]=%s&selectionId[0]=%s' % (market_id, selection_id)
+    if handicap is not None:
+        q += '&handicap=%s' % handicap
+        aq += '&handicap[0]=%s' % handicap
+    web = 'https://nj.sportsbook.fanduel.com/addToBetslip?%s' % q
+    app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip?%s' % aq)
     return web, app
 
 
@@ -978,7 +981,7 @@ def _fd_slip_total(home, away, side, line):
                 for r in mm.get('runners') or []:
                     rn = (r.get('runnerName') or '').lower().strip()
                     if rn == want and abs(float(r.get('handicap') or 0) - float(line)) < 0.05:
-                        return _fd_link(mid, r.get('selectionId'))
+                        return _fd_link(mid, r.get('selectionId'), r.get('handicap'))
             return None, None
     return None, None
 
@@ -1039,7 +1042,7 @@ def _fd_slip_bb(o):
                     hc = r.get('handicap'); line = o.get('line')
                     if line is not None and hc is not None and abs(float(hc) - float(line)) > 0.5:
                         continue
-                    return _fd_link(mid, r.get('selectionId'))
+                    return _fd_link(mid, r.get('selectionId'), r.get('handicap'))
             else:
                 if _fd_tag(rn) and _fd_tag(rn) == _fd_tag(side):
                     return _fd_link(mid, r.get('selectionId'))

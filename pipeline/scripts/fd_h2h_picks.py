@@ -136,11 +136,14 @@ def _gpg():
         return None
 
 
-def _link(market_id, sel):
+def _link(market_id, sel, handicap=None):
     if not sel:
         return None
-    return ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
-            % (market_id, sel))
+    url = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
+           % (market_id, sel))
+    if handicap is not None:
+        url += '&handicap=%s' % handicap
+    return url
 
 
 def picks():
@@ -199,7 +202,7 @@ def picks():
                             'home': home_nm, 'away': away_nm,
                             'side': f['alias'], 'dec': f['dec'], 'edge': better,
                             'hl3': fav3['dec'], 'handicap': f['handicap'],
-                            'deeplink': _link(f['marketId'], f['sel'])})
+                            'deeplink': _link(f['marketId'], f['sel'], f['handicap'])})
         # ---------------- 3. totals (Total Goals) ----------------
         tg = m.get('total_goals') or []
         if gpg and len(tg) == 2 and tw:
@@ -220,13 +223,13 @@ def picks():
                                 'home': home_nm, 'away': away_nm, 'side': f'Over {line}',
                                 'line': line,
                                 'dec': over['dec'], 'edge': po - mk_over, 'p': po,
-                                'deeplink': _link(over['marketId'], over['sel'])})
+                                'deeplink': _link(over['marketId'], over['sel'], over['handicap'])})
                 elif (1 - po) - mk_under >= TOTALS_BAR:
                     out.append({'type': 'totals_under', 'eventId': eid,
                                 'home': home_nm, 'away': away_nm, 'side': f'Under {line}',
                                 'line': line,
                                 'dec': under['dec'], 'edge': (1 - po) - mk_under, 'p': 1 - po,
-                                'deeplink': _link(under['marketId'], under['sel'])})
+                                'deeplink': _link(under['marketId'], under['sel'], under['handicap'])})
     return out
 
 
