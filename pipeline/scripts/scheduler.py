@@ -933,13 +933,10 @@ def _fd_slip_3way(home, away, side):
 
 
 def _fd_link(market_id, selection_id, handicap=None):
-    q = 'marketId=%s&selectionId=%s' % (market_id, selection_id)
-    aq = 'marketId[0]=%s&selectionId[0]=%s' % (market_id, selection_id)
-    if handicap is not None:
-        q += '&handicap=%s' % handicap
-        aq += '&handicap[0]=%s' % handicap
-    web = 'https://nj.sportsbook.fanduel.com/addToBetslip?%s' % q
-    app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip?%s' % aq)
+    web = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId[0]=%s&selectionId[0]=%s'
+           % (market_id, selection_id))
+    app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
+           '?marketId[0]=%s&selectionId[0]=%s' % (market_id, selection_id))
     return web, app
 
 

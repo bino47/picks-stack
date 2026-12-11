@@ -139,11 +139,8 @@ def _gpg():
 def _link(market_id, sel, handicap=None):
     if not sel:
         return None
-    url = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
-           % (market_id, sel))
-    if handicap is not None:
-        url += '&handicap=%s' % handicap
-    return url
+    return ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId[0]=%s&selectionId[0]=%s'
+            % (market_id, sel))
 
 
 def picks():
