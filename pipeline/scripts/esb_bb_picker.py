@@ -285,7 +285,7 @@ def _emit_bb_row(r, sides, e, dec, st, bank, ledger, known):
         'price_am': e['am'], 'dec_odds': round(dec, 3),
         'p_model': round(p, 4), 'ev': round(float(e['ev']), 4),
         'stake': stake, 'status': 'open',
-        'fid': r.get('fid'), 'mu': r.get('mu'), 'book': 'betmgm',
+        'fid': r.get('fid'), 'mu': r.get('mu'), 'book': e.get('book', 'betmgm'),
     })
     ledger.append(row)
     known.add((r['event'], r['start'],

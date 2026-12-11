@@ -1227,6 +1227,27 @@ def board_bets():
         base = 'bb:%s' % o.get('bbid')
         mkt = {'ML': 'Moneyline', 'SPREAD': 'Spread', 'TOTAL': 'Total'}.get(
             o.get('market'), o.get('market'))
+        if o.get('book') == 'fanduel':
+            # FanDuel-priced O/U (the soft line the user actually bets): emit ONLY
+            # the FanDuel row with the FD price + exact slip — no MGM/bet365 twins.
+            fd_web, fd_app = _fd_slip_bb(o)
+            bets.append({
+                'key': base + '|fanduel', 'kind': 'nba', 'league': 'nba',
+                'lgName': 'FanDuel: Basketball > E-Basketball (eBasketball H2H GG)',
+                'match': '%s v %s' % (o.get('home'), o.get('away')),
+                'ga': o.get('home'), 'gb': o.get('away'),
+                'market': mkt, 'side': o.get('side'),
+                'price': o.get('price_am'), 'stake': o.get('stake'),
+                'start': o.get('start'),
+                'note': ('our ridge: model %.1f%% EV %+.1f%% vs the FanDuel line%s'
+                         % (100 * (o.get('p_model') or 0), 100 * (o.get('ev') or 0),
+                            ' — FanDuel: opens the exact selection — check the line/odds match.'
+                            if fd_web else
+                            ' — FanDuel: find the match and match the line.')),
+                'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
+                'web': fd_web or NBA_BOOK_LINKS['fanduel'],
+                'app': (fd_app or fd_web) or NBA_BOOK_APPS['fanduel']})
+            continue
         for book in ('betmgm', 'borgata'):
             lobby = NBA_BOOK_LINKS.get(book, '')
             if p119:

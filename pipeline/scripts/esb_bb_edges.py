@@ -8,7 +8,7 @@ EV-ranked edges. This is the Kelly input: p_model vs real americanOdds.
 
   python esb_bb_edges.py
 """
-import json, os, re, sys, time, urllib.parse
+import json, os, re, sys, time, urllib.parse, urllib.request
 import numpy as np
 from curl_cffi import requests as cr
 
@@ -91,11 +91,77 @@ def am_to_dec(am):
     return 1 + (am / 100.0 if am > 0 else 100.0 / abs(am))
 
 
+# ---- FanDuel eBasketball 2K totals (the SOFT book the user actually bets) ----
+FD_ACC = 'FhMFpcPWXMeyZxOx'
+FD_SPORT_URL = ('https://sbapi.nj.sportsbook.fanduel.com/api/content-managed-page'
+                '?_ak=%s&eventTypeId=7522&page=SPORT&timezone=US/Eastern' % FD_ACC)
+FD_EVENTPAGE_URL = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
+                    '?_ak=%s&eventId=%s&tab=all&useCombinedTouchdownsVirtualMarket=true'
+                    '&useQuickBets=true')
+FD_COMP_2K = 12687908         # FanDuel eBasketball 2K GG competition id
+FD_HDRS = {'User-Agent': 'Mozilla/5.0', 'x-sportsbook-region': 'nj'}
+
+
+def _fd_get(url, headers=None):
+    req = urllib.request.Request(url, headers=headers or FD_HDRS)
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode())
+
+
+def fd_bb_totals():
+    """{sorted_alias_pair: {'line': float, 'over_am': int, 'under_am': int}} for the
+    FanDuel 2K GG GAME total, from the per-event 'Total Points' market (tab=all).
+    FanDuel's O/U line is SOFT vs MGM, so price the 2K totals at FD, not MGM — that's
+    where the user bets and where the edge actually clears."""
+    out = {}
+    try:
+        sport = _fd_get(FD_SPORT_URL)
+        mkts = (sport.get('attachments') or {}).get('markets') or {}
+    except Exception:
+        return out
+    # eventId -> alias pair (from Moneyline/Spread runners, tag-named)
+    events = {}
+    for mid, m in mkts.items():
+        if m.get('competitionId') != FD_COMP_2K:
+            continue
+        if m.get('marketName') not in ('Moneyline', 'Spread'):
+            continue
+        tags = []
+        for r in m.get('runners') or []:
+            mm = re.search(r'\(([A-Za-z0-9 ]+)\)\s*$', r.get('runnerName') or '')
+            if mm:
+                tags.append(mm.group(1).strip().upper())
+        if len(tags) >= 2:
+            events[m.get('eventId')] = tuple(sorted(tags[:2]))
+    for eid, pair in events.items():
+        try:
+            ep = _fd_get(FD_EVENTPAGE_URL % (FD_ACC, eid))
+            epmk = (ep.get('attachments') or {}).get('markets') or {}
+        except Exception:
+            continue
+        for mid, m in epmk.items():
+            if (m.get('marketName') or '') != 'Total Points':
+                continue   # game total only (team totals are "X (TAG) Total Points")
+            line = None; ov = un = None
+            for r in m.get('runners') or []:
+                rn = (r.get('runnerName') or '').strip().lower()
+                am = ((r.get('winRunnerOdds') or {}).get('americanDisplayOdds') or {}).get('americanOdds')
+                if rn == 'over':
+                    ov = am; line = r.get('handicap')
+                elif rn == 'under':
+                    un = am; line = r.get('handicap')
+            if line is not None and ov is not None and un is not None:
+                out[pair] = {'line': float(line), 'over_am': int(ov), 'under_am': int(un)}
+                break
+    return out
+
+
 def main():
     games = bb.load_games()
     if len(games) < 250:
         print('edges: corpus too small'); return
     enc, w, pool = bb.forecast(games)
+    fd_totals = fd_bb_totals()   # FanDuel 2K O/U (soft lines)
 
     s = mgm_session()
     fxs = mgm_fixtures(s)
@@ -185,6 +251,17 @@ def main():
                     ev = p * dec - 1
                     row['edges'].append({'mkt': 'TOTAL', 'side': o['name'], 'am': o['am'],
                                          'p': round(p, 4), 'ev': round(ev, 4)})
+        # FanDuel O/U (soft book): price the 2K total at FanDuel's own line/odds,
+        # not MGM's sharp one — that's the venue where the edge actually clears.
+        fdt = fd_totals.get(tuple(sorted([str(ga).upper(), str(gb).upper()])))
+        if fdt:
+            lt = fdt['line']
+            for s_, p_fd, a_fd in (('O', float(np.mean(tot > lt)), fdt['over_am']),
+                                   ('U', float(np.mean(tot < lt)), fdt['under_am'])):
+                d_fd = am_to_dec(a_fd)
+                row['edges'].append({'mkt': 'TOTAL', 'side': '%s %s' % (s_, lt),
+                                     'am': a_fd, 'p': round(p_fd, 4),
+                                     'ev': round(p_fd * d_fd - 1, 4), 'book': 'fanduel'})
         row['edges'].sort(key=lambda x: -x['ev'])
         rows.append(row)
         if os.path.exists(OUT):
