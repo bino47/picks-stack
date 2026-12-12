@@ -16,6 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
 CORPUS = os.path.join(HIST, 'esb_bb_games.jsonl')
 OUT = os.path.join(HIST, 'esb_bb_edges.jsonl')
+TOTAL_SHRINK = 0.70   # shrink totals toward the league mean — tail over-confidence
+                      # fix (settled: overs over-shoot -3, unders +3.6); leaves the
+                      # ML margin (=sa-sb) untouched so the +13.9% ML edge is safe.
 sys.path.insert(0, HERE)
 import esb_bb_picker as bb  # reuse corpus loader, ridge fit, prob_home
 
@@ -161,6 +164,7 @@ def main():
     if len(games) < 250:
         print('edges: corpus too small'); return
     enc, w, pool = bb.forecast(games)
+    mean_tot = 2.0 * float(w[0])   # ridge intercept = mean team score -> mean total
     fd_totals = fd_bb_totals()   # FanDuel 2K O/U (soft lines)
 
     s = mgm_session()
@@ -205,6 +209,7 @@ def main():
         sb = np.round(mu_b + np.array([pool[j][1] for j in idx]))
         marg = sa - sb
         tot = sa + sb
+        tot = mean_tot + TOTAL_SHRINK * (tot - mean_tot)   # shrink totals toward mean
         od = mgm_odds(s, f.get('id'))
         row = {'event': nm, 'start': start, 'fid': f.get('id'),
                'mu': [round(mu_a, 1), round(mu_b, 1)], 'edges': []}
