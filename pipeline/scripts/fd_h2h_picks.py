@@ -203,7 +203,7 @@ def picks():
             for r in tw:
                 if r['alias'] and r['alias'] == f['alias']:
                     fav3 = r
-            if f['dec'] and fav3 and fav3['dec'] and f['dec'] > fav3['dec'] * 1.005:
+            if f['dec'] and fav3 and fav3['dec'] and f['dec'] > fav3['dec'] * 1.02:
                 better = (f['dec'] - fav3['dec']) / fav3['dec']
                 out.append({'type': 'favorite_spread', 'eventId': eid,
                             'home': home_nm, 'away': away_nm,

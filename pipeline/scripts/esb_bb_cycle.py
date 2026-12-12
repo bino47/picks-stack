@@ -69,7 +69,7 @@ def run(script, args):
     # h2h.gg did) must not crash the whole cycle and stall the corpus backfill.
     try:
         r = subprocess.run([PY, os.path.join(HERE, script)] + args,
-                           capture_output=True, text=True, timeout=240,
+                           capture_output=True, text=True, timeout=90,
                            env=dict(os.environ, SCORER_HISTORY_DIR=HIST))
     except Exception as e:
         print(f'[bb:{script}] EXC {e}', flush=True)
