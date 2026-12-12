@@ -39,11 +39,13 @@ LAM = 8.0
 # also limit-capped ($10) on 2K. Gated OFF; keep ML + TOTAL only.
 SPREAD_ON = False
 EV_BAR = 0.05          # min EV to log a side (ML) pick
-EV_BAR_TOTAL = 0.0     # min EV for the over/under slot. 2K O/U is the user's real edge
+EV_BAR_TOTAL = 0.0     # min EV for the UNDER slot. 2K O/U is the user's real edge
                        # (bet at FanDuel's SOFTER $30-capped lines, not MGM's sharp ones),
                        # and the walk-forward ridge's honest probs make the O/U EV vs MGM
                        # thin but real -> a 3% bar starved the slot to zero. 1% surfaces
                        # the volume the user bets for $hundreds/day.
+OVER_EV_BAR = 0.05     # OVERS need a richer edge: settled record shows 2K overs bleed
+                       # (-3.1%) while unders pay (+6.8%); same over-bias as FIFA totals.
 MAX_DEC = 4.0          # longshot cap: skip anything worse than +300
 KELLY_FRAC = 0.25
 MIN_STAKE = 5.0
@@ -221,6 +223,8 @@ def pick():
         best_total = None
         for e in r['edges']:
             bar = EV_BAR_TOTAL if e['mkt'] in ('TOTAL', 'Total') else EV_BAR
+            if e['mkt'] in ('TOTAL', 'Total') and str(e.get('side') or '').strip().startswith('O'):
+                bar = OVER_EV_BAR   # overs over-valued; demand a richer edge than unders
             if (e.get('ev') or 0) < bar:
                 continue
             dec = am_to_dec(e.get('am') or 0)

@@ -40,7 +40,8 @@ ALIAS = re.compile(r'\(([A-Za-z0-9 ]+)\)\s*$')
 
 BASE = 1500.0
 UNDERDOG_BAR = 0.06   # min base-rate edge (0.40 - implied) to fade the underdog
-TOTALS_BAR = 0.04     # min gpg edge vs no-vig before taking over/under
+TOTALS_BAR = 0.04         # min gpg edge vs no-vig before taking the UNDER
+TOTALS_BAR_OVER = 0.08    # overs need a richer edge: settled record shows overs bleed
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
 
@@ -224,7 +225,7 @@ def picks():
                 po = h2h_p_over(gpg, home_a, away_a, line)
                 iv = [1/over['dec'], 1/under['dec']]; s = sum(iv)
                 mk_over, mk_under = iv[0]/s, iv[1]/s
-                if po - mk_over >= TOTALS_BAR:
+                if po - mk_over >= TOTALS_BAR_OVER:
                     out.append({'type': 'totals_over', 'eventId': eid,
                                 'home': home_nm, 'away': away_nm, 'side': f'Over {line}',
                                 'line': line,
