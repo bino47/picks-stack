@@ -1927,6 +1927,9 @@ def board_bets():
         # left picks on the board far too long).
         now = dt.datetime.now(dt.timezone.utc)
         fd_stale = fst < now - dt.timedelta(minutes=10)
+        # hide picks whose match doesn't start within ~1h (user 2026-12-12:
+        # far-future TT rows cluttered the board)
+        fd_too_far = fst > now + dt.timedelta(minutes=60)
         is_parlay = (f.get('kind') == 'parlay')
         # 2026-12-01 user: mirror the friend board EXACTLY — his raw stake
         # and price pass through untouched (the old Kelly recompute over-
@@ -1942,7 +1945,7 @@ def board_bets():
         else:
             note = ('FanDuel: the button loads the exact selection(s) - check the odds '
                     'on the slip match the card before betting.')
-        if not fd_stale:
+        if not fd_stale and not fd_too_far:
             bets.append({
                 'key': key,
                 'kind': 'parlay' if is_parlay else 'tt', 'league': 'tt',
@@ -1972,7 +1975,7 @@ def board_bets():
                    'and DK\'s line can differ.'
                    + (' DK parlays: build the same legs on one ticket (Parlay line).'
                       if is_parlay else ''))
-        if fst >= now - dt.timedelta(minutes=10):
+        if fst >= now - dt.timedelta(minutes=10) and fst <= now + dt.timedelta(minutes=60):
             bets.append({
                 'key': key + '|draftkings',
                 'kind': 'parlay' if is_parlay else 'tt', 'league': 'tt',
@@ -2002,8 +2005,12 @@ def board_bets():
             continue
         # drop stale: TT Elite matches run ~20 min; hide rows that tipped off
         try:
+            _now = dt.datetime.now(dt.timezone.utc)
             _st = dt.datetime.fromisoformat((o.get('start') or '').replace('Z', '+00:00'))
-            if _st < dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30):
+            if _st < _now - dt.timedelta(minutes=30):
+                continue
+            # also hide rows that don't start within ~1h (user 2026-12-12)
+            if _st > _now + dt.timedelta(minutes=60):
                 continue
         except Exception:
             pass
