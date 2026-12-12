@@ -16,30 +16,47 @@ Commands:
   python esb_model_h2h.py build       # persist gpg state
 """
 import json, os, sys, collections
-from datetime import datetime
+from datetime import datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('SCORER_HISTORY_DIR', HERE)
 SRC = os.path.join(ROOT, 'real_games.json')
 STATE = os.path.join(ROOT, 'esb_h2h_state.json')
+RECENT_DAYS = 21   # build gpg on a recent window so it tracks the current ~2-goal rate
 
 
 def load_games():
-    """-> list of {a,b,sa,sb,start} for h2h fifa, sorted by start."""
+    """-> list of {a,b,sa,sb,start} for h2h fifa (h2hggl8 ONLY), sorted by start.
+
+    The 'fifa' tag in real_games.json also carries EsportsBattle's HIGHER-scoring
+    battle8/volta6 formats (betsapi_feed tags them 'fifa' too). Those inflate the
+    gpg and drove the totals over-bias. Filter to h2hggl8 (FanDuel's pool) plus a
+    recent window so the gpg tracks the current ~2-goal rate, not the older
+    ~3.2-goal era."""
     if not os.path.exists(SRC):
         return []
     real = json.load(open(SRC, encoding='utf-8'))
+    cutoff = datetime.utcnow() - timedelta(days=RECENT_DAYS)
     games = []
     for day, gs in real.get('by_date', {}).items():
         for g in gs:
             if g.get('league') != 'fifa':
                 continue
+            src = g.get('src') or ''
+            if 'battle8' in src or 'volta6' in src:
+                continue   # higher-scoring EsportsBattle formats, not FanDuel's pool
             al = g.get('aliases') or []
             sc = g.get('score') or []
             if len(al) != 2 or len(sc) != 2:
                 continue
+            start = g.get('start') or ''
+            try:
+                if start and datetime.fromisoformat(start.replace('Z', '+00:00')) < cutoff:
+                    continue   # drop the stale higher-scoring era
+            except Exception:
+                pass
             games.append({'a': al[0], 'b': al[1], 'sa': int(sc[0]), 'sb': int(sc[1]),
-                          'start': g.get('start') or ''})
+                          'start': start})
     games.sort(key=lambda g: g['start'])
     return games
 
