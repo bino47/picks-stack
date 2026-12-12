@@ -841,6 +841,7 @@ _FD_HEADERS = {'x-sportsbook-region': 'nj'}
 _FD_CACHE = {'at': 0.0, 'soccer': {}, 'bball': {}}
 _FD_EP = {}              # eventId:tab -> (ts, event-page JSON)
 _FD_EP_TTL = 120.0       # 2-min cache; a board render resolves N rows, don't re-fetch each
+_BB_CACHE = {'at': 0.0, 'data': None}   # memoized board_bets() result
 _FD_LOCK = threading.Lock()
 
 
@@ -1097,6 +1098,18 @@ def _fd_slip_fd_h2h(o):
             if _fd_tag(r.get('runnerName')) == alias:
                 return _fd_link(mid, r.get('selectionId'))
     return None, None
+
+
+def board_bets_cached(ttl=60.0):
+    """Memoize board_bets(): the N FanDuel event-page lookups it performs run once
+    per ttl, not on every /board poll — the 'board is slow' fix."""
+    now = time.time()
+    if _BB_CACHE['data'] is not None and now - _BB_CACHE['at'] < ttl:
+        return _BB_CACHE['data']
+    data = board_bets()
+    _BB_CACHE['data'] = data
+    _BB_CACHE['at'] = now
+    return data
 
 
 def board_bets():
@@ -2997,7 +3010,7 @@ class H(BaseHTTPRequestHandler):
             # board to just table tennis. Merge: board_bets() primary, then the
             # pushed card's bets deduped by key. (Arb tab hits ride on the card
             # payload via board_card()['arb_hits'] — passed through below.)
-            bets_lr, partner = board_bets()
+            bets_lr, partner = board_bets_cached()
             bets = list(bets_lr)
             try:
                 card = board_card() or {}
