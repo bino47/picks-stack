@@ -462,7 +462,11 @@ def fd_h2h_settle():
 
     changed = 0
     for o in rows:
-        if o.get('status') != 'open':
+        # Grade anything not already settled. The picker expires picks 15 min
+        # after kickoff, but the settle's 20-min finish-grace lands later — so
+        # 'expired' rows must still be graded or every pick is lost to the
+        # expire step and nothing ever settles.
+        if o.get('status') in ('graded', 'win', 'loss', 'push') or 'result' in o:
             continue
         home, away = str(o.get('home') or ''), str(o.get('away') or '')
         ga, gb = _alias(home), _alias(away)
