@@ -35,10 +35,6 @@ EDGE_BAR = 0.03        # min model-edge over no-vig market for TOTALS (goal-rate
 # (n=202). The +19.7% backtest was leakage (same decay as every other lane).
 # Gated OFF; flip to True only with a new forward-confirmed signal.
 THREE_WAY_ON = False
-# h2h-gpg totals graded FORWARD 2026-12-12: bleeding (-$103.56 on 13 settles) + over-bias
-# (gpg corpus over-predicts vs FanDuel's ~2-goal H2H pool). Gated off; keep the v2-wfpool
-# ridge (the proven +$151/day edge). Flip back only after the 18822b5 corpus fix proves itself.
-H2H_GPG_ON = False
 EDGE_BAR_3WAY = 0.10   # Elo win-prob is weak (rank-corr +0.23) AND overconfident (+9.6pt gap),
                        # so demand a larger no-vig edge before taking a 3-way side. Backtest on the
                        # settled elo-goalrate ledger (proper 3-way no-vig edge): +2.2% @0.03 (326),
@@ -245,14 +241,12 @@ def pick():
                         iv_over = 1.0 / over_od; iv_under = 1.0 / under_od
                         t = iv_over + iv_under
                         mk_over = iv_over / t; mk_under = iv_under / t
-                        po = pu = None
+                        # totals: v2-wfpool RIDGE for ALL leagues (battle8/volta6/h2hggl8).
+                        # _ridge_totals fits per-league and returns None where a league has
+                        # <100 games (stays out) — the calibrated/TESTED totals edge, instead
+                        # of the over-biased gpg average that bled -$103 across h2hggl8.
+                        po, pu = _ridge_totals(lname, pa, pb, ta, tb, line)
                         mtag = 'v2-wfpool'
-                        if lname == 'h2hggl8':
-                            if H2H_GPG_ON:
-                                po, pu = _h2h_totals(pa, pb, line)
-                                mtag = 'h2h-gpg'
-                        else:
-                            po, pu = _ridge_totals(lname, pa, pb, ta, tb, line)
                         if po is not None and po - mk_over >= EDGE_BAR:
                             cands.append(('over', f'Total Over {line}', over_od, po, f'O{line}', mtag))
                         if pu is not None and pu - mk_under >= EDGE_BAR:
