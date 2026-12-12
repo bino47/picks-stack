@@ -65,9 +65,15 @@ def delta_backfill(pages=3):
 
 
 def run(script, args):
-    r = subprocess.run([PY, os.path.join(HERE, script)] + args,
-                       capture_output=True, text=True, timeout=240,
-                       env=dict(os.environ, SCORER_HISTORY_DIR=HIST))
+    # Robust subprocess: a slow/hung feed (e.g. MGM blocking datacenter IPs like
+    # h2h.gg did) must not crash the whole cycle and stall the corpus backfill.
+    try:
+        r = subprocess.run([PY, os.path.join(HERE, script)] + args,
+                           capture_output=True, text=True, timeout=240,
+                           env=dict(os.environ, SCORER_HISTORY_DIR=HIST))
+    except Exception as e:
+        print(f'[bb:{script}] EXC {e}', flush=True)
+        return
     out = (r.stdout or '').strip()
     print(f'[bb:{script}] rc={r.returncode} {out[:600]}', flush=True)
     if r.returncode != 0 and r.stderr:
