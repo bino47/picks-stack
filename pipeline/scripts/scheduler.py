@@ -37,6 +37,11 @@ LEDGER_FILES = {                      # remote path -> local path
     'pipeline/ledgers/fifa_board_ledger.jsonl':   os.path.join(HIST, 'fifa_board_ledger.jsonl'),
     'pipeline/ledgers/fd_h2h_picks_ledger.jsonl': os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl'),
     'pipeline/ledgers/model_sb_ledger.jsonl':     os.path.join(HERE, 'model_sb_ledger.jsonl'),
+    # result corpora (the model TRAINING data) — wiped on every deploy, which
+    # was stalling 2K (empty corpus) and freezing the FIFA gpg at the stale
+    # seed. real_games.json is trimmed-to-recent before push (3.5MB > 1MB cap).
+    'pipeline/corpus/real_games.json':            os.path.join(HIST, 'history', 'real_games.json'),
+    'pipeline/corpus/esb_bb_games.jsonl':         os.path.join(HIST, 'esb_bb_games.jsonl'),
     # the desktop-pushed self-site card must survive redeploys too (else every
     # pipeline restart wipes /var/data/self_site_picks.json and empties the board)
     'pipeline/ledgers/self_site_picks.json':      os.path.join(HIST, 'self_site_picks.json'),
@@ -83,6 +88,29 @@ def ledgers_restore():
         except Exception as e:
             print('ledger restore skipped:', rpath, e)
 
+_CORPUS_TRIM = {   # rpath -> recent days to keep (result corpora exceed the 1MB Contents API cap)
+    'pipeline/corpus/real_games.json': 30,
+}
+
+def _trim_bytes(rpath, lpath):
+    """Bytes to back up, trimming large result corpora to a recent window so the
+    push stays under GitHub's 1MB file cap. Non-corpus files pass through raw."""
+    if rpath not in _CORPUS_TRIM:
+        with open(lpath, 'rb') as f:
+            return f.read()
+    try:
+        if lpath.endswith('.json'):   # real_games.json -> {'by_date': {day: [...]}}
+            d = json.load(open(lpath, encoding='utf-8'))
+            by = d.get('by_date', {})
+            keep = sorted(by)[-_CORPUS_TRIM[rpath]:]
+            d['by_date'] = {k: by[k] for k in keep}
+            return json.dumps(d).encode()
+    except Exception:
+        pass
+    with open(lpath, 'rb') as f:
+        return f.read()
+
+
 def _ledger_backup_loop():
     """Every 10 min: push ledgers whose bytes changed since the last push."""
     if not GH_TOKEN:
@@ -93,8 +121,7 @@ def _ledger_backup_loop():
             try:
                 if not (os.path.exists(lpath) and os.path.getsize(lpath)):
                     continue
-                with open(lpath, 'rb') as f:
-                    raw = f.read()
+                raw = _trim_bytes(rpath, lpath)
                 if _last_pushed.get(rpath) == raw:
                     continue
                 sha = None
@@ -126,8 +153,7 @@ def _backup_one(rpath, lpath):
     try:
         if not (os.path.exists(lpath) and os.path.getsize(lpath)):
             return False
-        with open(lpath, 'rb') as f:
-            raw = f.read()
+        raw = _trim_bytes(rpath, lpath)
         if _last_pushed.get(rpath) == raw:
             return True
         sha = None

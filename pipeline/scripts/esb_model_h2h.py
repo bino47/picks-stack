@@ -20,7 +20,11 @@ from datetime import datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('SCORER_HISTORY_DIR', HERE)
-SRC = os.path.join(ROOT, 'real_games.json')
+# betsapi_feed + the grader write real_games.json under $ROOT/history/, but the
+# pickers run with SCORER_HISTORY_DIR=$ROOT — so the gpg was reading a non-existent
+# $ROOT/real_games.json and silently falling back to the 1.6 default (the over-bias).
+SRC = os.path.join(ROOT, 'history', 'real_games.json')
+SRC_ALT = os.path.join(ROOT, 'real_games.json')   # manual/cold-start fallback
 STATE = os.path.join(ROOT, 'esb_h2h_state.json')
 RECENT_DAYS = 21   # build gpg on a recent window so it tracks the current ~2-goal rate
 
@@ -33,9 +37,10 @@ def load_games():
     gpg and drove the totals over-bias. Filter to h2hggl8 (FanDuel's pool) plus a
     recent window so the gpg tracks the current ~2-goal rate, not the older
     ~3.2-goal era."""
-    if not os.path.exists(SRC):
+    if not os.path.exists(SRC) and not os.path.exists(SRC_ALT):
         return []
-    real = json.load(open(SRC, encoding='utf-8'))
+    src = SRC if os.path.exists(SRC) else SRC_ALT
+    real = json.load(open(src, encoding='utf-8'))
     cutoff = datetime.utcnow() - timedelta(days=RECENT_DAYS)
     games = []
     for day, gs in real.get('by_date', {}).items():
