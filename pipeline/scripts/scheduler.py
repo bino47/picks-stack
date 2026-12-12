@@ -35,6 +35,7 @@ LEDGER_FILES = {                      # remote path -> local path
     'pipeline/ledgers/esb_paper_ledger.jsonl':    os.path.join(HIST, 'esb_paper_ledger.jsonl'),
     'pipeline/ledgers/esb_bb_paper_ledger.jsonl': os.path.join(HIST, 'esb_bb_paper_ledger.jsonl'),
     'pipeline/ledgers/fifa_board_ledger.jsonl':   os.path.join(HIST, 'fifa_board_ledger.jsonl'),
+    'pipeline/ledgers/fd_h2h_picks_ledger.jsonl': os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl'),
     'pipeline/ledgers/model_sb_ledger.jsonl':     os.path.join(HERE, 'model_sb_ledger.jsonl'),
     # the desktop-pushed self-site card must survive redeploys too (else every
     # pipeline restart wipes /var/data/self_site_picks.json and empties the board)
