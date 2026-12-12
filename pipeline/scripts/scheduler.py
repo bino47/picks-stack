@@ -192,6 +192,9 @@ def scorer_cycle():
         except Exception as e:
             print(f'[scorer:{script}] EXC {e}', flush=True)
         time.sleep(2)
+    # After the results feed refreshes, settle any FanDuel esoccer picks whose
+    # games have finished (the picker expires them but never graded win/loss).
+    fd_h2h_settle()
 _running = {}
 _last_ok = {}
 
@@ -432,6 +435,70 @@ def _grade_fifa(o, games_by_date):
         # the source ledger scores draw-to-win as loss — retro-verified).
         return 'win' if d > 0 else 'loss'
     return None
+
+
+def fd_h2h_settle():
+    """Grade open FanDuel esoccer picks (fd_h2h_picks_ledger) against the H2H
+    feed results — closes the pick->settle gap that left every pick expiring
+    unresolved. Reuses _grade_fifa (brand-mapped alias->score alignment), which
+    is why it is a scheduler-side function rather than a subprocess.
+    favorite_spread -> 'ALIAS -0.5', underdog_3way -> 'ALIAS to win', totals
+    pass through. Flips status open->graded and stamps result + pnl."""
+    lp = os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl')
+    raw = read(lp)
+    if not raw:
+        return
+    rows = [json.loads(x) for x in raw.splitlines() if x.strip()]
+    try:
+        games = json.load(open(os.path.join(HIST, 'history', 'real_games.json'))).get('by_date', {})
+    except Exception:
+        games = {}
+    if not games:
+        return
+
+    def _alias(s):
+        m = re.search(r'\(([A-Za-z0-9 ]+)\)\s*$', str(s or '').strip())
+        return m.group(1).strip().upper() if m else str(s or '').strip().upper()
+
+    changed = 0
+    for o in rows:
+        if o.get('status') != 'open':
+            continue
+        home, away = str(o.get('home') or ''), str(o.get('away') or '')
+        ga, gb = _alias(home), _alias(away)
+        if not ga or not gb or ga == gb:
+            continue
+        side = str(o.get('side') or '').strip()
+        typ = o.get('type') or ''
+        if typ == 'favorite_spread':
+            side_n = '%s -0.5' % side
+        elif typ == 'underdog_3way':
+            side_n = '%s to win' % side
+        else:
+            side_n = side  # totals 'Over 1.5' / 'Under 1.5'
+        pseudo = {'start': o.get('start'), 'ga': ga, 'gb': gb,
+                  'fdName': '%s v %s' % (home, away), 'side': side_n}
+        try:
+            res = _grade_fifa(pseudo, games)
+        except Exception:
+            res = None
+        if not res:
+            continue
+        o['status'] = 'graded'
+        o['result'] = res
+        dec = o.get('price_dec')
+        if isinstance(dec, (int, float)) and dec > 0:
+            o['pnl'] = round(5.0 * (dec - 1), 2) if res == 'win' else (-5.0 if res == 'loss' else 0.0)
+        o['graded_at'] = dt.datetime.utcnow().isoformat() + 'Z'
+        changed += 1
+    if changed:
+        try:
+            with open(lp, 'w', encoding='utf-8') as f:
+                for o in rows:
+                    f.write(json.dumps(o) + '\n')
+        except Exception:
+            pass
+        print(f'fd_h2h_settle: graded {changed} pick(s)', flush=True)
 
 
 # ---- bet365 deep-link resolver (Pulse Score; esoccer is in-play only) -------
@@ -2444,6 +2511,12 @@ def graded_rows():
             out.append({'key': o.get('key') + '|bet365', 'result': res, 'pnl': None})
             # and the Hard Rock twin
             out.append({'key': o.get('key') + '|hardrock', 'result': res, 'pnl': None})
+    # FanDuel esoccer picks: emit grades for rows the settle step already
+    # resolved (fd_h2h_settle stamps result/pnl + status='graded' in place).
+    for o in rows(os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl')):
+        if o.get('status') == 'graded' and o.get('result') in ('win', 'loss', 'push'):
+            out.append({'key': 'fdh2h:%s' % o.get('key'), 'result': o['result'],
+                        'pnl': o.get('pnl')})
     # TABLE TENNIS: settles off the friend's own board — his `mine` rows
     # carry his settled results for the same TT_* keys (win/loss on his
     # ledger). pnl stays None so the board recomputes from the user's own
