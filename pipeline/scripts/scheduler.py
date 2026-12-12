@@ -839,6 +839,8 @@ _FD_EVENTPAGE = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
                  '&useQuickBets=true')
 _FD_HEADERS = {'x-sportsbook-region': 'nj'}
 _FD_CACHE = {'at': 0.0, 'soccer': {}, 'bball': {}}
+_FD_EP = {}              # eventId:tab -> (ts, event-page JSON)
+_FD_EP_TTL = 120.0       # 2-min cache; a board render resolves N rows, don't re-fetch each
 _FD_LOCK = threading.Lock()
 
 
@@ -940,6 +942,20 @@ def _fd_link(market_id, selection_id, handicap=None):
     return web, app
 
 
+def _fd_eventpage(event_id, tpl):
+    """Cached event-page fetch (eventId-keyed, 2-min TTL). The board render resolves
+    every fifa/2K row against FanDuel; without this a single load fires that many
+    round-trips and the board feels slow."""
+    key = '%s:%s' % (tpl, event_id)
+    now = time.time()
+    hit = _FD_EP.get(key)
+    if hit and now - hit[0] < _FD_EP_TTL:
+        return hit[1]
+    ep = _fd_get(tpl % (_FD_ACC, event_id), _FD_HEADERS)
+    _FD_EP[key] = (now, ep)
+    return ep
+
+
 def _fd_slip_for(o):
     """Resolve an esb esoccer pick to a FanDuel addToBetslip slip (web, app).
 
@@ -967,7 +983,7 @@ def _fd_slip_total(home, away, side, line):
                {ha, aa} <= {r['alias'] for r in m['runners']} for m in markets):
             # found the game's 3-way market -> eventId
             fd_event = evid
-            ep = _fd_get(_FD_EVENTPAGE % (_FD_ACC, fd_event), _FD_HEADERS)
+            ep = _fd_eventpage(fd_event, _FD_EVENTPAGE)
             am = (ep or {}).get('attachments') or {}
             em = am.get('markets') or {}
             want = 'over' if (side or '').strip().upper().startswith('O') else 'under'
@@ -1015,10 +1031,11 @@ def _fd_slip_bb(o):
     evid = _fd_bb_event(home, away)
     if not evid:
         return None, None
-    ep = _fd_get(_FD_EVENTPAGE_ALL % (_FD_ACC, evid), _FD_HEADERS)
+    ep = _fd_eventpage(evid, _FD_EVENTPAGE_ALL)
     am = (ep or {}).get('attachments') or {}
     em = am.get('markets') or {}
-    mkt = (o.get('market') or '')  # 'Moneyline' / 'Spread' / 'Total'
+    mkt = {'ML': 'Moneyline', 'SPREAD': 'Spread', 'TOTAL': 'Total'}.get(
+        o.get('market'), o.get('market'))
     side = (o.get('side') or '').strip()
     for mid, mm in em.items():
         nm = (mm.get('marketName') or '')
@@ -1056,7 +1073,7 @@ def _fd_slip_fd_h2h(o):
     if not eid or not typ:
         return None, None
     try:
-        ep = _fd_get(_FD_EVENTPAGE % (_FD_ACC, eid), _FD_HEADERS)
+        ep = _fd_eventpage(eid, _FD_EVENTPAGE)
     except Exception:
         return None, None
     em = (ep or {}).get('attachments', {}).get('markets', {})
@@ -1104,6 +1121,8 @@ def board_bets():
             web, app = _fd_slip_fd_h2h(o)
         except Exception:
             web = app = None
+        if not web:
+            continue   # live market gone (game finished/moved) — drop, don't render a dead button
         bets.append({'key': 'fdh2h:%s' % o.get('key'), 'kind': 'fd_h2h', 'league': 'fifa',
                      'lgName': 'FanDuel eSoccer H2H GG — model picks',
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
