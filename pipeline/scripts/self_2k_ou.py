@@ -238,8 +238,13 @@ def pick():
         sel = tot['over_sel'] if over else tot['under_sel']
         if ev < EV_BAR:
             continue
-        web = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId[0]=%s&selectionId[0]=%s'
+        # web = FLAT params on nj.* (bracket-index format is dead on this host);
+        # app = account.* host with bracket-index params -> deep-links into the
+        # installed FanDuel app (same two-part pattern as deucelab/scheduler).
+        web = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
                % (tot['mid'], sel)) if (tot.get('mid') and sel) else ''
+        app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
+               '?marketId[0]=%s&selectionId[0]=%s' % (tot['mid'], sel)) if web else ''
         rows.append({'key': key, 'league': '2k', 'book': 'fanduel',
                      'home': pair[0], 'away': pair[1],
                      'market': 'Total', 'side': '%s %s' % (side, line),
@@ -247,7 +252,7 @@ def pick():
                      'price_dec': round(dec, 3), 'price_am': _am(dec),
                      'status': 'open', 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                      'placed_ts': time.time(),
-                     'web': web})
+                     'web': web, 'app': app})
 
     if rows:
         with open(LEDGER, 'a') as fh:

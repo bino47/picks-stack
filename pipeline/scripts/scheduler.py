@@ -1066,7 +1066,9 @@ def _fd_slip_3way(home, away, side):
 
 
 def _fd_link(market_id, selection_id, handicap=None):
-    web = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId[0]=%s&selectionId[0]=%s'
+    # web = FLAT params on nj.* (bracket-index format is dead on this host);
+    # app = account.* host with bracket-index params -> deep-links into the app.
+    web = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
            % (market_id, selection_id))
     app = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
            '?marketId[0]=%s&selectionId[0]=%s' % (market_id, selection_id))
@@ -1283,6 +1285,17 @@ def board_bets():
     for o in s2k_rows:
         if o.get('status') != 'open' or not o.get('web'):
             continue
+        # repair legacy bracket-format links (dead on nj.*) baked into old ledger
+        # rows: rebuild flat web + account.* app deeplink from the ids.
+        _m = re.search(r'marketId(?:%5B0%5D|\[0\])=([^&]+).*?selectionId(?:%5B0%5D|\[0\])=([^&]+)',
+                       o.get('web') or '')
+        web_l, app_l = o.get('web') or '', o.get('app') or ''
+        if _m and 'marketId[0]=' in (o.get('web') or ''):
+            web_l = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
+                     % (_m.group(1), _m.group(2)))
+        if _m:
+            app_l = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
+                     '?marketId[0]=%s&selectionId[0]=%s' % (_m.group(1), _m.group(2)))
         bets.append({'key': 'self2kou:%s' % o.get('key'), 'kind': 'self2kou', 'league': 'nba',
                      'lgName': 'NBA 2K eBasketball — ridge O/U',
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
@@ -1291,7 +1304,7 @@ def board_bets():
                      'price': o.get('price_am'), 'stake': 20.0,
                      'note': 'fair %.0f%% EV %+.0f%%' % (100 * (o.get('fair_p') or 0), 100 * (o.get('ev') or 0)),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
-                     'web': o.get('web') or '', 'app': o.get('web') or ''})
+                     'web': web_l, 'app': app_l or web_l})
     # partner profile: live bankrolls from the books (the board header reads these)
     try: nba_br = json.load(open(os.path.join(HERE, 'model_paper_state.json'))).get('bankroll_now', 1000.0)
     except Exception: nba_br = 1000.0

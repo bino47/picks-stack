@@ -152,7 +152,8 @@ def _gpg():
 def _link(market_id, sel, handicap=None):
     if not sel:
         return None
-    return ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId[0]=%s&selectionId[0]=%s'
+    # FLAT params on nj.* — bracket-index format is dead on this host
+    return ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId=%s&selectionId=%s'
             % (market_id, sel))
 
 
