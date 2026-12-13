@@ -36,6 +36,10 @@ TIP_TOURNAMENT = 34
 BETSAPI_KEY = (os.environ.get('BETSAPI_KEY') or '').strip()
 
 FD_TOT_GAP = 2.0      # min |pred_total - line| to take an O/U side
+TOT_BIAS = 3.2        # DeuceLab pred_total runs +3.2 HIGH vs actual (mean pred 76.3 vs
+                      # actual 73.1 over n=797 settled TT Elite; live FD gap +2.67).
+                      # Subtracted before the gap check so an O/U is a real edge, not
+                      # the model's upward bias. Re-measure before retuning.
 FD_EXACT_EV = 0.02    # min EV on the exact-games sweep
 FD_ML_EDGE = 0.05     # min de-vigged model edge (5 pct-pts) to take a moneyline
 STALE_HOURS = 12
@@ -45,7 +49,9 @@ TT_BANK = 1000.0      # paper TT bankroll the stakes are sized against
 TT_KELLY_FRAC = 0.25
 TT_STAKE_FLOOR = 5.0
 TT_STAKE_CAP = 40.0   # hard cap per pick
-TT_P_TOTAL = 0.571    # calibrated total-points win rate
+TT_P_TOTAL = 0.53     # total-points win rate (was 0.571 = ~7% implied edge the data
+                      # refuted: 40.6% realized on the over-biased lane). 0.53 floors
+                      # the Kelly stake to $5 until the de-biased lane proves itself.
 TT_P_EXACT = 0.343    # calibrated exact-3-games win rate
 
 
@@ -440,7 +446,7 @@ def pick():
         # --- total points O/U ---
         if m.get('total_line') is not None and o.get('pred_total') is not None:
             line = float(m['total_line'])
-            pred = float(o['pred_total'])
+            pred = float(o['pred_total']) - TOT_BIAS
             gap = pred - line
             if abs(gap) >= FD_TOT_GAP:
                 side = 'under' if gap < 0 else 'over'
@@ -568,7 +574,7 @@ def pick():
                     line_info = betsapi_total_line(ev['id'], bk_src)
                     if line_info:
                         line, over, under = line_info
-                        pred = float(o['pred_total'])
+                        pred = float(o['pred_total']) - TOT_BIAS
                         gap = pred - line
                         if abs(gap) >= FD_TOT_GAP:
                             side = 'under' if gap < 0 else 'over'
