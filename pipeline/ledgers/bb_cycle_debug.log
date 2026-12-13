@@ -1,24 +1,26 @@
-cycle 2026-12-13T19:07:51Z
+cycle 2026-12-13T19:17:02Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2395, forecasting...
-edges: forecast 48.0s (nA=114)
-edges: feed 0.6s (14 fixtures)
+edges: forecast 77.1s (nA=114)
+edges: feed 0.8s (17 fixtures)
 EV  +25.3%  TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY)   TOTAL   U 110.5                      @-120  p=0.683
+EV  +21.6%  MIA Heat (UNDERRATED) - TOR Raptors (DAGGER) SPREAD  TOR Raptors (DAGGER) (+3.5)  @-120  p=0.663
 EV  +20.0%  TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY)   SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.628
-EV  +19.7%  NY Knicks (DOMAIN) - BOS Celtics (GODFATHER) SPREAD  NY Knicks (DOMAIN) (+4.5)    @-115  p=0.640
-EV  +15.2%  NY Knicks (DOMAIN) - BOS Celtics (GODFATHER) ML      NY Knicks (DOMAIN)           @155  p=0.452
+EV  +17.6%  MIA Heat (UNDERRATED) - TOR Raptors (DAGGER) TOTAL   U 118.5                      @-120  p=0.642
+EV  +14.6%  NY Knicks (DOMAIN) - LA Lakers (GENERAL)     SPREAD  LA Lakers (GENERAL) (+4.5)   @-120  p=0.625
+EV  +13.7%  NY Knicks (DOMAIN) - LA Lakers (GENERAL)     TOTAL   U 109.5                      @-120  p=0.620
 EV  +11.1%  OKC Thunder (LANES) - NY Knicks (HOLLOW)     SPREAD  NY Knicks (HOLLOW) (+3.5)    @-110  p=0.582
 EV   +8.2%  BOS Celtics (CURSE) - OKC Thunder (LANES)    TOTAL   O 101.5                      @-120  p=0.590
 EV   +4.5%  TOR Raptors (DAGGER) - CHI Bulls (COMMANDER) SPREAD  CHI Bulls (COMMANDER) (+1.5) @-120  p=0.570
 EV   +4.0%  BOS Celtics (CURSE) - OKC Thunder (LANES)    SPREAD  BOS Celtics (CURSE) (+3.5)   @-110  p=0.545
-EV   +3.9%  OKC Thunder (LANES) - NY Knicks (HOLLOW)     TOTAL   O 109.5                      @-120  p=0.567
-EV   +2.6%  TOR Raptors (DAGGER) - CHI Bulls (COMMANDER) TOTAL   O 104.5                      @-125  p=0.570
-rows: 10 (with odds: 5)
+rows: 11 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | BOS Celtics (CURSE) - OKC Thunder (LANES) | TOTAL Over 101.5 pts @-120 | p=0.590 EV=+8.2% | stake $31.52
-bb new picks: 1 (scan rows: 10)
+NEW bb | MIA Heat (UNDERRATED) - TOR Raptors (DAGGER) | ML TOR Raptors (DAGGER) @115 | p=0.500 EV=+7.5% | stake $20.98
+NEW bb | MIA Heat (UNDERRATED) - TOR Raptors (DAGGER) | TOTAL Under 118.5 pts @-120 | p=0.642 EV=+17.6% | stake $32.16
+NEW bb | NY Knicks (DOMAIN) - LA Lakers (GENERAL) | TOTAL Under 109.5 pts @-120 | p=0.620 EV=+13.7% | stake $32.16
+bb new picks: 3 (scan rows: 11)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1261 settled 663W-594L-4P  ROI=+0.6%  pnl=$286.60  open=27
+bb ledger: 1261 settled 663W-594L-4P  ROI=+0.6%  pnl=$286.60  open=30
