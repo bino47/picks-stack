@@ -1,23 +1,24 @@
-cycle 2026-12-13T18:57:47Z
+cycle 2026-12-13T19:07:51Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2395, forecasting...
-edges: forecast 120.1s (nA=114)
-edges: feed 0.4s (12 fixtures)
+edges: forecast 48.0s (nA=114)
+edges: feed 0.6s (14 fixtures)
 EV  +25.3%  TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY)   TOTAL   U 110.5                      @-120  p=0.683
-EV  +21.9%  MIA Heat (UNDERRATED) - BKN Nets (HORROR)    SPREAD  BKN Nets (HORROR) (+1.5)     @-120  p=0.665
 EV  +20.0%  TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY)   SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.628
 EV  +19.7%  NY Knicks (DOMAIN) - BOS Celtics (GODFATHER) SPREAD  NY Knicks (DOMAIN) (+4.5)    @-115  p=0.640
-EV  +17.9%  PHX Suns (AZURE) - MIL Bucks (BREAKER)       TOTAL   U 110.5                      @-120  p=0.643
 EV  +15.2%  NY Knicks (DOMAIN) - BOS Celtics (GODFATHER) ML      NY Knicks (DOMAIN)           @155  p=0.452
-EV  +14.9%  MIA Heat (UNDERRATED) - BKN Nets (HORROR)    ML      BKN Nets (HORROR)            @-105  p=0.588
 EV  +11.1%  OKC Thunder (LANES) - NY Knicks (HOLLOW)     SPREAD  NY Knicks (HOLLOW) (+3.5)    @-110  p=0.582
+EV   +8.2%  BOS Celtics (CURSE) - OKC Thunder (LANES)    TOTAL   O 101.5                      @-120  p=0.590
 EV   +4.5%  TOR Raptors (DAGGER) - CHI Bulls (COMMANDER) SPREAD  CHI Bulls (COMMANDER) (+1.5) @-120  p=0.570
+EV   +4.0%  BOS Celtics (CURSE) - OKC Thunder (LANES)    SPREAD  BOS Celtics (CURSE) (+3.5)   @-110  p=0.545
 EV   +3.9%  OKC Thunder (LANES) - NY Knicks (HOLLOW)     TOTAL   O 109.5                      @-120  p=0.567
-rows: 10 (with odds: 6)
+EV   +2.6%  TOR Raptors (DAGGER) - CHI Bulls (COMMANDER) TOTAL   O 104.5                      @-125  p=0.570
+rows: 10 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 10)
+NEW bb | BOS Celtics (CURSE) - OKC Thunder (LANES) | TOTAL Over 101.5 pts @-120 | p=0.590 EV=+8.2% | stake $31.52
+bb new picks: 1 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 2 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1261 settled 663W-594L-4P  ROI=+0.6%  pnl=$286.60  open=26
+bb ledger: 1261 settled 663W-594L-4P  ROI=+0.6%  pnl=$286.60  open=27
