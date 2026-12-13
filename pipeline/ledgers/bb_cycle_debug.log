@@ -1,19 +1,26 @@
-cycle 2026-12-13T13:24:55Z
+cycle 2026-12-13T13:35:02Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2358, forecasting...
-edges: forecast 66.6s (nA=114)
-edges: feed 0.8s (8 fixtures)
-EV  +21.5%  CHA Hornets (SPECTER) - ORL Magic (HAWK)     SPREAD  ORL Magic (HAWK) (-2.5)      @-130  p=0.687
+edges: corpus=2360, forecasting...
+edges: forecast 85.3s (nA=114)
+edges: feed 0.5s (11 fixtures)
+EV  +66.0%  CHI Bulls (STARFIRE) - BKN Nets (AXE)        ML      CHI Bulls (STARFIRE)         @140  p=0.692
+EV  +60.4%  DAL Mavericks (DEFIANT) - CHA Hornets (SPECT ML      DAL Mavericks (DEFIANT)      @140  p=0.668
+EV  +59.4%  CHI Bulls (STARFIRE) - BKN Nets (AXE)        SPREAD  CHI Bulls (STARFIRE) (+3.5)  @-110  p=0.835
+EV  +53.4%  DAL Mavericks (DEFIANT) - CHA Hornets (SPECT SPREAD  DAL Mavericks (DEFIANT) (+3. @-110  p=0.803
+EV  +21.8%  CHA Hornets (SPECTER) - ORL Magic (HAWK)     SPREAD  ORL Magic (HAWK) (-2.5)      @-130  p=0.688
 EV  +21.0%  BKN Nets (AXE) - MIA Heat (UNFORGIVEN)       TOTAL   U 120.5                      @-120  p=0.660
 EV  +18.2%  BKN Nets (AXE) - MIA Heat (UNFORGIVEN)       SPREAD  MIA Heat (UNFORGIVEN) (+1.5) @-130  p=0.668
 EV  +17.4%  CHA Hornets (SPECTER) - ORL Magic (HAWK)     ML      ORL Magic (HAWK)             @-180  p=0.755
 EV  +16.7%  ORL Magic (TRANQUILITY) - DEN Nuggets (CHARM TOTAL   O 101.5                      @-120  p=0.637
 EV  +13.0%  ORL Magic (TRANQUILITY) - DEN Nuggets (CHARM SPREAD  ORL Magic (TRANQUILITY) (+1. @-110  p=0.592
-rows: 4 (with odds: 3)
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+NEW bb | DAL Mavericks (DEFIANT) - CHA Hornets (SPECTER) | ML DAL Mavericks (DEFIANT) @140 | p=0.668 EV=+60.4% | stake $28.24
+NEW bb | CHI Bulls (STARFIRE) - BKN Nets (AXE) | ML CHI Bulls (STARFIRE) @140 | p=0.692 EV=+66.0% | stake $28.24
+NEW bb | CHI Bulls (STARFIRE) - BKN Nets (AXE) | TOTAL Over 107.5 pts @-120 | p=0.660 EV=+21.0% | stake $28.24
+bb new picks: 3 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 1, expired 2 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1221 settled 640W-577L-4P  ROI=+0.3%  pnl=$129.69  open=40
+bb ledger: 1222 settled 640W-578L-4P  ROI=+0.2%  pnl=$100.41  open=40
