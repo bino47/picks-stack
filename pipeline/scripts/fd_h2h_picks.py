@@ -43,8 +43,10 @@ UNDERDOG_BAR = 0.06   # min base-rate edge (0.40 - implied) to fade the underdog
 TOTALS_BAR = 0.04         # min gpg edge vs no-vig before taking the UNDER
 TOTALS_BAR_OVER = 0.08    # overs need a richer edge: settled record shows overs bleed
 OVERS_ON = False          # 2026-12 gate: FIFA totals_over settled -40.7% (n=20, 30% WR)
-                          # even at the 0.08 bar — the h2h gpg over-bias bleeds. Overs off;
-                          # keep unders + favorite_spread (the -0.5 spread edge).
+                          # even at the 0.08 bar — the h2h gpg over-bias bleeds. Overs off.
+UNDERDOG_ON = False       # 2026-12 gate: automated underdog gate bleeds (8/73=11%, -$140) and
+                          # does NOT reproduce the user's manual mean-reversion edge. Off.
+TOTALS_ON = False         # 2026-12 gate: leave favorite_spread as the ONLY active pick.
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
 
@@ -191,7 +193,7 @@ def picks():
                 is_good = und_skill >= gpg_default * 1.05   # above-average scoring side
                 is_heavy_dog = und_impl <= 0.30             # +233 or better (~+300)
                 edge = 0.40 - und_impl                       # good team wins ~40% vs implied
-                if is_good and is_heavy_dog:
+                if UNDERDOG_ON and is_good and is_heavy_dog:
                     out.append({'type': 'underdog_3way', 'eventId': eid,
                                 'home': home_nm, 'away': away_nm,
                                 'side': und_alias, 'dec': und_dec, 'edge': edge,
@@ -216,7 +218,7 @@ def picks():
                             'deeplink': _link(f['marketId'], f['sel'], f['handicap'])})
         # ---------------- 3. totals (Total Goals) ----------------
         tg = m.get('total_goals') or []
-        if gpg and len(tg) == 2 and tw:
+        if TOTALS_ON and gpg and len(tg) == 2 and tw:
             home_a = next((r['alias'] for r in tw if r['name'].lower() != 'draw'), '')
             away_a = None
             for r in tw:
