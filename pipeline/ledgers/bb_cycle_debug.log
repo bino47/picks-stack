@@ -1,19 +1,17 @@
-cycle 2026-12-13T10:04:55Z
+cycle 2026-12-13T10:15:00Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2336, forecasting...
-edges: forecast 95.0s (nA=114)
-edges: feed 0.5s (9 fixtures)
-EV  +35.9%  OKC Thunder (SPECTER) - NY Knicks (DEFIANT)  SPREAD  NY Knicks (DEFIANT) (+3.5)   @-110  p=0.712
-EV  +34.7%  OKC Thunder (SPECTER) - NY Knicks (DEFIANT)  ML      NY Knicks (DEFIANT)          @135  p=0.573
-EV  +33.6%  DEN Nuggets (AXE) - ORL Magic (STARFIRE)     SPREAD  ORL Magic (STARFIRE) (-1.5)  @-110  p=0.700
-EV  +32.3%  DAL Mavericks (DECOY) - ORL Magic (STARFIRE) ML      ORL Magic (STARFIRE)         @100  p=0.662
-EV  +27.1%  DAL Mavericks (DECOY) - ORL Magic (STARFIRE) SPREAD  ORL Magic (STARFIRE) (+1.5)  @-130  p=0.718
-EV  +27.1%  DEN Nuggets (AXE) - ORL Magic (STARFIRE)     ML      ORL Magic (STARFIRE)         @-135  p=0.730
-rows: 5 (with odds: 3)
+edges: corpus=2337, forecasting...
+edges: forecast 99.3s (nA=114)
+edges: feed 0.7s (7 fixtures)
+EV  +57.7%  OKC Thunder (SPECTER) - NY Knicks (DEFIANT)  ML      NY Knicks (DEFIANT)          @175  p=0.573
+EV  +45.5%  OKC Thunder (SPECTER) - NY Knicks (DEFIANT)  SPREAD  NY Knicks (DEFIANT) (+5.5)   @-115  p=0.778
+EV  +42.2%  DEN Nuggets (AXE) - ORL Magic (STARFIRE)     ML      ORL Magic (STARFIRE)         @-105  p=0.728
+EV  +40.1%  DEN Nuggets (AXE) - ORL Magic (STARFIRE)     SPREAD  ORL Magic (STARFIRE) (+1.5)  @-130  p=0.792
+rows: 4 (with odds: 2)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1196 settled 629W-563L-4P  ROI=+0.5%  pnl=$242.48  open=37
+bb ledger: 1197 settled 629W-564L-4P  ROI=+0.4%  pnl=$212.25  open=36
