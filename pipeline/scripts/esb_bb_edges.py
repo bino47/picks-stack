@@ -24,6 +24,10 @@ CORPUS = os.path.join(HIST, 'esb_bb_games.jsonl')
 OUT = os.path.join(HIST, 'esb_bb_edges.jsonl')
 TOTAL_SHRINK = 0.70   # shrink totals toward the league mean — tail over-confidence
                       # fix (settled: overs over-shoot -3, unders +3.6).
+TOT_BIAS = 1.5        # FanDuel OVER-LINES the 2K total by +1.49 (measured: book line -
+                      # actual = +1.49 over 167 settled). Subtract it from the model total
+                      # so "over" needs to clear a true line, not an inflated one. This is
+                      # the same level de-bias as TT's TOT_BIAS=3.2; re-measure before retune.
 ML_FAV_MAX = 50.0     # ML gate: only take the Elo favorite within +50 (mild favorite).
                       # Settled: fav 0-50 +22.5% (n=159) is the edge; fav>50 -5.1% and
                       # big dogs -27.1% bleed, so both tails are gated off.
@@ -190,7 +194,7 @@ def main():
         sb = np.round(mu_b + np.array([pool[j][1] for j in idx]))
         marg = sa - sb
         tot = sa + sb
-        tot = mean_tot + TOTAL_SHRINK * (tot - mean_tot)   # shrink totals toward mean
+        tot = mean_tot + TOTAL_SHRINK * (tot - mean_tot) - TOT_BIAS   # shrink + de-bias the over-lined total
         row = {'event': f['event'], 'start': start, 'fid': f['fid'],
                'mu': [round(mu_a, 1), round(mu_b, 1)], 'edges': []}
         # Moneyline — Elo skill signal, gated to the mild favorite (0..50 Elo delta).
