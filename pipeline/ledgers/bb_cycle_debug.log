@@ -1,21 +1,22 @@
-cycle 2026-12-13T15:05:00Z
+cycle 2026-12-13T15:15:03Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2371, forecasting...
-edges: forecast 94.6s (nA=114)
-edges: feed 0.3s (9 fixtures)
+edges: forecast 62.9s (nA=114)
+edges: feed 0.6s (12 fixtures)
 EV  +45.2%  CHI Bulls (STARFIRE) - MIA Heat (UNFORGIVEN) ML      CHI Bulls (STARFIRE)         @140  p=0.605
+EV  +40.8%  TOR Raptors (DECOY) - BKN Nets (AXE)         ML      TOR Raptors (DECOY)          @140  p=0.587
 EV  +36.8%  CHI Bulls (STARFIRE) - MIA Heat (UNFORGIVEN) SPREAD  CHI Bulls (STARFIRE) (+3.5)  @-110  p=0.717
+EV  +33.0%  TOR Raptors (DECOY) - BKN Nets (AXE)         SPREAD  TOR Raptors (DECOY) (+3.5)   @-110  p=0.697
 EV  +19.4%  DEN Nuggets (OUTLAW) - CHA Hornets (SPECTER) SPREAD  DEN Nuggets (OUTLAW) (+1.5)  @-140  p=0.697
 EV  +17.6%  DEN Nuggets (OUTLAW) - CHA Hornets (SPECTER) ML      DEN Nuggets (OUTLAW)         @-120  p=0.642
+EV  +10.6%  CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQU TOTAL   O 110.5                      @-120  p=0.603
+EV   +9.8%  CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQU SPREAD  CHA Hornets (DOUBLEFOUR) (+2 @-110  p=0.575
 EV   +3.1%  DAL Mavericks (DEFIANT) - ORL Magic (HAWK)   SPREAD  ORL Magic (HAWK) (-1.5)      @-110  p=0.540
 EV   -0.5%  DAL Mavericks (DEFIANT) - ORL Magic (HAWK)   ML      ORL Magic (HAWK)             @-135  p=0.572
-rows: 4 (with odds: 3)
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DEN Nuggets (OUTLAW) - CHA Hornets (SPECTER) | ML DEN Nuggets (OUTLAW) @-120 | p=0.642 EV=+17.6% | stake $30.55
-NEW bb | DEN Nuggets (OUTLAW) - CHA Hornets (SPECTER) | TOTAL Under 123.5 pts @-120 | p=0.612 EV=+12.1% | stake $30.55
-bb new picks: 2 (scan rows: 4)
-[bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
-[bb:esb_bb_picker.py] rc=0
-bb ledger: 1235 settled 649W-582L-4P  ROI=+0.4%  pnl=$217.32  open=33
+NEW bb | TOR Raptors (DECOY) - BKN Nets (AXE) | ML TOR Raptors (DECOY) @140 | p=0.587 EV=+40.8% | stake $30.43
+NEW bb | TOR Raptors (DECOY) - BKN Nets (AXE) | TOTAL Under 111.5 pts @-120 | p=0.620 EV=+13.7% | stake $30.43
+NEW bb | CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQUILITY) | TOTAL Over 110.5 pts @-120 | p=0.603 EV=+10.6% | stake $30.43
+bb new picks: 3 (scan rows: 6)
