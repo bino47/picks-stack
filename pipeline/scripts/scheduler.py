@@ -520,7 +520,7 @@ def fd_h2h_settle():
         o['result'] = res
         dec = o.get('price_dec')
         if isinstance(dec, (int, float)) and dec > 0:
-            stk = 20.0 if o.get('type') == 'favorite_spread' else 5.0
+            stk = _fifa_spread_stake(dec) if o.get('type') == 'favorite_spread' else 5.0
             o['pnl'] = round(stk * (dec - 1), 2) if res == 'win' else (-stk if res == 'loss' else 0.0)
         o['graded_at'] = dt.datetime.utcnow().isoformat() + 'Z'
         changed += 1
@@ -830,6 +830,35 @@ def _tt_kelly_stake(f, tt_bank):
     stake = tt_bank * kelly * TT_KELLY_FRAC
     cap = min(hard_cap, tt_bank * TT_STAKE_CAP_PCT)
     return round(max(TT_STAKE_FLOOR, min(stake, cap)), 2)
+
+
+FIFA_SPREAD_P_WIN = 0.48      # favorite_spread win rate, SHRUNK from realized 0.532 (edge +10.3pt
+                              # vs implied 42.8% at avg +133; 42W-37L n=79). Half the measured edge so
+                              # the stake scales up as the sample confirms; re-measure before retune.
+FIFA_SPREAD_KELLY_FRAC = 0.25
+FIFA_SPREAD_FLOOR = 5.0
+FIFA_SPREAD_CAP = 40.0        # hard cap = double the old flat $20
+
+
+def _fifa_bankroll():
+    try:
+        return float(json.load(open(os.path.join(HIST, 'esb_paper_state.json'))).get('bankroll', 1000.0))
+    except Exception:
+        return 1000.0
+
+
+def _fifa_spread_stake(dec, bankroll=None):
+    """Quarter-Kelly on the favorite_spread's (shrunk) win probability, floored and
+    capped. Replaces the old flat $20 so the stake scales with the actual price and
+    bankroll instead of sitting fixed at one size for every spread."""
+    br = bankroll if bankroll is not None else _fifa_bankroll()
+    if not dec or dec <= 1 or not br or br <= 0:
+        return 20.0                 # fall back to the old flat
+    kelly = (FIFA_SPREAD_P_WIN * dec - 1.0) / (dec - 1.0)
+    if kelly <= 0:
+        return FIFA_SPREAD_FLOOR
+    stake = br * kelly * FIFA_SPREAD_KELLY_FRAC
+    return round(max(FIFA_SPREAD_FLOOR, min(stake, FIFA_SPREAD_CAP)), 2)
 
 
 # ---- Hard Rock Bet deep-link resolver (public GraphQL feed, no key) --------
@@ -1241,7 +1270,7 @@ def board_bets():
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
                      'ga': o.get('home'), 'gb': o.get('away'),
                      'market': mt, 'side': o.get('side'),
-                     'price': am, 'stake': (20 if o.get('type') == 'favorite_spread' else 5), 'start': (o.get('start') or ''),
+                     'price': am, 'stake': (_fifa_spread_stake(dec) if o.get('type') == 'favorite_spread' else 5), 'start': (o.get('start') or ''),
                      'note': 'model edge %+.1f%%' % (100 * (o.get('edge') or 0)),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
                      'web': web or '', 'app': app or ''})
