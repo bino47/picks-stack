@@ -1,21 +1,26 @@
-cycle 2026-12-13T20:33:28Z
+cycle 2026-12-13T20:48:56Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2405, forecasting...
-edges: forecast 129.3s (nA=114)
-edges: feed 0.3s (12 fixtures)
+edges: corpus=2376, forecasting...
+edges: forecast 48.2s (nA=114)
+edges: feed 0.6s (15 fixtures)
+EV  +28.6%  MIA Heat (UNDERRATED) - CHI Bulls (COMMANDER ML      CHI Bulls (COMMANDER)        @140  p=0.536
 EV  +28.0%  MIA Heat (UNDERRATED) - CHI Bulls (COMMANDER SPREAD  CHI Bulls (COMMANDER) (+4.5) @-120  p=0.698
-EV   +8.6%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       ML      CHI Bulls (PRODIGY)          @-105  p=0.556
-EV   +3.5%  BKN Nets (HORROR) - CHI Bulls (COMMANDER)    SPREAD  CHI Bulls (COMMANDER) (+3.5) @-125  p=0.575
-EV   -1.0%  MIA Heat (UNDERRATED) - CHI Bulls (COMMANDER TOTAL   U 109.5                      @-120  p=0.540
-EV   -4.1%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 116.5                      @-120  p=0.523
-EV   -5.2%  BOS Celtics (CURSE) - NY Knicks (HOLLOW)     SPREAD  NY Knicks (HOLLOW) (-1.5)    @-110  p=0.497
-EV   -6.8%  BOS Celtics (CURSE) - NY Knicks (HOLLOW)     TOTAL   O 106.5                      @-120  p=0.508
-EV   -8.0%  BKN Nets (HORROR) - CHI Bulls (COMMANDER)    TOTAL   O 106.5                      @-120  p=0.502
-rows: 7 (with odds: 4)
+EV  +14.0%  BKN Nets (HUNCHO) - TOR Raptors (SPARKZ)     TOTAL   U 114.5                      @-120  p=0.622
+EV   +9.7%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       ML      CHI Bulls (PRODIGY)          @-105  p=0.562
+EV   +3.7%  LA Lakers (TAAPZ) - OKC Thunder (LANES)      SPREAD  OKC Thunder (LANES) (+3.5)   @-110  p=0.543
+EV   +3.2%  BKN Nets (HORROR) - TOR Raptors (DAGGER)     TOTAL   O 110.5                      @-125  p=0.573
+EV   +0.8%  LA Lakers (TAAPZ) - OKC Thunder (LANES)      TOTAL   U 113.5                      @-120  p=0.550
+EV   +0.2%  BKN Nets (HORROR) - TOR Raptors (DAGGER)     SPREAD  TOR Raptors (DAGGER) (+3.5)  @-120  p=0.547
+EV   -2.4%  BKN Nets (HUNCHO) - TOR Raptors (SPARKZ)     SPREAD  BKN Nets (HUNCHO) (+1.5)     @-130  p=0.552
+EV   -4.4%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 116.5                      @-120  p=0.522
+rows: 9 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+NEW bb | MIA Heat (UNDERRATED) - CHI Bulls (COMMANDER) | ML CHI Bulls (COMMANDER) @140 | p=0.536 EV=+28.6% | stake $29.11
+NEW bb | LA Lakers (TAAPZ) - OKC Thunder (LANES) | TOTAL Under 113.5 pts @-120 | p=0.550 EV=+0.8% | stake $5.00
+NEW bb | BKN Nets (HUNCHO) - TOR Raptors (SPARKZ) | TOTAL Under 114.5 pts @-120 | p=0.622 EV=+14.0% | stake $29.11
+bb new picks: 3 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
-bb settled 4, expired 2 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1272 settled 666W-601L-5P  ROI=+0.3%  pnl=$164.50  open=20
+bb ledger: 1274 settled 668W-601L-5P  ROI=+0.4%  pnl=$215.42  open=21
