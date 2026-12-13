@@ -144,9 +144,14 @@ def main():
     games = bb.load_games()
     if len(games) < 250:
         print('edges: corpus too small'); return
+    print('edges: corpus=%d, forecasting...' % len(games), flush=True)
+    t0 = time.time()
     enc, w, pool = bb.forecast(games)
+    print('edges: forecast %.1fs (nA=%d)' % (time.time() - t0, enc.nA), flush=True)
     mean_tot = 2.0 * float(w[0])   # ridge intercept = mean team score -> mean total
+    t0 = time.time()
     fxs = fd_2k_feed()
+    print('edges: feed %.1fs (%d fixtures)' % (time.time() - t0, len(fxs)), flush=True)
     now = time.time()
     # minimum corpus sample per gamer — thin samples inflate extreme probs
     cnt = {}
