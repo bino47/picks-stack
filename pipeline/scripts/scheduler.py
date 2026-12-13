@@ -2125,8 +2125,8 @@ def board_bets():
                    '(price/EV shown are the source book of this pick).'
                    % {'nba': '2K', 'fifa': 'esoccer', 'tt': 'TT'}.get(lg, lg))
         if lg == 'fifa' and 'spread' in (b.get('market') or '').lower():
-            hr_note += (' This is the -0.5 SPREAD (draw-no-bet), not the 3-way '
-                        'moneyline — same winner, better odds.')
+            hr_note += (' This is the favorite on the -0.5 spread — same bet as '
+                        'the moneyline, just better odds.')
         if not link:
             hr_note += ' Opens the Hard Rock slate — tap this game, then match the line.'
         bets.append({
