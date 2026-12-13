@@ -1,19 +1,28 @@
-cycle 2026-12-13T11:44:58Z
+cycle 2026-12-13T11:55:03Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2347, forecasting...
-edges: forecast 51.6s (nA=114)
-edges: feed 0.7s (10 fixtures)
+edges: corpus=2348, forecasting...
+edges: forecast 96.5s (nA=114)
+edges: feed 0.8s (12 fixtures)
 EV  +69.0%  DEN Nuggets (AXE) - DAL Mavericks (DECOY)    ML      DAL Mavericks (DECOY)        @210  p=0.545
 EV  +49.5%  DEN Nuggets (AXE) - DAL Mavericks (DECOY)    SPREAD  DAL Mavericks (DECOY) (+6.5) @-110  p=0.783
+EV  +46.1%  ORL Magic (HAWK) - CHA Hornets (SPECTER)     ML      ORL Magic (HAWK)             @-105  p=0.748
+EV  +45.4%  ORL Magic (HAWK) - CHA Hornets (SPECTER)     SPREAD  ORL Magic (HAWK) (+1.5)      @-130  p=0.822
 EV  +31.1%  OKC Thunder (SPECTER) - LA Lakers (OUTLAW)   SPREAD  LA Lakers (OUTLAW) (+3.5)    @-110  p=0.687
 EV  +28.0%  OKC Thunder (SPECTER) - LA Lakers (OUTLAW)   ML      LA Lakers (OUTLAW)           @140  p=0.533
-EV  +21.2%  TOR Raptors (TRANQUILITY) - CHI Bulls (DOUBL SPREAD  CHI Bulls (DOUBLEFOUR) (+2.5 @-110  p=0.635
-EV  +17.0%  TOR Raptors (TRANQUILITY) - CHI Bulls (DOUBL ML      CHI Bulls (DOUBLEFOUR)       @125  p=0.520
-rows: 5 (with odds: 3)
+EV  +26.5%  MIA Heat (UNFORGIVEN) - BKN Nets (AXE)       TOTAL   U 120.5                      @-120  p=0.690
+EV  +22.0%  MIA Heat (UNFORGIVEN) - BKN Nets (AXE)       ML      MIA Heat (UNFORGIVEN)        @-105  p=0.625
+EV  +20.9%  TOR Raptors (TRANQUILITY) - CHI Bulls (DOUBL SPREAD  CHI Bulls (DOUBLEFOUR) (+2.5 @-110  p=0.633
+EV  +17.3%  MIA Heat (CHARM) - TOR Raptors (TRANQUILITY) TOTAL   O 101.5                      @-120  p=0.640
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+NEW bb | ORL Magic (HAWK) - CHA Hornets (SPECTER) | ML ORL Magic (HAWK) @-105 | p=0.748 EV=+46.1% | stake $29.28
+NEW bb | ORL Magic (HAWK) - CHA Hornets (SPECTER) | TOTAL Over 108.5 pts @-120 | p=0.573 EV=+5.1% | stake $17.94
+NEW bb | MIA Heat (UNFORGIVEN) - BKN Nets (AXE) | ML MIA Heat (UNFORGIVEN) @-105 | p=0.625 EV=+22.0% | stake $29.28
+NEW bb | MIA Heat (UNFORGIVEN) - BKN Nets (AXE) | TOTAL Under 120.5 pts @-120 | p=0.690 EV=+26.5% | stake $29.28
+NEW bb | MIA Heat (CHARM) - TOR Raptors (TRANQUILITY) | TOTAL Over 101.5 pts @-120 | p=0.640 EV=+17.3% | stake $29.28
+bb new picks: 5 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 3, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1207 settled 634W-569L-4P  ROI=+0.4%  pnl=$171.23  open=39
+bb ledger: 1209 settled 634W-571L-4P  ROI=+0.2%  pnl=$110.61  open=42
