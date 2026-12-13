@@ -1,25 +1,21 @@
-cycle 2026-12-13T20:15:39Z
+cycle 2026-12-13T20:33:28Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2403, forecasting...
-edges: forecast 197.8s (nA=114)
-edges: feed 0.6s (15 fixtures)
+edges: corpus=2405, forecasting...
+edges: forecast 129.3s (nA=114)
+edges: feed 0.3s (12 fixtures)
 EV  +28.0%  MIA Heat (UNDERRATED) - CHI Bulls (COMMANDER SPREAD  CHI Bulls (COMMANDER) (+4.5) @-120  p=0.698
-EV  +22.8%  BKN Nets (HUNCHO) - CHI Bulls (PRODIGY)      SPREAD  BKN Nets (HUNCHO) (+6.5)     @-110  p=0.643
-EV  +11.0%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       ML      CHI Bulls (PRODIGY)          @-105  p=0.569
-EV   +8.5%  BKN Nets (HUNCHO) - CHI Bulls (PRODIGY)      TOTAL   O 110.5                      @-120  p=0.592
-EV   +4.7%  LA Lakers (TAAPZ) - NY Knicks (HOLLOW)       SPREAD  NY Knicks (HOLLOW) (+5.5)    @-110  p=0.548
-EV   +3.2%  BKN Nets (HORROR) - CHI Bulls (COMMANDER)    SPREAD  CHI Bulls (COMMANDER) (+3.5) @-125  p=0.573
-EV   +0.2%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 116.5                      @-120  p=0.547
+EV   +8.6%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       ML      CHI Bulls (PRODIGY)          @-105  p=0.556
+EV   +3.5%  BKN Nets (HORROR) - CHI Bulls (COMMANDER)    SPREAD  CHI Bulls (COMMANDER) (+3.5) @-125  p=0.575
 EV   -1.0%  MIA Heat (UNDERRATED) - CHI Bulls (COMMANDER TOTAL   U 109.5                      @-120  p=0.540
-EV   -4.4%  LA Lakers (TAAPZ) - NY Knicks (HOLLOW)       TOTAL   U 115.5                      @-120  p=0.522
-EV   -4.5%  BOS Celtics (CURSE) - NY Knicks (HOLLOW)     SPREAD  NY Knicks (HOLLOW) (-1.5)    @-110  p=0.500
-rows: 9 (with odds: 6)
+EV   -4.1%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 116.5                      @-120  p=0.523
+EV   -5.2%  BOS Celtics (CURSE) - NY Knicks (HOLLOW)     SPREAD  NY Knicks (HOLLOW) (-1.5)    @-110  p=0.497
+EV   -6.8%  BOS Celtics (CURSE) - NY Knicks (HOLLOW)     TOTAL   O 106.5                      @-120  p=0.508
+EV   -8.0%  BKN Nets (HORROR) - CHI Bulls (COMMANDER)    TOTAL   O 106.5                      @-120  p=0.502
+rows: 7 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | MIA Heat (CHIEF) - CHI Bulls (PRODIGY) | ML CHI Bulls (PRODIGY) @-105 | p=0.569 EV=+11.0% | stake $29.98
-NEW bb | MIA Heat (CHIEF) - CHI Bulls (PRODIGY) | TOTAL Under 116.5 pts @-120 | p=0.547 EV=+0.2% | stake $5.00
-bb new picks: 2 (scan rows: 9)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 4, expired 2 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1268 settled 665W-599L-4P  ROI=+0.4%  pnl=$199.23  open=26
+bb ledger: 1272 settled 666W-601L-5P  ROI=+0.3%  pnl=$164.50  open=20
