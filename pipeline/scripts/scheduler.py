@@ -192,7 +192,7 @@ JOBS = [
     ('kalshi_recorder', 7200, 'kalshi_esports_recorder.py', []),
     ('scorer_cycle', 600, '', []),
     ('fd_h2h_picks', 600, 'fd_h2h_picks.py', ['pick']),
-    ('self_2k_ou', 600, 'self_2k_ou.py', ['pick']),   # ridge_engine fair_p vs FanDuel 2K O/U
+    ('self_2k_ou', 600, 'self_2k_ou.py', ['cycle']),   # ridge_engine fair_p vs FanDuel 2K O/U
 ]
 
 def scorer_cycle():

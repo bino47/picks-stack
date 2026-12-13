@@ -210,6 +210,7 @@ def pick():
                      'line': line, 'fair_p': round(p, 4), 'ev': round(ev, 4),
                      'price_dec': round(dec, 3), 'price_am': _am(dec),
                      'status': 'open', 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                     'placed_ts': time.time(),
                      'web': web})
 
     if rows:
@@ -233,12 +234,72 @@ def report():
         print('  %s v %s  %s  p=%.2f EV=%+.1f%%' % (r['home'], r['away'], r['side'], r['fair_p'], r['ev'] * 100))
 
 
+def settle():
+    """Grade open picks against realized totals (real_games.json), and expire
+    picks whose game has left the pre-match coupons (no result yet / game ended).
+    Source discipline: a pick ONLY holds while its game has a posted FD total; once
+    the game is past with no matched score, it is stale — expire, don't price a
+    phantom line."""
+    if not os.path.exists(LEDGER):
+        print('no ledger')
+        return
+    rows = [json.loads(l) for l in open(LEDGER) if l.strip()]
+    games = re_in.load_games(nba_only=True)
+    # index realized games by sorted alias pair (later games override = most recent)
+    by_pair = {}
+    for g in games:
+        by_pair[tuple(sorted((g['a'], g['b'])))] = g
+
+    now = time.time()
+    changed = 0
+    for o in rows:
+        if o.get('status') != 'open':
+            continue
+        pair = tuple(sorted((o.get('home'), o.get('away'))))
+        g = by_pair.get(pair)
+        # parse line + side from 'Over 117.5' / 'Under 117.5'
+        m = re.match(r'(Over|Under)\s+([\d.]+)', str(o.get('side') or ''))
+        if not m or not g:
+            # no realized game yet — expire if pick is stale (past the 2K match window)
+            try:
+                placed = float(o.get('placed_ts') or 0)
+            except (TypeError, ValueError):
+                placed = 0
+            if placed and now - placed > 3 * 3600:
+                o['status'] = 'expired'
+                changed += 1
+            continue
+        over = m.group(1) == 'Over'
+        line = float(m.group(2))
+        real = float(g['sa']) + float(g['sb'])
+        if real == line:
+            o['status'] = 'push'; o['pnl'] = 0.0
+        else:
+            won = (real > line) if over else (real < line)
+            o['status'] = 'win' if won else 'loss'
+            dec = o.get('price_dec') or 0
+            stake = o.get('stake') or 20.0
+            o['pnl'] = round(stake * (dec - 1), 2) if won else -stake
+        o['final'] = '%d-%d' % (int(g['sa']), int(g['sb']))
+        changed += 1
+    if changed:
+        with open(LEDGER, 'w') as fh:
+            for o in rows:
+                fh.write(json.dumps(o) + '\n')
+    print('self2k_ou settle: %d changed' % changed)
+
+
 def refit():
     games = re_in.load_games(nba_only=True)
     fc = _refit(games)
     print('refit: %d forecasts cached over %d games' % (len(fc), len(games)))
 
 
+def cycle():
+    pick()
+    settle()
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'pick'
-    {'pick': pick, 'report': report, 'refit': refit}.get(cmd, pick)()
+    {'pick': pick, 'report': report, 'refit': refit, 'settle': settle, 'cycle': cycle}.get(cmd, pick)()
