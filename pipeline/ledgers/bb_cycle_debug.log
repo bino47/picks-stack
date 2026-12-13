@@ -1,23 +1,20 @@
-cycle 2026-12-13T11:04:37Z
+cycle 2026-12-13T11:14:40Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2341, forecasting...
-edges: forecast 95.7s (nA=114)
-edges: feed 0.3s (11 fixtures)
+edges: corpus=2343, forecasting...
+edges: forecast 101.6s (nA=114)
+edges: feed 0.5s (9 fixtures)
 EV  +21.2%  MIA Heat (CHARM) - CHI Bulls (DOUBLEFOUR)    SPREAD  CHI Bulls (DOUBLEFOUR) (+3.5 @-110  p=0.635
 EV  +14.4%  MIA Heat (CHARM) - CHI Bulls (DOUBLEFOUR)    ML      CHI Bulls (DOUBLEFOUR)       @140  p=0.477
-EV  +13.7%  CHA Hornets (UNFORGIVEN) - ORL Magic (STARFI SPREAD  ORL Magic (STARFIRE) (-1.5)  @100  p=0.568
-EV  +11.8%  CHA Hornets (UNFORGIVEN) - ORL Magic (STARFI ML      ORL Magic (STARFIRE)         @-120  p=0.610
-EV   +5.4%  CHA Hornets (UNFORGIVEN) - DAL Mavericks (DE SPREAD  CHA Hornets (UNFORGIVEN) (+1 @-140  p=0.615
-EV   +4.8%  BOS Celtics (HAWK) - NY Knicks (DEFIANT)     TOTAL   O 110.5                      @-120  p=0.572
-EV   +1.4%  BOS Celtics (HAWK) - LA Lakers (OUTLAW)      TOTAL   U 111.5                      @-120  p=0.553
-EV   -0.2%  BOS Celtics (HAWK) - NY Knicks (DEFIANT)     ML      BOS Celtics (HAWK)           @-135  p=0.573
-EV   -1.0%  CHA Hornets (UNFORGIVEN) - DAL Mavericks (DE ML      CHA Hornets (UNFORGIVEN)     @-120  p=0.540
-EV   -1.2%  BOS Celtics (HAWK) - LA Lakers (OUTLAW)      SPREAD  BOS Celtics (HAWK) (-1.5)    @-130  p=0.558
-rows: 6 (with odds: 5)
+EV   +9.3%  CHA Hornets (UNFORGIVEN) - ORL Magic (STARFI SPREAD  ORL Magic (STARFIRE) (-1.5)  @100  p=0.547
+EV   +9.1%  CHA Hornets (UNFORGIVEN) - ORL Magic (STARFI ML      ORL Magic (STARFIRE)         @-120  p=0.595
+EV   +6.0%  BOS Celtics (HAWK) - NY Knicks (DEFIANT)     TOTAL   O 110.5                      @-120  p=0.578
+EV   +0.5%  BOS Celtics (HAWK) - NY Knicks (DEFIANT)     SPREAD  BOS Celtics (HAWK) (-1.5)    @-110  p=0.527
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | BOS Celtics (HAWK) - NY Knicks (DEFIANT) | TOTAL Over 110.5 pts @-120 | p=0.578 EV=+6.0% | stake $22.38
+bb new picks: 1 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 4, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1200 settled 631W-565L-4P  ROI=+0.5%  pnl=$238.91  open=39
+bb ledger: 1204 settled 631W-569L-4P  ROI=+0.2%  pnl=$110.87  open=36
