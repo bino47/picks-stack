@@ -1,23 +1,24 @@
-cycle 2026-12-13T03:20:42Z
+cycle 2026-12-13T03:30:52Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2291, forecasting...
-edges: forecast 116.4s (nA=114)
-edges: feed 1.0s (17 fixtures)
-EV  +62.9%  DAL Mavericks (DAGGER) - DEN Nuggets (COMBO) TOTAL   U 131.5                      @-120  p=0.888
-EV  +52.5%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      TOTAL   O 95.5                       @-120  p=0.832
+edges: corpus=2293, forecasting...
+edges: forecast 111.6s (nA=114)
+edges: feed 0.3s (14 fixtures)
+EV  +63.2%  DAL Mavericks (DAGGER) - DEN Nuggets (COMBO) TOTAL   U 131.5                      @-120  p=0.890
+EV  +51.9%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      TOTAL   O 95.5                       @-120  p=0.828
 EV  +49.1%  BOS Celtics (DOMAIN) - LA Lakers (GODFATHER) TOTAL   U 114.5                      @-120  p=0.813
-EV  +42.1%  DAL Mavericks (PRODIGY) - ORL Magic (HORROR) ML      ORL Magic (HORROR)           @160  p=0.547
-EV  +38.4%  DAL Mavericks (PRODIGY) - ORL Magic (HORROR) SPREAD  ORL Magic (HORROR) (+4.5)    @-110  p=0.725
-EV  +35.5%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      ML      CHA Hornets (PROXY)          @200  p=0.452
-EV  +33.0%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  SPREAD  ORL Magic (COMMANDER) (+5.5) @-110  p=0.697
-EV  +27.0%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  ML      ORL Magic (COMMANDER)        @175  p=0.462
-EV  +22.7%  NY Knicks (GRAVITY) - LA Lakers (GODFATHER)  TOTAL   U 118.5                      @-125  p=0.682
-EV  +12.1%  CHA Hornets (OREZ) - DEN Nuggets (MALICE)    TOTAL   O 115.5                      @-120  p=0.612
-rows: 9 (with odds: 7)
+EV  +34.5%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      ML      CHA Hornets (PROXY)          @200  p=0.448
+EV  +14.1%  NY Knicks (GRAVITY) - LA Lakers (GODFATHER)  SPREAD  NY Knicks (GRAVITY) (+3.5)   @-130  p=0.645
+EV  +11.8%  CHA Hornets (OREZ) - DEN Nuggets (MALICE)    TOTAL   O 115.5                      @-120  p=0.610
+EV   +7.1%  NY Knicks (GRAVITY) - LA Lakers (GODFATHER)  ML      NY Knicks (GRAVITY)          @115  p=0.498
+EV   +1.0%  BOS Celtics (DOMAIN) - LA Lakers (GODFATHER) ML      BOS Celtics (DOMAIN)         @-135  p=0.580
+EV   -2.9%  CHA Hornets (OREZ) - DEN Nuggets (MALICE)    SPREAD  DEN Nuggets (MALICE) (+3.5)  @-110  p=0.508
+EV   -7.0%  DAL Mavericks (DAGGER) - DEN Nuggets (COMBO) SPREAD  DEN Nuggets (COMBO) (-1.5)   @-125  p=0.517
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+NEW bb | NY Knicks (GRAVITY) - LA Lakers (GODFATHER) | ML NY Knicks (GRAVITY) @115 | p=0.498 EV=+7.1% | stake $18.73
+bb new picks: 1 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 3, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1146 settled 603W-539L-4P  ROI=+0.4%  pnl=$207.63  open=41
+bb ledger: 1149 settled 604W-541L-4P  ROI=+0.4%  pnl=$167.29  open=39
