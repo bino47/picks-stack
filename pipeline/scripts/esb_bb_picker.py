@@ -33,7 +33,12 @@ TOK = (os.environ.get('BETSAPI_KEY') or '').strip()
 UA = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://betsapi.com/'}
 LEAGUE = 25067
 MIN_TRAIN = 200
-REFIT_EVERY = 100
+REFIT_EVERY = 300   # was 100: refitting the ridge every 100 games = 22 solves on a
+                    # 2k+ corpus, ~163s on Render's BLAS-less numpy (blew the 90s cap).
+                    # 300 trims to ~7 refits (~3x faster) with negligible calibration
+                    # cost — weights are converged on a 2k corpus, and w_final (the ML
+                    # edge) is fit on ALL games regardless, so only the residual pool
+                    # variance shifts slightly.
 LAM = 8.0
 # SPREAD graded forward 2026-12-11: -1.8% ROI (n=835) — the 2K bleed. User is
 # also limit-capped ($10) on 2K. Gated OFF; keep ML + TOTAL only.
