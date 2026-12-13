@@ -1,21 +1,26 @@
-cycle 2026-12-13T06:34:41Z
+cycle 2026-12-13T06:44:47Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2314, forecasting...
-edges: forecast 105.1s (nA=114)
-edges: feed 0.6s (8 fixtures)
+edges: corpus=2316, forecasting...
+edges: forecast 91.0s (nA=114)
+edges: feed 0.3s (9 fixtures)
 EV  +59.6%  OKC Thunder (SPECTER) - BOS Celtics (HAWK)   ML      BOS Celtics (HAWK)           @140  p=0.665
-EV  +49.9%  OKC Thunder (SPECTER) - BOS Celtics (HAWK)   SPREAD  BOS Celtics (HAWK) (+3.5)    @-110  p=0.785
+EV  +50.2%  OKC Thunder (SPECTER) - BOS Celtics (HAWK)   SPREAD  BOS Celtics (HAWK) (+3.5)    @-110  p=0.787
+EV  +34.4%  DEN Nuggets (AXE) - CHA Hornets (UNFORGIVEN) TOTAL   U 126.5                      @-120  p=0.733
 EV  +32.3%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     TOTAL   U 125.5                      @-120  p=0.722
 EV  +28.6%  ORL Magic (STARFIRE) - DAL Mavericks (DECOY) TOTAL   O 96.5                       @-120  p=0.702
+EV  +26.8%  TOR Raptors (TRANQUILITY) - MIA Heat (CHARM) TOTAL   O 100.5                      @-120  p=0.692
 EV  +13.0%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     SPREAD  NY Knicks (DEFIANT) (+1.5)   @-110  p=0.592
+EV  +12.3%  DEN Nuggets (AXE) - CHA Hornets (UNFORGIVEN) SPREAD  CHA Hornets (UNFORGIVEN) (-1 @-110  p=0.588
+EV   +5.0%  TOR Raptors (TRANQUILITY) - MIA Heat (CHARM) SPREAD  MIA Heat (CHARM) (+1.5)      @-130  p=0.593
 EV   +1.4%  ORL Magic (STARFIRE) - DAL Mavericks (DECOY) SPREAD  ORL Magic (STARFIRE) (-2.5)  @-130  p=0.573
-rows: 5 (with odds: 3)
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | OKC Thunder (SPECTER) - BOS Celtics (HAWK) | ML BOS Celtics (HAWK) @140 | p=0.665 EV=+59.6% | stake $31.73
-NEW bb | OKC Thunder (SPECTER) - BOS Celtics (HAWK) | TOTAL Under 109.5 pts @-120 | p=0.655 EV=+20.1% | stake $31.73
-bb new picks: 2 (scan rows: 5)
+NEW bb | DEN Nuggets (AXE) - CHA Hornets (UNFORGIVEN) | ML CHA Hornets (UNFORGIVEN) @-135 | p=0.622 EV=+8.2% | stake $31.60
+NEW bb | DEN Nuggets (AXE) - CHA Hornets (UNFORGIVEN) | TOTAL Under 126.5 pts @-120 | p=0.733 EV=+34.4% | stake $31.60
+NEW bb | TOR Raptors (TRANQUILITY) - MIA Heat (CHARM) | TOTAL Over 100.5 pts @-120 | p=0.692 EV=+26.8% | stake $31.60
+bb new picks: 3 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 4, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1173 settled 617W-552L-4P  ROI=+0.6%  pnl=$264.13  open=38
+bb ledger: 1177 settled 619W-554L-4P  ROI=+0.5%  pnl=$255.38  open=37
