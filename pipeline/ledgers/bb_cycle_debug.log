@@ -1,26 +1,25 @@
-cycle 2026-12-13T04:21:19Z
+cycle 2026-12-13T04:34:22Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2299, forecasting...
-edges: forecast 123.9s (nA=114)
-edges: feed 0.9s (13 fixtures)
+edges: corpus=2301, forecasting...
+edges: forecast 139.8s (nA=114)
+edges: feed 0.6s (11 fixtures)
+EV +102.6%  ORL Magic (BREAKER) - CHA Hornets (GENERAL)  ML      ORL Magic (BREAKER)          @225  p=0.623
 EV  +71.7%  CHA Hornets (GENERAL) - ORL Magic (BREAKER)  ML      ORL Magic (BREAKER)          @180  p=0.613
+EV  +61.4%  ORL Magic (BREAKER) - CHA Hornets (GENERAL)  SPREAD  ORL Magic (BREAKER) (+8.5)   @-125  p=0.897
 EV  +53.4%  CHA Hornets (GENERAL) - ORL Magic (BREAKER)  SPREAD  ORL Magic (BREAKER) (+6.5)   @-120  p=0.837
 EV  +46.1%  BOS Celtics (DOMAIN) - NY Knicks (GRAVITY)   SPREAD  NY Knicks (GRAVITY) (+9.5)   @-105  p=0.748
 EV  +45.6%  BOS Celtics (DOMAIN) - NY Knicks (GRAVITY)   ML      NY Knicks (GRAVITY)          @290  p=0.373
-EV  +39.9%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  TOTAL   U 121.5                      @-120  p=0.763
-EV  +29.0%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  SPREAD  ORL Magic (COMMANDER) (+5.5) @-115  p=0.690
-EV  +28.2%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) SPREAD  CHA Hornets (OREZ) (+7.5)    @-110  p=0.672
-EV  +23.8%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) ML      CHA Hornets (OREZ)           @230  p=0.375
-EV  +10.6%  DEN Nuggets (MALICE) - DAL Mavericks (PRODIG TOTAL   U 114.5                      @-120  p=0.603
-EV   +2.5%  DEN Nuggets (MALICE) - DAL Mavericks (PRODIG SPREAD  DEN Nuggets (MALICE) (+6.5)  @-110  p=0.537
-rows: 7 (with odds: 6)
+EV  +39.6%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  TOTAL   U 121.5                      @-120  p=0.762
+EV  +28.7%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  SPREAD  ORL Magic (COMMANDER) (+5.5) @-115  p=0.688
+EV   +6.0%  DEN Nuggets (MALICE) - DAL Mavericks (PRODIG TOTAL   U 113.5                      @-120  p=0.578
+EV   -5.5%  DEN Nuggets (MALICE) - DAL Mavericks (PRODIG ML      DAL Mavericks (PRODIGY)      @-280  p=0.697
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DEN Nuggets (COMBO) - ORL Magic (COMMANDER) | ML ORL Magic (COMMANDER) @175 | p=0.455 EV=+25.1% | stake $26.64
-NEW bb | DEN Nuggets (COMBO) - ORL Magic (COMMANDER) | TOTAL Under 121.5 pts @-120 | p=0.763 EV=+39.9% | stake $26.64
-NEW bb | BOS Celtics (DOMAIN) - NY Knicks (GRAVITY) | ML NY Knicks (GRAVITY) @290 | p=0.373 EV=+45.6% | stake $26.64
-bb new picks: 3 (scan rows: 7)
+NEW bb | ORL Magic (BREAKER) - CHA Hornets (GENERAL) | ML ORL Magic (BREAKER) @225 | p=0.623 EV=+102.6% | stake $26.64
+NEW bb | ORL Magic (BREAKER) - CHA Hornets (GENERAL) | TOTAL Under 107.5 pts @-120 | p=0.562 EV=+3.0% | stake $9.52
+bb new picks: 2 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1156 settled 606W-546L-4P  ROI=+0.1%  pnl=$65.63  open=41
+bb ledger: 1158 settled 608W-546L-4P  ROI=+0.2%  pnl=$115.00  open=41
