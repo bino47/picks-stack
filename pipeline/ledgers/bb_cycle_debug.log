@@ -1,9 +1,9 @@
-cycle 2026-12-13T07:44:24Z
+cycle 2026-12-13T07:54:31Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2319, forecasting...
-edges: forecast 143.9s (nA=114)
-edges: feed 0.9s (11 fixtures)
+edges: forecast 98.9s (nA=114)
+edges: feed 0.3s (11 fixtures)
 EV  +71.4%  NY Knicks (DEFIANT) - OKC Thunder (SPECTER)  ML      NY Knicks (DEFIANT)          @175  p=0.623
 EV  +54.2%  NY Knicks (DEFIANT) - OKC Thunder (SPECTER)  SPREAD  NY Knicks (DEFIANT) (+5.5)   @-115  p=0.825
 EV  +43.9%  ORL Magic (STARFIRE) - DEN Nuggets (AXE)     SPREAD  ORL Magic (STARFIRE) (+1.5)  @-130  p=0.813
