@@ -192,6 +192,7 @@ JOBS = [
     ('kalshi_recorder', 7200, 'kalshi_esports_recorder.py', []),
     ('scorer_cycle', 600, '', []),
     ('fd_h2h_picks', 600, 'fd_h2h_picks.py', ['pick']),
+    ('self_2k_ou', 600, 'self_2k_ou.py', ['pick']),   # ridge_engine fair_p vs FanDuel 2K O/U
 ]
 
 def scorer_cycle():
@@ -1274,6 +1275,23 @@ def board_bets():
                      'note': 'model edge %+.1f%%' % (100 * (o.get('edge') or 0)),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
                      'web': web or '', 'app': app or ''})
+    # ---- self 2K O/U (ridge_engine fair_p vs FanDuel totals) ----
+    try:
+        s2k_rows = [json.loads(x) for x in (read(os.path.join(HIST, 'self_2k_ou_ledger.jsonl')) or '').splitlines() if x.strip()]
+    except Exception:
+        s2k_rows = []
+    for o in s2k_rows:
+        if o.get('status') != 'open' or not o.get('web'):
+            continue
+        bets.append({'key': 'self2kou:%s' % o.get('key'), 'kind': 'self2kou', 'league': 'nba',
+                     'lgName': 'NBA 2K eBasketball — ridge O/U',
+                     'match': '%s v %s' % (o.get('home'), o.get('away')),
+                     'ga': o.get('home'), 'gb': o.get('away'),
+                     'market': 'Total', 'side': o.get('side'),
+                     'price': o.get('price_am'), 'stake': 20.0,
+                     'note': 'fair %.0f%% EV %+.0f%%' % (100 * (o.get('fair_p') or 0), 100 * (o.get('ev') or 0)),
+                     'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
+                     'web': o.get('web') or '', 'app': o.get('web') or ''})
     # partner profile: live bankrolls from the books (the board header reads these)
     try: nba_br = json.load(open(os.path.join(HERE, 'model_paper_state.json'))).get('bankroll_now', 1000.0)
     except Exception: nba_br = 1000.0

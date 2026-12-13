@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""self_2k_ou.py — the WORKING 2K O/U model, priced against FanDuel's live 2K totals.
+
+Model = ridge_engine (scorer/ridge_engine.py): the O/D ridge (player + brand skill)
+fit walk-forward (min_train=400, refit_every=50, lam=30), with paired out-of-sample
+residuals enumerating an exact P(total > line). This is the model behind the user's
+self_picks_results.json fair_p calibration (51.8% -> 57.0% -> 63.7% -> 76.5%).
+
+Odds = FanDuel eBasketball H2H GG totals via coupon 34936 in the public
+content-managed-page feed (eventTypeId=7522, page=SPORT). The couple 34936 is a
+layout key in the SAME feed the esb_bb lane already pulls — NOT a separate walled
+endpoint. Parse rules mirror self_picks_site.fd_nba_totals: prematch OPEN only
+(inPlay/marketStatus gated), line = runner handicap, price = americanOdds -> decimal,
+join key = gamer (TAG) suffix on the Moneyline runners.
+
+Picks are emitted to self_2k_ou_ledger.jsonl as EV-ranked rows; the board surfaces
+them with a FanDuel addToBetslip deeplink. The user places on FanDuel manually (no
+FanDuel placement API).
+
+Commands:
+  python self_2k_ou.py pick      # refit if corpus grew, then emit +EV picks
+  python self_2k_ou.py report    # summary
+"""
+import json, os, re, sys, time, urllib.request
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, 'scorer'))
+import ridge_engine as re_in
+
+# The scorer writes real_games.json to <HIST>/history/real_games.json (scorer_cycle
+# passes SCORER_HISTORY_DIR=<HIST>/history to its subprocesses), while run_job hands
+# THIS picker SCORER_HISTORY_DIR=<HIST>. Repoint ridge_engine at the real corpus path.
+_re_games = os.path.join(os.environ.get('SCORER_HISTORY_DIR', os.path.join(HERE, 'history')), 'history', 'real_games.json')
+if os.path.exists(_re_games):
+    re_in.GAMES = _re_games
+
+HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
+LEDGER = os.path.join(HIST, 'self_2k_ou_ledger.jsonl')
+FC_CACHE = os.path.join(HIST, 'self_2k_ou_fc.json')
+SEED_FC = os.path.join(os.path.dirname(HERE), 'seed', 'self_2k_ou_fc.json')  # committed, BLAS-built
+
+FD_ACC = 'FhMFpcPWXMeyZxOx'
+FD_URL = ('https://sbapi.nj.sportsbook.fanduel.com/api/content-managed-page'
+          '?_ak=%s&eventTypeId=7522&page=SPORT&timezone=US/Eastern' % FD_ACC)
+
+MIN_GAMES = 5        # min corpus games per gamer-pair before pricing (thin-pool guard —
+                     # the +71%-EV junk came from 1-game pairs). Faithful to the desktop
+                     # in every other respect; this only skips pairs with no real history.
+EV_BAR = 0.03        # min EV to log a pick (3% — surfaces the real edge, trims noise)
+FD_TTL = 240.0       # cache the FD feed 4 min (the desktop uses the same TTL)
+
+
+# ---------------------------------------------------------------- FanDuel ----
+_FD = {'at': 0.0, 'out': {}}
+
+
+def fd_nba_totals():
+    """{pair: {'line','over','under','mid','over_sel','under_sel'}} from coupon 34936,
+    prematch OPEN only. `over`/`under` are DECIMAL prices; mid/over_sel/under_sel feed
+    the addToBetslip deeplink."""
+    now = time.time()
+    if _FD['out'] and now - _FD['at'] < FD_TTL:
+        return _FD['out']
+    out = {}
+    try:
+        req = urllib.request.Request(FD_URL, headers={
+            'User-Agent': 'Mozilla/5.0 Chrome/120 Safari/537.36', 'Accept': 'application/json'})
+        raw = json.loads(urllib.request.urlopen(req, timeout=25).read())
+        mk = raw.get('attachments', {}).get('markets', {}) or {}
+        coup = (raw.get('layout', {}).get('coupons', {}) or {}).get('34936') or {}
+        for disp in coup.get('display') or []:
+            for r in disp.get('rows') or []:
+                als, tot = set(), {}
+                for mid in (r.get('marketIds') or []):
+                    m = mk.get(mid) or {}
+                    mname = m.get('marketName') or ''
+                    if 'moneyline' in mname.lower():
+                        if m.get('inPlay') or (m.get('marketStatus') not in (None, 'OPEN')):
+                            als = set()
+                            break
+                        for x in (m.get('runners') or []):
+                            mm = re.search(r'\(([A-Za-z0-9]+)\)\s*$', (x.get('runnerName') or '').strip())
+                            if mm:
+                                als.add(mm.group(1).upper())
+                    elif 'total' in mname.lower():
+                        if m.get('inPlay') or (m.get('marketStatus') not in (None, 'OPEN')):
+                            tot = {}
+                            continue
+                        line = over = under = ov_sel = un_sel = None
+                        for x in (m.get('runners') or []):
+                            nm = (x.get('runnerName') or '').strip().lower()
+                            p = ((x.get('winRunnerOdds') or {}).get('americanDisplayOdds') or {}).get('americanOdds')
+                            try:
+                                hc = float(x.get('handicap') or 0)
+                            except (TypeError, ValueError):
+                                hc = 0.0
+                            if p in (None, ''):
+                                continue
+                            am = float(p)
+                            dec = 1 + am / 100.0 if am > 0 else (1 + 100.0 / abs(am) if am < 0 else None)
+                            if nm.startswith('over'):
+                                line, over, ov_sel = (hc or line), dec, x.get('selectionId')
+                            elif nm.startswith('under'):
+                                line, under, un_sel = (hc or line), dec, x.get('selectionId')
+                        if line and over and under:
+                            tot = {'line': float(line), 'over': over, 'under': under,
+                                   'mid': mid, 'over_sel': ov_sel, 'under_sel': un_sel}
+                if len(als) == 2 and tot:
+                    out[tuple(sorted(als))] = tot
+    except Exception as e:
+        print('fd_nba_totals err:', e)
+    _FD['out'] = out
+    _FD['at'] = now
+    return out
+
+
+# ---------------------------------------------------------------- model -----
+def _load_fc(games):
+    """Load cached walk-forward forecasts. The refit is slow on Render (BLAS-less
+    numpy ~15min) so it must NOT run in the cycle: load the committed seed / cache
+    as-is (ridge weights are stable on a 6k-game corpus, staleness is harmless for
+    days), and refresh only via `self_2k_ou.py refit` (run where numpy has BLAS)."""
+    n = len(games)
+    src = FC_CACHE if os.path.exists(FC_CACHE) else SEED_FC
+    try:
+        c = json.load(open(src))
+        if c.get('n_games') != n:
+            print('self2k_ou: fc %s is for %d games, corpus now %d — using stale weights'
+                  % (os.path.basename(src), c.get('n_games'), n))
+        return c['fc']
+    except Exception:
+        pass
+    return _refit(games)
+
+
+def _refit(games):
+    fc = re_in.walk_forward(games, min_train=400, refit_every=50, lam=30.0)
+    # cache only what market_probs/pool need (drop the datetime 'start' — not JSON-safe)
+    slim = [{'a': f['a'], 'b': f['b'], 'sa_hat': f['sa_hat'], 'sb_hat': f['sb_hat'],
+             'eA': f['eA'], 'eB': f['eB']} for f in fc]
+    json.dump({'n_games': len(games), 'fc': slim}, open(FC_CACHE, 'w'))
+    return slim
+
+
+def _am(dec):
+    if dec is None:
+        return None
+    return round(100 * (dec - 1)) if dec >= 2 else round(-100 / (dec - 1))
+
+
+def pick():
+    games = re_in.load_games(nba_only=True)
+    if len(games) < 400:
+        print('corpus too small:', len(games))
+        return
+    fc = _load_fc(games)
+    pool = {}
+    cnt = {}
+    for f in fc:
+        pair = tuple(sorted((f['a'], f['b'])))
+        pool.setdefault(pair, []).append((f['eA'], f['eB']))
+        cnt[pair] = cnt.get(pair, 0) + 1
+
+    fd = fd_nba_totals()
+    known = set()
+    if os.path.exists(LEDGER):
+        for l in open(LEDGER):
+            l = l.strip()
+            if not l:
+                continue
+            try:
+                known.add(json.loads(l).get('key'))
+            except Exception:
+                pass
+
+    rows = []
+    for pair, tot in sorted(fd.items()):
+        key = 'self2kou:%s:%s' % (pair[0], pair[1])
+        if key in known:
+            continue
+        if cnt.get(pair, 0) < MIN_GAMES:
+            continue
+        f = None
+        for cand in fc:
+            if tuple(sorted((cand['a'], cand['b']))) == pair:
+                f = cand
+        if f is None:
+            continue
+        pr = re_in.market_probs(f, pool.get(pair, []))
+        if not pr:
+            continue
+        line = tot['line']
+        p_over = float(pr['total_over'](line)[0])
+        ev_o = p_over * tot['over'] - 1.0
+        ev_u = (1.0 - p_over) * tot['under'] - 1.0
+        over = ev_o >= ev_u
+        side = 'Over' if over else 'Under'
+        p = p_over if over else (1.0 - p_over)
+        ev = ev_o if over else ev_u
+        dec = tot['over'] if over else tot['under']
+        sel = tot['over_sel'] if over else tot['under_sel']
+        if ev < EV_BAR:
+            continue
+        web = ('https://nj.sportsbook.fanduel.com/addToBetslip?marketId[0]=%s&selectionId[0]=%s'
+               % (tot['mid'], sel)) if (tot.get('mid') and sel) else ''
+        rows.append({'key': key, 'league': '2k', 'book': 'fanduel',
+                     'home': pair[0], 'away': pair[1],
+                     'market': 'Total', 'side': '%s %s' % (side, line),
+                     'line': line, 'fair_p': round(p, 4), 'ev': round(ev, 4),
+                     'price_dec': round(dec, 3), 'price_am': _am(dec),
+                     'status': 'open', 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                     'web': web})
+
+    if rows:
+        with open(LEDGER, 'a') as fh:
+            for r in rows:
+                fh.write(json.dumps(r) + '\n')
+    print('self2k_ou: %d new pick(s)' % len(rows))
+    for r in rows:
+        print('  %s v %s  %s @%.2f  p=%.2f EV=%+.1f%%' % (
+            r['home'], r['away'], r['side'], r['price_dec'], r['fair_p'], r['ev'] * 100))
+
+
+def report():
+    if not os.path.exists(LEDGER):
+        print('no ledger')
+        return
+    rows = [json.loads(l) for l in open(LEDGER) if l.strip()]
+    opened = [r for r in rows if r.get('status') == 'open']
+    print('self2k_ou: %d total, %d open' % (len(rows), len(opened)))
+    for r in opened[:10]:
+        print('  %s v %s  %s  p=%.2f EV=%+.1f%%' % (r['home'], r['away'], r['side'], r['fair_p'], r['ev'] * 100))
+
+
+def refit():
+    games = re_in.load_games(nba_only=True)
+    fc = _refit(games)
+    print('refit: %d forecasts cached over %d games' % (len(fc), len(games)))
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else 'pick'
+    {'pick': pick, 'report': report, 'refit': refit}.get(cmd, pick)()
