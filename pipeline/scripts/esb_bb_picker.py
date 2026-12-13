@@ -55,6 +55,13 @@ MAX_DEC = 4.0          # longshot cap: skip anything worse than +300
 KELLY_FRAC = 0.25
 MIN_STAKE = 5.0
 MAX_STAKE_PCT = 0.025
+# Calibration (user's ridge_2k_ou_ledger, Nov 9-Dec 7): p_model is roughly honest
+# up to ~0.70 then over-claims (70-80% band realized 58.1%, 80-90% realized 73.3%).
+# Quarter-Kelly trusted the raw 0.75-0.85 and drove stakes to $500-1000. Shrink the
+# excess above CONF_CEIL toward it before staking so the over-confident tail stops
+# over-betting. Shrunk p is what's stored in p_model AND used for the stake.
+CONF_CEIL = 0.70
+CONF_SHRINK = 0.40   # 0.85 -> 0.76, 0.80 -> 0.74, 0.90 -> 0.78
 BANK0 = 1000.0
 MATCH_WINDOW_S = 600   # start-time tolerance when matching ended events
 EXPIRE_AFTER_S = 30 * 3600
@@ -286,6 +293,8 @@ def _emit_bb_row(r, sides, e, dec, st, bank, ledger, known):
     else:
         return
     p = float(e['p'])
+    if p > CONF_CEIL:
+        p = CONF_CEIL + (p - CONF_CEIL) * CONF_SHRINK   # over-confidence calibration
     f = 0.25 * max(0.0, (p * dec - 1) / (dec - 1))
     stake = round(min(MAX_STAKE_PCT * bank, max(MIN_STAKE, f * bank)), 2)
     ta = _tags(sides[0]); tb = _tags(sides[1])
