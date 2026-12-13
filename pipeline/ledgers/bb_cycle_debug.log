@@ -1,24 +1,19 @@
-cycle 2026-12-13T15:54:31Z
+cycle 2026-12-13T16:07:01Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2374, forecasting...
-edges: forecast 90.8s (nA=114)
-edges: feed 0.7s (11 fixtures)
-EV  +30.2%  TOR Raptors (DECOY) - CHI Bulls (STARFIRE)   TOTAL   O 96.5                       @-120  p=0.710
-EV  +23.9%  TOR Raptors (DECOY) - BKN Nets (AXE)         ML      TOR Raptors (DECOY)          @110  p=0.590
-EV  +22.8%  TOR Raptors (DECOY) - BKN Nets (AXE)         SPREAD  TOR Raptors (DECOY) (+1.5)   @-110  p=0.643
-EV  +21.2%  CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQU SPREAD  CHA Hornets (DOUBLEFOUR) (+4 @-110  p=0.635
-EV  +21.0%  TOR Raptors (DECOY) - CHI Bulls (STARFIRE)   ML      CHI Bulls (STARFIRE)         @100  p=0.605
-EV  +20.3%  DEN Nuggets (OUTLAW) - CHA Hornets (SPECTER) SPREAD  DEN Nuggets (OUTLAW) (+1.5)  @-140  p=0.702
-EV  +18.2%  DEN Nuggets (OUTLAW) - CHA Hornets (SPECTER) ML      DEN Nuggets (OUTLAW)         @-120  p=0.645
+edges: corpus=2378, forecasting...
+edges: forecast 104.7s (nA=114)
+edges: feed 0.3s (8 fixtures)
+EV  +30.8%  TOR Raptors (DECOY) - CHI Bulls (STARFIRE)   TOTAL   O 96.5                       @-120  p=0.713
+EV  +20.9%  CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQU SPREAD  CHA Hornets (DOUBLEFOUR) (+4 @-110  p=0.633
+EV  +19.1%  TOR Raptors (DECOY) - CHI Bulls (STARFIRE)   SPREAD  CHI Bulls (STARFIRE) (+1.5)  @-130  p=0.673
 EV  +17.2%  DEN Nuggets (OUTLAW) - DAL Mavericks (DEFIAN SPREAD  DEN Nuggets (OUTLAW) (+4.5)  @-115  p=0.627
-EV  +16.6%  CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQU ML      CHA Hornets (DOUBLEFOUR)     @160  p=0.448
-EV   +9.2%  DEN Nuggets (OUTLAW) - DAL Mavericks (DEFIAN ML      DEN Nuggets (OUTLAW)         @155  p=0.428
-rows: 6 (with odds: 5)
+EV  +15.3%  CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQU ML      CHA Hornets (DOUBLEFOUR)     @160  p=0.443
+EV   +9.7%  DEN Nuggets (OUTLAW) - DAL Mavericks (DEFIAN ML      DEN Nuggets (OUTLAW)         @155  p=0.430
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | CHA Hornets (DOUBLEFOUR) - ORL Magic (TRANQUILITY) | ML CHA Hornets (DOUBLEFOUR) @160 | p=0.448 EV=+16.6% | stake $30.74
-bb new picks: 1 (scan rows: 6)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1239 settled 651W-584L-4P  ROI=+0.4%  pnl=$201.08  open=35
+bb ledger: 1241 settled 651W-586L-4P  ROI=+0.3%  pnl=$144.08  open=33
