@@ -774,6 +774,23 @@ def settle():
             o['pnl'] = win_pnl if won else -stake
         o['final'] = '%d-%d (%d pts)' % (sa, sb, total)
         changed += 1
+    # expire open picks whose result window has passed (tipmanager only retains a
+    # few days, and a TT game not settled within STALE_HOURS almost certainly never
+    # will — missed result, name mismatch, or a cancelled match). Without this the
+    # ledger leaks 'open' rows forever (the Dec-1 orphan backlog).
+    _now = time.time()
+    for o in rows:
+        if o.get('status') != 'open':
+            continue
+        try:
+            _st = dt.datetime.fromisoformat(str(o.get('start') or '').replace('Z', '+00:00')).timestamp()
+        except (ValueError, TypeError):
+            continue
+        if _now - _st > STALE_HOURS * 3600:
+            o['status'] = 'expired'
+            o['pnl'] = 0.0
+            o['note'] = ((o.get('note') or '').rstrip() + ' [expired: no tipmanager result after %dh]' % STALE_HOURS)
+            changed += 1
     if changed:
         with open(LEDGER, 'w', encoding='utf-8') as f:
             for o in rows:
