@@ -1,24 +1,23 @@
-cycle 2026-12-13T21:42:37Z
+cycle 2026-12-13T21:53:24Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2391, forecasting...
-edges: forecast 190.8s (nA=114)
-edges: feed 0.8s (14 fixtures)
-EV  +55.8%  BOS Celtics (GODFATHER) - LA Lakers (GENERAL TOTAL   U 115.5                      @-115  p=0.833
-EV  +49.4%  LA Lakers (TAAPZ) - BOS Celtics (CURSE)      TOTAL   U 116.5                      @-120  p=0.815
+edges: corpus=2392, forecasting...
+edges: forecast 176.9s (nA=114)
+edges: feed 0.6s (12 fixtures)
+EV  +46.4%  LA Lakers (TAAPZ) - BOS Celtics (CURSE)      TOTAL   U 115.5                      @-120  p=0.798
 EV  +39.7%  BKN Nets (HUNCHO) - MIA Heat (CHIEF)         SPREAD  BKN Nets (HUNCHO) (+9.5)     @100  p=0.698
-EV  +29.4%  BKN Nets (HORROR) - MIA Heat (UNDERRATED)    SPREAD  BKN Nets (HORROR) (+4.5)     @-130  p=0.732
-EV  +19.3%  MEM Grizzlies (AQUA) - MIL Bucks (BREAKER)   SPREAD  MIL Bucks (BREAKER) (+2.5)   @-110  p=0.625
-EV  +18.2%  MEM Grizzlies (AQUA) - MIL Bucks (BREAKER)   TOTAL   U 111.5                      @-120  p=0.645
+EV  +29.7%  BKN Nets (HORROR) - MIA Heat (UNDERRATED)    SPREAD  BKN Nets (HORROR) (+4.5)     @-130  p=0.733
 EV  +16.5%  BKN Nets (HORROR) - MIA Heat (UNDERRATED)    TOTAL   U 117.5                      @-115  p=0.623
-EV  +13.4%  LA Lakers (TAAPZ) - BOS Celtics (CURSE)      SPREAD  BOS Celtics (CURSE) (+8.5)   @-115  p=0.607
 EV  +11.9%  BOS Celtics (GODFATHER) - NY Knicks (DOMAIN) SPREAD  NY Knicks (DOMAIN) (+4.5)    @-125  p=0.622
-EV  +11.8%  BKN Nets (HUNCHO) - MIA Heat (CHIEF)         TOTAL   O 116.5                      @-120  p=0.610
-rows: 9 (with odds: 7)
+EV  +11.5%  BKN Nets (HUNCHO) - MIA Heat (CHIEF)         TOTAL   O 116.5                      @-120  p=0.608
+EV  +10.0%  BOS Celtics (GODFATHER) - NY Knicks (DOMAIN) TOTAL   U 105.5                      @-120  p=0.600
+EV   +9.1%  MIL Bucks (BREAKER) - PHX Suns (AZURE)       SPREAD  MIL Bucks (BREAKER) (+4.5)   @-110  p=0.572
+EV   +7.2%  LA Lakers (TAAPZ) - BOS Celtics (CURSE)      SPREAD  BOS Celtics (CURSE) (+7.5)   @-115  p=0.573
+EV   -2.2%  MIL Bucks (BREAKER) - PHX Suns (AZURE)       TOTAL   O 104.5                      @-120  p=0.533
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | BOS Celtics (GODFATHER) - NY Knicks (DOMAIN) | TOTAL Under 105.5 pts @-120 | p=0.600 EV=+10.0% | stake $30.39
-bb new picks: 1 (scan rows: 9)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 4, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1278 settled 669W-604L-5P  ROI=+0.3%  pnl=$130.11  open=25
