@@ -1,22 +1,26 @@
-cycle 2026-12-13T04:11:15Z
+cycle 2026-12-13T04:21:19Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2298, forecasting...
-edges: forecast 79.3s (nA=114)
-edges: feed 0.7s (11 fixtures)
+edges: corpus=2299, forecasting...
+edges: forecast 123.9s (nA=114)
+edges: feed 0.9s (13 fixtures)
 EV  +71.7%  CHA Hornets (GENERAL) - ORL Magic (BREAKER)  ML      ORL Magic (BREAKER)          @180  p=0.613
 EV  +53.4%  CHA Hornets (GENERAL) - ORL Magic (BREAKER)  SPREAD  ORL Magic (BREAKER) (+6.5)   @-120  p=0.837
+EV  +46.1%  BOS Celtics (DOMAIN) - NY Knicks (GRAVITY)   SPREAD  NY Knicks (GRAVITY) (+9.5)   @-105  p=0.748
+EV  +45.6%  BOS Celtics (DOMAIN) - NY Knicks (GRAVITY)   ML      NY Knicks (GRAVITY)          @290  p=0.373
+EV  +39.9%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  TOTAL   U 121.5                      @-120  p=0.763
+EV  +29.0%  DEN Nuggets (COMBO) - ORL Magic (COMMANDER)  SPREAD  ORL Magic (COMMANDER) (+5.5) @-115  p=0.690
 EV  +28.2%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) SPREAD  CHA Hornets (OREZ) (+7.5)    @-110  p=0.672
 EV  +23.8%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) ML      CHA Hornets (OREZ)           @230  p=0.375
 EV  +10.6%  DEN Nuggets (MALICE) - DAL Mavericks (PRODIG TOTAL   U 114.5                      @-120  p=0.603
 EV   +2.5%  DEN Nuggets (MALICE) - DAL Mavericks (PRODIG SPREAD  DEN Nuggets (MALICE) (+6.5)  @-110  p=0.537
-EV   +2.5%  DAL Mavericks (DAGGER) - ORL Magic (COMMANDE SPREAD  DAL Mavericks (DAGGER) (+2.5 @-110  p=0.537
-EV   -6.2%  DAL Mavericks (DAGGER) - ORL Magic (COMMANDE TOTAL   U 104.5                      @-120  p=0.512
-rows: 6 (with odds: 4)
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DEN Nuggets (MALICE) - DAL Mavericks (PRODIGY) | TOTAL Under 114.5 pts @-120 | p=0.603 EV=+10.6% | stake $26.53
-bb new picks: 1 (scan rows: 6)
+NEW bb | DEN Nuggets (COMBO) - ORL Magic (COMMANDER) | ML ORL Magic (COMMANDER) @175 | p=0.455 EV=+25.1% | stake $26.64
+NEW bb | DEN Nuggets (COMBO) - ORL Magic (COMMANDER) | TOTAL Under 121.5 pts @-120 | p=0.763 EV=+39.9% | stake $26.64
+NEW bb | BOS Celtics (DOMAIN) - NY Knicks (GRAVITY) | ML NY Knicks (GRAVITY) @290 | p=0.373 EV=+45.6% | stake $26.64
+bb new picks: 3 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1156 settled 606W-546L-4P  ROI=+0.1%  pnl=$65.63  open=38
+bb ledger: 1156 settled 606W-546L-4P  ROI=+0.1%  pnl=$65.63  open=41
