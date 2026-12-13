@@ -1,21 +1,26 @@
-cycle 2026-12-13T18:27:30Z
+cycle 2026-12-13T18:37:37Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2391, forecasting...
-edges: forecast 84.9s (nA=114)
-edges: feed 1.0s (9 fixtures)
+edges: corpus=2392, forecasting...
+edges: forecast 15.8s (nA=114)
+edges: feed 0.7s (14 fixtures)
+EV  +25.3%  TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY)   TOTAL   U 110.5                      @-120  p=0.683
 EV  +21.6%  MIA Heat (UNDERRATED) - BKN Nets (HORROR)    SPREAD  BKN Nets (HORROR) (+1.5)     @-120  p=0.663
 EV  +19.7%  NY Knicks (DOMAIN) - BOS Celtics (GODFATHER) SPREAD  NY Knicks (DOMAIN) (+4.5)    @-115  p=0.640
+EV  +19.6%  TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY)   SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.627
+EV  +18.2%  PHX Suns (AZURE) - MIL Bucks (BREAKER)       TOTAL   U 110.5                      @-120  p=0.645
 EV  +14.8%  NY Knicks (DOMAIN) - BOS Celtics (GODFATHER) ML      NY Knicks (DOMAIN)           @155  p=0.450
 EV  +14.2%  MIA Heat (UNDERRATED) - BKN Nets (HORROR)    ML      BKN Nets (HORROR)            @-105  p=0.585
 EV  +10.6%  BOS Celtics (CURSE) - LA Lakers (TAAPZ)      TOTAL   U 110.5                      @-120  p=0.603
+EV   +9.4%  OKC Thunder (LANES) - NY Knicks (HOLLOW)     TOTAL   O 108.5                      @-120  p=0.597
 EV   +8.5%  BOS Celtics (CURSE) - LA Lakers (TAAPZ)      SPREAD  BOS Celtics (CURSE) (+6.5)   @-110  p=0.568
-EV   +8.5%  PHX Suns (AZURE) - MIL Bucks (BREAKER)       TOTAL   U 109.5                      @-120  p=0.592
-EV   -4.2%  PHX Suns (AZURE) - MIL Bucks (BREAKER)       SPREAD  PHX Suns (AZURE) (-1.5)      @-130  p=0.542
-rows: 6 (with odds: 4)
+rows: 12 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY) | ML TOR Raptors (SPARKZ) @160 | p=0.432 EV=+12.2% | stake $24.86
+NEW bb | TOR Raptors (SPARKZ) - CHI Bulls (PRODIGY) | TOTAL Under 110.5 pts @-120 | p=0.683 EV=+25.3% | stake $32.49
+NEW bb | OKC Thunder (LANES) - NY Knicks (HOLLOW) | TOTAL Over 108.5 pts @-120 | p=0.597 EV=+9.4% | stake $32.49
+bb new picks: 3 (scan rows: 12)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 2 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1257 settled 661W-592L-4P  ROI=+0.6%  pnl=$299.54  open=29
+bb ledger: 1259 settled 663W-592L-4P  ROI=+0.7%  pnl=$332.51  open=30
