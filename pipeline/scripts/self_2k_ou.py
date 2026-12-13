@@ -21,6 +21,7 @@ Commands:
   python self_2k_ou.py pick      # refit if corpus grew, then emit +EV picks
   python self_2k_ou.py report    # summary
 """
+import datetime as dt
 import json, os, re, sys, time, urllib.request
 import numpy as np
 
@@ -56,9 +57,11 @@ _FD = {'at': 0.0, 'out': {}}
 
 
 def fd_nba_totals():
-    """{pair: {'line','over','under','mid','over_sel','under_sel'}} from coupon 34936,
-    prematch OPEN only. `over`/`under` are DECIMAL prices; mid/over_sel/under_sel feed
-    the addToBetslip deeplink."""
+    """{pair: {'line','over','under','mid','over_sel','under_sel','event_id',
+    'tip_iso','tip_ts'}} from coupon 34936, prematch OPEN only. `over`/`under` are
+    DECIMAL prices; mid/over_sel/under_sel feed the addToBetslip deeplink.
+    event_id = FD eventId (true GAME identity — a pair rematching later is a new
+    eventId); marketTime on the Total market = tip-off."""
     now = time.time()
     if _FD['out'] and now - _FD['at'] < FD_TTL:
         return _FD['out']
@@ -71,7 +74,7 @@ def fd_nba_totals():
         coup = (raw.get('layout', {}).get('coupons', {}) or {}).get('34936') or {}
         for disp in coup.get('display') or []:
             for r in disp.get('rows') or []:
-                als, tot = set(), {}
+                als, tot, event_id, tip_iso = set(), {}, r.get('eventId'), None
                 for mid in (r.get('marketIds') or []):
                     m = mk.get(mid) or {}
                     mname = m.get('marketName') or ''
@@ -88,6 +91,7 @@ def fd_nba_totals():
                             tot = {}
                             continue
                         line = over = under = ov_sel = un_sel = None
+                        tip_iso = m.get('marketTime') or tip_iso
                         for x in (m.get('runners') or []):
                             nm = (x.get('runnerName') or '').strip().lower()
                             p = ((x.get('winRunnerOdds') or {}).get('americanDisplayOdds') or {}).get('americanOdds')
@@ -107,6 +111,14 @@ def fd_nba_totals():
                             tot = {'line': float(line), 'over': over, 'under': under,
                                    'mid': mid, 'over_sel': ov_sel, 'under_sel': un_sel}
                 if len(als) == 2 and tot:
+                    tip_ts = None
+                    if tip_iso:
+                        try:
+                            tip_ts = dt.datetime.strptime(tip_iso[:19], '%Y-%m-%dT%H:%M:%S')\
+                                .replace(tzinfo=dt.timezone.utc).timestamp()
+                        except Exception:
+                            tip_ts = None
+                    tot.update({'event_id': event_id, 'tip_iso': tip_iso, 'tip_ts': tip_ts})
                     out[tuple(sorted(als))] = tot
     except Exception as e:
         print('fd_nba_totals err:', e)
@@ -210,10 +222,12 @@ def pick():
 
     rows = []
     for pair, tot in sorted(fd.items()):
-        key = 'self2kou:%s:%s' % (pair[0], pair[1])
-        if key in known:
-            continue
         if cnt.get(pair, 0) < MIN_GAMES:
+            continue
+        # game already tipped? never price it (marketTime is tip-off)
+        tip_ts = tot.get('tip_ts')
+        tip_iso = tot.get('tip_iso')
+        if tip_ts and tip_ts < time.time() + 30:
             continue
         f = current.get('%s|%s' % pair)
         if f is None:
@@ -238,6 +252,12 @@ def pick():
         sel = tot['over_sel'] if over else tot['under_sel']
         if ev < EV_BAR:
             continue
+        # dedupe = exact bet identity: GAME (FD eventId) + side. A pair rematching
+        # tomorrow is a NEW eventId -> appears again; the same game never doubles.
+        eid = tot.get('event_id') or '%s-%s' % (pair[0], pair[1])
+        key = 'self2kou:%s:%s' % (eid, 'O' if over else 'U')
+        if key in known:
+            continue
         # web = FLAT params on nj.* (bracket-index format is dead on this host);
         # app = account.* host with bracket-index params -> deep-links into the
         # installed FanDuel app (same two-part pattern as deucelab/scheduler).
@@ -250,6 +270,8 @@ def pick():
                      'market': 'Total', 'side': '%s %s' % (side, line),
                      'line': line, 'fair_p': round(p, 4), 'ev': round(ev, 4),
                      'price_dec': round(dec, 3), 'price_am': _am(dec),
+                     'event_id': eid, 'tip': tip_iso,
+                     'time': tip_ts, 'start': tip_iso,
                      'status': 'open', 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                      'placed_ts': time.time(),
                      'web': web, 'app': app})
@@ -297,16 +319,40 @@ def settle():
         if o.get('status') != 'open':
             continue
         pair = tuple(sorted((o.get('home'), o.get('away'))))
-        g = by_pair.get(pair)
+        # match the REALIZED game: prefer tip-time proximity (a pair rematches
+        # constantly — "most recent game" graded the wrong rematch), else corpus
+        # games for the pair with the closest start.
+        cands = [g for g in games if tuple(sorted((g['a'], g['b']))) == pair]
+        tip = o.get('time')
+        try:
+            tip = float(tip) if tip else 0.0
+        except (TypeError, ValueError):
+            tip = 0.0
+        g = None
+        if cands:
+            if tip:
+                # CRITICAL: pairs rematch every ~30-60 min. Only grade against a
+                # game that started at/after the pick's own tip (the pick's game
+                # itself); an earlier finished rematch within 4h must NOT grade it.
+                eligible = [x for x in cands if x['start'].timestamp() >= tip - 45 * 60]
+                if eligible:
+                    g = min(eligible, key=lambda x: abs(x['start'].timestamp() - tip))
+            else:
+                g = cands[-1]
         # parse line + side from 'Over 117.5' / 'Under 117.5'
         m = re.match(r'(Over|Under)\s+([\d.]+)', str(o.get('side') or ''))
         if not m or not g:
-            # no realized game yet — expire if pick is stale (past the 2K match window)
-            try:
-                placed = float(o.get('placed_ts') or 0)
-            except (TypeError, ValueError):
-                placed = 0
-            if placed and now - placed > 3 * 3600:
+            # no realized game yet — expire once the game is well past tip
+            # (tip known) or past the placement window (legacy rows)
+            deadline = None
+            if tip:
+                deadline = tip + 3 * 3600
+            else:
+                try:
+                    deadline = float(o.get('placed_ts') or 0) + 3 * 3600
+                except (TypeError, ValueError):
+                    deadline = None
+            if deadline and now > deadline:
                 o['status'] = 'expired'
                 changed += 1
             continue

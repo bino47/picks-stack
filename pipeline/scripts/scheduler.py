@@ -1296,13 +1296,18 @@ def board_bets():
         if _m:
             app_l = ('https://account.sportsbook.fanduel.com/sportsbook/addToBetslip'
                      '?marketId[0]=%s&selectionId[0]=%s' % (_m.group(1), _m.group(2)))
+        _tip = str(o.get('tip') or o.get('start') or '')
+        _tipshort = (_tip[11:16] + ' UTC') if len(_tip) >= 16 else ''
         bets.append({'key': 'self2kou:%s' % o.get('key'), 'kind': 'self2kou', 'league': 'nba',
                      'lgName': 'NBA 2K eBasketball — ridge O/U',
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
                      'ga': o.get('home'), 'gb': o.get('away'),
                      'market': 'Total', 'side': o.get('side'),
+                     'time': o.get('time'), 'start': o.get('start'),
                      'price': o.get('price_am'), 'stake': 20.0,
-                     'note': 'fair %.0f%% EV %+.0f%%' % (100 * (o.get('fair_p') or 0), 100 * (o.get('ev') or 0)),
+                     'note': ('tips %s · fair %.0f%% EV %+.0f%%' % (_tipshort, 100 * (o.get('fair_p') or 0), 100 * (o.get('ev') or 0))
+                              if _tipshort else
+                              'fair %.0f%% EV %+.0f%%' % (100 * (o.get('fair_p') or 0), 100 * (o.get('ev') or 0))),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
                      'web': web_l, 'app': app_l or web_l})
     # partner profile: live bankrolls from the books (the board header reads these)
