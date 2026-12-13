@@ -833,12 +833,12 @@ def _tt_kelly_stake(f, tt_bank):
     return round(max(TT_STAKE_FLOOR, min(stake, cap)), 2)
 
 
-FIFA_SPREAD_P_WIN = 0.48      # favorite_spread win rate, SHRUNK from realized 0.532 (edge +10.3pt
-                              # vs implied 42.8% at avg +133; 42W-37L n=79). Half the measured edge so
-                              # the stake scales up as the sample confirms; re-measure before retune.
-FIFA_SPREAD_KELLY_FRAC = 0.25
+FIFA_SPREAD_P_WIN = 0.52      # favorite_spread win rate, relaxed from the old 0.48 shrink: realized
+                              # 139W-119L = 0.539 over n=258 (avg dec 2.317, break-even 43.1%, edge
+                              # +10.8pt ~3.5σ). Keep ~2pt below realized for regression safety.
+FIFA_SPREAD_KELLY_FRAC = 0.50  # HALF-Kelly (user: full Kelly would get him limited at the book)
 FIFA_SPREAD_FLOOR = 5.0
-FIFA_SPREAD_CAP = 40.0        # hard cap = double the old flat $20
+FIFA_SPREAD_CAP = 80.0        # hard cap ~ half-Kelly at the current roll; below FanDuel's stake limit
 
 
 def _fifa_bankroll():
@@ -849,8 +849,8 @@ def _fifa_bankroll():
 
 
 def _fifa_spread_stake(dec, bankroll=None):
-    """Quarter-Kelly on the favorite_spread's (shrunk) win probability, floored and
-    capped. Replaces the old flat $20 so the stake scales with the actual price and
+    """Half-Kelly on the favorite_spread's win probability, floored and capped.
+    Replaces the old flat $20 so the stake scales with the actual price and
     bankroll instead of sitting fixed at one size for every spread."""
     br = bankroll if bankroll is not None else _fifa_bankroll()
     if not dec or dec <= 1 or not br or br <= 0:
