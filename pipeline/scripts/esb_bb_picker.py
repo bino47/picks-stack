@@ -170,6 +170,39 @@ def prob_home(enc, w, pool, a, b, ta, tb):
     return float(np.mean(sa > sb)), float(np.mean(sa + sb)), (mu_a, mu_b)
 
 
+ELO_K = 32.0
+ELO_START = 1500.0
+
+
+def elo_ratings(games):
+    """Time-ordered per-gamer Elo — the direct ML skill rating.
+
+    The ridge predicts SCORES (great for the O/U) but its score MARGIN is a noisy ML
+    probability (settled ML p_model realized 37/63/37/61/76/48% across bands — pure
+    noise). A rating cleanly separates 2K MLs: the HIGHER-Elo gamer wins ~55% (2K is
+    skill-based, the opposite of esoccer's mean-reversion). Walk-forward so a live
+    fixture only ever sees prior games."""
+    gs = sorted(games, key=lambda g: (g.get('time', 0), g.get('id', '')))
+    elo = {}
+
+    def eget(t):
+        return elo.get(t, ELO_START)
+
+    for g in gs:
+        a = g['a']; b = g['b']
+        ea = eget(a); eb = eget(b)
+        exp_a = 1.0 / (1.0 + 10 ** ((eb - ea) / 400.0))
+        sa = 1.0 if g['sa'] > g['sb'] else 0.0
+        elo[a] = ea + ELO_K * (sa - exp_a)
+        elo[b] = eb + ELO_K * ((1.0 - sa) - (1.0 - exp_a))
+    return elo
+
+
+def elo_prob(elo, own, opp):
+    """P(own beats opp) = logistic(Elo diff)."""
+    return 1.0 / (1.0 + 10 ** ((elo.get(opp, ELO_START) - elo.get(own, ELO_START)) / 400.0))
+
+
 def load_ledger():
     if not os.path.exists(LEDGER):
         return []

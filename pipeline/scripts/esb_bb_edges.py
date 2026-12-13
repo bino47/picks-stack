@@ -23,8 +23,10 @@ HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
 CORPUS = os.path.join(HIST, 'esb_bb_games.jsonl')
 OUT = os.path.join(HIST, 'esb_bb_edges.jsonl')
 TOTAL_SHRINK = 0.70   # shrink totals toward the league mean — tail over-confidence
-                      # fix (settled: overs over-shoot -3, unders +3.6); leaves the
-                      # ML margin (=sa-sb) untouched so the +13.9% ML edge is safe.
+                      # fix (settled: overs over-shoot -3, unders +3.6).
+ML_FAV_MAX = 50.0     # ML gate: only take the Elo favorite within +50 (mild favorite).
+                      # Settled: fav 0-50 +22.5% (n=159) is the edge; fav>50 -5.1% and
+                      # big dogs -27.1% bleed, so both tails are gated off.
 sys.path.insert(0, HERE)
 import esb_bb_picker as bb  # reuse corpus loader, ridge fit, prob_home
 
@@ -149,6 +151,7 @@ def main():
     t0 = time.time()
     enc, w, pool = bb.forecast(games)
     print('edges: forecast %.1fs (nA=%d)' % (time.time() - t0, enc.nA), flush=True)
+    elo = bb.elo_ratings(games)     # per-gamer Elo — the ML skill signal (not the ridge)
     mean_tot = 2.0 * float(w[0])   # ridge intercept = mean team score -> mean total
     t0 = time.time()
     fxs = fd_2k_feed()
@@ -190,16 +193,17 @@ def main():
         tot = mean_tot + TOTAL_SHRINK * (tot - mean_tot)   # shrink totals toward mean
         row = {'event': f['event'], 'start': start, 'fid': f['fid'],
                'mu': [round(mu_a, 1), round(mu_b, 1)], 'edges': []}
-        # Moneyline
+        # Moneyline — Elo skill signal, gated to the mild favorite (0..50 Elo delta).
         ml = f.get('ml') or {}
-        if ml.get('home_am') is not None:
-            p = float(np.mean(marg > 0))
+        delta = elo.get(ga, bb.ELO_START) - elo.get(gb, bb.ELO_START)
+        if 0 <= delta <= ML_FAV_MAX and ml.get('home_am') is not None:
+            p = bb.elo_prob(elo, ga, gb)
             dec = am_to_dec(ml['home_am'])
             row['edges'].append({'mkt': 'ML', 'side': f['home'], 'am': ml['home_am'],
                                  'p': round(p, 4), 'ev': round(p * dec - 1, 4),
                                  'book': 'fanduel'})
-        if ml.get('away_am') is not None:
-            p = float(np.mean(marg < 0))
+        elif -ML_FAV_MAX <= delta < 0 and ml.get('away_am') is not None:
+            p = bb.elo_prob(elo, gb, ga)
             dec = am_to_dec(ml['away_am'])
             row['edges'].append({'mkt': 'ML', 'side': f['away'], 'am': ml['away_am'],
                                  'p': round(p, 4), 'ev': round(p * dec - 1, 4),
