@@ -34,7 +34,8 @@ FD_ACC = 'FhMFpcPWXMeyZxOx'
 FD_SPORT_URL = ('https://sbapi.nj.sportsbook.fanduel.com/api/content-managed-page'
                 '?_ak=%s&eventTypeId=7522&page=SPORT&timezone=US/Eastern' % FD_ACC)
 FD_COMP_2K = 12687908         # FanDuel eBasketball 2K GG competition id
-FD_HDRS = {'User-Agent': 'Mozilla/5.0', 'x-sportsbook-region': 'nj'}
+FD_HDRS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+           'x-sportsbook-region': 'nj'}
 
 
 def _fd_get(url):

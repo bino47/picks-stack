@@ -34,6 +34,7 @@ GH_BRANCH = (os.environ.get('GH_BACKUP_BRANCH') or 'board-db').strip()
 LEDGER_FILES = {                      # remote path -> local path
     'pipeline/ledgers/esb_paper_ledger.jsonl':    os.path.join(HIST, 'esb_paper_ledger.jsonl'),
     'pipeline/ledgers/esb_bb_paper_ledger.jsonl': os.path.join(HIST, 'esb_bb_paper_ledger.jsonl'),
+    'pipeline/ledgers/bb_cycle_debug.log':       os.path.join(HIST, 'bb_cycle_debug.log'),
     'pipeline/ledgers/fifa_board_ledger.jsonl':   os.path.join(HIST, 'fifa_board_ledger.jsonl'),
     'pipeline/ledgers/fd_h2h_picks_ledger.jsonl': os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl'),
     'pipeline/ledgers/model_sb_ledger.jsonl':     os.path.join(HERE, 'model_sb_ledger.jsonl'),

@@ -73,14 +73,35 @@ def run(script, args):
                            env=dict(os.environ, SCORER_HISTORY_DIR=HIST))
     except Exception as e:
         print(f'[bb:{script}] EXC {e}', flush=True)
+        _dbg(f'[bb:{script}] EXC {e}\n')
         return
     out = (r.stdout or '').strip()
+    err = (r.stderr or '').strip()
+    _dbg(f'[bb:{script}] rc={r.returncode}\n{out[:4000]}\n')
+    if err:
+        _dbg(f'[bb:{script}] ERR\n{err[:4000]}\n')
     print(f'[bb:{script}] rc={r.returncode} {out[:600]}', flush=True)
     if r.returncode != 0 and r.stderr:
         print(f'[bb:{script}] ERR {r.stderr[-400:]}', flush=True)
 
 
+def _dbg(line):
+    # Persist the cycle's subprocess output to a file that the scheduler's
+    # GitHub backup loop ships to board-db, so a silent failure can be read back.
+    try:
+        with open(os.path.join(HIST, 'bb_cycle_debug.log'), 'a') as f:
+            f.write(line)
+    except Exception:
+        pass
+
+
 def main():
+    # fresh run: drop the previous cycle's debug so it reflects THIS cycle only
+    try:
+        with open(os.path.join(HIST, 'bb_cycle_debug.log'), 'w') as f:
+            f.write('cycle %s\n' % time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+    except Exception:
+        pass
     # cold start (fresh Render disk): walk deep so per-gamer counts clear the
     # 25-game thin-sample guard (an 800-game walk leaves most gamers thin and
     # every fixture gets skipped). League has 250k+ ended events, so paging
