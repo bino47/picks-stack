@@ -1,16 +1,22 @@
 #!/usr/bin/env python
-"""esb_bb_edges.py — model vs MGM/Borgata real pre-match lines for eBasketball GG 4x5.
+"""esb_bb_edges.py — model vs FanDuel real pre-match lines for eBasketball GG 4x5.
 
 Model = per-gamer ridge (esb_bb_picker) score-pair distribution.
-Prices = MGM cds-api (curl_cffi safari), sportId 119, fixture-view per fixture.
-Outputs one JSON line per scan to history/esb_bb_edges.jsonl + stdout table of
-EV-ranked edges. This is the Kelly input: p_model vs real americanOdds.
+Prices = FanDuel eBasketball 2K GG (competitionId 12687908) — read off the single
+unauthenticated content-managed-page SPORT feed (eventTypeId 7522). Fixtures,
+Moneyline, Spread AND Total Points are all on that one feed; no MGM, no per-event
+event-page round-trip.
+
+MGM was the original sharp line source, but it 403-blocks datacenter IPs (the "no 2K
+picks on the board" outage). FanDuel replaced it because (a) it is NOT IP-blocked,
+and (b) it is the SOFT book where the 2K O/U edge actually clears and where the user
+bets ($30-capped). Outputs one JSON line per scan to history/esb_bb_edges.jsonl +
+stdout table of EV-ranked edges. This is the Kelly input: p_model vs real odds.
 
   python esb_bb_edges.py
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 import numpy as np
-from curl_cffi import requests as cr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
@@ -22,140 +28,114 @@ TOTAL_SHRINK = 0.70   # shrink totals toward the league mean — tail over-confi
 sys.path.insert(0, HERE)
 import esb_bb_picker as bb  # reuse corpus loader, ridge fit, prob_home
 
-ACC = 'ZTllNjllODUtOWQwNS00YmU4LWE4NTEtZGZjOTkzMGM5OWU4'
-HOST = 'www.nj.betmgm.com'
-UA = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://betsapi.com/'}
 
-# MGM full team names -> the NBA 2K abbreviations used in the BetsAPI corpus
-_TEAM_ALIAS = {
-    'los angeles lakers': 'LA Lakers', 'new york knicks': 'NY Knicks',
-    'miami heat': 'MIA Heat', 'chicago bulls': 'CHI Bulls',
-    'toronto raptors': 'TOR Raptors', 'phoenix suns': 'PHX Suns',
-    'cleveland cavaliers': 'CLE Cavaliers', 'denver nuggets': 'DEN Nuggets',
-    'orlando magic': 'ORL Magic', 'brooklyn nets': 'BKN Nets',
-    'boston celtics': 'BOS Celtics', 'oklahoma city thunder': 'OKC Thunder',
-    'memphis grizzlies': 'MEM Grizzlies', 'milwaukee bucks': 'MIL Bucks',
-    'dallas mavericks': 'DAL Mavericks', 'charlotte hornets': 'CHA Hornets',
-    'golden state warriors': 'GS Warriors', 'utah jazz': 'UTA Jazz',
-    'san antonio spurs': 'SA Spurs', 'sacramento kings': 'Sacramento Kings',
-    'atlanta hawks': 'Atlanta Hawks', 'portland trail blazers': 'POR Trail Blazers',
-    'minnesota timberwolves': 'MIN Timberwolves', 'indiana pacers': 'Indiana Pacers',
-    'philadelphia 76ers': 'Philadelphia 76ers', 'new orleans pelicans': 'NO Pelicans',
-    'detroit pistons': 'Detroit Pistons', 'washington wizards': 'Washington Wizards',
-    'houston rockets': 'Houston Rockets', 'los angeles clippers': 'LA Clippers',
-}
+# ---- FanDuel eBasketball 2K GG feed (public, unauthenticated) ----
+FD_ACC = 'FhMFpcPWXMeyZxOx'
+FD_SPORT_URL = ('https://sbapi.nj.sportsbook.fanduel.com/api/content-managed-page'
+                '?_ak=%s&eventTypeId=7522&page=SPORT&timezone=US/Eastern' % FD_ACC)
+FD_COMP_2K = 12687908         # FanDuel eBasketball 2K GG competition id
+FD_HDRS = {'User-Agent': 'Mozilla/5.0', 'x-sportsbook-region': 'nj'}
 
 
-def _brand(mgm_name):
-    return _TEAM_ALIAS.get((mgm_name or '').strip().lower(), (mgm_name or '').strip())
+def _fd_get(url):
+    req = urllib.request.Request(url, headers=FD_HDRS)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode())
 
 
-def mgm_session():
-    s = cr.Session(impersonate='safari')
-    s.get(f'https://{HOST}/en/sports/esoccer-108', timeout=10)
-    return s
+def _am(r):
+    """american odds from a FanDuel runner's nested winRunnerOdds."""
+    return ((r.get('winRunnerOdds') or {})
+            .get('americanDisplayOdds') or {}).get('americanOdds')
 
 
-def mgm_fixtures(s):
-    u = (f'https://{HOST}/cds-api/bettingoffer/fixtures?x-bwin-accessid={ACC}'
-         f'&lang=en-us&country=US&userCountry=US&subdivision=US-XY'
-         f'&fixtureTypes=Standard,PairGame&state=Latest&offerMapping=Filtered'
-         f'&offerCategories=Gridable&fixtureCategories=Gridable,NonGridable,Other'
-         f'&skip=0&take=100&sortBy=Tags&sportIds=119')
-    return (s.get(u, timeout=15).json() or {}).get('fixtures') or []
-
-
-def mgm_odds(s, fid):
-    fid = urllib.parse.quote(str(fid), safe='')
-    u = (f'https://{HOST}/cds-api/bettingoffer/fixture-view?x-bwin-accessid={ACC}'
-         f'&lang=en-us&country=US&userCountry=US&subdivision=US-XY&offerMapping=All'
-         f'&scoreboardMode=Full&fixtureIds={fid}&state=Latest'
-         f'&includePrecreatedBetBuilder=true&supportVirtual=true'
-         f'&isBettingInsightsEnabled=true&useRegionalisedConfiguration=true'
-         f'&includeRelatedFixtures=false&statisticsModes=All&firstMarketGroupOnly=false')
-    d = s.get(u, timeout=15).json() or {}
-    f = d.get('fixture') or {}
-    out = {'name': (f.get('name') or {}).get('value'), 'start': f.get('startDate'), 'markets': {}}
-    for m in f.get('optionMarkets') or []:
-        nm = (m.get('name') or {}).get('value') or '?'
-        opts = []
-        for o in m.get('options') or []:
-            p = o.get('price') or {}
-            if not p or p.get('americanOdds') is None:
-                continue
-            opts.append({'name': (o.get('name') or {}).get('value'),
-                         'am': p.get('americanOdds')})
-        if opts:
-            out['markets'][nm] = opts
-    return out
+def _tags(name):
+    m = re.match(r'^(.*?)\s*\((.+?)\)$', (name or '').strip())
+    return (m.group(1).strip(), m.group(2).strip()) if m else (None, None)
 
 
 def am_to_dec(am):
     return 1 + (am / 100.0 if am > 0 else 100.0 / abs(am))
 
 
-# ---- FanDuel eBasketball 2K totals (the SOFT book the user actually bets) ----
-FD_ACC = 'FhMFpcPWXMeyZxOx'
-FD_SPORT_URL = ('https://sbapi.nj.sportsbook.fanduel.com/api/content-managed-page'
-                '?_ak=%s&eventTypeId=7522&page=SPORT&timezone=US/Eastern' % FD_ACC)
-FD_EVENTPAGE_URL = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
-                    '?_ak=%s&eventId=%s&tab=all&useCombinedTouchdownsVirtualMarket=true'
-                    '&useQuickBets=true')
-FD_COMP_2K = 12687908         # FanDuel eBasketball 2K GG competition id
-FD_HDRS = {'User-Agent': 'Mozilla/5.0', 'x-sportsbook-region': 'nj'}
+def fd_2k_feed():
+    """Scan the FanDuel 2K GG SPORT feed into home/away-labelled fixtures.
 
+    Returns a list of dicts, one per pre-match fixture:
+      event  -> "HOME_BRAND (HOME_TAG) - AWAY_BRAND (AWAY_TAG)"  (picker-compatible
+                ' - ' join; the picker splits on ' - ' and treats sides[0] as home)
+      start  -> openDate ISO string (kicker-off time)
+      fid    -> FanDuel eventId
+      ml     -> {'home_am','away_am'}          (may be missing if no line)
+      spread -> {'home_am','home_line','away_am','away_line'}
+      total  -> {'line','over_am','under_am'}   (game Total Points, line on handicap)
 
-def _fd_get(url, headers=None):
-    req = urllib.request.Request(url, headers=headers or FD_HDRS)
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.loads(r.read().decode())
-
-
-def fd_bb_totals():
-    """{sorted_alias_pair: {'line': float, 'over_am': int, 'under_am': int}} for the
-    FanDuel 2K GG GAME total, from the per-event 'Total Points' market (tab=all).
-    FanDuel's O/U line is SOFT vs MGM, so price the 2K totals at FD, not MGM — that's
-    where the user bets and where the edge actually clears."""
-    out = {}
+    Home/away is resolved from each runner's `result.type` (HOME/AWAY), which is the
+    book's own canonical designation. It only matters for the emitted `event` string
+    shape; the ridge has NO home-advantage term (shared intercept), so the model's
+    predictions are invariant to the home/away label — only the (gamer, team) pairing,
+    which the runner name carries directly. FanDuel team names are the NB 2K
+    abbreviations ("CHI Bulls", "TOR Raptors") and match the BetsAPI corpus verbatim,
+    so no name mapping is needed.
+    """
     try:
         sport = _fd_get(FD_SPORT_URL)
-        mkts = (sport.get('attachments') or {}).get('markets') or {}
     except Exception:
-        return out
-    # eventId -> alias pair (from Moneyline/Spread runners, tag-named)
-    events = {}
-    for mid, m in mkts.items():
+        return []
+    att = sport.get('attachments') or {}
+    events = att.get('events') or {}
+    markets = att.get('markets') or {}
+    by_ev = {}
+    for m in markets.values():
         if m.get('competitionId') != FD_COMP_2K:
             continue
-        if m.get('marketName') not in ('Moneyline', 'Spread'):
+        # `events` is keyed by STRING eventId but market `eventId` is an int — normalize.
+        by_ev.setdefault(str(m.get('eventId')), []).append(m)
+    out = []
+    for eid, ev in events.items():
+        if ev.get('competitionId') != FD_COMP_2K:
             continue
-        tags = []
-        for r in m.get('runners') or []:
-            mm = re.search(r'\(([A-Za-z0-9 ]+)\)\s*$', r.get('runnerName') or '')
-            if mm:
-                tags.append(mm.group(1).strip().upper())
-        if len(tags) >= 2:
-            events[m.get('eventId')] = tuple(sorted(tags[:2]))
-    for eid, pair in events.items():
-        try:
-            ep = _fd_get(FD_EVENTPAGE_URL % (FD_ACC, eid))
-            epmk = (ep.get('attachments') or {}).get('markets') or {}
-        except Exception:
+        home = away = None
+        ml = {}
+        spread = {}
+        total = None
+        for m in by_ev.get(eid, []):
+            nm = m.get('marketName')
+            runners = m.get('runners') or []
+            if nm == 'Moneyline':
+                for r in runners:
+                    rt = (r.get('result') or {}).get('type')
+                    am = _am(r)
+                    if rt == 'HOME':
+                        home = r.get('runnerName'); ml['home_am'] = am
+                    elif rt == 'AWAY':
+                        away = r.get('runnerName'); ml['away_am'] = am
+            elif nm == 'Spread':
+                for r in runners:
+                    rt = (r.get('result') or {}).get('type')
+                    am = _am(r)
+                    hc = float(r.get('handicap') or 0)
+                    if rt == 'HOME':
+                        spread['home_am'] = am; spread['home_line'] = hc
+                    elif rt == 'AWAY':
+                        spread['away_am'] = am; spread['away_line'] = hc
+            elif nm == 'Total Points':
+                line = ov = un = None
+                for r in runners:
+                    rn = (r.get('runnerName') or '').strip().lower()
+                    am = _am(r)
+                    if rn == 'over':
+                        ov = am; line = r.get('handicap')
+                    elif rn == 'under':
+                        un = am
+                if line is not None and ov is not None and un is not None:
+                    total = {'line': float(line), 'over_am': ov, 'under_am': un}
+        if not home or not away:
             continue
-        for mid, m in epmk.items():
-            if (m.get('marketName') or '') != 'Total Points':
-                continue   # game total only (team totals are "X (TAG) Total Points")
-            line = None; ov = un = None
-            for r in m.get('runners') or []:
-                rn = (r.get('runnerName') or '').strip().lower()
-                am = ((r.get('winRunnerOdds') or {}).get('americanDisplayOdds') or {}).get('americanOdds')
-                if rn == 'over':
-                    ov = am; line = r.get('handicap')
-                elif rn == 'under':
-                    un = am; line = r.get('handicap')
-            if line is not None and ov is not None and un is not None:
-                out[pair] = {'line': float(line), 'over_am': int(ov), 'under_am': int(un)}
-                break
+        out.append({'event': '%s - %s' % (home, away),
+                    'start': ev.get('openDate'), 'fid': eid,
+                    'home': home, 'away': away, 'ml': ml,
+                    'spread': spread, 'total': total})
     return out
 
 
@@ -165,12 +145,8 @@ def main():
         print('edges: corpus too small'); return
     enc, w, pool = bb.forecast(games)
     mean_tot = 2.0 * float(w[0])   # ridge intercept = mean team score -> mean total
-    fd_totals = fd_bb_totals()   # FanDuel 2K O/U (soft lines)
-
-    s = mgm_session()
-    fxs = mgm_fixtures(s)
+    fxs = fd_2k_feed()
     now = time.time()
-    pat = re.compile(r'^(.*?)\s*\((.+?)\)$')
     # minimum corpus sample per gamer — thin samples inflate extreme probs
     cnt = {}
     for g in games:
@@ -179,28 +155,23 @@ def main():
     MIN_GAMES = 25
     rows = []
     for f in fxs:
-        start = f.get('startDate')
+        start = f.get('start') or ''
         try:
             ts = time.mktime(time.strptime(start[:19], '%Y-%m-%dT%H:%M:%S')) - time.timezone
         except Exception:
             continue
         if ts < now + 60 or ts > now + 3600 * 3:
             continue
-        nm = (f.get('name') or {}).get('value') or ''
-        sides = nm.split(' - ')
-        if len(sides) != 2:
+        ta, ga = _tags(f['home'])   # home brand, home gamer tag
+        tb, gb = _tags(f['away'])   # away brand, away gamer tag
+        if not (ga and gb and ta and tb):
             continue
-        mh = pat.match(sides[0].strip()); ma = pat.match(sides[1].strip())
-        if not (mh and ma):
-            continue
-        ta, ga = _brand(mh.group(1)), mh.group(2)   # MGM home (first)
-        tb, gb = _brand(ma.group(1)), ma.group(2)
-        # model: p(home=A wins), expected totals via score pairs
-        if ga not in enc.amap or gb not in enc.amap or ta not in enc.bmap or tb not in enc.bmap:
+        if (ga not in enc.amap or gb not in enc.amap
+                or ta not in enc.bmap or tb not in enc.bmap):
             continue
         if cnt.get(ga, 0) < MIN_GAMES or cnt.get(gb, 0) < MIN_GAMES:
-            row = {'event': nm, 'start': start, 'skipped': 'thin sample', 'edges': []}
-            rows.append(row)
+            rows.append({'event': f['event'], 'start': start,
+                         'skipped': 'thin sample', 'edges': []})
             continue
         mu_a = bb.side_pred(w, enc, ga, gb, ta, tb)
         mu_b = bb.side_pred(w, enc, gb, ga, tb, ta)
@@ -210,67 +181,50 @@ def main():
         marg = sa - sb
         tot = sa + sb
         tot = mean_tot + TOTAL_SHRINK * (tot - mean_tot)   # shrink totals toward mean
-        od = mgm_odds(s, f.get('id'))
-        row = {'event': nm, 'start': start, 'fid': f.get('id'),
+        row = {'event': f['event'], 'start': start, 'fid': f['fid'],
                'mu': [round(mu_a, 1), round(mu_b, 1)], 'edges': []}
-        for mname, opts in od['markets'].items():
-            if mname == 'Moneyline':
-                for o in opts:
-                    if o['name'] == sides[0].strip():
-                        p = float(np.mean(marg > 0))
-                    elif o['name'] == sides[1].strip():
-                        p = float(np.mean(marg < 0))
-                    else:
-                        continue
-                    dec = am_to_dec(o['am'])
-                    ev = p * dec - 1
-                    row['edges'].append({'mkt': 'ML', 'side': o['name'], 'am': o['am'],
-                                         'p': round(p, 4), 'ev': round(ev, 4)})
-            m = re.match(r'^([+-]\d+(?:\.\d+)?)$|^-?\d+(?:\.\d+)?$', '')
-            if mname == 'Spread':
-                for o in opts:
-                    h = re.match(r'^(.*?)\s*\(([+-]?\d+(?:\.\d+)?)\)$', o['name'] or '')
-                    if not h:
-                        continue
-                    side_nm, line = h.group(1).strip(), float(h.group(2))
-                    # line is the handicap added to that team's score:
-                    #   home covers iff marg > -line ; away covers iff marg < line
-                    if side_nm == sides[0].strip():
-                        p = float(np.mean(marg > -line))
-                    elif side_nm == sides[1].strip():
-                        p = float(np.mean(marg < line))
-                    else:
-                        continue
-                    dec = am_to_dec(o['am'])
-                    ev = p * dec - 1
-                    row['edges'].append({'mkt': 'SPREAD', 'side': o['name'], 'am': o['am'],
-                                         'p': round(p, 4), 'ev': round(ev, 4)})
-            if mname in ('Totals', 'Total Points', 'Total'):
-                for o in opts:
-                    h = re.match(r'^(O|U)\s*([\d.]+)', o['name'] or '')
-                    if not h:
-                        continue
-                    line = float(h.group(2))
-                    p = float(np.mean(tot > line)) if h.group(1) == 'O' else float(np.mean(tot < line))
-                    dec = am_to_dec(o['am'])
-                    ev = p * dec - 1
-                    row['edges'].append({'mkt': 'TOTAL', 'side': o['name'], 'am': o['am'],
-                                         'p': round(p, 4), 'ev': round(ev, 4)})
-        # FanDuel O/U (soft book): price the 2K total at FanDuel's own line/odds,
-        # not MGM's sharp one — that's the venue where the edge actually clears.
-        fdt = fd_totals.get(tuple(sorted([str(ga).upper(), str(gb).upper()])))
-        if fdt:
-            lt = fdt['line']
-            for s_, p_fd, a_fd in (('O', float(np.mean(tot > lt)), fdt['over_am']),
-                                   ('U', float(np.mean(tot < lt)), fdt['under_am'])):
-                d_fd = am_to_dec(a_fd)
+        # Moneyline
+        ml = f.get('ml') or {}
+        if ml.get('home_am') is not None:
+            p = float(np.mean(marg > 0))
+            dec = am_to_dec(ml['home_am'])
+            row['edges'].append({'mkt': 'ML', 'side': f['home'], 'am': ml['home_am'],
+                                 'p': round(p, 4), 'ev': round(p * dec - 1, 4),
+                                 'book': 'fanduel'})
+        if ml.get('away_am') is not None:
+            p = float(np.mean(marg < 0))
+            dec = am_to_dec(ml['away_am'])
+            row['edges'].append({'mkt': 'ML', 'side': f['away'], 'am': ml['away_am'],
+                                 'p': round(p, 4), 'ev': round(p * dec - 1, 4),
+                                 'book': 'fanduel'})
+        # Spread (gated off in the picker — record the edges for completeness)
+        sp = f.get('spread') or {}
+        if sp.get('home_am') is not None:
+            line = sp['home_line']
+            p = float(np.mean(marg > -line))
+            dec = am_to_dec(sp['home_am'])
+            row['edges'].append({'mkt': 'SPREAD', 'side': '%s (%+g)' % (f['home'], line),
+                                 'am': sp['home_am'], 'p': round(p, 4),
+                                 'ev': round(p * dec - 1, 4), 'book': 'fanduel'})
+        if sp.get('away_am') is not None:
+            line = sp['away_line']
+            p = float(np.mean(marg < line))
+            dec = am_to_dec(sp['away_am'])
+            row['edges'].append({'mkt': 'SPREAD', 'side': '%s (%+g)' % (f['away'], line),
+                                 'am': sp['away_am'], 'p': round(p, 4),
+                                 'ev': round(p * dec - 1, 4), 'book': 'fanduel'})
+        # Total Points (game O/U on the SOFT FanDuel line)
+        tm = f.get('total')
+        if tm:
+            lt = tm['line']
+            for s_, p_, a_ in (('O', float(np.mean(tot > lt)), tm['over_am']),
+                               ('U', float(np.mean(tot < lt)), tm['under_am'])):
+                d_ = am_to_dec(a_)
                 row['edges'].append({'mkt': 'TOTAL', 'side': '%s %s' % (s_, lt),
-                                     'am': a_fd, 'p': round(p_fd, 4),
-                                     'ev': round(p_fd * d_fd - 1, 4), 'book': 'fanduel'})
+                                     'am': a_, 'p': round(p_, 4),
+                                     'ev': round(p_ * d_ - 1, 4), 'book': 'fanduel'})
         row['edges'].sort(key=lambda x: -x['ev'])
         rows.append(row)
-        if os.path.exists(OUT):
-            pass
     with open(OUT, 'a') as fh:
         fh.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                              'rows': rows}) + '\n')

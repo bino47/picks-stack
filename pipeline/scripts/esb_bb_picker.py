@@ -5,8 +5,8 @@ INTAKE (fixed 2026-11-17): BetsAPI's /events/upcoming feed never lists league
 25067 fixtures in advance (verified: league-scoped upcoming returns 0; the
 day-scoped feed only carries stale, already-started rows), so the old
 upcoming-based pick() found nothing forever. Picks are now taken from the
-latest MGM scan in history/esb_bb_edges.jsonl (written every cycle by
-esb_bb_edges.py): per-gamer ridge p_model vs REAL MGM americanOdds, with the
+latest FanDuel scan in history/esb_bb_edges.jsonl (written every cycle by
+esb_bb_edges.py): per-gamer ridge p_model vs REAL FanDuel odds, with the
 edges script's own guards (>=25 games per gamer, 2min-3h start window).
 
   python esb_bb_picker.py pick      # new paper picks from the latest edges scan

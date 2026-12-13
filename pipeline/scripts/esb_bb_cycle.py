@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """esb_bb_cycle.py — eBasketball GG 4x5 stream: delta backfill -> model edges
-vs MGM real lines -> picker pick/settle/report. One cycle, every 10 min.
+vs FanDuel real lines -> picker pick/settle/report. One cycle, every 10 min.
 
 Ledger: $SCORER_HISTORY_DIR/esb_bb_paper_ledger.jsonl (real recorded odds).
-Edges:  $SCORER_HISTORY_DIR/esb_bb_edges.jsonl (p_model vs MGM americanOdds).
+Edges:  $SCORER_HISTORY_DIR/esb_bb_edges.jsonl (p_model vs FanDuel odds).
 """
 import json, os, subprocess, sys, time, urllib.request
 
