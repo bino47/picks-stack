@@ -1,21 +1,25 @@
-cycle 2026-12-13T05:55:12Z
+cycle 2026-12-13T06:05:17Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2309, forecasting...
-edges: forecast 99.0s (nA=114)
-edges: feed 0.7s (10 fixtures)
+edges: corpus=2310, forecasting...
+edges: forecast 101.9s (nA=114)
+edges: feed 0.6s (12 fixtures)
 EV  +58.1%  ORL Magic (COMMANDER) - DEN Nuggets (COMBO)  ML      ORL Magic (COMMANDER)        @250  p=0.452
 EV  +48.0%  LA Lakers (GODFATHER) - BOS Celtics (DOMAIN) TOTAL   U 113.5                      @-115  p=0.792
 EV  +43.3%  ORL Magic (COMMANDER) - DEN Nuggets (COMBO)  SPREAD  ORL Magic (COMMANDER) (+8.5) @-115  p=0.767
-EV  +19.7%  ORL Magic (HORROR) - DEN Nuggets (MALICE)    SPREAD  DEN Nuggets (MALICE) (+9.5)  @115  p=0.557
-EV  +14.9%  LA Lakers (GODFATHER) - BOS Celtics (DOMAIN) SPREAD  BOS Celtics (DOMAIN) (+2.5)  @-125  p=0.638
-EV  +14.6%  ORL Magic (HORROR) - DEN Nuggets (MALICE)    TOTAL   U 117.5                      @-120  p=0.625
+EV  +39.9%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     TOTAL   U 126.5                      @-120  p=0.763
+EV  +28.6%  ORL Magic (STARFIRE) - DAL Mavericks (DECOY) TOTAL   O 96.5                       @-120  p=0.702
+EV  +14.6%  LA Lakers (GODFATHER) - BOS Celtics (DOMAIN) SPREAD  BOS Celtics (DOMAIN) (+2.5)  @-125  p=0.637
 EV  +14.3%  MEM Grizzlies (VANDAL) - MIL Bucks (AZURE)   TOTAL   U 109.5                      @-120  p=0.623
-EV   -6.8%  MEM Grizzlies (VANDAL) - MIL Bucks (AZURE)   SPREAD  MIL Bucks (AZURE) (+1.5)     @-110  p=0.488
-rows: 4 (with odds: 4)
+EV   +5.0%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     SPREAD  NY Knicks (DEFIANT) (+1.5)   @-130  p=0.593
+EV   +1.7%  ORL Magic (STARFIRE) - DAL Mavericks (DECOY) SPREAD  ORL Magic (STARFIRE) (-2.5)  @-130  p=0.575
+EV   -6.5%  MEM Grizzlies (VANDAL) - MIL Bucks (AZURE)   SPREAD  MIL Bucks (AZURE) (+1.5)     @-110  p=0.490
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+NEW bb | NY Knicks (DEFIANT) - LA Lakers (OUTLAW) | TOTAL Under 126.5 pts @-120 | p=0.763 EV=+39.9% | stake $32.03
+NEW bb | ORL Magic (STARFIRE) - DAL Mavericks (DECOY) | TOTAL Over 96.5 pts @-120 | p=0.702 EV=+28.6% | stake $32.03
+bb new picks: 2 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1168 settled 615W-549L-4P  ROI=+0.6%  pnl=$281.21  open=39
+bb ledger: 1169 settled 616W-549L-4P  ROI=+0.6%  pnl=$304.43  open=40
