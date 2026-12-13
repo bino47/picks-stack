@@ -1,25 +1,23 @@
-cycle 2026-12-13T03:51:06Z
+cycle 2026-12-13T04:01:09Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2295, forecasting...
-edges: forecast 130.3s (nA=114)
-edges: feed 0.7s (16 fixtures)
+edges: corpus=2297, forecasting...
+edges: forecast 83.6s (nA=114)
+edges: feed 0.7s (14 fixtures)
 EV  +71.7%  CHA Hornets (GENERAL) - ORL Magic (BREAKER)  ML      ORL Magic (BREAKER)          @180  p=0.613
-EV  +53.4%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      TOTAL   O 95.5                       @-120  p=0.837
-EV  +53.4%  DAL Mavericks (DAGGER) - DEN Nuggets (COMBO) TOTAL   U 129.5                      @-120  p=0.837
 EV  +53.4%  CHA Hornets (GENERAL) - ORL Magic (BREAKER)  SPREAD  ORL Magic (BREAKER) (+6.5)   @-120  p=0.837
-EV  +49.4%  BOS Celtics (DOMAIN) - LA Lakers (GODFATHER) TOTAL   U 114.5                      @-120  p=0.815
-EV  +38.5%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      ML      CHA Hornets (PROXY)          @200  p=0.462
-EV  +22.2%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) SPREAD  CHA Hornets (OREZ) (+6.5)    @-110  p=0.640
-EV  +15.4%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) ML      CHA Hornets (OREZ)           @205  p=0.378
-EV  +14.5%  DAL Mavericks (DAGGER) - ORL Magic (COMMANDE SPREAD  DAL Mavericks (DAGGER) (+4.5 @-110  p=0.600
-EV   +8.3%  NY Knicks (GRAVITY) - BOS Celtics (DOMAIN)   SPREAD  NY Knicks (GRAVITY) (+4.5)   @-125  p=0.602
-rows: 10 (with odds: 8)
+EV  +43.0%  BOS Celtics (DOMAIN) - LA Lakers (GODFATHER) TOTAL   U 112.5                      @-120  p=0.780
+EV  +28.2%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) SPREAD  CHA Hornets (OREZ) (+7.5)    @-110  p=0.672
+EV  +23.8%  CHA Hornets (OREZ) - DAL Mavericks (PRODIGY) ML      CHA Hornets (OREZ)           @230  p=0.375
+EV  +14.9%  DAL Mavericks (DAGGER) - ORL Magic (COMMANDE SPREAD  DAL Mavericks (DAGGER) (+4.5 @-110  p=0.602
+EV  +13.1%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      TOTAL   O 101.5                      @-120  p=0.617
+EV   +8.6%  NY Knicks (GRAVITY) - BOS Celtics (DOMAIN)   SPREAD  NY Knicks (GRAVITY) (+4.5)   @-125  p=0.603
+EV   +5.4%  DAL Mavericks (DAGGER) - ORL Magic (COMMANDE TOTAL   U 106.5                      @-120  p=0.575
+EV   +5.0%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      SPREAD  CHA Hornets (PROXY) (+1.5)   @-110  p=0.550
+rows: 8 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | CHA Hornets (GENERAL) - ORL Magic (BREAKER) | ML ORL Magic (BREAKER) @180 | p=0.613 EV=+71.7% | stake $29.18
-NEW bb | CHA Hornets (GENERAL) - ORL Magic (BREAKER) | TOTAL Under 109.5 pts @-115 | p=0.650 EV=+21.5% | stake $29.18
-bb new picks: 2 (scan rows: 10)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 4, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1150 settled 604W-542L-4P  ROI=+0.3%  pnl=$137.95  open=43
+bb ledger: 1154 settled 605W-545L-4P  ROI=+0.1%  pnl=$61.10  open=39
