@@ -1,19 +1,17 @@
-cycle 2026-12-13T06:14:30Z
+cycle 2026-12-13T06:24:34Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2312, forecasting...
-edges: forecast 96.2s (nA=114)
-edges: feed 0.4s (11 fixtures)
-EV  +39.9%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     TOTAL   U 126.5                      @-120  p=0.763
+edges: corpus=2313, forecasting...
+edges: forecast 92.1s (nA=114)
+edges: feed 0.3s (8 fixtures)
+EV  +32.3%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     TOTAL   U 125.5                      @-120  p=0.722
 EV  +28.6%  ORL Magic (STARFIRE) - DAL Mavericks (DECOY) TOTAL   O 96.5                       @-120  p=0.702
-EV  +14.3%  MEM Grizzlies (VANDAL) - MIL Bucks (AZURE)   TOTAL   U 109.5                      @-120  p=0.623
-EV   +4.7%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     SPREAD  NY Knicks (DEFIANT) (+1.5)   @-130  p=0.592
-EV   +1.7%  ORL Magic (STARFIRE) - DAL Mavericks (DECOY) SPREAD  ORL Magic (STARFIRE) (-2.5)  @-130  p=0.575
-EV   -6.5%  MEM Grizzlies (VANDAL) - MIL Bucks (AZURE)   SPREAD  MIL Bucks (AZURE) (+1.5)     @-110  p=0.490
-rows: 5 (with odds: 3)
+EV  +13.0%  NY Knicks (DEFIANT) - LA Lakers (OUTLAW)     SPREAD  NY Knicks (DEFIANT) (+1.5)   @-110  p=0.592
+EV   +1.4%  ORL Magic (STARFIRE) - DAL Mavericks (DECOY) SPREAD  ORL Magic (STARFIRE) (-2.5)  @-130  p=0.573
+rows: 4 (with odds: 2)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1170 settled 617W-549L-4P  ROI=+0.7%  pnl=$327.65  open=39
+bb ledger: 1172 settled 617W-551L-4P  ROI=+0.6%  pnl=$269.13  open=37
