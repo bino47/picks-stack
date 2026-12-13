@@ -1,1 +1,23 @@
-cycle 2026-12-13T14:34:46Z
+cycle 2026-12-13T14:44:50Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2368, forecasting...
+edges: forecast 45.6s (nA=114)
+edges: feed 0.8s (12 fixtures)
+EV  +45.2%  CHI Bulls (STARFIRE) - MIA Heat (UNFORGIVEN) ML      CHI Bulls (STARFIRE)         @140  p=0.605
+EV  +36.8%  CHI Bulls (STARFIRE) - MIA Heat (UNFORGIVEN) SPREAD  CHI Bulls (STARFIRE) (+3.5)  @-110  p=0.717
+EV  +25.6%  CHA Hornets (DOUBLEFOUR) - DEN Nuggets (CHAR TOTAL   U 122.5                      @-120  p=0.685
+EV  +14.3%  DEN Nuggets (OUTLAW) - ORL Magic (HAWK)      TOTAL   O 109.5                      @-120  p=0.623
+EV  +13.9%  TOR Raptors (DECOY) - MIA Heat (UNFORGIVEN)  SPREAD  TOR Raptors (DECOY) (+2.5)   @-110  p=0.597
+EV  +12.6%  CHA Hornets (DOUBLEFOUR) - DEN Nuggets (CHAR SPREAD  CHA Hornets (DOUBLEFOUR) (+2 @-110  p=0.590
+EV   +3.9%  TOR Raptors (DECOY) - MIA Heat (UNFORGIVEN)  ML      TOR Raptors (DECOY)          @125  p=0.462
+EV   +3.1%  DAL Mavericks (DEFIANT) - ORL Magic (HAWK)   SPREAD  ORL Magic (HAWK) (-1.5)      @-110  p=0.540
+EV   +0.7%  DAL Mavericks (DEFIANT) - ORL Magic (HAWK)   ML      ORL Magic (HAWK)             @-135  p=0.578
+EV   -5.8%  DEN Nuggets (OUTLAW) - ORL Magic (HAWK)      ML      ORL Magic (HAWK)             @-210  p=0.638
+rows: 7 (with odds: 5)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 7)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1232 settled 647W-581L-4P  ROI=+0.4%  pnl=$182.50  open=34
