@@ -2088,10 +2088,10 @@ def board_bets():
                         else 'https://www.nj.bet365.com' if bk == 'bet365'
                         else 'https://nj.sportsbook.fanduel.com/table-tennis'))})
     # ---- Hard Rock Bet twins -------------------------------------------------
-    # HR carries the same GG slates (eBasketball/eSoccer) and TT Elite (O/U
-    # totals only — NO "Exactly N Games" market). Mirror every armed single
-    # onto a hardrock row with a real event deeplink (slate fallback when the
-    # fixture isn't listed yet). TT gets the totals twin only.
+    # HR carries the same GG slates (eBasketball/eSoccer) and TT Elite. Mirror
+    # every armed single onto a hardrock row with a real event deeplink (slate
+    # fallback when the fixture isn't listed yet). TT gets the WINNER twin only
+    # (user: mirror the overall-winner picks, not totals/exact).
     seen_hr = set()
     for b in list(bets):
         lg = (b.get('league') or '').lower()
@@ -2106,9 +2106,9 @@ def board_bets():
         if not b.get('armed'):
             continue
         if lg == 'tt':
-            # HR TT = Over/Under Total Points only; skip "Exactly N Games" picks.
+            # HR TT = overall winner (Moneyline) only; skip totals + exact games.
             mkt = (b.get('market') or '').lower()
-            if 'total' not in mkt and not re.match(r'(?i)^(over|under)\s', str(b.get('side') or '')):
+            if 'moneyline' not in mkt:
                 continue
         sig = (lg, b.get('match'), b.get('side'), b.get('start'))
         if sig in seen_hr:
@@ -2124,6 +2124,9 @@ def board_bets():
         hr_note = ('Hard Rock twin of the %s pick — VERIFY the odds on the slip match '
                    '(price/EV shown are the source book of this pick).'
                    % {'nba': '2K', 'fifa': 'esoccer', 'tt': 'TT'}.get(lg, lg))
+        if lg == 'fifa' and 'spread' in (b.get('market') or '').lower():
+            hr_note += (' This is the -0.5 SPREAD (draw-no-bet), not the 3-way '
+                        'moneyline — same winner, better odds.')
         if not link:
             hr_note += ' Opens the Hard Rock slate — tap this game, then match the line.'
         bets.append({
@@ -2523,12 +2526,12 @@ def graded_rows():
     for o in rows(os.path.join(HIST, 'deucelab_tt_ledger.jsonl')):
         if o.get('status') in ('win', 'loss', 'push'):
             out.append({'key': o['key'], 'result': o['status'], 'pnl': o.get('pnl')})
-            # the board mirrors every TT pick onto Hard Rock (totals only),
-            # Caesars + DraftKings (totals + exact + moneyline) with suffixed
-            # keys — emit each twin's grade too or a bet on that book never settles.
+            # the board mirrors every TT pick onto Hard Rock (winner/moneyline
+            # only), Caesars + DraftKings (totals + exact + moneyline) with
+            # suffixed keys — emit each twin's grade too or a bet on that book
+            # never settles.
             mkt = (o.get('market') or '').lower()
-            is_total = ('total' in mkt or re.match(r'(?i)^(over|under)\s', str(o.get('side') or '')))
-            if is_total:
+            if 'moneyline' in mkt:
                 out.append({'key': _unbook(o['key']) + '|hardrock',
                             'result': o['status'], 'pnl': o.get('pnl')})
             # Caesars + DraftKings twins mirror ALL TT singles
