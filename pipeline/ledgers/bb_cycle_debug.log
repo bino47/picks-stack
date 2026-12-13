@@ -1,1 +1,22 @@
-cycle 2026-12-13T17:07:42Z
+cycle 2026-12-13T17:17:46Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2385, forecasting...
+edges: forecast 54.1s (nA=114)
+edges: feed 0.4s (11 fixtures)
+EV  +47.0%  MIA Heat (UNFORGIVEN) - BKN Nets (AXE)       TOTAL   U 122.5                      @-120  p=0.802
+EV  +37.8%  DEN Nuggets (CHARM) - CHA Hornets (DOUBLEFOU TOTAL   U 124.5                      @-120  p=0.752
+EV  +20.0%  DEN Nuggets (CHARM) - CHA Hornets (DOUBLEFOU SPREAD  CHA Hornets (DOUBLEFOUR) (+4 @-115  p=0.642
+EV  +17.3%  ORL Magic (HAWK) - DEN Nuggets (OUTLAW)      TOTAL   O 108.5                      @-120  p=0.640
+EV  +14.1%  ORL Magic (HAWK) - CHA Hornets (SPECTER)     SPREAD  ORL Magic (HAWK) (-4.5)      @-130  p=0.645
+EV  +12.6%  DEN Nuggets (CHARM) - ORL Magic (TRANQUILITY SPREAD  DEN Nuggets (CHARM) (+2.5)   @-110  p=0.590
+EV  +10.0%  ORL Magic (HAWK) - CHA Hornets (SPECTER)     ML      ORL Magic (HAWK)             @-240  p=0.777
+EV   +7.5%  MIA Heat (UNFORGIVEN) - BKN Nets (AXE)       SPREAD  MIA Heat (UNFORGIVEN) (-1.5) @-110  p=0.563
+EV   +4.6%  DEN Nuggets (CHARM) - ORL Magic (TRANQUILITY ML      DEN Nuggets (CHARM)          @125  p=0.465
+EV   +2.3%  ORL Magic (HAWK) - DEN Nuggets (OUTLAW)      SPREAD  ORL Magic (HAWK) (-2.5)      @-130  p=0.578
+rows: 7 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+NEW bb | ORL Magic (HAWK) - CHA Hornets (SPECTER) | ML ORL Magic (HAWK) @-240 | p=0.777 EV=+10.0% | stake $31.40
+NEW bb | ORL Magic (HAWK) - CHA Hornets (SPECTER) | TOTAL Under 112.5 pts @-120 | p=0.580 EV=+6.3% | stake $23.86
+NEW bb | MIA Heat (UNFORGIVEN) - BKN Nets (AXE) | TOTAL Under 122.5 pts @-120 | p=0.802 EV=+47.0% | stake $31.40
+bb new picks: 3 (scan rows: 7)
