@@ -117,21 +117,38 @@ def fd_nba_totals():
 
 # ---------------------------------------------------------------- model -----
 def _load_fc(games):
-    """Load cached walk-forward forecasts. The refit is slow on Render (BLAS-less
-    numpy ~15min) so it must NOT run in the cycle: load the committed seed / cache
-    as-is (ridge weights are stable on a 6k-game corpus, staleness is harmless for
-    days), and refresh only via `self_2k_ou.py refit` (run where numpy has BLAS)."""
+    """Load cached walk-forward forecasts + final-fit `current` ratings. The refit
+    is slow on Render (BLAS-less numpy ~15min) so it must NOT run in the cycle:
+    load the committed seed / cache as-is (weights are stable on a 15k-game
+    corpus), and refresh only via `self_2k_ou.py refit` (run where numpy has BLAS).
+
+    Cache format (v2): {'n_games', 'built', 'fc': [...], 'current': {'A|B': {...}}}
+    `current` = one ridge fit over ALL games -> deterministic mu per pair. Pricing
+    an UPCOMING game with a historical forecast snapshot (first- or last-match)
+    swung p_over by +-0.3 between implementations; final-fit mu is the fix."""
     n = len(games)
-    src = FC_CACHE if os.path.exists(FC_CACHE) else SEED_FC
-    try:
-        c = json.load(open(src))
-        if c.get('n_games') != n:
-            print('self2k_ou: fc %s is for %d games, corpus now %d — using stale weights'
-                  % (os.path.basename(src), c.get('n_games'), n))
-        return c['fc']
-    except Exception:
-        pass
-    return _refit(games)
+    # prefer whichever of (live cache, committed seed) was built on MORE games —
+    # a freshly deployed seed then auto-upgrades a stale live cache with no
+    # manual cleanup, and a Render-side refit that saw more games still wins.
+    src, best = None, -1
+    for cand in (FC_CACHE, SEED_FC):
+        try:
+            ng = json.load(open(cand)).get('n_games', -1)
+        except Exception:
+            continue
+        if ng > best:
+            src, best = cand, ng
+    if src is not None:
+        try:
+            c = json.load(open(src))
+            if c.get('n_games') != n:
+                print('self2k_ou: fc %s is for %d games, corpus now %d — using committed weights'
+                      % (os.path.basename(src), c.get('n_games'), n))
+            return {'fc': c.get('fc') or [], 'current': c.get('current') or {}}
+        except Exception:
+            pass
+    out = _refit(games)
+    return {'fc': out, 'current': json.load(open(FC_CACHE)).get('current', {})}
 
 
 def _refit(games):
@@ -139,7 +156,23 @@ def _refit(games):
     # cache only what market_probs/pool need (drop the datetime 'start' — not JSON-safe)
     slim = [{'a': f['a'], 'b': f['b'], 'sa_hat': f['sa_hat'], 'sb_hat': f['sb_hat'],
              'eA': f['eA'], 'eB': f['eB']} for f in fc]
-    json.dump({'n_games': len(games), 'fc': slim}, open(FC_CACHE, 'w'))
+    # final fit on ALL games -> deterministic current mu per alias pair
+    enc = re_in.Encoder(games)
+    w = re_in.fit_ridge(enc, games, lam=30.0)
+    seen, current = set(), {}
+    for g in games:
+        key = tuple(sorted((g['a'], g['b'])))
+        if key in seen:
+            continue
+        seen.add(key)
+        gg = {'a': key[0], 'b': key[1], 'ta': g['ta'], 'tb': g['tb'],
+              'sa': 0, 'sb': 0, 'start': g['start']}
+        sa_h, sb_h = re_in.predict(w, enc, gg)
+        current['%s|%s' % key] = {'a': key[0], 'b': key[1],
+                                  'sa_hat': float(sa_h), 'sb_hat': float(sb_h)}
+    json.dump({'n_games': len(games),
+               'built': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+               'fc': slim, 'current': current}, open(FC_CACHE, 'w'))
     return slim
 
 
@@ -157,10 +190,11 @@ def pick():
     fc = _load_fc(games)
     pool = {}
     cnt = {}
-    for f in fc:
+    for f in fc['fc']:
         pair = tuple(sorted((f['a'], f['b'])))
         pool.setdefault(pair, []).append((f['eA'], f['eB']))
         cnt[pair] = cnt.get(pair, 0) + 1
+    current = fc['current']
 
     fd = fd_nba_totals()
     known = set()
@@ -181,10 +215,12 @@ def pick():
             continue
         if cnt.get(pair, 0) < MIN_GAMES:
             continue
-        f = None
-        for cand in fc:
-            if tuple(sorted((cand['a'], cand['b']))) == pair:
-                f = cand
+        f = current.get('%s|%s' % pair)
+        if f is None:
+            # fallback (old cache): most recent forecast snapshot for the pair
+            for cand in fc['fc']:
+                if tuple(sorted((cand['a'], cand['b']))) == pair:
+                    f = cand
         if f is None:
             continue
         pr = re_in.market_probs(f, pool.get(pair, []))
