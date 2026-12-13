@@ -69,11 +69,19 @@ def run(script, args):
     # h2h.gg did) must not crash the whole cycle and stall the corpus backfill.
     try:
         r = subprocess.run([PY, os.path.join(HERE, script)] + args,
-                           capture_output=True, text=True, timeout=150,
+                           capture_output=True, text=True, timeout=240,
                            env=dict(os.environ, SCORER_HISTORY_DIR=HIST))
     except Exception as e:
         print(f'[bb:{script}] EXC {e}', flush=True)
         _dbg(f'[bb:{script}] EXC {e}\n')
+        # On timeout, the buffered stdout (progress/timing prints) is otherwise
+        # lost — surface it so a hang point is diagnosable from the backup log.
+        out = getattr(e, 'stdout', None)
+        err = getattr(e, 'stderr', None)
+        if out:
+            _dbg(f'[bb:{script}] PARTIAL STDOUT\n{out[:4000]}\n')
+        if err:
+            _dbg(f'[bb:{script}] PARTIAL STDERR\n{err[:4000]}\n')
         return
     out = (r.stdout or '').strip()
     err = (r.stderr or '').strip()

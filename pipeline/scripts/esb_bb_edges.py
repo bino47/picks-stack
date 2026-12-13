@@ -141,6 +141,7 @@ def fd_2k_feed():
 
 
 def main():
+    print('edges: start', flush=True)
     games = bb.load_games()
     if len(games) < 250:
         print('edges: corpus too small'); return
