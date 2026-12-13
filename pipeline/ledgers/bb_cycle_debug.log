@@ -1,9 +1,9 @@
-cycle 2026-12-13T03:11:31Z
+cycle 2026-12-13T03:20:42Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2291, forecasting...
-edges: forecast 109.4s (nA=114)
-edges: feed 0.4s (15 fixtures)
+edges: forecast 116.4s (nA=114)
+edges: feed 1.0s (17 fixtures)
 EV  +62.9%  DAL Mavericks (DAGGER) - DEN Nuggets (COMBO) TOTAL   U 131.5                      @-120  p=0.888
 EV  +52.5%  ORL Magic (QUEEN) - CHA Hornets (PROXY)      TOTAL   O 95.5                       @-120  p=0.832
 EV  +49.1%  BOS Celtics (DOMAIN) - LA Lakers (GODFATHER) TOTAL   U 114.5                      @-120  p=0.813
@@ -16,11 +16,7 @@ EV  +22.7%  NY Knicks (GRAVITY) - LA Lakers (GODFATHER)  TOTAL   U 118.5        
 EV  +12.1%  CHA Hornets (OREZ) - DEN Nuggets (MALICE)    TOTAL   O 115.5                      @-120  p=0.612
 rows: 9 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DAL Mavericks (DAGGER) - DEN Nuggets (COMBO) | TOTAL Under 131.5 pts @-120 | p=0.888 EV=+62.9% | stake $30.19
-NEW bb | ORL Magic (QUEEN) - CHA Hornets (PROXY) | ML CHA Hornets (PROXY) @200 | p=0.452 EV=+35.5% | stake $30.19
-NEW bb | ORL Magic (QUEEN) - CHA Hornets (PROXY) | TOTAL Over 95.5 pts @-120 | p=0.832 EV=+52.5% | stake $30.19
-NEW bb | BOS Celtics (DOMAIN) - LA Lakers (GODFATHER) | TOTAL Under 114.5 pts @-120 | p=0.813 EV=+49.1% | stake $30.19
-bb new picks: 4 (scan rows: 9)
+bb new picks: 0 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
