@@ -61,7 +61,9 @@ MAX_STAKE_PCT = 0.025
 # excess above CONF_CEIL toward it before staking so the over-confident tail stops
 # over-betting. Shrunk p is what's stored in p_model AND used for the stake.
 CONF_CEIL = 0.70
-CONF_SHRINK = 0.40   # 0.85 -> 0.76, 0.80 -> 0.74, 0.90 -> 0.78
+CONF_SHRINK = 0.0    # hard cap: ridge over-claims above 0.70 (0.75->56%, 0.80->59%,
+                      # 0.85->n/a realized) — treat 0.70 as the confidence ceiling. Soft
+                      # shrink (0.40) left 0.80 at 0.74, still ~15pt above realized.
 BANK0 = 1000.0
 MATCH_WINDOW_S = 600   # start-time tolerance when matching ended events
 EXPIRE_AFTER_S = 30 * 3600
