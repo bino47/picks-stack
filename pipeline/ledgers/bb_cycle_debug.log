@@ -1,1 +1,21 @@
-cycle 2026-12-14T12:12:36Z
+cycle 2026-12-14T12:21:48Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2486, forecasting...
+edges: forecast 174.5s (nA=114)
+edges: feed 1.0s (8 fixtures)
+EV  +32.3%  TOR Raptors (SPECTER) - CHI Bulls (HAWK)     TOTAL   U 111.5                      @-120  p=0.722
+EV  +25.6%  DEN Nuggets (SHELL) - CHA Hornets (HYPER)    TOTAL   O 105.5                      @-120  p=0.685
+EV  +19.1%  TOR Raptors (SPECTER) - CHI Bulls (HAWK)     SPREAD  CHI Bulls (HAWK) (-1.5)      @-130  p=0.673
+EV  +10.3%  DEN Nuggets (SHELL) - CHA Hornets (HYPER)    SPREAD  DEN Nuggets (SHELL) (+1.5)   @-140  p=0.643
+EV   +4.7%  BKN Nets (DOUBLEFOUR) - CHI Bulls (CHARM)    SPREAD  BKN Nets (DOUBLEFOUR) (+3.5) @-110  p=0.548
+EV   +3.6%  CHI Bulls (CHARM) - MIA Heat (ORDER)         TOTAL   U 107.5                      @-120  p=0.565
+EV   -0.3%  CHI Bulls (CHARM) - MIA Heat (ORDER)         SPREAD  MIA Heat (ORDER) (-1.5)      @100  p=0.498
+EV   -7.4%  BKN Nets (DOUBLEFOUR) - CHI Bulls (CHARM)    TOTAL   U 109.5                      @-120  p=0.505
+rows: 5 (with odds: 4)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 5)
+[bb:esb_bb_picker.py] rc=0
+bb settled 4, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1363 settled 720W-638L-5P  ROI=+1.1%  pnl=$558.79  open=18
