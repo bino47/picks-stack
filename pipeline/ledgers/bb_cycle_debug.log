@@ -1,9 +1,9 @@
-cycle 2026-12-14T21:48:17Z
+cycle 2026-12-14T21:58:23Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2545, forecasting...
-edges: forecast 172.1s (nA=114)
-edges: feed 0.4s (14 fixtures)
+edges: forecast 120.3s (nA=114)
+edges: feed 0.3s (15 fixtures)
 EV  +74.2%  MIA Heat (SPARKZ) - TOR Raptors (CYPHER)     TOTAL   U 121.5                      @-120  p=0.950
 EV  +65.0%  PHX Suns (GODFATHER) - MIL Bucks (COMBO)     TOTAL   U 132.5                      @-120  p=0.900
 EV  +58.6%  MIA Heat (SPARKZ) - TOR Raptors (CYPHER)     SPREAD  TOR Raptors (CYPHER) (+9.5)  @-115  p=0.848
@@ -14,9 +14,9 @@ EV  +23.4%  OKC Thunder (ADMIRAL) - BOS Celtics (AQUA)   TOTAL   U 112.5        
 EV  +19.1%  LA Lakers (LANES) - OKC Thunder (MARINE)     SPREAD  OKC Thunder (MARINE) (+1.5)  @-130  p=0.673
 EV   +4.8%  BKN Nets (MYTH) - TOR Raptors (CYPHER)       TOTAL   U 103.5                      @-120  p=0.572
 EV   +4.4%  CLE Cavaliers (KARMA) - MIL Bucks (COMBO)    TOTAL   O 113.5                      @-125  p=0.580
-rows: 9 (with odds: 8)
+rows: 10 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
