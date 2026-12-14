@@ -3237,6 +3237,8 @@ class H(BaseHTTPRequestHandler):
                 'esb_ledger': read(os.path.join(HIST, 'esb_paper_ledger.jsonl')),
                 'esb_state': read(os.path.join(HIST, 'esb_paper_state.json')),
                 'model_sb_ledger': read(os.path.join(HERE, 'model_sb_ledger.jsonl')),
+                'paper_2k_v1': read(os.path.join(HIST, 'paper_2k_v1.jsonl')),
+                'paper_2k_v2': read(os.path.join(HIST, 'paper_2k_v2.jsonl')),
                 'kalshi_quotes_tail': read(os.path.join(HIST, 'kalshi_history', 'sweep_log.jsonl')),
             }).encode()
             self.send_response(200)
