@@ -1,23 +1,24 @@
-cycle 2026-12-14T19:04:29Z
+cycle 2026-12-14T19:14:36Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2529, forecasting...
-edges: forecast 113.5s (nA=114)
-edges: feed 0.3s (9 fixtures)
+edges: forecast 93.1s (nA=114)
+edges: feed 0.8s (13 fixtures)
 EV  +48.2%  MIA Heat (SPARKZ) - CHI Bulls (HORROR)       TOTAL   U 119.5                      @-120  p=0.808
+EV  +42.1%  TOR Raptors (CYPHER) - MIA Heat (SPARKZ)     TOTAL   U 110.5                      @-120  p=0.775
+EV  +39.6%  MIL Bucks (COMBO) - PHX Suns (GODFATHER)     TOTAL   U 126.5                      @-120  p=0.762
 EV  +28.0%  PHX Suns (GODFATHER) - MEM Grizzlies (GRAVIT TOTAL   U 123.5                      @-120  p=0.698
+EV  +23.4%  TOR Raptors (CYPHER) - MIA Heat (SPARKZ)     SPREAD  TOR Raptors (CYPHER) (+2.5)  @-110  p=0.647
 EV  +19.6%  OKC Thunder (ADMIRAL) - NY Knicks (THOR)     SPREAD  NY Knicks (THOR) (+2.5)      @-110  p=0.627
 EV  +16.2%  PHX Suns (GODFATHER) - MEM Grizzlies (GRAVIT SPREAD  MEM Grizzlies (GRAVITY) (+7. @-115  p=0.622
+EV  +16.0%  MIL Bucks (COMBO) - PHX Suns (GODFATHER)     ML      PHX Suns (GODFATHER)         @105  p=0.566
+EV  +10.9%  OKC Thunder (MARINE) - LA Lakers (LANES)     SPREAD  OKC Thunder (MARINE) (+1.5)  @-140  p=0.647
 EV   +9.4%  LA Lakers (LANES) - NY Knicks (CHIEF)        SPREAD  NY Knicks (CHIEF) (+1.5)     @-130  p=0.618
-EV   +9.3%  MIA Heat (SPARKZ) - CHI Bulls (HORROR)       SPREAD  CHI Bulls (HORROR) (-1.5)    @100  p=0.547
-EV   -3.1%  OKC Thunder (QUEEN) - NY Knicks (CASCADE)    TOTAL   U 107.5                      @-115  p=0.518
-EV   -4.2%  OKC Thunder (QUEEN) - NY Knicks (CASCADE)    SPREAD  NY Knicks (CASCADE) (+1.5)   @-130  p=0.542
-EV   -5.0%  LA Lakers (LANES) - NY Knicks (CHIEF)        TOTAL   U 114.5                      @-120  p=0.518
-EV   -7.7%  OKC Thunder (ADMIRAL) - NY Knicks (THOR)     TOTAL   U 106.5                      @-120  p=0.503
-rows: 6 (with odds: 5)
+rows: 8 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | TOR Raptors (CYPHER) - MIA Heat (SPARKZ) | TOTAL Under 110.5 pts @-120 | p=0.700 EV=+42.1% | stake $27.92
+NEW bb | MIL Bucks (COMBO) - PHX Suns (GODFATHER) | ML PHX Suns (GODFATHER) @105 | p=0.566 EV=+16.0% | stake $27.92
+NEW bb | MIL Bucks (COMBO) - PHX Suns (GODFATHER) | TOTAL Under 126.5 pts @-120 | p=0.700 EV=+39.6% | stake $27.92
+bb new picks: 3 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
-[bb:esb_bb_picker.py] rc=0
-bb ledger: 1398 settled 732W-661L-5P  ROI=+0.2%  pnl=$116.69  open=17
