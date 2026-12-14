@@ -1,1 +1,19 @@
-cycle 2026-12-14T14:13:54Z
+cycle 2026-12-14T14:24:01Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2498, forecasting...
+edges: forecast 119.2s (nA=114)
+edges: feed 0.2s (11 fixtures)
+EV  +35.4%  CHA Hornets (MIST) - DAL Mavericks (CHARM)   TOTAL   U 115.5                      @-120  p=0.738
+EV  +32.9%  MIA Heat (AXE) - TOR Raptors (SPECTER)       TOTAL   U 122.5                      @-120  p=0.725
+EV  +29.2%  CHA Hornets (MIST) - DAL Mavericks (CHARM)   SPREAD  CHA Hornets (MIST) (+3.5)    @-110  p=0.677
+EV  +22.2%  ORL Magic (OUTLAW) - DEN Nuggets (SHELL)     SPREAD  ORL Magic (OUTLAW) (+5.5)    @-110  p=0.640
+EV   +8.8%  MIA Heat (AXE) - TOR Raptors (SPECTER)       SPREAD  MIA Heat (AXE) (-1.5)        @-110  p=0.570
+EV   +8.5%  ORL Magic (OUTLAW) - DEN Nuggets (SHELL)     TOTAL   O 107.5                      @-120  p=0.592
+EV   +2.0%  DEN Nuggets (ORDER) - ORL Magic (DOUBLEFOUR) SPREAD  DEN Nuggets (ORDER) (+1.5)   @-140  p=0.595
+EV   +0.6%  NY Knicks (STARFIRE) - BOS Celtics (DIAMOND) TOTAL   U 105.5                      @-115  p=0.538
+EV   -0.1%  DEN Nuggets (ORDER) - ORL Magic (DOUBLEFOUR) TOTAL   O 111.5                      @-120  p=0.545
+EV   -5.0%  NY Knicks (STARFIRE) - BOS Celtics (DIAMOND) SPREAD  BOS Celtics (DIAMOND) (-2.5) @-115  p=0.508
+rows: 5 (with odds: 5)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 5)
