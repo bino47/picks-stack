@@ -1,23 +1,22 @@
-cycle 2026-12-14T10:30:34Z
+cycle 2026-12-14T10:40:39Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2473, forecasting...
-edges: forecast 88.3s (nA=114)
-edges: feed 0.4s (12 fixtures)
-EV  +37.8%  ORL Magic (SPECTER) - DEN Nuggets (AXE)      TOTAL   U 123.5                      @-120  p=0.752
+edges: corpus=2475, forecasting...
+edges: forecast 128.5s (nA=114)
+edges: feed 0.6s (9 fixtures)
+EV  +36.3%  ORL Magic (SPECTER) - DEN Nuggets (AXE)      TOTAL   U 123.5                      @-120  p=0.743
 EV  +36.3%  CHI Bulls (CHARM) - TOR Raptors (MIST)       TOTAL   U 113.5                      @-120  p=0.743
-EV  +22.2%  LA Lakers (SHELL) - BOS Celtics (OUTLAW)     SPREAD  BOS Celtics (OUTLAW) (+6.5)  @-110  p=0.640
+EV  +22.5%  LA Lakers (SHELL) - BOS Celtics (OUTLAW)     SPREAD  BOS Celtics (OUTLAW) (+6.5)  @-110  p=0.642
 EV  +21.3%  LA Lakers (SHELL) - BOS Celtics (OUTLAW)     TOTAL   U 110.5                      @-120  p=0.662
-EV  +16.7%  NY Knicks (HYPER) - OKC Thunder (CARNAGE)    TOTAL   U 119.5                      @-120  p=0.637
+EV  +16.6%  ORL Magic (SPECTER) - DEN Nuggets (AXE)      ML      DEN Nuggets (AXE)            @105  p=0.569
 EV  +15.2%  CHI Bulls (CHARM) - TOR Raptors (MIST)       ML      CHI Bulls (CHARM)            @105  p=0.562
-EV  +13.0%  ORL Magic (SPECTER) - DEN Nuggets (AXE)      SPREAD  DEN Nuggets (AXE) (+1.5)     @-110  p=0.592
-EV  +10.2%  NY Knicks (HYPER) - OKC Thunder (CARNAGE)    ML      NY Knicks (HYPER)            @105  p=0.538
 EV   +7.3%  BKN Nets (DOUBLEFOUR) - MIA Heat (ORDER)     SPREAD  MIA Heat (ORDER) (-1.5)      @-130  p=0.607
-EV   +5.3%  CHA Hornets (HAWK) - DAL Mavericks (SAINT JR SPREAD  CHA Hornets (HAWK) (-1.5)    @-130  p=0.595
-rows: 7 (with odds: 6)
+EV   +0.5%  BKN Nets (DOUBLEFOUR) - MIA Heat (ORDER)     TOTAL   O 111.5                      @-120  p=0.548
+rows: 5 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+NEW bb | ORL Magic (SPECTER) - DEN Nuggets (AXE) | ML DEN Nuggets (AXE) @105 | p=0.569 EV=+16.6% | stake $36.19
+bb new picks: 1 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1348 settled 711W-632L-5P  ROI=+0.9%  pnl=$447.73  open=28
+bb ledger: 1350 settled 711W-634L-5P  ROI=+0.7%  pnl=$384.64  open=27
