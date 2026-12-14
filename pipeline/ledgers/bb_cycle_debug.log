@@ -1,22 +1,25 @@
-cycle 2026-12-14T10:40:39Z
+cycle 2026-12-14T10:50:46Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2475, forecasting...
-edges: forecast 128.5s (nA=114)
-edges: feed 0.6s (9 fixtures)
-EV  +36.3%  ORL Magic (SPECTER) - DEN Nuggets (AXE)      TOTAL   U 123.5                      @-120  p=0.743
-EV  +36.3%  CHI Bulls (CHARM) - TOR Raptors (MIST)       TOTAL   U 113.5                      @-120  p=0.743
+edges: corpus=2476, forecasting...
+edges: forecast 124.6s (nA=114)
+edges: feed 0.4s (10 fixtures)
+EV  +36.6%  ORL Magic (SPECTER) - DEN Nuggets (AXE)      TOTAL   U 123.5                      @-120  p=0.745
+EV  +33.2%  ORL Magic (SPECTER) - DAL Mavericks (SAINT J TOTAL   U 111.5                      @-120  p=0.727
 EV  +22.5%  LA Lakers (SHELL) - BOS Celtics (OUTLAW)     SPREAD  BOS Celtics (OUTLAW) (+6.5)  @-110  p=0.642
 EV  +21.3%  LA Lakers (SHELL) - BOS Celtics (OUTLAW)     TOTAL   U 110.5                      @-120  p=0.662
 EV  +16.6%  ORL Magic (SPECTER) - DEN Nuggets (AXE)      ML      DEN Nuggets (AXE)            @105  p=0.569
-EV  +15.2%  CHI Bulls (CHARM) - TOR Raptors (MIST)       ML      CHI Bulls (CHARM)            @105  p=0.562
+EV   +7.6%  LA Lakers (SHELL) - OKC Thunder (CARNAGE)    TOTAL   O 109.5                      @-120  p=0.587
 EV   +7.3%  BKN Nets (DOUBLEFOUR) - MIA Heat (ORDER)     SPREAD  MIA Heat (ORDER) (-1.5)      @-130  p=0.607
-EV   +0.5%  BKN Nets (DOUBLEFOUR) - MIA Heat (ORDER)     TOTAL   O 111.5                      @-120  p=0.548
-rows: 5 (with odds: 4)
+EV   +5.9%  LA Lakers (SHELL) - OKC Thunder (CARNAGE)    SPREAD  OKC Thunder (CARNAGE) (+3.5) @-110  p=0.555
+EV   +1.8%  BKN Nets (DOUBLEFOUR) - MIA Heat (ORDER)     TOTAL   O 111.5                      @-120  p=0.555
+EV   -4.0%  ORL Magic (SPECTER) - DAL Mavericks (SAINT J SPREAD  ORL Magic (SPECTER) (+1.5)   @-140  p=0.560
+rows: 5 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | ORL Magic (SPECTER) - DEN Nuggets (AXE) | ML DEN Nuggets (AXE) @105 | p=0.569 EV=+16.6% | stake $36.19
-bb new picks: 1 (scan rows: 5)
+NEW bb | LA Lakers (SHELL) - OKC Thunder (CARNAGE) | TOTAL Over 109.5 pts @-120 | p=0.587 EV=+7.6% | stake $31.41
+NEW bb | ORL Magic (SPECTER) - DAL Mavericks (SAINT JR) | TOTAL Under 111.5 pts @-120 | p=0.700 EV=+33.2% | stake $34.62
+bb new picks: 2 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 1, expired 2 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1350 settled 711W-634L-5P  ROI=+0.7%  pnl=$384.64  open=27
+bb ledger: 1351 settled 711W-635L-5P  ROI=+0.7%  pnl=$349.67  open=26
