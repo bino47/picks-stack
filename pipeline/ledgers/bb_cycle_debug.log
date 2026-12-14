@@ -1,10 +1,10 @@
-cycle 2026-12-14T00:25:00Z
+cycle 2026-12-14T00:45:45Z
 [bb:esb_bb_edges.py] EXC Command '['/usr/local/bin/python', '/app/scripts/esb_bb_edges.py']' timed out after 240 seconds
 [bb:esb_bb_edges.py] PARTIAL STDOUT
-b'edges: start\nedges: corpus=2411, forecasting...\n'
+b'edges: start\nedges: corpus=2412, forecasting...\n'
 [bb:esb_bb_picker.py] rc=0
 bb pick: no edges scan available
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1296 settled 679W-612L-5P  ROI=+0.3%  pnl=$169.76  open=24
+bb ledger: 1297 settled 680W-612L-5P  ROI=+0.4%  pnl=$195.10  open=23
