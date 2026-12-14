@@ -1,23 +1,23 @@
-cycle 2026-12-14T16:24:53Z
+cycle 2026-12-14T16:34:56Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2512, forecasting...
-edges: forecast 127.3s (nA=114)
-edges: feed 1.0s (12 fixtures)
+edges: corpus=2514, forecasting...
+edges: forecast 120.0s (nA=114)
+edges: feed 0.5s (9 fixtures)
 EV  +29.2%  DAL Mavericks (CHARM) - CHA Hornets (MIST)   SPREAD  CHA Hornets (MIST) (+3.5)    @-110  p=0.677
-EV  +20.7%  ORL Magic (OUTLAW) - DAL Mavericks (CARNAGE) TOTAL   U 121.5                      @-120  p=0.658
+EV  +22.8%  CHA Hornets (HYPER) - DAL Mavericks (CARNAGE TOTAL   U 124.5                      @-120  p=0.670
 EV  +20.7%  DAL Mavericks (CHARM) - CHA Hornets (MIST)   TOTAL   U 113.5                      @-120  p=0.658
-EV  +20.1%  MIA Heat (AXE) - BKN Nets (SAINT JR)         TOTAL   U 117.5                      @-120  p=0.655
 EV  +18.2%  BOS Celtics (DIAMOND) - NY Knicks (STARFIRE) TOTAL   U 108.5                      @-120  p=0.645
-EV  +16.7%  CHI Bulls (HAWK) - BKN Nets (SAINT JR)       TOTAL   O 99.5                       @-120  p=0.637
 EV  +16.1%  DEN Nuggets (ORDER) - CHA Hornets (MIST)     TOTAL   U 117.5                      @-120  p=0.633
-EV  +14.3%  CHA Hornets (HYPER) - DAL Mavericks (CARNAGE TOTAL   U 123.5                      @-120  p=0.623
-EV   +9.4%  CHI Bulls (HAWK) - BKN Nets (SAINT JR)       SPREAD  CHI Bulls (HAWK) (-3.5)      @-130  p=0.618
-EV   +8.9%  ORL Magic (OUTLAW) - DAL Mavericks (CARNAGE) SPREAD  ORL Magic (OUTLAW) (+1.5)    @-140  p=0.635
-rows: 7 (with odds: 7)
+EV   +7.9%  CHI Bulls (HAWK) - BKN Nets (SAINT JR)       SPREAD  CHI Bulls (HAWK) (-3.5)      @-130  p=0.610
+EV   +6.6%  DEN Nuggets (ORDER) - CHA Hornets (MIST)     SPREAD  CHA Hornets (MIST) (+1.5)    @-110  p=0.558
+EV   +6.2%  CHA Hornets (HYPER) - DAL Mavericks (CARNAGE SPREAD  DAL Mavericks (CARNAGE) (+4. @-115  p=0.568
+EV   +4.5%  CHI Bulls (HAWK) - BKN Nets (SAINT JR)       TOTAL   O 101.5                      @-120  p=0.570
+EV   +3.7%  BOS Celtics (DIAMOND) - NY Knicks (STARFIRE) ML      NY Knicks (STARFIRE)         @-105  p=0.531
+rows: 5 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | CHA Hornets (HYPER) - DAL Mavericks (CARNAGE) | TOTAL Under 123.5 pts @-120 | p=0.623 EV=+14.3% | stake $32.95
-NEW bb | CHI Bulls (HAWK) - BKN Nets (SAINT JR) | TOTAL Over 99.5 pts @-120 | p=0.637 EV=+16.7% | stake $32.95
-NEW bb | BOS Celtics (DIAMOND) - NY Knicks (STARFIRE) | TOTAL Under 108.5 pts @-120 | p=0.645 EV=+18.2% | stake $32.95
-NEW bb | DAL Mavericks (CHARM) - CHA Hornets (MIST) | TOTAL Under 113.5 pts @-120 | p=0.658 EV=+20.7% | stake $32.95
-bb new picks: 4 (scan rows: 7)
+bb new picks: 0 (scan rows: 5)
+[bb:esb_bb_picker.py] rc=0
+bb settled 2, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1385 settled 728W-652L-5P  ROI=+0.6%  pnl=$314.91  open=22
