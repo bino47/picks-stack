@@ -47,6 +47,9 @@ OVERS_ON = False          # 2026-12 gate: FIFA totals_over settled -40.7% (n=20,
 UNDERDOG_ON = False       # 2026-12 gate: automated underdog gate bleeds (8/73=11%, -$140) and
                           # does NOT reproduce the user's manual mean-reversion edge. Off.
 TOTALS_ON = False         # 2026-12 gate: leave favorite_spread as the ONLY active pick.
+FAV_SPREAD_DEC_MIN = 2.6  # loose-priced favorite gate: fire -0.5 only when dec > 2.6 (+160).
+                          # Those win 51-83% vs ~38% break-even; the old 2%-vs-3way leak let
+                          # 2.2-2.6 moderate favorites through (43%, break-even → the -$160 leak)
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
 
@@ -204,17 +207,18 @@ def picks():
         fav_spread = [r for r in sp if r['handicap'] is not None and r['handicap'] < 0]
         if fav_spread and tw:
             f = fav_spread[0]  # the -0.5 runner (favorite)
-            # compare -0.5 odds vs the 3-way favorite (same 'wins' outcome)
+            # loose-priced favorite: gate on the -0.5 spread's OWN decimal, not the
+            # 2%-vs-3way leak (that let 2.2-2.6 moderate "favorites" through at 43% win).
             fav3 = None
             for r in tw:
                 if r['alias'] and r['alias'] == f['alias']:
                     fav3 = r
-            if f['dec'] and fav3 and fav3['dec'] and f['dec'] > fav3['dec'] * 1.02:
-                better = (f['dec'] - fav3['dec']) / fav3['dec']
+            if f['dec'] and f['dec'] > FAV_SPREAD_DEC_MIN:
+                better = ((f['dec'] - fav3['dec']) / fav3['dec']) if (fav3 and fav3['dec']) else 0.0
                 out.append({'type': 'favorite_spread', 'eventId': eid,
                             'home': home_nm, 'away': away_nm,
                             'side': f['alias'], 'dec': f['dec'], 'edge': better,
-                            'hl3': fav3['dec'], 'handicap': f['handicap'],
+                            'hl3': (fav3['dec'] if fav3 else None), 'handicap': f['handicap'],
                             'deeplink': _link(f['marketId'], f['sel'], f['handicap'])})
         # ---------------- 3. totals (Total Goals) ----------------
         tg = m.get('total_goals') or []
