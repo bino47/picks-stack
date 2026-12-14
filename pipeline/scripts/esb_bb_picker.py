@@ -296,6 +296,8 @@ def pick():
                 continue        # longshot cap / malformed price
             if e['mkt'] in ('TOTAL', 'Total'):
                 ou, ln = _ou_line(e.get('side'))
+                if ou is None or ln is None:
+                    continue          # malformed side string — skip the edge
                 if ou == 'over' and not (OU_OVER_LO <= ln < OU_OVER_HI):
                     continue          # over outside the low-line sweet spot [100,105)
                 if ou == 'under' and not (ln > OU_UNDER_LO):
