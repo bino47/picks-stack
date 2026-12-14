@@ -169,17 +169,14 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
  <div id="sel" class="sel" hidden></div>
  <nav><button data-tab="bets" class="on">To place<span class="n" id="nb">0</span></button>
  <button data-tab="b365">bet365<span class="n" id="n365">0</span></button>
- <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="fanduel">FanDuel<span class="n" id="nfd">0</span></button><button data-tab="betmgm">BetMGM<span class="n" id="nmgm">0</span></button><button data-tab="borgata">Borgata<span class="n" id="nbga">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button><button data-tab="arb">Arb<span class="n" id="narb">0</span></button>
-  <button data-tab="bbook">BBook EV<span class="n" id="nbbook">0</span></button>
- <button data-tab="placed">Placed<span class="n" id="np">0</span></button>
+ <button data-tab="hr">Hard Rock<span class="n" id="nhr">0</span></button><button data-tab="fanduel">FanDuel<span class="n" id="nfd">0</span></button><button data-tab="betmgm">BetMGM<span class="n" id="nmgm">0</span></button><button data-tab="borgata">Borgata<span class="n" id="nbga">0</span></button><button data-tab="tt">Table tennis<span class="n" id="ntt">0</span></button>
+<button data-tab="placed">Placed<span class="n" id="np">0</span></button>
  <button id="nav-convert" data-tab="convert" hidden>Convert</button>
-  <button id="nav-dfs" data-tab="dfs" hidden>DFS parlays</button>
   <button id="nav-pm" data-tab="pm" hidden>PM scan<span class="n" id="npm">0</span></button>
  <button data-tab="record">Record</button></nav>
 </header>
 <section id="v-bets"></section>
-<section id="v-b365" hidden></section><section id="v-arb" hidden></section>
- <section id="v-bbook" hidden></section>
+<section id="v-b365" hidden></section>
  <section id="v-fd" hidden></section>
  <section id="v-mgm" hidden></section>
  <section id="v-bga" hidden></section>
@@ -188,7 +185,6 @@ font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
 <section id="v-placed" hidden></section>
 <section id="v-convert" hidden></section>
 <section id="v-pm" hidden></section>
-<section id="v-dfs" hidden></section>
 <section id="v-record" hidden></section>
 </main><div id="toast"></div>
 <script>
@@ -350,7 +346,7 @@ function head(){
   var isadm = (d.role === "admin" || d.role === "developer");
   var npm2 = $("nav-pm"); if (npm2) npm2.hidden = !isadm;
   if (!isadm && TAB === "pm") { TAB = "bets"; }
-  if (!dev && (TAB === "convert" || TAB === "dfs")) { TAB = "bets"; }
+  if (TAB === "arb" || TAB === "bbook" || TAB === "dfs" || (!dev && TAB === "convert")) { TAB = "bets"; }
 }
 
 function modelTag(b){
@@ -1223,7 +1219,7 @@ function render(){
   if (TAB === "pm") renderPM();
   if (TAB === "bbook") renderBBook();
   [].forEach.call(document.querySelectorAll("nav button"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === TAB); });
-  [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["arb","arb"],["bbook","bbook"],["placed","placed"],["convert","convert"],["dfs","dfs"],["pm","pm"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
+  [["bets","bets"],["b365","b365"],["hr","hr"],["fanduel","fd"],["betmgm","mgm"],["borgata","bga"],["tt","tt"],["placed","placed"],["convert","convert"],["pm","pm"],["record","record"]].forEach(function(p){ $("v-" + p[1]).hidden = (p[0] !== TAB); });
 }
 
 function lockOut(msg){
