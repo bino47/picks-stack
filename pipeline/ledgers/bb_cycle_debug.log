@@ -1,24 +1,24 @@
-cycle 2026-12-14T05:08:25Z
+cycle 2026-12-14T05:18:30Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2444, forecasting...
-edges: forecast 95.5s (nA=114)
+edges: forecast 111.4s (nA=114)
 edges: feed 0.5s (12 fixtures)
-EV  +33.6%  DEN Nuggets (AQUA) - DAL Mavericks (AZURE)   SPREAD  DAL Mavericks (AZURE) (+4.5) @-110  p=0.700
+EV  +41.8%  ORL Magic (PRODIGY) - DAL Mavericks (SPARKZ) TOTAL   U 110.5                      @-120  p=0.773
 EV  +30.8%  CHA Hornets (HOLLOW) - DEN Nuggets (LANES)   TOTAL   U 123.5                      @-120  p=0.713
 EV  +27.7%  CHA Hornets (HOLLOW) - DAL Mavericks (TAAPZ) TOTAL   U 120.5                      @-120  p=0.697
-EV  +27.1%  DEN Nuggets (GENERAL) - DAL Mavericks (DOMAI SPREAD  DAL Mavericks (DOMAIN) (+3.5 @-115  p=0.680
+EV  +20.0%  BOS Celtics (COMMANDER) - OKC Thunder (DAGGE SPREAD  OKC Thunder (DAGGER) (+4.5)  @-130  p=0.678
 EV  +13.6%  CHA Hornets (HOLLOW) - DEN Nuggets (LANES)   SPREAD  CHA Hornets (HOLLOW) (+1.5)  @-110  p=0.595
-EV   +9.7%  DEN Nuggets (AQUA) - DAL Mavericks (AZURE)   TOTAL   U 108.5                      @-120  p=0.598
 EV   +5.6%  CHA Hornets (HOLLOW) - DAL Mavericks (TAAPZ) SPREAD  CHA Hornets (HOLLOW) (+6.5)  @-115  p=0.565
-EV   +1.0%  DEN Nuggets (GENERAL) - DAL Mavericks (DOMAI TOTAL   U 107.5                      @-115  p=0.540
+EV   +3.7%  ORL Magic (PRODIGY) - DAL Mavericks (SPARKZ) SPREAD  DAL Mavericks (SPARKZ) (+4.5 @-110  p=0.543
+EV   -1.2%  BOS Celtics (COMMANDER) - OKC Thunder (DAGGE TOTAL   O 102.5                      @-115  p=0.528
 EV   -2.5%  BOS Celtics (COMMANDER) - LA Lakers (HORROR) TOTAL   U 105.5                      @-115  p=0.522
 EV   -5.3%  BOS Celtics (COMMANDER) - LA Lakers (HORROR) SPREAD  BOS Celtics (COMMANDER) (+2. @-120  p=0.517
 rows: 8 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | CHA Hornets (HOLLOW) - DEN Nuggets (LANES) | TOTAL Under 123.5 pts @-120 | p=0.700 EV=+30.8% | stake $33.20
+NEW bb | ORL Magic (PRODIGY) - DAL Mavericks (SPARKZ) | TOTAL Under 110.5 pts @-120 | p=0.700 EV=+41.8% | stake $33.35
 bb new picks: 1 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1321 settled 695W-621L-5P  ROI=+0.7%  pnl=$334.10  open=28
+bb ledger: 1321 settled 695W-621L-5P  ROI=+0.7%  pnl=$334.10  open=29
