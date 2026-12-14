@@ -2782,7 +2782,7 @@ CARD_FILE = None  # resolved lazily against HIST
 # 2026-12-01: lane persistence — multiple pushers share the card slot (the
 # desktop self-picks pusher AND the BestBook +EV pusher). Whichever pushes
 # and fall back to the last stored value when a payload omits it.
-LANE_KEYS = ('arb_hits', 'kalshi_edges', 'bestbook_edges', 'bestbook_parlay')
+LANE_KEYS = ('kalshi_edges',)  # arb/bestbook lanes removed 2026-12-14 (unused)
 BB_ACT_BASE = 'https://picks-pipeline-e1ac.onrender.com'  # embedded in /board for the UI buttons
 
 def _placed_path():
@@ -3024,7 +3024,7 @@ def board_card():
                 'title': 'FanDuel board', 'checkedAt': at,
                 'partner': {'id': 'pipeline', 'name': 'The Model',
                             'bankroll': 0, 'fifaBankroll': 0, 'cap': 700},
-                'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
+                'liveBankroll': {},
                 'settings': {}, 'bets': []}
     # NEW shape: the LIVE :8808 self picks board payload (bets[] board-shaped).
     relays_8808 = isinstance(payload.get('bets'), list) and payload['bets']
@@ -3095,10 +3095,8 @@ def board_card():
                     'fifaBankroll': float((payload.get('bankrolls') or {}).get('betmgm') or 0),
                     'cap': 700,
                 },
-                'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
+                'liveBankroll': {},
                 'kalshi_edges': (payload.get('kalshi_edges') or []),
-                'bestbook_edges': (payload.get('bestbook_edges') or []),
-                'bestbook_parlay': (payload.get('bestbook_parlay') or {}),
                 'settings': {}, 'bets': bets}
     bets = []
     for row in payload.get('rows') or []:
@@ -3141,10 +3139,8 @@ def board_card():
                 'fifaBankroll': float((payload.get('bankrolls') or {}).get('betmgm') or 0),
                 'cap': 700,
             },
-            'liveBankroll': {}, 'arb_hits': (payload.get('arb_hits') or []),
+            'liveBankroll': {},
             'kalshi_edges': (payload.get('kalshi_edges') or []),
-            'bestbook_edges': (payload.get('bestbook_edges') or []),
-            'bestbook_parlay': (payload.get('bestbook_parlay') or {}),
             'settings': {}, 'bets': bets}
 
 
@@ -3261,11 +3257,7 @@ class H(BaseHTTPRequestHandler):
                 card = board_card() or {}
             except Exception:
                 card = {}
-            arb_hits = card.get('arb_hits') or []
             kalshi_edges = card.get('kalshi_edges') or []
-            bestbook_edges = card.get('bestbook_edges') or []
-            bestbook_parlay = card.get('bestbook_parlay') or {}
-            bestbook_placed = _load_placed()
             try:
                 seen = {b.get('key') for b in bets if b.get('key')}
                 for cb in ((card.get('bets') or []) if SELF_PICKS else []):
@@ -3306,12 +3298,7 @@ class H(BaseHTTPRequestHandler):
                                'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
                                'partner': partner, 'model': partner,
                                'partners': [partner], 'liveBankroll': {},
-                               'arb_hits': arb_hits,
                                'kalshi_edges': kalshi_edges,
-                               'bestbook_edges': bestbook_edges,
-                               'bestbook_parlay': bestbook_parlay,
-                               'bestbook_placed': bestbook_placed,
-                               'bb_act_base': BB_ACT_BASE,
                                'esb_ledger': _enrich_sims(
                                    read_tail(os.path.join(HIST, 'esb_paper_ledger.jsonl'), 400), 108,
                                    lambda o: o.get('home'), lambda o: o.get('away'),
