@@ -1,23 +1,25 @@
-cycle 2026-12-14T12:42:04Z
+cycle 2026-12-14T12:52:11Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2487, forecasting...
-edges: forecast 152.9s (nA=114)
-edges: feed 0.9s (11 fixtures)
-EV  +32.3%  TOR Raptors (SPECTER) - CHI Bulls (HAWK)     TOTAL   U 111.5                      @-120  p=0.722
-EV  +29.2%  CHA Hornets (MIST) - DEN Nuggets (ORDER)     TOTAL   U 119.5                      @-120  p=0.705
-EV  +25.6%  DEN Nuggets (SHELL) - CHA Hornets (HYPER)    TOTAL   O 105.5                      @-120  p=0.685
+edges: corpus=2489, forecasting...
+edges: forecast 134.1s (nA=114)
+edges: feed 0.3s (11 fixtures)
+EV  +28.9%  CHA Hornets (MIST) - DEN Nuggets (ORDER)     TOTAL   U 119.5                      @-120  p=0.703
 EV  +22.8%  BKN Nets (SAINT JR) - MIA Heat (AXE)         TOTAL   U 118.5                      @-120  p=0.670
-EV  +19.1%  TOR Raptors (SPECTER) - CHI Bulls (HAWK)     SPREAD  CHI Bulls (HAWK) (-1.5)      @-130  p=0.673
-EV  +10.3%  DEN Nuggets (SHELL) - CHA Hornets (HYPER)    SPREAD  DEN Nuggets (SHELL) (+1.5)   @-140  p=0.643
+EV  +17.6%  CHA Hornets (HYPER) - DEN Nuggets (SHELL)    TOTAL   O 107.5                      @-120  p=0.642
+EV  +13.7%  CHI Bulls (HAWK) - TOR Raptors (SPECTER)     TOTAL   U 108.5                      @-120  p=0.620
+EV  +10.7%  CHA Hornets (HYPER) - DEN Nuggets (SHELL)    SPREAD  CHA Hornets (HYPER) (+3.5)   @-110  p=0.580
 EV   +9.4%  CHA Hornets (MIST) - DEN Nuggets (ORDER)     SPREAD  CHA Hornets (MIST) (+1.5)    @-110  p=0.573
-EV   +5.6%  BKN Nets (DOUBLEFOUR) - CHI Bulls (CHARM)    SPREAD  BKN Nets (DOUBLEFOUR) (+3.5) @-110  p=0.553
-EV   +5.0%  DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) SPREAD  ORL Magic (OUTLAW) (-1.5)    @100  p=0.525
-EV   -0.1%  DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) ML      DAL Mavericks (CARNAGE)      @-120  p=0.545
-rows: 7 (with odds: 6)
+EV   +5.3%  BKN Nets (DOUBLEFOUR) - CHI Bulls (CHARM)    SPREAD  BKN Nets (DOUBLEFOUR) (+3.5) @-110  p=0.552
+EV   +3.5%  CHI Bulls (HAWK) - TOR Raptors (SPECTER)     SPREAD  CHI Bulls (HAWK) (-4.5)      @-130  p=0.585
+EV   +3.5%  DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) ML      DAL Mavericks (CARNAGE)      @-120  p=0.564
+EV   +2.0%  DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) SPREAD  ORL Magic (OUTLAW) (-1.5)    @100  p=0.510
+rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+NEW bb | CHA Hornets (HYPER) - DEN Nuggets (SHELL) | TOTAL Over 107.5 pts @-120 | p=0.642 EV=+17.6% | stake $38.97
+NEW bb | CHI Bulls (HAWK) - TOR Raptors (SPECTER) | TOTAL Under 108.5 pts @-120 | p=0.620 EV=+13.7% | stake $38.97
+bb new picks: 2 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1363 settled 720W-638L-5P  ROI=+1.1%  pnl=$558.79  open=19
+bb ledger: 1363 settled 720W-638L-5P  ROI=+1.1%  pnl=$558.79  open=21
