@@ -1,23 +1,23 @@
-cycle 2026-12-14T08:31:08Z
+cycle 2026-12-14T08:41:15Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2460, forecasting...
-edges: forecast 133.0s (nA=114)
-edges: feed 1.1s (9 fixtures)
+edges: corpus=2463, forecasting...
+edges: forecast 101.4s (nA=114)
+edges: feed 0.4s (10 fixtures)
+EV  +54.9%  TOR Raptors (MIST) - BKN Nets (DOUBLEFOUR)   ML      BKN Nets (DOUBLEFOUR)        @195  p=0.525
 EV  +54.3%  TOR Raptors (MIST) - BKN Nets (DOUBLEFOUR)   TOTAL   U 124.5                      @-120  p=0.842
-EV  +49.0%  TOR Raptors (MIST) - BKN Nets (DOUBLEFOUR)   ML      BKN Nets (DOUBLEFOUR)        @195  p=0.505
-EV  +42.4%  DAL Mavericks (SAINT JR) - ORL Magic (SPECTE TOTAL   U 112.5                      @-120  p=0.777
-EV  +38.4%  DEN Nuggets (AXE) - ORL Magic (SPECTER)      TOTAL   U 123.5                      @-120  p=0.755
+EV  +43.0%  DAL Mavericks (SAINT JR) - ORL Magic (SPECTE TOTAL   U 112.5                      @-120  p=0.780
 EV  +24.7%  OKC Thunder (CARNAGE) - LA Lakers (SHELL)    SPREAD  OKC Thunder (CARNAGE) (+5.5) @-110  p=0.653
-EV  +23.4%  PHX Suns (STARFIRE) - MIL Bucks (UNBREAKABLE TOTAL   O 108.5                      @-120  p=0.673
-EV  +19.1%  PHX Suns (STARFIRE) - MIL Bucks (UNBREAKABLE SPREAD  MIL Bucks (UNBREAKABLE) (+3. @-130  p=0.673
-EV   +2.6%  DEN Nuggets (AXE) - ORL Magic (SPECTER)      SPREAD  DEN Nuggets (AXE) (+1.5)     @-140  p=0.598
+EV  +24.1%  PHX Suns (STARFIRE) - MIL Bucks (UNBREAKABLE TOTAL   O 108.5                      @-120  p=0.677
+EV  +19.4%  PHX Suns (STARFIRE) - MIL Bucks (UNBREAKABLE SPREAD  MIL Bucks (UNBREAKABLE) (+3. @-130  p=0.675
+EV   +8.8%  BOS Celtics (OUTLAW) - NY Knicks (HYPER)     SPREAD  BOS Celtics (OUTLAW) (+1.5)  @-110  p=0.570
 EV   +0.5%  OKC Thunder (CARNAGE) - LA Lakers (SHELL)    TOTAL   U 113.5                      @-120  p=0.548
-EV   -4.8%  DAL Mavericks (SAINT JR) - ORL Magic (SPECTE SPREAD  ORL Magic (SPECTER) (+1.5)   @-130  p=0.538
+EV   -0.4%  DEN Nuggets (AXE) - CHA Hornets (HAWK)       TOTAL   U 117.5                      @-120  p=0.543
+EV   -0.7%  BOS Celtics (OUTLAW) - NY Knicks (HYPER)     TOTAL   O 109.5                      @-120  p=0.542
 rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 2, expired 2 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1337 settled 703W-629L-5P  ROI=+0.6%  pnl=$306.85  open=31
+bb ledger: 1339 settled 705W-629L-5P  ROI=+0.8%  pnl=$406.20  open=27
