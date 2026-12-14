@@ -1,9 +1,9 @@
-cycle 2026-12-14T17:12:58Z
+cycle 2026-12-14T17:23:10Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2518, forecasting...
-edges: forecast 123.7s (nA=114)
-edges: feed 0.3s (10 fixtures)
+edges: forecast 108.9s (nA=114)
+edges: feed 0.4s (10 fixtures)
 EV  +57.1%  TOR Raptors (SPECTER) - MIA Heat (AXE)       TOTAL   U 127.5                      @-120  p=0.857
 EV  +40.6%  TOR Raptors (SPECTER) - CHI Bulls (HAWK)     TOTAL   U 113.5                      @-120  p=0.767
 EV  +29.9%  ORL Magic (DOUBLEFOUR) - DAL Mavericks (CHAR TOTAL   U 113.5                      @-120  p=0.708
@@ -16,11 +16,8 @@ EV   +0.9%  ORL Magic (DOUBLEFOUR) - DAL Mavericks (CHAR SPREAD  ORL Magic (DOUB
 EV   -6.1%  DEN Nuggets (SHELL) - ORL Magic (OUTLAW)     SPREAD  ORL Magic (OUTLAW) (+1.5)    @-110  p=0.492
 rows: 5 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DEN Nuggets (SHELL) - CHA Hornets (HYPER) | ML DEN Nuggets (SHELL) @125 | p=0.524 EV=+18.0% | stake $33.64
-NEW bb | TOR Raptors (SPECTER) - CHI Bulls (HAWK) | TOTAL Under 113.5 pts @-120 | p=0.700 EV=+40.6% | stake $33.64
-NEW bb | ORL Magic (DOUBLEFOUR) - DAL Mavericks (CHARM) | TOTAL Under 113.5 pts @-120 | p=0.700 EV=+29.9% | stake $33.64
-bb new picks: 3 (scan rows: 5)
+bb new picks: 0 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
-bb settled 3, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1389 settled 730W-654L-5P  ROI=+0.5%  pnl=$294.50  open=23
