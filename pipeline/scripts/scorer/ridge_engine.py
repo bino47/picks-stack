@@ -100,17 +100,24 @@ class Encoder:
 
 def fit_ridge(enc, games, lam=30.0, weights=None):
     """Ridge fit; intercept unpenalized, all team/player effects penalized.
-    weights: optional per-game recency weights (same weight for both rows)."""
-    Xs, ys = [], []
-    for i, g in enumerate(games):
-        X, y = enc.rows_for_game(g)
-        w = 1.0 if weights is None else weights[i]
-        Xs.append(X * w); ys.append(y * w)
-    X = np.vstack(Xs); y = np.concatenate(ys)
+    weights: optional per-game recency weights (same weight for both rows).
+
+    Accumulates X.T@X / X.T@y incrementally instead of materialising the dense
+    (2n x dim) design matrix — identical result, ~6x less memory (the dense matrix
+    was OOM-ing the 512MB free tier on the 15k-game corpus)."""
+    A = np.zeros((enc.dim, enc.dim)); rhs = np.zeros(enc.dim)
+    if weights is None:
+        for g in games:
+            X, y = enc.rows_for_game(g)
+            A += X.T @ X; rhs += X.T @ y
+    else:
+        for i, g in enumerate(games):
+            X, y = enc.rows_for_game(g)
+            Xw = X * weights[i]; yw = y * weights[i]
+            A += Xw.T @ Xw; rhs += Xw.T @ yw
     P = np.ones(enc.dim)
     P[0] = 0.0                        # intercept unpenalized
-    A = X.T @ X + lam * np.diag(P)
-    rhs = X.T @ y
+    A += lam * np.diag(P)
     return np.linalg.solve(A, rhs)
 
 

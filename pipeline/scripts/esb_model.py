@@ -71,16 +71,15 @@ class Enc:
 
 
 def fit_ridge(enc, games, lam=LAM):
-    X, y = [], []
+    n = 1 + 2 * enc.nA + 2 * enc.nB
+    A = np.zeros((n, n)); rhs = np.zeros(n)
     for g in games:
         rh, ra = enc.rows_for_game(g)
-        X.append(rh); y.append(g['sa'])
-        X.append(ra); y.append(g['sb'])
-    X = np.array(X); y = np.array(y, dtype=float)
-    A = X.T @ X + lam * np.eye(X.shape[1])
+        A += np.outer(rh, rh); rhs += rh * g['sa']
+        A += np.outer(ra, ra); rhs += ra * g['sb']
+    A += lam * np.eye(n)
     A[0, 0] -= lam                       # don't penalize the intercept
-    w = np.linalg.solve(A, X.T @ y)
-    return w
+    return np.linalg.solve(A, rhs)
 
 
 def predict_side(w, enc, league_home, opp, team, opp_team):

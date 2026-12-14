@@ -119,12 +119,14 @@ class Enc:
 
 
 def fit(enc, gs, lam=LAM):
-    X, y = [], []
+    n = 1 + 2 * enc.nA + 2 * enc.nB
+    A = np.zeros((n, n)); rhs = np.zeros(n)
     for g in gs:
-        rh, ra = enc.rows(g); X += [rh, ra]; y += [g['sa'], g['sb']]
-    X = np.array(X); y = np.array(y, float)
-    A = X.T @ X + lam * np.eye(X.shape[1]); A[0, 0] -= lam
-    return np.linalg.solve(A, X.T @ y)
+        rh, ra = enc.rows(g)
+        A += np.outer(rh, rh); rhs += rh * g['sa']
+        A += np.outer(ra, ra); rhs += ra * g['sb']
+    A += lam * np.eye(n); A[0, 0] -= lam
+    return np.linalg.solve(A, rhs)
 
 
 def side_pred(w, enc, own, opp, t_own, t_opp):

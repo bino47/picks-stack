@@ -65,14 +65,13 @@ class Enc:
 
 
 def fit_ridge(enc, games, lam=LAM):
-    X, y = [], []
+    A = np.zeros((enc.n, enc.n)); rhs = np.zeros(enc.n)
     for g in games:
-        X.append(enc._row(g['a'], g['b'], g['ta'], g['tb'])); y.append(g['sa'])
-        X.append(enc._row(g['b'], g['a'], g['tb'], g['ta'])); y.append(g['sb'])
-    X = np.array(X); y = np.array(y, dtype=float)
-    A = X.T @ X + lam * np.eye(enc.n)
+        r = enc._row(g['a'], g['b'], g['ta'], g['tb']); A += np.outer(r, r); rhs += r * g['sa']
+        r = enc._row(g['b'], g['a'], g['tb'], g['ta']); A += np.outer(r, r); rhs += r * g['sb']
+    A += lam * np.eye(enc.n)
     A[0, 0] -= lam
-    return np.linalg.solve(A, X.T @ y)
+    return np.linalg.solve(A, rhs)
 
 
 def _score_dist(w, enc, g, prior_games):
