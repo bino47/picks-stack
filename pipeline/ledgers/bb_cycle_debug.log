@@ -1,23 +1,26 @@
-cycle 2026-12-14T13:02:14Z
+cycle 2026-12-14T13:13:07Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2490, forecasting...
-edges: forecast 126.1s (nA=114)
-edges: feed 0.3s (10 fixtures)
+edges: forecast 186.4s (nA=114)
+edges: feed 1.0s (11 fixtures)
 EV  +29.9%  CHA Hornets (MIST) - DEN Nuggets (ORDER)     TOTAL   U 119.5                      @-120  p=0.708
 EV  +22.8%  BKN Nets (SAINT JR) - MIA Heat (AXE)         TOTAL   U 118.5                      @-120  p=0.670
 EV  +17.6%  CHA Hornets (HYPER) - DEN Nuggets (SHELL)    TOTAL   O 107.5                      @-120  p=0.642
 EV  +14.0%  CHI Bulls (HAWK) - TOR Raptors (SPECTER)     TOTAL   U 108.5                      @-120  p=0.622
-EV  +10.7%  CHA Hornets (HYPER) - DEN Nuggets (SHELL)    SPREAD  CHA Hornets (HYPER) (+3.5)   @-110  p=0.580
 EV   +8.5%  CHA Hornets (MIST) - DEN Nuggets (ORDER)     SPREAD  CHA Hornets (MIST) (+1.5)    @-110  p=0.568
+EV   +8.5%  DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) TOTAL   U 119.5                      @-120  p=0.592
+EV   +8.0%  DAL Mavericks (CHARM) - ORL Magic (DOUBLEFOU ML      DAL Mavericks (CHARM)        @-105  p=0.553
 EV   +3.5%  CHI Bulls (HAWK) - TOR Raptors (SPECTER)     SPREAD  CHI Bulls (HAWK) (-4.5)      @-130  p=0.585
 EV   +3.5%  DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) ML      DAL Mavericks (CARNAGE)      @-120  p=0.564
-EV   +2.0%  DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) SPREAD  ORL Magic (OUTLAW) (-1.5)    @100  p=0.510
-EV   -6.5%  BKN Nets (SAINT JR) - MIA Heat (AXE)         SPREAD  BKN Nets (SAINT JR) (+2.5)   @-110  p=0.490
-rows: 5 (with odds: 5)
+EV   +1.1%  DAL Mavericks (CHARM) - ORL Magic (DOUBLEFOU TOTAL   U 108.5                      @-120  p=0.552
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+NEW bb | DAL Mavericks (CARNAGE) - ORL Magic (OUTLAW) | TOTAL Under 119.5 pts @-120 | p=0.592 EV=+8.5% | stake $39.30
+NEW bb | DAL Mavericks (CHARM) - ORL Magic (DOUBLEFOUR) | ML DAL Mavericks (CHARM) @-105 | p=0.553 EV=+8.0% | stake $32.95
+NEW bb | DAL Mavericks (CHARM) - ORL Magic (DOUBLEFOUR) | TOTAL Under 108.5 pts @-120 | p=0.552 EV=+1.1% | stake $5.40
+bb new picks: 3 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1364 settled 721W-638L-5P  ROI=+1.1%  pnl=$571.83  open=20
+bb ledger: 1365 settled 722W-638L-5P  ROI=+1.1%  pnl=$602.18  open=22
