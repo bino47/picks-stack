@@ -210,13 +210,16 @@ def pick():
 
     fd = fd_nba_totals()
     known = set()
+    ledger = []
     if os.path.exists(LEDGER):
         for l in open(LEDGER):
             l = l.strip()
             if not l:
                 continue
             try:
-                known.add(json.loads(l).get('key'))
+                row = json.loads(l)
+                ledger.append(row)
+                known.add(row.get('key'))
             except Exception:
                 pass
 
@@ -277,6 +280,18 @@ def pick():
                      'web': web, 'app': app})
 
     if rows:
+        # migration: expire LEGACY pair-keyed open rows (self2kou:A:B) superseded
+        # by a new-format per-game row for the same pair+side+line — otherwise
+        # the same bet sits on the board twice (double stake).
+        new_ids = {(r.get('home'), r.get('away'), str(r.get('side'))) for r in rows}
+        for o in ledger:
+            if o.get('status') != 'open':
+                continue
+            old_key = str(o.get('key') or '')
+            if old_key.count(':') == 2 and old_key.startswith('self2kou:'):
+                if (o.get('home'), o.get('away'), str(o.get('side'))) in new_ids:
+                    o['status'] = 'expired'
+                    o['note'] = 'superseded by per-game key'
         with open(LEDGER, 'a') as fh:
             for r in rows:
                 fh.write(json.dumps(r) + '\n')
@@ -315,8 +330,23 @@ def settle():
 
     now = time.time()
     changed = 0
+    # legacy-format open rows (self2kou:PAIR) that a new-format open row for the
+    # same game+side supersedes -> expire (the same bet sat on the board twice)
+    def _keyfmt(k):
+        p = str(k or '').split(':')
+        if len(p) == 3 and p[0] == 'self2kou':
+            return 'new' if p[1].isdigit() else 'legacy'
+        return 'other'
+    new_open = {(o.get('home'), o.get('away'), str(o.get('side')))
+                for o in rows if o.get('status') == 'open' and _keyfmt(o.get('key')) == 'new'}
     for o in rows:
         if o.get('status') != 'open':
+            continue
+        if _keyfmt(o.get('key')) == 'legacy' and \
+                (o.get('home'), o.get('away'), str(o.get('side'))) in new_open:
+            o['status'] = 'expired'
+            o['note'] = 'superseded by per-game key'
+            changed += 1
             continue
         pair = tuple(sorted((o.get('home'), o.get('away'))))
         # match the REALIZED game: prefer tip-time proximity (a pair rematches

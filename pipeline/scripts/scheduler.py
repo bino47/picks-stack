@@ -1232,6 +1232,70 @@ def _fd_slip_fd_h2h(o):
     return None, None
 
 
+def _board_game_pair(b):
+    t = set(re.findall(r'\(([A-Za-z0-9]+)\)', str(b.get('ga') or ''))) | \
+        set(re.findall(r'\(([A-Za-z0-9]+)\)', str(b.get('gb') or '')))
+    if len(t) < 2:
+        t = {str(b.get('ga') or '')[:14].upper(), str(b.get('gb') or '')[:14].upper()}
+    return tuple(sorted(t))
+
+
+def _board_total_side(b):
+    m = re.match(r'(Over|Under)\b', str(b.get('side') or ''), re.I)
+    return m.group(1).title() if m else None
+
+
+def _board_mid(b):
+    m = re.search(r'marketId(?:%5B0%5D|\[0\])?=([0-9.]+)', str(b.get('web') or ''))
+    return m.group(1) if m else None
+
+
+def _dedupe_board_bets(bets):
+    """SAFETY NET (user: 'make sure I'm never betting both sides of the same
+    game'). Applied to everything /board serves:
+      1. identical key -> one row;
+      2. same game + same total side + same marketId (or same line) -> one row
+         (same bet twice = double stake, never a second opinion);
+      3. same game offered BOTH Over and Under -> keep the self2kou (ridge)
+         side when it is one of them, else keep the first; the loser is dropped.
+      Rematches are different GAMES (different marketId) and survive."""
+    out, seen_keys = [], set()
+    others, totals = [], {}
+    for b in bets:
+        k = b.get('key') or ''
+        if k and k in seen_keys:
+            continue
+        if k:
+            seen_keys.add(k)
+        if 'total' in str(b.get('market') or '').lower():
+            side = _board_total_side(b)
+            if side:
+                totals.setdefault(_board_game_pair(b), {}).setdefault(side, []).append(b)
+                continue
+        others.append(b)
+    for pair, sides in totals.items():
+        keep_side = None
+        if len(sides) > 1:
+            ours = [s for s, rows in sides.items() if any(r.get('kind') == 'self2kou' for r in rows)]
+            if len(ours) == 1:
+                keep_side = ours[0]
+        for side, rows in sides.items():
+            if keep_side and side != keep_side:
+                continue
+            seen_ids, first = set(), None
+            for r in rows:
+                mid = _board_mid(r)
+                ident = ('mid', mid) if mid else ('line', str(r.get('side') or ''))
+                if ident in seen_ids:
+                    continue
+                seen_ids.add(ident)
+                if first is None:
+                    first = r
+                out.append(r)
+    out.extend(others)
+    return out
+
+
 def board_bets_cached(ttl=60.0):
     """Memoize board_bets(): the N FanDuel event-page lookups it performs run once
     per ttl, not on every /board poll — the 'board is slow' fix."""
@@ -3234,6 +3298,9 @@ class H(BaseHTTPRequestHandler):
                                                              'Borgata twin'))
                         or (b.get('league') or '') in ('tt', 'battle8', 'volta6')
                         or (b.get('kind') or '') == 'esb']
+            # 2026-12-14: safety net — never serve the same bet twice or both
+            # sides of the same game total (user faded himself on a double-list).
+            bets = _dedupe_board_bets(bets)
             body = json.dumps({'at': dt.datetime.utcnow().isoformat() + 'Z',
                                'live': True, 'why': '', 'title': 'Picks board — The Model',
                                'checkedAt': dt.datetime.utcnow().isoformat() + 'Z',
