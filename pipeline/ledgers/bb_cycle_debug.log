@@ -1,24 +1,21 @@
-cycle 2026-12-14T03:22:06Z
+cycle 2026-12-14T03:32:11Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2429, forecasting...
-edges: forecast 108.2s (nA=114)
-edges: feed 0.6s (13 fixtures)
-EV  +45.8%  CHA Hornets (GODFATHER) - DEN Nuggets (GENER TOTAL   U 119.5                      @-115  p=0.780
-EV  +42.1%  ORL Magic (CURSE) - CHA Hornets (HOLLOW)     TOTAL   U 117.5                      @-120  p=0.775
-EV  +33.0%  DAL Mavericks (AZURE) - DEN Nuggets (AQUA)   SPREAD  DAL Mavericks (AZURE) (+3.5) @-110  p=0.697
-EV  +16.4%  CHA Hornets (GODFATHER) - DEN Nuggets (GENER SPREAD  DEN Nuggets (GENERAL) (+4.5) @-120  p=0.635
-EV   +9.4%  DAL Mavericks (TAAPZ) - DEN Nuggets (LANES)  SPREAD  DAL Mavericks (TAAPZ) (-3.5) @-130  p=0.618
+edges: corpus=2431, forecasting...
+edges: forecast 117.6s (nA=114)
+edges: feed 0.3s (13 fixtures)
+EV  +46.1%  CHA Hornets (GODFATHER) - DEN Nuggets (GENER TOTAL   U 119.5                      @-115  p=0.782
+EV  +32.7%  DAL Mavericks (AZURE) - DEN Nuggets (AQUA)   SPREAD  DAL Mavericks (AZURE) (+3.5) @-110  p=0.695
+EV  +15.8%  CHA Hornets (GODFATHER) - DEN Nuggets (GENER SPREAD  DEN Nuggets (GENERAL) (+4.5) @-120  p=0.632
+EV   +7.6%  DAL Mavericks (TAAPZ) - DEN Nuggets (LANES)  SPREAD  DAL Mavericks (TAAPZ) (-3.5) @-130  p=0.608
 EV   +7.2%  DEN Nuggets (HUNCHO) - DAL Mavericks (SPARKZ TOTAL   U 114.5                      @-120  p=0.585
-EV   +5.3%  ORL Magic (CURSE) - CHA Hornets (HOLLOW)     SPREAD  CHA Hornets (HOLLOW) (+1.5)  @-110  p=0.552
-EV   +4.8%  CHA Hornets (CHIEF) - ORL Magic (PRODIGY)    TOTAL   U 116.5                      @-120  p=0.572
-EV   +4.2%  DAL Mavericks (TAAPZ) - DEN Nuggets (LANES)  TOTAL   O 111.5                      @-120  p=0.568
-EV   +2.4%  NY Knicks (UNDERRATED) - BOS Celtics (COMMAN TOTAL   U 105.5                      @-120  p=0.558
-rows: 8 (with odds: 7)
+EV   +3.3%  DAL Mavericks (TAAPZ) - DEN Nuggets (LANES)  TOTAL   O 111.5                      @-120  p=0.563
+EV   -0.6%  DEN Nuggets (HUNCHO) - DAL Mavericks (SPARKZ SPREAD  DAL Mavericks (SPARKZ) (+1.5 @-130  p=0.562
+EV   -1.6%  DAL Mavericks (AZURE) - DEN Nuggets (AQUA)   TOTAL   U 107.5                      @-120  p=0.537
+rows: 6 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | CHA Hornets (GODFATHER) - DEN Nuggets (GENERAL) | TOTAL Under 119.5 pts @-115 | p=0.700 EV=+45.8% | stake $30.66
-bb new picks: 1 (scan rows: 8)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1312 settled 688W-619L-5P  ROI=+0.4%  pnl=$226.29  open=27
+bb ledger: 1313 settled 689W-619L-5P  ROI=+0.5%  pnl=$250.64  open=26
