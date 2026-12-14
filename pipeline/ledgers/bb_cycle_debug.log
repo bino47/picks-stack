@@ -1,21 +1,25 @@
-cycle 2026-12-14T07:30:26Z
+cycle 2026-12-14T07:40:37Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2454, forecasting...
-edges: forecast 126.1s (nA=114)
-edges: feed 0.6s (9 fixtures)
-EV  +61.5%  TOR Raptors (MIST) - CHI Bulls (CHARM)       ML      CHI Bulls (CHARM)            @205  p=0.529
+edges: corpus=2455, forecasting...
+edges: forecast 101.8s (nA=114)
+edges: feed 0.3s (11 fixtures)
+EV  +42.3%  TOR Raptors (MIST) - CHI Bulls (CHARM)       ML      CHI Bulls (CHARM)            @160  p=0.547
+EV  +40.2%  DEN Nuggets (AXE) - ORL Magic (SPECTER)      TOTAL   U 123.5                      @-120  p=0.765
 EV  +38.1%  TOR Raptors (MIST) - CHI Bulls (CHARM)       TOTAL   U 114.5                      @-120  p=0.753
-EV  +30.8%  CHI Bulls (CHARM) - BKN Nets (DOUBLEFOUR)    TOTAL   U 115.5                      @-120  p=0.713
-EV  +30.8%  DAL Mavericks (SAINT JR) - CHA Hornets (HAWK SPREAD  CHA Hornets (HAWK) (+1.5)    @-110  p=0.685
+EV  +30.4%  DAL Mavericks (SAINT JR) - CHA Hornets (HAWK SPREAD  CHA Hornets (HAWK) (+1.5)    @-110  p=0.683
 EV  +16.7%  OKC Thunder (CARNAGE) - NY Knicks (HYPER)    TOTAL   U 119.5                      @-120  p=0.637
-EV   +3.9%  DAL Mavericks (SAINT JR) - CHA Hornets (HAWK TOTAL   U 107.5                      @-120  p=0.567
+EV   +7.9%  BOS Celtics (OUTLAW) - LA Lakers (SHELL)     TOTAL   O 104.5                      @-120  p=0.588
+EV   +3.6%  DAL Mavericks (SAINT JR) - CHA Hornets (HAWK TOTAL   U 107.5                      @-120  p=0.565
 EV   +2.1%  OKC Thunder (CARNAGE) - NY Knicks (HYPER)    SPREAD  NY Knicks (HYPER) (+1.5)     @-110  p=0.535
-EV   +2.0%  CHI Bulls (CHARM) - BKN Nets (DOUBLEFOUR)    SPREAD  CHI Bulls (CHARM) (-1.5)     @-130  p=0.577
-rows: 6 (with odds: 4)
+EV   +0.5%  DEN Nuggets (AXE) - ORL Magic (SPECTER)      SPREAD  ORL Magic (SPECTER) (+1.5)   @-110  p=0.527
+EV   +0.2%  BOS Celtics (OUTLAW) - LA Lakers (SHELL)     SPREAD  BOS Celtics (OUTLAW) (+2.5)  @-110  p=0.525
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | BOS Celtics (OUTLAW) - LA Lakers (SHELL) | TOTAL Over 104.5 pts @-120 | p=0.588 EV=+7.9% | stake $33.29
+NEW bb | DEN Nuggets (AXE) - ORL Magic (SPECTER) | TOTAL Under 123.5 pts @-120 | p=0.700 EV=+40.2% | stake $35.32
+bb new picks: 2 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1330 settled 701W-624L-5P  ROI=+0.8%  pnl=$412.62  open=32
+bb ledger: 1331 settled 701W-625L-5P  ROI=+0.7%  pnl=$378.70  open=33
