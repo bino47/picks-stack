@@ -1,1 +1,17 @@
-cycle 2026-12-14T06:50:59Z
+cycle 2026-12-14T07:01:05Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2452, forecasting...
+edges: forecast 116.2s (nA=114)
+edges: feed 0.4s (9 fixtures)
+EV  +31.4%  CHA Hornets (HAWK) - ORL Magic (SPECTER)     SPREAD  CHA Hornets (HAWK) (+1.5)    @-110  p=0.688
+EV  +30.8%  TOR Raptors (MIST) - MIA Heat (ORDER)        TOTAL   U 115.5                      @-120  p=0.713
+EV  +30.8%  CHI Bulls (CHARM) - BKN Nets (DOUBLEFOUR)    TOTAL   U 115.5                      @-120  p=0.713
+EV  +16.7%  CHA Hornets (HAWK) - ORL Magic (SPECTER)     TOTAL   U 111.5                      @-120  p=0.637
+EV  +16.4%  OKC Thunder (CARNAGE) - NY Knicks (HYPER)    SPREAD  NY Knicks (HYPER) (+3.5)     @-110  p=0.610
+EV  +16.4%  NY Knicks (HYPER) - LA Lakers (SHELL)        TOTAL   O 101.5                      @-120  p=0.635
+EV  +15.5%  NY Knicks (HYPER) - LA Lakers (SHELL)        ML      NY Knicks (HYPER)            @110  p=0.550
+EV   +2.0%  CHI Bulls (CHARM) - BKN Nets (DOUBLEFOUR)    SPREAD  CHI Bulls (CHARM) (-1.5)     @-130  p=0.577
+EV   +1.4%  OKC Thunder (CARNAGE) - NY Knicks (HYPER)    TOTAL   U 117.5                      @-120  p=0.553
+EV   -0.1%  TOR Raptors (MIST) - MIA Heat (ORDER)        SPREAD  MIA Heat (ORDER) (+1.5)      @-110  p=0.523
+rows: 6 (with odds: 5)
