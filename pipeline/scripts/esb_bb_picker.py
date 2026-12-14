@@ -51,6 +51,21 @@ EV_BAR_TOTAL = 0.0     # min EV for the UNDER slot. 2K O/U is the user's real ed
                        # the volume the user bets for $hundreds/day.
 OVER_EV_BAR = 0.05     # OVERS need a richer edge: settled record shows 2K overs bleed
                        # (-3.1%) while unders pay (+6.8%); same over-bias as FIFA totals.
+# Line rule (backtested 2026-12-14, +3.6% ROI on 177 bets vs -2.0% raw): the 2K total
+# mean-reverts. OVER only on a LOW line [100,105); UNDER only on a HIGH line (>110).
+# Never OVER a sub-100 "phantom" line (that bucket is -53%). Skip the middle and the
+# over-side above 105 — those are the -120 vig grind.
+OU_OVER_LO = 100.0
+OU_OVER_HI = 105.0     # exclusive upper bound
+OU_UNDER_LO = 110.0    # exclusive lower bound
+
+def _ou_line(side):
+    """'Over 113.5 pts' / 'Under 104.5' -> ('over'|'under', line) or (None, None)."""
+    m = re.search(r'(over|under)\s*(\d+(?:\.\d+)?)', str(side or ''), re.I)
+    if not m:
+        return None, None
+    return m.group(1).lower(), float(m.group(2))
+
 MAX_DEC = 4.0          # longshot cap: skip anything worse than +300
 KELLY_FRAC = 0.25
 MIN_STAKE = 5.0
@@ -280,6 +295,11 @@ def pick():
             if not dec or dec < 1.01 or dec > MAX_DEC:
                 continue        # longshot cap / malformed price
             if e['mkt'] in ('TOTAL', 'Total'):
+                ou, ln = _ou_line(e.get('side'))
+                if ou == 'over' and not (OU_OVER_LO <= ln < OU_OVER_HI):
+                    continue          # over outside the low-line sweet spot [100,105)
+                if ou == 'under' and not (ln > OU_UNDER_LO):
+                    continue          # under must clear the high-line floor (>110)
                 if best_total is None or e['ev'] > best_total[0]['ev']:
                     best_total = (e, dec)
             elif e['mkt'] == 'SPREAD' and not SPREAD_ON:
