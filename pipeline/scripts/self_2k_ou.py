@@ -49,6 +49,12 @@ MIN_GAMES = 5        # min corpus games per gamer-pair before pricing (thin-pool
                      # the +71%-EV junk came from 1-game pairs). Faithful to the desktop
                      # in every other respect; this only skips pairs with no real history.
 EV_BAR = 0.03        # min EV to log a pick (3% — surfaces the real edge, trims noise)
+# Line rule (backtested 2026-12-14 on the 2K totals, +3.6% ROI vs -2.0% raw): the total
+# mean-reverts. OVER only on a LOW line [100,105); UNDER only on a HIGH line (>110).
+# Never OVER a sub-100 phantom line (that bucket is -53%). Skip the middle vig grind.
+OU_OVER_LO = 100.0
+OU_OVER_HI = 105.0
+OU_UNDER_LO = 110.0
 FD_TTL = 240.0       # cache the FD feed 4 min (the desktop uses the same TTL)
 
 
@@ -248,6 +254,11 @@ def pick():
         ev_o = p_over * tot['over'] - 1.0
         ev_u = (1.0 - p_over) * tot['under'] - 1.0
         over = ev_o >= ev_u
+        # Line rule: OVER only on a low line [100,105); UNDER only on a high line (>110).
+        if over and not (OU_OVER_LO <= line < OU_OVER_HI):
+            continue
+        if (not over) and not (line > OU_UNDER_LO):
+            continue
         side = 'Over' if over else 'Under'
         p = p_over if over else (1.0 - p_over)
         ev = ev_o if over else ev_u
