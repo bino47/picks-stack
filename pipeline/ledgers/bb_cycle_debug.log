@@ -1,20 +1,7 @@
-cycle 2026-12-15T00:14:28Z
-[bb:esb_bb_edges.py] rc=0
-edges: start
-edges: corpus=2556, forecasting...
-edges: forecast 221.6s (nA=114)
-edges: feed 0.9s (12 fixtures)
-EV  +69.3%  CLE Cavaliers (HORROR) - MEM Grizzlies (SPAR TOTAL   U 126.5                      @-120  p=0.923
-EV  +41.3%  OKC Thunder (ADMIRAL) - BOS Celtics (AQUA)   SPREAD  BOS Celtics (AQUA) (+5.5)    @-110  p=0.740
-EV  +32.4%  CHA Hornets (CHIEF) - DEN Nuggets (LANES)    SPREAD  CHA Hornets (CHIEF) (+3.5)   @-110  p=0.693
-EV  +30.3%  CHA Hornets (CHIEF) - DEN Nuggets (LANES)    ML      CHA Hornets (CHIEF)          @140  p=0.543
-EV  +28.0%  ORL Magic (THOR) - DAL Mavericks (ADMIRAL)   TOTAL   U 110.5                      @-120  p=0.698
-EV  +19.7%  DAL Mavericks (CASCADE) - DEN Nuggets (QUEEN SPREAD  DEN Nuggets (QUEEN) (+7.5)   @-130  p=0.677
-EV  +19.5%  OKC Thunder (QUEEN) - BOS Celtics (LEGACY)   SPREAD  OKC Thunder (QUEEN) (+1.5)   @-120  p=0.652
-EV  +16.1%  CHI Bulls (GRAVITY) - MIA Heat (GODFATHER)   TOTAL   U 117.5                      @-120  p=0.633
-EV  +12.3%  CHI Bulls (GRAVITY) - MIA Heat (GODFATHER)   SPREAD  CHI Bulls (GRAVITY) (+4.5)   @-130  p=0.635
-EV  +10.0%  DAL Mavericks (CASCADE) - DEN Nuggets (QUEEN TOTAL   U 112.5                      @-120  p=0.600
-rows: 7 (with odds: 7)
+cycle 2026-12-15T00:24:35Z
+[bb:esb_bb_edges.py] EXC Command '['/usr/local/bin/python', '/app/scripts/esb_bb_edges.py']' timed out after 240 seconds
+[bb:esb_bb_edges.py] PARTIAL STDOUT
+b'edges: start\nedges: corpus=2558, forecasting...\n'
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
