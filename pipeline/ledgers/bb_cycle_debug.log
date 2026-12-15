@@ -1,17 +1,22 @@
-cycle 2026-12-15T09:32:06Z
+cycle 2026-12-15T09:42:15Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2607, forecasting...
-edges: forecast 129.1s (nA=114)
-edges: feed 0.8s (12 fixtures)
-EV  +44.5%  CHA Hornets (RAMZ) - DEN Nuggets (DEFIANT)   TOTAL   U 129.5                      @-120  p=0.788
+edges: corpus=2608, forecasting...
+edges: forecast 154.7s (nA=114)
+edges: feed 1.0s (11 fixtures)
 EV  +41.5%  OKC Thunder (EXO) - NY Knicks (HYPER)        TOTAL   U 121.5                      @-120  p=0.772
 EV  +31.1%  CHA Hornets (RAMZ) - DAL Mavericks (SAINT JR TOTAL   U 115.5                      @-120  p=0.715
 EV  +30.8%  TOR Raptors (THIEF) - BKN Nets (VULTURE)     TOTAL   U 113.5                      @-120  p=0.713
 EV  +28.0%  LA Lakers (SHELL) - NY Knicks (HYPER)        TOTAL   O 101.5                      @-120  p=0.698
-EV  +23.1%  LA Lakers (SHELL) - NY Knicks (HYPER)        SPREAD  LA Lakers (SHELL) (+3.5)     @-110  p=0.645
+EV  +22.8%  LA Lakers (SHELL) - NY Knicks (HYPER)        SPREAD  LA Lakers (SHELL) (+3.5)     @-110  p=0.643
+EV  +20.4%  BKN Nets (VULTURE) - TOR Raptors (THIEF)     TOTAL   U 112.5                      @-120  p=0.657
 EV  +16.9%  TOR Raptors (THIEF) - BKN Nets (VULTURE)     ML      BKN Nets (VULTURE)           @105  p=0.570
 EV  +13.4%  OKC Thunder (EXO) - NY Knicks (HYPER)        ML      NY Knicks (HYPER)            @105  p=0.553
+EV  +11.4%  BKN Nets (VULTURE) - TOR Raptors (THIEF)     ML      BKN Nets (VULTURE)           @-105  p=0.570
 EV  +10.3%  CHA Hornets (RAMZ) - DAL Mavericks (SAINT JR SPREAD  CHA Hornets (RAMZ) (+1.5)    @-140  p=0.643
-EV   -0.7%  DEN Nuggets (DEFIANT) - DAL Mavericks (SAINT TOTAL   O 113.5                      @-120  p=0.542
-rows: 9 (with odds: 7)
+rows: 8 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+NEW bb | BKN Nets (VULTURE) - TOR Raptors (THIEF) | ML BKN Nets (VULTURE) @-105 | p=0.570 EV=+11.4% | stake $24.54
+bb new picks: 1 (scan rows: 8)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
