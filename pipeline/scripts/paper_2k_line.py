@@ -11,10 +11,14 @@ this script. Run `pick` (every cycle) + `settle` + `report`.
 Ledger: history/paper_2k_v1.jsonl and history/paper_2k_v2.jsonl
 """
 import json, os, re, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)   # scheduler runs with -I, which strips the script dir from sys.path
+
 from self_2k_ou import fd_nba_totals
 from esb_bb_picker import fetch_ended, _grade, _tags, TOK, LEAGUE
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
 V1_LEDGER = os.path.join(HIST, 'paper_2k_v1.jsonl')
 V2_LEDGER = os.path.join(HIST, 'paper_2k_v2.jsonl')
