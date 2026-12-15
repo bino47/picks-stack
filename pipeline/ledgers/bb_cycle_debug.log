@@ -1,8 +1,8 @@
-cycle 2026-12-15T22:30:09Z
+cycle 2026-12-15T22:33:14Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2695, forecasting...
-edges: forecast 57.9s (nA=114)
+edges: forecast 19.1s (nA=114)
 edges: feed 0.3s (15 fixtures)
 EV  +25.9%  OKC Thunder (BULLSEYE) - LA Lakers (CURSE)   TOTAL   U 113.5                      @-120  p=0.687
 EV  +12.4%  CLE Cavaliers (NIGHTHAWK) - MIL Bucks (SPOOK TOTAL   O 107.5                      @-120  p=0.613
