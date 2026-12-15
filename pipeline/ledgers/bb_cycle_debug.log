@@ -1,8 +1,8 @@
-cycle 2026-12-15T21:50:44Z
+cycle 2026-12-15T21:59:54Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2691, forecasting...
-edges: forecast 39.8s (nA=114)
+edges: forecast 62.1s (nA=114)
 edges: feed 0.2s (15 fixtures)
 EV  +17.0%  MIL Bucks (SPOOKY) - MEM Grizzlies (MYTH)    TOTAL   U 110.5                      @-120  p=0.638
 EV  +11.5%  MIA Heat (OCEAN) - CHI Bulls (MARINE)        TOTAL   U 110.5                      @-120  p=0.608
