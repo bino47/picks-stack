@@ -1,1 +1,24 @@
-cycle 2026-12-14T23:55:10Z
+cycle 2026-12-15T00:05:16Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2555, forecasting...
+edges: forecast 211.2s (nA=114)
+edges: feed 1.0s (13 fixtures)
+EV  +69.3%  CLE Cavaliers (HORROR) - MEM Grizzlies (SPAR TOTAL   U 126.5                      @-120  p=0.923
+EV  +41.3%  OKC Thunder (ADMIRAL) - BOS Celtics (AQUA)   SPREAD  BOS Celtics (AQUA) (+5.5)    @-110  p=0.740
+EV  +35.4%  CHA Hornets (CHIEF) - DEN Nuggets (LANES)    ML      CHA Hornets (CHIEF)          @140  p=0.564
+EV  +33.3%  CHA Hornets (CHIEF) - DEN Nuggets (LANES)    SPREAD  CHA Hornets (CHIEF) (+3.5)   @-110  p=0.698
+EV  +31.1%  MIA Heat (SPARKZ) - BKN Nets (MYTH)          TOTAL   U 113.5                      @-120  p=0.715
+EV  +29.5%  MIA Heat (SPARKZ) - BKN Nets (MYTH)          SPREAD  BKN Nets (MYTH) (+3.5)       @-110  p=0.678
+EV  +28.0%  ORL Magic (THOR) - DAL Mavericks (ADMIRAL)   TOTAL   U 110.5                      @-120  p=0.698
+EV  +21.6%  LA Lakers (LANES) - BOS Celtics (HUNCHO)     SPREAD  BOS Celtics (HUNCHO) (+4.5)  @-110  p=0.637
+EV  +19.5%  OKC Thunder (QUEEN) - BOS Celtics (LEGACY)   SPREAD  OKC Thunder (QUEEN) (+1.5)   @-120  p=0.652
+EV  +16.1%  CHI Bulls (GRAVITY) - MIA Heat (GODFATHER)   TOTAL   U 117.5                      @-120  p=0.633
+rows: 9 (with odds: 9)
+[bb:esb_bb_picker.py] rc=0
+NEW bb | CHA Hornets (CHIEF) - DEN Nuggets (LANES) | ML CHA Hornets (CHIEF) @140 | p=0.564 EV=+35.4% | stake $25.04
+bb new picks: 1 (scan rows: 9)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1404 settled 733W-666L-5P  ROI=+0.0%  pnl=$1.54  open=16
