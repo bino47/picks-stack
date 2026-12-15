@@ -1,9 +1,9 @@
-cycle 2026-12-15T21:20:29Z
+cycle 2026-12-15T21:30:34Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2688, forecasting...
-edges: forecast 48.9s (nA=114)
-edges: feed 0.2s (15 fixtures)
+edges: forecast 60.5s (nA=114)
+edges: feed 0.3s (14 fixtures)
 EV  +17.0%  MIL Bucks (SPOOKY) - MEM Grizzlies (MYTH)    TOTAL   U 110.5                      @-120  p=0.638
 EV  +13.7%  TOR Raptors (OREZ) - BKN Nets (LANCE)        SPREAD  BKN Nets (LANCE) (+2.5)      @-120  p=0.620
 EV  +13.2%  TOR Raptors (OREZ) - BKN Nets (LANCE)        ML      BKN Nets (LANCE)             @105  p=0.552
