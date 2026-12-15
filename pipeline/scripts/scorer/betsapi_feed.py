@@ -24,6 +24,9 @@ HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
 # us either the root or the history dir as SCORER_HISTORY_DIR
 _FEED_DIR = HIST if os.path.basename(HIST.rstrip('/')) == 'history' else os.path.join(HIST, 'history')
 OUT = os.path.join(_FEED_DIR, 'real_games.json')
+# repo seed carries 67 days of league-tagged fifa+nba results; it restores the
+# long history when /var/data is reset to a shallow window (see _seed_restore).
+SEED = os.path.join(os.path.dirname(HERE), '..', 'seed', 'real_games.json')
 TOK = (os.environ.get('BETSAPI_KEY') or '').strip()
 UA = {'User-Agent': 'Mozilla/5.0'}
 
@@ -86,6 +89,7 @@ def fetch(days, pages):
                     'score': [sa, sb],
                     'teams': (mh.group(1), ma.group(1)),
                     'status': 'MATCH_ENDED', 'start': st,
+                    'league': tag,
                     'src': 'betsapi:' + NICK[lid]})
             if hit_older:
                 break  # walked past the wanted window
@@ -93,6 +97,54 @@ def fetch(days, pages):
             time.sleep(0.4)
         time.sleep(0.3)
     return by_date
+
+
+def _infer_league(g):
+    """Back-fill a missing 'league' from 'src' (pre-fix rows carried src only)."""
+    if g.get('league'):
+        return g.get('league')
+    s = g.get('src') or ''
+    if 'bb_gg_4x5' in s:
+        return 'nba'
+    if 'battle8' in s or 'volta6' in s or 'h2hggl8' in s:
+        return 'fifa'
+    return None
+
+
+def _migrate_and_restore(cur):
+    """(1) back-fill 'league' on rows that carry only 'src' — the Elo/gpg
+    consumers filter on league=='fifa', so src-only rows were silently dropped;
+    (2) merge the repo seed's long fifa/nba history so the corpus survives a
+    shallow /var/data reset. Idempotent (skips sigs already present)."""
+    fixed = 0
+    for day, gs in cur.get('by_date', {}).items():
+        for g in gs:
+            lg = _infer_league(g)
+            if lg and g.get('league') != lg:
+                g['league'] = lg
+                fixed += 1
+    seen = set()
+    for day, gs in cur.get('by_date', {}).items():
+        for g in gs:
+            seen.add((day, tuple(g.get('aliases') or []), g.get('start')))
+    try:
+        seed = json.load(open(SEED, encoding='utf-8'))
+    except Exception:
+        seed = {}
+    added = 0
+    for day, gs in seed.get('by_date', {}).items():
+        bucket = cur['by_date'].setdefault(day, [])
+        for g in gs:
+            sig = (day, tuple(g.get('aliases') or []), g.get('start'))
+            if sig in seen:
+                continue
+            lg = _infer_league(g)
+            if lg:
+                g['league'] = lg
+            bucket.append(g)
+            seen.add(sig)
+            added += 1
+    return fixed, added
 
 
 def main():
@@ -116,6 +168,9 @@ def main():
         cur = json.load(open(OUT, encoding='utf-8'))
     except Exception:
         cur = {'by_date': {}}
+    fixed, restored = _migrate_and_restore(cur)
+    if fixed or restored:
+        print(f'betsapi_feed: back-filled league on {fixed} rows, restored {restored} from seed')
     merged = 0
     sig_seen = set()
     for day, games in cur.get('by_date', {}).items():

@@ -89,8 +89,10 @@ def ledgers_restore():
         except Exception as e:
             print('ledger restore skipped:', rpath, e)
 
-_CORPUS_TRIM = {   # rpath -> recent days to keep (result corpora exceed the 1MB Contents API cap)
-    'pipeline/corpus/real_games.json': 30,
+_CORPUS_TRIM = {   # rpath -> recent days to keep (result corpora exceed the 1MB Contents API cap;
+                    # the seed merge in betsapi_feed restores full history locally, so the
+                    # backup only needs a recent window)
+    'pipeline/corpus/real_games.json': 6,
 }
 
 def _trim_bytes(rpath, lpath):
