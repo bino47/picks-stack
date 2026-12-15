@@ -1,17 +1,1 @@
-cycle 2026-12-15T08:31:27Z
-[bb:esb_bb_edges.py] rc=0
-edges: start
-edges: corpus=2600, forecasting...
-edges: forecast 169.6s (nA=114)
-edges: feed 2.2s (8 fixtures)
-EV   +7.2%  NY Knicks (HYPER) - BOS Celtics (TD24)       SPREAD  BOS Celtics (TD24) (+2.5)    @-110  p=0.562
-EV   +0.2%  MEM Grizzlies (ZENITH) - CLE Cavaliers (BURS SPREAD  MEM Grizzlies (ZENITH) (-1.5 @-120  p=0.547
-EV   -5.6%  NY Knicks (HYPER) - BOS Celtics (TD24)       TOTAL   U 106.5                      @-120  p=0.515
-EV   -6.7%  MEM Grizzlies (ZENITH) - CLE Cavaliers (BURS TOTAL   U 103.5                      @-125  p=0.518
-rows: 5 (with odds: 2)
-[bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
-[bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
-[bb:esb_bb_picker.py] rc=0
-bb ledger: 1410 settled 735W-670L-5P  ROI=-0.1%  pnl=$-44.26  open=11
+cycle 2026-12-15T08:51:42Z
