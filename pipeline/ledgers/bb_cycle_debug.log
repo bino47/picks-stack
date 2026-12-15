@@ -1,1 +1,15 @@
-cycle 2026-12-15T17:45:18Z
+cycle 2026-12-15T17:55:23Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2663, forecasting...
+edges: forecast 32.4s (nA=114)
+edges: feed 0.2s (8 fixtures)
+EV  +24.6%  OKC Thunder (BURST) - BOS Celtics (ALUCARD)  TOTAL   U 105.5                      @-115  p=0.667
+EV  +17.0%  CHA Hornets (BOT) - DEN Nuggets (VULTURE)    TOTAL   O 109.5                      @-120  p=0.638
+EV  +12.1%  DEN Nuggets (TD24) - ORL Magic (EXO)         ML      DEN Nuggets (TD24)           @110  p=0.534
+EV   +8.8%  OKC Thunder (BURST) - BOS Celtics (ALUCARD)  SPREAD  OKC Thunder (BURST) (-2.5)   @-120  p=0.593
+EV   +4.1%  DEN Nuggets (TD24) - ORL Magic (EXO)         SPREAD  ORL Magic (EXO) (-1.5)       @-130  p=0.588
+EV   -7.4%  CHA Hornets (BOT) - DEN Nuggets (VULTURE)    SPREAD  CHA Hornets (BOT) (-1.5)     @-130  p=0.523
+rows: 3 (with odds: 3)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 3)
