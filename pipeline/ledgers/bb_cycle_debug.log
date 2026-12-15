@@ -1,20 +1,16 @@
-cycle 2026-12-15T17:04:58Z
+cycle 2026-12-15T17:15:03Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2657, forecasting...
-edges: forecast 31.8s (nA=114)
-edges: feed 0.7s (10 fixtures)
-EV  +44.0%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      TOTAL   U 108.5                      @-115  p=0.770
+edges: corpus=2659, forecasting...
+edges: forecast 40.7s (nA=114)
+edges: feed 0.3s (7 fixtures)
+EV  +45.8%  CHA Hornets (BOT) - DAL Mavericks (THIEF)    TOTAL   U 121.5                      @-120  p=0.795
 EV  +42.4%  DEN Nuggets (TD24) - CHA Hornets (SHELL)     TOTAL   O 99.5                       @-120  p=0.777
-EV  +23.1%  CHA Hornets (BOT) - DAL Mavericks (THIEF)    TOTAL   U 117.5                      @-120  p=0.672
 EV   +6.3%  DEN Nuggets (TD24) - CHA Hornets (SHELL)     SPREAD  CHA Hornets (SHELL) (-1.5)   @105  p=0.518
-EV   +2.1%  CHA Hornets (BOT) - DAL Mavericks (THIEF)    SPREAD  DAL Mavericks (THIEF) (+1.5) @-110  p=0.535
-EV   -4.9%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      SPREAD  BOS Celtics (ALUCARD) (+1.5) @-125  p=0.528
-EV   -7.4%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF TOTAL   O 108.5                      @-120  p=0.505
-EV   -7.7%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF SPREAD  DAL Mavericks (THIEF) (-1.5) @-110  p=0.483
-rows: 4 (with odds: 4)
+EV   +1.8%  CHA Hornets (BOT) - DAL Mavericks (THIEF)    SPREAD  DAL Mavericks (THIEF) (+1.5) @-110  p=0.533
+rows: 2 (with odds: 2)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+bb new picks: 0 (scan rows: 2)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
