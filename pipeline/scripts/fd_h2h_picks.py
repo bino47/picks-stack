@@ -50,6 +50,9 @@ TOTALS_ON = False         # 2026-12 gate: leave favorite_spread as the ONLY acti
 FAV_SPREAD_DEC_MIN = 2.6  # loose-priced favorite gate: fire -0.5 only when dec > 2.6 (+160).
                           # Those win 51-83% vs ~38% break-even; the old 2%-vs-3way leak let
                           # 2.2-2.6 moderate favorites through (43%, break-even → the -$160 leak)
+ELO_K_SLOPE = 0.003190    # logistic fit of win-prob vs mean-reversion Elo gap (n=396): p_est = sigmoid(slope*gap + int)
+ELO_K_INT = 0.010200      #   gap +100 -> 58%, 0 -> 50%, -100 -> 42%. Used to KELLY-size, not hard-gate.
+KELLY_FRAC = 0.5          # half-Kelly (user sizes half-Kelly, not full)
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
 
@@ -214,11 +217,23 @@ def picks():
                 if r['alias'] and r['alias'] == f['alias']:
                     fav3 = r
             if f['dec'] and f['dec'] > FAV_SPREAD_DEC_MIN:
+                # Elo-gap -> win-prob -> half-Kelly. Sizes by confidence instead of a hard cut:
+                # deep-negative gap -> tiny stake (near zero), strong Elo favorite -> big stake.
+                home_a = _alias(home_nm); away_a = _alias(away_nm)
+                dog_alias = away_a if home_a == f['alias'] else home_a
+                gap = elo.get(f['alias'], BASE) - elo.get(dog_alias, BASE)
+                p_est = 1.0 / (1.0 + math.exp(-(ELO_K_SLOPE * gap + ELO_K_INT)))
+                ev = p_est * f['dec'] - 1.0
+                kelly = ev / (f['dec'] - 1.0) if f['dec'] > 1.0 else 0.0
+                if ev <= 0.0:
+                    continue
                 better = ((f['dec'] - fav3['dec']) / fav3['dec']) if (fav3 and fav3['dec']) else 0.0
                 out.append({'type': 'favorite_spread', 'eventId': eid,
                             'home': home_nm, 'away': away_nm,
                             'side': f['alias'], 'dec': f['dec'], 'edge': better,
                             'hl3': (fav3['dec'] if fav3 else None), 'handicap': f['handicap'],
+                            'elo_gap': round(gap, 0), 'p_est': round(p_est, 4),
+                            'kelly': round(kelly * KELLY_FRAC, 4),
                             'deeplink': _link(f['marketId'], f['sel'], f['handicap'])})
         # ---------------- 3. totals (Total Goals) ----------------
         tg = m.get('total_goals') or []
