@@ -2399,8 +2399,13 @@ def board_bets():
     # frontend scaler then shrinks this to each viewer's own bankroll.
     for b in bets:
         try:
-            if float(b.get('stake') or 0) > MAX_STAKE:
-                b['stake'] = MAX_STAKE
+            # FIFA favorite_spread (kind fd_h2h) sizes at half-Kelly on the
+            # Elo-gap win prob with its own $80 cap (_fifa_spread_stake), and the
+            # other fd_h2h types are flat $5 — so don't crush that lane with the
+            # global flat ceiling; let it keep the $80 confidence scale.
+            cap = FIFA_SPREAD_CAP if b.get('kind') == 'fd_h2h' else MAX_STAKE
+            if float(b.get('stake') or 0) > cap:
+                b['stake'] = cap
         except (TypeError, ValueError):
             pass
     return bets, partner
