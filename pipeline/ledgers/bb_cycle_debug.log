@@ -1,9 +1,9 @@
-cycle 2026-12-15T22:20:04Z
+cycle 2026-12-15T22:30:09Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2695, forecasting...
-edges: forecast 49.3s (nA=114)
-edges: feed 0.2s (15 fixtures)
+edges: forecast 57.9s (nA=114)
+edges: feed 0.3s (15 fixtures)
 EV  +25.9%  OKC Thunder (BULLSEYE) - LA Lakers (CURSE)   TOTAL   U 113.5                      @-120  p=0.687
 EV  +12.4%  CLE Cavaliers (NIGHTHAWK) - MIL Bucks (SPOOK TOTAL   O 107.5                      @-120  p=0.613
 EV  +10.7%  MEM Grizzlies (MYTH) - MIL Bucks (SPOOKY)    SPREAD  MIL Bucks (SPOOKY) (+3.5)    @-110  p=0.580
@@ -14,10 +14,10 @@ EV   +4.4%  BOS Celtics (LANES) - NY Knicks (TAAPZ)      SPREAD  NY Knicks (TAAP
 EV   +3.2%  BKN Nets (LANCE) - MIA Heat (UNDERRATED)     TOTAL   U 113.5                      @-125  p=0.573
 EV   +3.0%  TOR Raptors (HUNCHO) - MIA Heat (OCEAN)      TOTAL   O 109.5                      @-120  p=0.562
 EV   +2.7%  BKN Nets (PRODIGY) - CHI Bulls (MARINE)      TOTAL   U 109.5                      @-120  p=0.560
-rows: 11 (with odds: 8)
+rows: 10 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 11)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1424 settled 743W-676L-5P  ROI=+0.0%  pnl=$23.98  open=4
