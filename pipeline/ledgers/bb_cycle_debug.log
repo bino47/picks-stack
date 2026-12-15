@@ -1,20 +1,20 @@
-cycle 2026-12-15T06:39:15Z
+cycle 2026-12-15T06:49:27Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2589, forecasting...
-edges: forecast 165.2s (nA=114)
-edges: feed 0.4s (10 fixtures)
+edges: corpus=2591, forecasting...
+edges: forecast 128.1s (nA=114)
+edges: feed 0.7s (8 fixtures)
 EV  +17.9%  PHX Suns (ALUCARD) - CLE Cavaliers (BURST)   TOTAL   O 104.5                      @-120  p=0.643
+EV  +15.2%  OKC Thunder (EXO) - BOS Celtics (TD24)       TOTAL   O 104.5                      @-120  p=0.628
 EV  +14.0%  DAL Mavericks (SAINT JR) - CHA Hornets (RAMZ TOTAL   U 113.5                      @-120  p=0.622
-EV  +10.1%  NY Knicks (HYPER) - LA Lakers (SHELL)        SPREAD  LA Lakers (SHELL) (+1.5)     @-110  p=0.577
-EV   +3.9%  PHX Suns (ALUCARD) - CLE Cavaliers (BURST)   SPREAD  CLE Cavaliers (BURST) (+1.5) @-120  p=0.567
+EV   +9.8%  NY Knicks (HYPER) - LA Lakers (SHELL)        SPREAD  LA Lakers (SHELL) (+1.5)     @-110  p=0.575
+EV   +3.3%  PHX Suns (ALUCARD) - CLE Cavaliers (BURST)   SPREAD  CLE Cavaliers (BURST) (+1.5) @-120  p=0.563
 EV   +1.1%  OKC Thunder (EXO) - BOS Celtics (TD24)       SPREAD  OKC Thunder (EXO) (-2.5)     @-130  p=0.572
 EV   +1.1%  NY Knicks (HYPER) - LA Lakers (SHELL)        TOTAL   O 105.5                      @-120  p=0.552
-EV   -3.1%  OKC Thunder (EXO) - BOS Celtics (TD24)       TOTAL   U 108.5                      @-120  p=0.528
 EV   -8.1%  DAL Mavericks (SAINT JR) - CHA Hornets (RAMZ SPREAD  DAL Mavericks (SAINT JR) (+1 @-110  p=0.482
-rows: 6 (with odds: 4)
+rows: 7 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
