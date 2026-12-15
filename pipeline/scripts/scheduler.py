@@ -971,7 +971,8 @@ _FD_EVENTPAGE = ('https://api.sportsbook.fanduel.com/sbapi/event-page'
 _FD_HEADERS = {'x-sportsbook-region': 'nj'}
 _FD_CACHE = {'at': 0.0, 'soccer': {}, 'bball': {}}
 _FD_EP = {}              # eventId:tab -> (ts, event-page JSON)
-_FD_EP_TTL = 120.0       # 2-min cache; a board render resolves N rows, don't re-fetch each
+_FD_EP_TTL = 600.0       # 10-min cache (was 120): fewer event-page round-trips, less RAM churn
+_FD_EP_MAX = 300         # cap the in-memory event-page cache; evict oldest past this (stops the leak)
 _BB_CACHE = {'at': 0.0, 'data': None}   # memoized board_bets() result
 _FD_LOCK = threading.Lock()
 
@@ -998,7 +999,7 @@ def _fd_markets(event_type_id):
     list of {marketId, marketName, runners:[{name,alias,selectionId}]}."""
     now = time.time()
     key = 'soccer' if event_type_id == 1 else 'bball'
-    if now - _FD_CACHE['at'] < 90 and _FD_CACHE[key]:
+    if now - _FD_CACHE['at'] < 300 and _FD_CACHE[key]:
         return _FD_CACHE[key]
     if not _FD_LOCK.acquire(blocking=False):
         return _FD_CACHE[key]
@@ -1087,6 +1088,9 @@ def _fd_eventpage(event_id, tpl):
         return hit[1]
     ep = _fd_get(tpl % (_FD_ACC, event_id), _FD_HEADERS)
     _FD_EP[key] = (now, ep)
+    if len(_FD_EP) > _FD_EP_MAX:          # bound the cache: drop the oldest entries (stops the RAM leak)
+        for _k in sorted(_FD_EP, key=lambda _k: _FD_EP[_k][0])[:len(_FD_EP) - _FD_EP_MAX]:
+            _FD_EP.pop(_k, None)
     return ep
 
 
@@ -1297,7 +1301,7 @@ def _dedupe_board_bets(bets):
     return out
 
 
-def board_bets_cached(ttl=60.0):
+def board_bets_cached(ttl=300.0):
     """Memoize board_bets(): the N FanDuel event-page lookups it performs run once
     per ttl, not on every /board poll — the 'board is slow' fix."""
     now = time.time()
