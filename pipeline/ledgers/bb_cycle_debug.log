@@ -1,1 +1,23 @@
-cycle 2026-12-15T04:58:53Z
+cycle 2026-12-15T05:09:14Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2583, forecasting...
+edges: forecast 185.1s (nA=114)
+edges: feed 0.9s (12 fixtures)
+EV  +65.2%  ORL Magic (THOR) - DEN Nuggets (AQUA)        SPREAD  DEN Nuggets (AQUA) (+9.5)    @115  p=0.768
+EV  +62.6%  CHI Bulls (GRAVITY) - TOR Raptors (KARMA)    TOTAL   O 100.5                      @-120  p=0.887
+EV  +27.9%  CLE Cavaliers (HORROR) - MIL Bucks (MYTH)    SPREAD  MIL Bucks (MYTH) (+4.5)      @-110  p=0.670
+EV  +25.1%  CHA Hornets (CHIEF) - DEN Nuggets (LANES)    SPREAD  CHA Hornets (CHIEF) (+2.5)   @-110  p=0.655
+EV  +23.1%  CHA Hornets (CHIEF) - DEN Nuggets (LANES)    TOTAL   U 124.5                      @-120  p=0.672
+EV  +19.5%  CHA Hornets (CHIEF) - ORL Magic (HUNCHO)     TOTAL   U 123.5                      @-120  p=0.652
+EV  +17.9%  CLE Cavaliers (HORROR) - MIL Bucks (MYTH)    TOTAL   O 108.5                      @-120  p=0.643
+EV  +15.2%  CHA Hornets (CHIEF) - ORL Magic (HUNCHO)     SPREAD  CHA Hornets (CHIEF) (+1.5)   @-110  p=0.603
+EV  +14.6%  DAL Mavericks (CASCADE) - ORL Magic (LEGACY) SPREAD  DAL Mavericks (CASCADE) (+2. @-125  p=0.637
+EV  +14.3%  CHI Bulls (GRAVITY) - TOR Raptors (KARMA)    SPREAD  CHI Bulls (GRAVITY) (+1.5)   @-120  p=0.623
+rows: 8 (with odds: 7)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 8)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 2 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1409 settled 735W-669L-5P  ROI=-0.0%  pnl=$-19.75  open=11
