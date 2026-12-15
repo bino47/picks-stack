@@ -1,22 +1,20 @@
-cycle 2026-12-15T16:34:34Z
+cycle 2026-12-15T16:44:39Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2653, forecasting...
-edges: forecast 26.6s (nA=114)
-edges: feed 0.2s (10 fixtures)
+edges: corpus=2655, forecasting...
+edges: forecast 21.7s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +56.1%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      TOTAL   U 110.5                      @-115  p=0.835
-EV  +36.2%  ORL Magic (EXO) - DAL Mavericks (HYPER)      SPREAD  ORL Magic (EXO) (+4.5)       @-110  p=0.713
+EV  +36.5%  ORL Magic (EXO) - DAL Mavericks (HYPER)      SPREAD  ORL Magic (EXO) (+4.5)       @-110  p=0.715
 EV  +34.1%  BKN Nets (DEFIANT) - CHI Bulls (SAINT JR)    TOTAL   U 118.5                      @-120  p=0.732
 EV  +22.8%  BKN Nets (DEFIANT) - CHI Bulls (SAINT JR)    SPREAD  BKN Nets (DEFIANT) (+2.5)    @-110  p=0.643
-EV   +8.2%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      SPREAD  BOS Celtics (ALUCARD) (+3.5) @-130  p=0.612
+EV   +7.3%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      SPREAD  BOS Celtics (ALUCARD) (+3.5) @-130  p=0.607
 EV   +2.4%  ORL Magic (EXO) - DAL Mavericks (HYPER)      TOTAL   U 114.5                      @-120  p=0.558
-EV   -5.2%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF SPREAD  DAL Mavericks (THIEF) (-1.5) @-110  p=0.497
-EV   -5.3%  DAL Mavericks (THIEF) - DEN Nuggets (VULTURE TOTAL   U 109.5                      @-120  p=0.517
-EV   -6.5%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF TOTAL   O 108.5                      @-120  p=0.510
-EV   -6.8%  DAL Mavericks (THIEF) - DEN Nuggets (VULTURE SPREAD  DAL Mavericks (THIEF) (-1.5) @-130  p=0.527
-rows: 5 (with odds: 5)
+EV   -7.4%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF TOTAL   O 108.5                      @-120  p=0.505
+EV   -7.7%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF SPREAD  DAL Mavericks (THIEF) (-1.5) @-110  p=0.483
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
