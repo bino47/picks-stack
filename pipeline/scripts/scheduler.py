@@ -3244,6 +3244,7 @@ class H(BaseHTTPRequestHandler):
                 'model_sb_ledger': read(os.path.join(HERE, 'model_sb_ledger.jsonl')),
                 'paper_2k_v1': read(os.path.join(HIST, 'paper_2k_v1.jsonl')),
                 'paper_2k_v2': read(os.path.join(HIST, 'paper_2k_v2.jsonl')),
+                'tt_ledger': read(os.path.join(HIST, 'deucelab_tt_ledger.jsonl')),
                 'kalshi_quotes_tail': read(os.path.join(HIST, 'kalshi_history', 'sweep_log.jsonl')),
             }).encode()
             self.send_response(200)
