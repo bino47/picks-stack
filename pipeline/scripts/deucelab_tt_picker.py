@@ -503,7 +503,7 @@ def pick():
                         'market': 'Exact Number of Games', 'side': 'Exactly %s games' % n,
                         'price_am': am, 'sweep_prob': round(p, 4), 'ev': round(exev, 4),
                         'stake': _kelly_stake(p, am),
-                        'model': 'deucelab', 'status': 'open',
+                        'model': 'deucelab', 'status': 'open', 'book': 'fanduel',
                         'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                         'start': o.get('start'),
                         'web': w, 'app': a,
@@ -547,7 +547,7 @@ def pick():
                                 'elo': max(o.get('elo1') or 0, o.get('elo2') or 0),
                                 'edge': round(edge, 4), 'price_am': pick_am,
                                 'stake': _kelly_stake(pick_p, pick_am),
-                                'model': 'deucelab', 'status': 'open',
+                                'model': 'deucelab', 'status': 'open', 'book': 'fanduel',
                                 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                                 'start': o.get('start'),
                                 'web': w, 'app': a,
@@ -660,7 +660,7 @@ def pick():
         def _sig(o):
             pair = frozenset([_norm(o.get('ga') or ''), _norm(o.get('gb') or '')])
             side = re.sub(r'\s+', ' ', (o.get('side') or '')).strip().lower()
-            return (pair, (o.get('market') or '').lower(), side, _start_bucket(o.get('start')))
+            return (pair, (o.get('market') or '').lower(), side, o.get('book') or 'fanduel', _start_bucket(o.get('start')))
 
         seen_sigs = {_sig(o) for o in ledger}  # everything already journaled
         # board placed ledger (local mirror + live board)
