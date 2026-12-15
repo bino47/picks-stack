@@ -1,9 +1,9 @@
-cycle 2026-12-15T19:15:08Z
+cycle 2026-12-15T19:25:13Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2669, forecasting...
-edges: forecast 37.8s (nA=114)
-edges: feed 0.5s (15 fixtures)
+edges: forecast 30.7s (nA=114)
+edges: feed 0.6s (13 fixtures)
 EV  +26.9%  BKN Nets (LANCE) - CHI Bulls (HORROR)        TOTAL   U 115.5                      @-125  p=0.705
 EV  +20.4%  MIL Bucks (SPOOKY) - MEM Grizzlies (MYTH)    TOTAL   U 111.5                      @-120  p=0.657
 EV  +20.1%  CHI Bulls (MARINE) - BKN Nets (PRODIGY)      TOTAL   U 111.5                      @-120  p=0.655
