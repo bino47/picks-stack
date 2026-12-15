@@ -225,6 +225,7 @@ def picks():
                 p_est = 1.0 / (1.0 + math.exp(-(ELO_K_SLOPE * gap + ELO_K_INT)))
                 ev = p_est * f['dec'] - 1.0
                 kelly = ev / (f['dec'] - 1.0) if f['dec'] > 1.0 else 0.0
+                half = kelly * KELLY_FRAC
                 if ev <= 0.0:
                     continue
                 better = ((f['dec'] - fav3['dec']) / fav3['dec']) if (fav3 and fav3['dec']) else 0.0
@@ -233,7 +234,7 @@ def picks():
                             'side': f['alias'], 'dec': f['dec'], 'edge': better,
                             'hl3': (fav3['dec'] if fav3 else None), 'handicap': f['handicap'],
                             'elo_gap': round(gap, 0), 'p_est': round(p_est, 4),
-                            'kelly': round(kelly * KELLY_FRAC, 4),
+                            'kelly': round(half, 4),
                             'deeplink': _link(f['marketId'], f['sel'], f['handicap'])})
         # ---------------- 3. totals (Total Goals) ----------------
         tg = m.get('total_goals') or []
@@ -304,6 +305,8 @@ def main():
                    'home': p.get('home'), 'away': p.get('away'),
                    'start': starts.get(p['eventId'], ''),
                    'edge': round(p['edge'], 4), 'deeplink': p.get('deeplink'),
+                   'elo_gap': p.get('elo_gap'), 'p_est': p.get('p_est'),
+                   'kelly': p.get('kelly'),
                    'status': 'open',
                    'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
             rows.append(row)

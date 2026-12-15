@@ -848,14 +848,16 @@ def _fifa_bankroll():
         return 1000.0
 
 
-def _fifa_spread_stake(dec, bankroll=None):
+def _fifa_spread_stake(dec, bankroll=None, p_est=None):
     """Half-Kelly on the favorite_spread's win probability, floored and capped.
-    Replaces the old flat $20 so the stake scales with the actual price and
-    bankroll instead of sitting fixed at one size for every spread."""
+    p_est (optional) = the Elo-gap win prob from fd_h2h_picks (logistic fit n=396);
+    it replaces the flat FIFA_SPREAD_P_WIN so the stake scales with confidence
+    (deep-neg gap -> small, strong Elo favorite -> up to the $80 cap)."""
     br = bankroll if bankroll is not None else _fifa_bankroll()
     if not dec or dec <= 1 or not br or br <= 0:
         return 20.0                 # fall back to the old flat
-    kelly = (FIFA_SPREAD_P_WIN * dec - 1.0) / (dec - 1.0)
+    p = p_est if (p_est is not None and 0 < p_est < 1) else FIFA_SPREAD_P_WIN
+    kelly = (p * dec - 1.0) / (dec - 1.0)
     if kelly <= 0:
         return FIFA_SPREAD_FLOOR
     stake = br * kelly * FIFA_SPREAD_KELLY_FRAC
@@ -1341,7 +1343,7 @@ def board_bets():
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
                      'ga': o.get('home'), 'gb': o.get('away'),
                      'market': mt, 'side': o.get('side'),
-                     'price': am, 'stake': (_fifa_spread_stake(dec) if o.get('type') == 'favorite_spread' else 5), 'start': (o.get('start') or ''),
+                     'price': am, 'stake': (_fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') == 'favorite_spread' else 5), 'start': (o.get('start') or ''),
                      'note': 'model edge %+.1f%%' % (100 * (o.get('edge') or 0)),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
                      'web': web or '', 'app': app or ''})
