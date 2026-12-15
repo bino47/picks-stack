@@ -1,23 +1,23 @@
-cycle 2026-12-15T12:12:12Z
+cycle 2026-12-15T12:22:17Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2624, forecasting...
-edges: forecast 150.2s (nA=114)
-edges: feed 0.4s (12 fixtures)
-EV  +31.7%  DEN Nuggets (DEFIANT) - CHA Hornets (RAMZ)   TOTAL   U 127.5                      @-120  p=0.718
+edges: corpus=2626, forecasting...
+edges: forecast 133.6s (nA=114)
+edges: feed 0.3s (12 fixtures)
 EV  +30.5%  CHI Bulls (SAINT JR) - TOR Raptors (RAMZ)    TOTAL   U 113.5                      @-120  p=0.712
-EV  +30.1%  DAL Mavericks (HYPER) - CHA Hornets (SHELL)  SPREAD  CHA Hornets (SHELL) (+5.5)   @-110  p=0.682
+EV  +29.8%  DAL Mavericks (HYPER) - CHA Hornets (SHELL)  SPREAD  CHA Hornets (SHELL) (+5.5)   @-110  p=0.680
 EV  +23.8%  DAL Mavericks (HYPER) - CHA Hornets (SHELL)  TOTAL   O 103.5                      @-120  p=0.675
-EV  +20.8%  DEN Nuggets (TD24) - ORL Magic (EXO)         ML      DEN Nuggets (TD24)           @140  p=0.503
-EV  +18.9%  CLE Cavaliers (BURST) - PHX Suns (ALUCARD)   TOTAL   O 105.5                      @-120  p=0.648
+EV  +10.3%  CLE Cavaliers (BURST) - PHX Suns (ALUCARD)   SPREAD  CLE Cavaliers (BURST) (+1.5) @-120  p=0.602
 EV   +8.8%  CHI Bulls (SAINT JR) - TOR Raptors (RAMZ)    SPREAD  CHI Bulls (SAINT JR) (+3.5)  @-110  p=0.570
-EV   +4.7%  CLE Cavaliers (BURST) - PHX Suns (ALUCARD)   SPREAD  CLE Cavaliers (BURST) (+1.5) @-135  p=0.602
+EV   +3.5%  CLE Cavaliers (BURST) - PHX Suns (ALUCARD)   TOTAL   O 106.5                      @-125  p=0.575
 EV   +2.7%  TOR Raptors (THIEF) - BKN Nets (VULTURE)     TOTAL   U 109.5                      @-120  p=0.560
-EV   +0.2%  DEN Nuggets (TD24) - ORL Magic (EXO)         TOTAL   U 113.5                      @-120  p=0.547
-rows: 8 (with odds: 7)
+EV   +0.8%  DEN Nuggets (TD24) - ORL Magic (EXO)         TOTAL   U 113.5                      @-120  p=0.550
+EV   -3.6%  TOR Raptors (THIEF) - BKN Nets (VULTURE)     SPREAD  BKN Nets (VULTURE) (+3.5)    @-110  p=0.505
+EV   -7.4%  DEN Nuggets (TD24) - ORL Magic (EXO)         SPREAD  DEN Nuggets (TD24) (+3.5)    @-110  p=0.485
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1415 settled 738W-672L-5P  ROI=-0.0%  pnl=$-25.90  open=7
+bb ledger: 1416 settled 739W-672L-5P  ROI=+0.0%  pnl=$3.55  open=6
