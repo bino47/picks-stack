@@ -26,7 +26,12 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.environ.get('SCORER_HISTORY_DIR') or os.path.join(HERE, 'history')
-REAL = os.path.join(HIST, 'real_games.json')
+# real_games.json (the Elo/training corpus) is seeded and ledger-restored to
+# <HIST>/history/real_games.json (start.sh + scheduler ledgers_restore both put
+# it in the history/ subdir). Reading <HIST>/real_games.json misses it, which
+# empties mean_reversion_elo() -> elo_gap=0 for every pick -> flat p_est=0.5025
+# and no confidence scaling. Read the SAME file the rest of the stack uses.
+REAL = os.path.join(HIST, 'history', 'real_games.json')
 LEDGER = os.path.join(HIST, 'fd_h2h_picks_ledger.jsonl')
 
 FD_ACC = 'FhMFpcPWXMeyZxOx'
