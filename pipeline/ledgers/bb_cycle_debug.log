@@ -1,20 +1,22 @@
-cycle 2026-12-15T19:44:27Z
+cycle 2026-12-15T19:52:50Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2674, forecasting...
-edges: forecast 89.1s (nA=114)
-edges: feed 0.2s (10 fixtures)
+edges: forecast 9.8s (nA=114)
+edges: feed 0.1s (14 fixtures)
+EV  +34.1%  CLE Cavaliers (NIGHTHAWK) - MEM Grizzlies (M TOTAL   O 103.5                      @-120  p=0.732
 EV  +20.7%  MIL Bucks (SPOOKY) - MEM Grizzlies (MYTH)    TOTAL   U 111.5                      @-120  p=0.658
 EV  +19.8%  CHI Bulls (MARINE) - BKN Nets (PRODIGY)      TOTAL   U 111.5                      @-120  p=0.653
 EV  +10.0%  MIA Heat (UNDERRATED) - BKN Nets (LANCE)     SPREAD  BKN Nets (LANCE) (+1.5)      @-120  p=0.600
+EV   +9.4%  TOR Raptors (OREZ) - CHI Bulls (HORROR)      SPREAD  CHI Bulls (HORROR) (-2.5)    @-115  p=0.585
 EV   +8.5%  CHI Bulls (MARINE) - BKN Nets (PRODIGY)      SPREAD  CHI Bulls (MARINE) (-1.5)    @-130  p=0.613
+EV   +7.2%  CLE Cavaliers (NIGHTHAWK) - MEM Grizzlies (M SPREAD  CLE Cavaliers (NIGHTHAWK) (+ @-110  p=0.562
 EV   +7.0%  NY Knicks (TAAPZ) - BOS Celtics (LANES)      SPREAD  NY Knicks (TAAPZ) (-2.5)     @-130  p=0.605
+EV   +6.3%  TOR Raptors (OREZ) - CHI Bulls (HORROR)      TOTAL   U 115.5                      @-120  p=0.580
 EV   +5.3%  MIA Heat (UNDERRATED) - BKN Nets (LANCE)     TOTAL   U 113.5                      @-125  p=0.585
-EV   -1.9%  MIL Bucks (SPOOKY) - MEM Grizzlies (MYTH)    ML      MEM Grizzlies (MYTH)         @-120  p=0.535
-EV   -8.0%  NY Knicks (TAAPZ) - BOS Celtics (LANES)      TOTAL   U 110.5                      @-120  p=0.502
-rows: 5 (with odds: 4)
+rows: 10 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
