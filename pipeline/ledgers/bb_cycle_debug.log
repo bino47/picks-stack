@@ -1,22 +1,22 @@
-cycle 2026-12-15T11:52:02Z
+cycle 2026-12-15T12:02:07Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2624, forecasting...
-edges: forecast 143.1s (nA=114)
-edges: feed 0.6s (10 fixtures)
+edges: forecast 183.0s (nA=114)
+edges: feed 1.1s (12 fixtures)
+EV  +31.7%  DEN Nuggets (DEFIANT) - CHA Hornets (RAMZ)   TOTAL   U 127.5                      @-120  p=0.718
 EV  +21.0%  OKC Thunder (EXO) - LA Lakers (SHELL)        ML      LA Lakers (SHELL)            @125  p=0.538
 EV  +20.8%  DEN Nuggets (TD24) - ORL Magic (EXO)         ML      DEN Nuggets (TD24)           @140  p=0.503
-EV  +20.4%  DEN Nuggets (DEFIANT) - CHA Hornets (RAMZ)   TOTAL   U 126.5                      @-120  p=0.657
+EV  +18.9%  CLE Cavaliers (BURST) - PHX Suns (ALUCARD)   TOTAL   O 105.5                      @-120  p=0.648
+EV   +4.7%  CLE Cavaliers (BURST) - PHX Suns (ALUCARD)   SPREAD  CLE Cavaliers (BURST) (+1.5) @-135  p=0.602
 EV   +3.9%  OKC Thunder (EXO) - LA Lakers (SHELL)        TOTAL   U 110.5                      @-120  p=0.567
-EV   +3.9%  DEN Nuggets (DEFIANT) - CHA Hornets (RAMZ)   ML      DEN Nuggets (DEFIANT)        @-105  p=0.532
 EV   +2.7%  TOR Raptors (THIEF) - BKN Nets (VULTURE)     TOTAL   U 109.5                      @-120  p=0.560
 EV   +0.2%  DEN Nuggets (TD24) - ORL Magic (EXO)         TOTAL   U 113.5                      @-120  p=0.547
+EV   -0.6%  DEN Nuggets (DEFIANT) - CHA Hornets (RAMZ)   SPREAD  DEN Nuggets (DEFIANT) (+1.5) @-140  p=0.580
 EV   -0.6%  PHX Suns (ALUCARD) - MEM Grizzlies (ZENITH)  SPREAD  MEM Grizzlies (ZENITH) (-1.5 @-115  p=0.532
-EV   -3.6%  TOR Raptors (THIEF) - BKN Nets (VULTURE)     SPREAD  BKN Nets (VULTURE) (+3.5)    @-110  p=0.505
-EV   -5.9%  PHX Suns (ALUCARD) - MEM Grizzlies (ZENITH)  TOTAL   O 106.5                      @-120  p=0.513
-rows: 5 (with odds: 5)
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
