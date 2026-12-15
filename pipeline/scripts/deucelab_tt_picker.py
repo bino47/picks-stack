@@ -473,7 +473,7 @@ def pick():
                         'market': 'Total Points', 'side': ('Under %s' if side == 'under' else 'Over %s') % line,
                         'model_total': pred, 'book_line': line, 'gap': round(gap, 1),
                         'price_am': am, 'stake': _kelly_stake(TT_P_TOTAL, am),
-                        'model': 'deucelab', 'status': 'open',
+                        'model': 'deucelab', 'status': 'open', 'book': 'fanduel',
                         'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                         'start': o.get('start'),
                         'web': fd_link[0], 'app': fd_link[1],
