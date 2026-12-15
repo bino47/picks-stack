@@ -1,1 +1,13 @@
-cycle 2026-12-15T06:09:54Z
+cycle 2026-12-15T06:20:00Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2588, forecasting...
+edges: forecast 100.1s (nA=114)
+edges: feed 0.3s (9 fixtures)
+EV  +17.8%  DAL Mavericks (CASCADE) - DEN Nuggets (QUEEN SPREAD  DEN Nuggets (QUEEN) (+6.5)   @-115  p=0.630
+EV  +11.2%  NY Knicks (HYPER) - LA Lakers (SHELL)        TOTAL   O 103.5                      @-120  p=0.607
+EV  +10.1%  NY Knicks (HYPER) - LA Lakers (SHELL)        SPREAD  LA Lakers (SHELL) (+1.5)     @-110  p=0.577
+EV   +2.5%  DAL Mavericks (CASCADE) - DEN Nuggets (QUEEN TOTAL   U 110.5                      @-115  p=0.548
+EV   -3.4%  DAL Mavericks (SAINT JR) - CHA Hornets (RAMZ TOTAL   O 109.5                      @-120  p=0.527
+EV   -7.7%  DAL Mavericks (SAINT JR) - CHA Hornets (RAMZ SPREAD  DAL Mavericks (SAINT JR) (+1 @-110  p=0.483
+rows: 5 (with odds: 3)
