@@ -42,6 +42,12 @@ TOT_BIAS = 3.2        # DeuceLab pred_total runs +3.2 HIGH vs actual (mean pred 
                       # the model's upward bias. Re-measure before retuning.
 FD_EXACT_EV = 0.02    # min EV on the exact-games sweep
 FD_ML_EDGE = 0.05     # min de-vigged model edge (5 pct-pts) to take a moneyline
+FD_ML_DOG_FLOOR = 0.30  # min model win-prob to take a moneyline side. Backtest
+                      # (n=2423 graded DeuceLab picks) shows deep dogs are -EV:
+                      # 10-19% win 11.4%, 20-29% win 20.4% (DeuceLab over-rates by
+                      # ~4-5pt) vs 30-39% win 36.4%, 40-49% win 48.0% (under-rated,
+                      # +EV). Floor skips the over-rated longshots, keeps the mild
+                      # dogs and every favorite (prob > 50% passes anyway).
 STALE_HOURS = 12
 
 # Staking (quarter-Kelly, same convention as the friend-board TT lane).
@@ -535,7 +541,7 @@ def pick():
                         side, edge, pick_p, pick_am, sel = o['player1'], e1, p1, odds1, sel1
                     elif e2 >= FD_ML_EDGE and e2 > e1:
                         side, edge, pick_p, pick_am, sel = o['player2'], e2, p2, odds2, sel2
-                    if side:
+                    if side and pick_p is not None and pick_p >= FD_ML_DOG_FLOOR:
                         mkey = 'tt_fd_ml:%s:%s' % (evid, _norm(side))
                         if mkey not in known:
                             w, a = _fd_link(ev['ml_market_id'], sel)
@@ -621,7 +627,7 @@ def pick():
                             side, edge, pick_prob, pick_odds = o['player1'], edge_home, p_home, b_home
                         elif edge_away >= FD_ML_EDGE and edge_away > edge_home:
                             side, edge, pick_prob, pick_odds = o['player2'], edge_away, p_away, b_away
-                        if side:
+                        if side and pick_prob is not None and pick_prob >= FD_ML_DOG_FLOOR:
                             bkey = 'tt_ba_ml:%s:%s:%s' % (ev['id'], bk_key, _norm(side))
                             if bkey not in known:
                                 am = _dec_to_am(pick_odds)
