@@ -1,9 +1,9 @@
-cycle 2026-12-15T18:25:38Z
+cycle 2026-12-15T18:35:43Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2666, forecasting...
-edges: forecast 31.4s (nA=114)
-edges: feed 0.1s (9 fixtures)
+edges: forecast 22.8s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +23.8%  CHI Bulls (MARINE) - MIA Heat (OCEAN)        SPREAD  CHI Bulls (MARINE) (+5.5)    @-110  p=0.648
 EV  +14.9%  MIA Heat (UNDERRATED) - TOR Raptors (OREZ)   ML      TOR Raptors (OREZ)           @110  p=0.547
 EV  +10.0%  MIA Heat (UNDERRATED) - TOR Raptors (OREZ)   SPREAD  TOR Raptors (OREZ) (+2.5)    @-120  p=0.600
