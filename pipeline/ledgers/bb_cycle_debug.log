@@ -1,1 +1,21 @@
-cycle 2026-12-15T13:22:29Z
+cycle 2026-12-15T13:26:16Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2632, forecasting...
+edges: forecast 169.5s (nA=114)
+edges: feed 1.1s (10 fixtures)
+EV  +22.2%  DAL Mavericks (HYPER) - ORL Magic (EXO)      SPREAD  ORL Magic (EXO) (+2.5)       @-110  p=0.640
+EV  +15.8%  DAL Mavericks (HYPER) - ORL Magic (EXO)      TOTAL   U 116.5                      @-120  p=0.632
+EV   +4.8%  ORL Magic (EXO) - DEN Nuggets (TD24)         TOTAL   U 114.5                      @-120  p=0.572
+EV   +1.5%  CHI Bulls (SAINT JR) - BKN Nets (DEFIANT)    SPREAD  CHI Bulls (SAINT JR) (+1.5)  @-110  p=0.532
+EV   +1.1%  CHI Bulls (SAINT JR) - BKN Nets (DEFIANT)    TOTAL   U 113.5                      @-120  p=0.552
+EV   -4.0%  BOS Celtics (ALUCARD) - OKC Thunder (BURST)  TOTAL   U 100.5                      @-115  p=0.513
+EV   -6.2%  BOS Celtics (ALUCARD) - OKC Thunder (BURST)  SPREAD  OKC Thunder (BURST) (-3.5)   @-120  p=0.512
+EV   -7.1%  ORL Magic (EXO) - DEN Nuggets (TD24)         SPREAD  ORL Magic (EXO) (-4.5)       @-130  p=0.525
+rows: 6 (with odds: 4)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 6)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1418 settled 739W-674L-5P  ROI=-0.1%  pnl=$-44.32  open=4
