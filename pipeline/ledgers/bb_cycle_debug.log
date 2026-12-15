@@ -1,9 +1,9 @@
-cycle 2026-12-15T09:52:23Z
+cycle 2026-12-15T10:01:33Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2609, forecasting...
-edges: forecast 153.5s (nA=114)
-edges: feed 0.5s (11 fixtures)
+edges: forecast 144.7s (nA=114)
+edges: feed 1.1s (10 fixtures)
 EV  +41.5%  OKC Thunder (EXO) - NY Knicks (HYPER)        TOTAL   U 121.5                      @-120  p=0.772
 EV  +31.4%  TOR Raptors (THIEF) - BKN Nets (VULTURE)     TOTAL   U 113.5                      @-120  p=0.717
 EV  +31.1%  CHA Hornets (RAMZ) - DAL Mavericks (SAINT JR TOTAL   U 115.5                      @-120  p=0.715
