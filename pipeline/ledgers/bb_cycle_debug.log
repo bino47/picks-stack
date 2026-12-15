@@ -1,15 +1,15 @@
-cycle 2026-12-15T16:44:39Z
+cycle 2026-12-15T17:04:58Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2655, forecasting...
-edges: forecast 21.7s (nA=114)
-edges: feed 0.2s (8 fixtures)
-EV  +56.1%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      TOTAL   U 110.5                      @-115  p=0.835
-EV  +36.5%  ORL Magic (EXO) - DAL Mavericks (HYPER)      SPREAD  ORL Magic (EXO) (+4.5)       @-110  p=0.715
-EV  +34.1%  BKN Nets (DEFIANT) - CHI Bulls (SAINT JR)    TOTAL   U 118.5                      @-120  p=0.732
-EV  +22.8%  BKN Nets (DEFIANT) - CHI Bulls (SAINT JR)    SPREAD  BKN Nets (DEFIANT) (+2.5)    @-110  p=0.643
-EV   +7.3%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      SPREAD  BOS Celtics (ALUCARD) (+3.5) @-130  p=0.607
-EV   +2.4%  ORL Magic (EXO) - DAL Mavericks (HYPER)      TOTAL   U 114.5                      @-120  p=0.558
+edges: corpus=2657, forecasting...
+edges: forecast 31.8s (nA=114)
+edges: feed 0.7s (10 fixtures)
+EV  +44.0%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      TOTAL   U 108.5                      @-115  p=0.770
+EV  +42.4%  DEN Nuggets (TD24) - CHA Hornets (SHELL)     TOTAL   O 99.5                       @-120  p=0.777
+EV  +23.1%  CHA Hornets (BOT) - DAL Mavericks (THIEF)    TOTAL   U 117.5                      @-120  p=0.672
+EV   +6.3%  DEN Nuggets (TD24) - CHA Hornets (SHELL)     SPREAD  CHA Hornets (SHELL) (-1.5)   @105  p=0.518
+EV   +2.1%  CHA Hornets (BOT) - DAL Mavericks (THIEF)    SPREAD  DAL Mavericks (THIEF) (+1.5) @-110  p=0.535
+EV   -4.9%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      SPREAD  BOS Celtics (ALUCARD) (+1.5) @-125  p=0.528
 EV   -7.4%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF TOTAL   O 108.5                      @-120  p=0.505
 EV   -7.7%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF SPREAD  DAL Mavericks (THIEF) (-1.5) @-110  p=0.483
 rows: 4 (with odds: 4)
