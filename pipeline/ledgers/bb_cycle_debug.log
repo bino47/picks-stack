@@ -1,1 +1,19 @@
-cycle 2026-12-15T16:14:24Z
+cycle 2026-12-15T16:24:29Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2651, forecasting...
+edges: forecast 24.7s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +48.3%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      TOTAL   U 109.5                      @-115  p=0.793
+EV  +42.4%  TOR Raptors (RAMZ) - CHI Bulls (SAINT JR)    TOTAL   U 115.5                      @-120  p=0.777
+EV  +37.5%  ORL Magic (EXO) - DAL Mavericks (HYPER)      SPREAD  ORL Magic (EXO) (+4.5)       @-110  p=0.720
+EV  +34.4%  BKN Nets (DEFIANT) - CHI Bulls (SAINT JR)    TOTAL   U 118.5                      @-120  p=0.733
+EV  +34.1%  CHA Hornets (SHELL) - DAL Mavericks (HYPER)  TOTAL   O 101.5                      @-120  p=0.732
+EV  +32.7%  CHA Hornets (SHELL) - DAL Mavericks (HYPER)  SPREAD  CHA Hornets (SHELL) (+5.5)   @-110  p=0.695
+EV  +23.1%  BKN Nets (DEFIANT) - CHI Bulls (SAINT JR)    SPREAD  BKN Nets (DEFIANT) (+2.5)    @-110  p=0.645
+EV   +6.0%  DEN Nuggets (VULTURE) - DAL Mavericks (THIEF TOTAL   O 107.5                      @-120  p=0.578
+EV   +2.4%  ORL Magic (EXO) - DAL Mavericks (HYPER)      TOTAL   U 114.5                      @-120  p=0.558
+EV   +2.3%  BOS Celtics (ALUCARD) - LA Lakers (RAY)      SPREAD  BOS Celtics (ALUCARD) (+2.5) @-130  p=0.578
+rows: 7 (with odds: 7)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 7)
