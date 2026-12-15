@@ -1,24 +1,10 @@
-cycle 2026-12-15T02:16:09Z
-[bb:esb_bb_edges.py] rc=0
-edges: start
-edges: corpus=2566, forecasting...
-edges: forecast 210.8s (nA=114)
-edges: feed 0.3s (14 fixtures)
-EV +129.6%  DEN Nuggets (AQUA) - ORL Magic (THOR)        SPREAD  DEN Nuggets (AQUA) (+9.5)    @195  p=0.778
-EV  +65.5%  DEN Nuggets (AQUA) - DAL Mavericks (ADMIRAL) SPREAD  DEN Nuggets (AQUA) (+9.5)    @-115  p=0.885
-EV  +62.9%  PHX Suns (CYPHER) - MEM Grizzlies (SPARKZ)   TOTAL   U 121.5                      @-120  p=0.888
-EV  +54.2%  PHX Suns (CYPHER) - MEM Grizzlies (SPARKZ)   SPREAD  PHX Suns (CYPHER) (+5.5)     @-115  p=0.825
-EV  +34.0%  BKN Nets (COMBO) - MIA Heat (GODFATHER)      TOTAL   U 120.5                      @-115  p=0.717
-EV  +27.4%  ORL Magic (HUNCHO) - CHA Hornets (CHIEF)     TOTAL   U 124.5                      @-120  p=0.695
-EV  +26.6%  TOR Raptors (KARMA) - CHI Bulls (GRAVITY)    TOTAL   O 107.5                      @-110  p=0.663
-EV  +26.6%  ORL Magic (LEGACY) - DAL Mavericks (CASCADE) TOTAL   U 108.5                      @-125  p=0.703
-EV  +23.4%  MIL Bucks (MYTH) - CLE Cavaliers (HORROR)    TOTAL   O 107.5                      @-120  p=0.673
-EV  +23.3%  TOR Raptors (KARMA) - CHI Bulls (GRAVITY)    SPREAD  CHI Bulls (GRAVITY) (+3.5)   @-125  p=0.685
-rows: 10 (with odds: 9)
+cycle 2026-12-15T02:26:50Z
+[bb:esb_bb_edges.py] EXC Command '['/usr/local/bin/python', '/app/scripts/esb_bb_edges.py']' timed out after 240 seconds
+[bb:esb_bb_edges.py] PARTIAL STDOUT
+b'edges: start\nedges: corpus=2567, forecasting...\n'
 [bb:esb_bb_picker.py] rc=0
-NEW bb | ORL Magic (LEGACY) - DAL Mavericks (CASCADE) | ML DAL Mavericks (CASCADE) @110 | p=0.546 EV=+14.6% | stake $25.04
-bb new picks: 1 (scan rows: 10)
+bb pick: no edges scan available
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 1 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1404 settled 733W-666L-5P  ROI=+0.0%  pnl=$1.54  open=17
