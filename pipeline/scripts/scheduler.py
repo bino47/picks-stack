@@ -527,7 +527,7 @@ def fd_h2h_settle():
         o['result'] = res
         dec = o.get('price_dec')
         if isinstance(dec, (int, float)) and dec > 0:
-            stk = _fifa_spread_stake(dec) if o.get('type') == 'favorite_spread' else 5.0
+            stk = _fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') == 'favorite_spread' else 5.0
             o['pnl'] = round(stk * (dec - 1), 2) if res == 'win' else (-stk if res == 'loss' else 0.0)
         o['graded_at'] = dt.datetime.utcnow().isoformat() + 'Z'
         changed += 1
