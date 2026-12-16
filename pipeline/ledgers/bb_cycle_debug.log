@@ -1,23 +1,23 @@
-cycle 2026-12-16T22:18:17Z
+cycle 2026-12-16T22:28:22Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2872, forecasting...
-edges: forecast 16.3s (nA=114)
-edges: feed 0.2s (10 fixtures)
-EV  +36.3%  BOS Celtics (DAGGER) - NY Knicks (MALICE)    TOTAL   U 115.5                      @-120  p=0.743
-EV  +28.4%  OKC Thunder (KARMA) - NY Knicks (MALICE)     SPREAD  OKC Thunder (KARMA) (+1.5)   @-115  p=0.687
+edges: corpus=2873, forecasting...
+edges: forecast 28.1s (nA=114)
+edges: feed 0.2s (15 fixtures)
+EV  +38.1%  BOS Celtics (DAGGER) - NY Knicks (MALICE)    TOTAL   U 115.5                      @-120  p=0.753
+EV  +29.6%  LA Lakers (TAAPZ) - OKC Thunder (CURSE)      TOTAL   U 112.5                      @-115  p=0.693
 EV  +27.0%  MIA Heat (LANCE) - BKN Nets (OREZ)           ML      BKN Nets (OREZ)              @130  p=0.552
-EV  +25.7%  BOS Celtics (DAGGER) - NY Knicks (MALICE)    SPREAD  BOS Celtics (DAGGER) (+3.5)  @-110  p=0.658
-EV  +17.5%  OKC Thunder (KARMA) - NY Knicks (MALICE)     TOTAL   U 110.5                      @-115  p=0.628
-EV  +13.7%  CHI Bulls (PRODIGY) - MIA Heat (CHIEF)       TOTAL   O 112.5                      @-120  p=0.620
-EV  +11.6%  NY Knicks (BULLSEYE) - BOS Celtics (HOLLOW)  SPREAD  NY Knicks (BULLSEYE) (+2.5)  @-125  p=0.620
-EV   +6.0%  MIL Bucks (COMMANDER) - MEM Grizzlies (ARCHI TOTAL   U 108.5                      @-120  p=0.578
-EV   +1.9%  CHI Bulls (PRODIGY) - MIA Heat (CHIEF)       ML      CHI Bulls (PRODIGY)          @-105  p=0.522
-EV   -0.4%  NY Knicks (BULLSEYE) - BOS Celtics (HOLLOW)  TOTAL   O 113.5                      @-120  p=0.543
-rows: 6 (with odds: 6)
+EV  +27.0%  BOS Celtics (DAGGER) - NY Knicks (MALICE)    SPREAD  BOS Celtics (DAGGER) (+3.5)  @-110  p=0.665
+EV  +21.9%  LA Lakers (TAAPZ) - OKC Thunder (CURSE)      SPREAD  LA Lakers (TAAPZ) (+1.5)     @-120  p=0.665
+EV  +14.0%  CHI Bulls (PRODIGY) - MIA Heat (CHIEF)       TOTAL   O 112.5                      @-120  p=0.622
+EV  +10.0%  TOR Raptors (SILVER) - MIA Heat (LANCE)      SPREAD  TOR Raptors (SILVER) (+4.5)  @-130  p=0.622
+EV   +9.7%  TOR Raptors (SILVER) - MIA Heat (LANCE)      TOTAL   O 106.5                      @-115  p=0.587
+EV   +7.2%  LA Lakers (CYPHER) - OKC Thunder (KARMA)     SPREAD  LA Lakers (CYPHER) (+1.5)    @-120  p=0.585
+EV   +6.9%  TOR Raptors (SPARKZ) - BKN Nets (OCEAN)      SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.560
+rows: 10 (with odds: 10)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1459 settled 756W-698L-5P  ROI=-0.3%  pnl=$-174.88  open=3
+bb ledger: 1460 settled 756W-699L-5P  ROI=-0.4%  pnl=$-195.78  open=2
