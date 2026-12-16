@@ -63,6 +63,8 @@ ELO_K_INT = 0.010200      #   gap +100 -> 58%, 0 -> 50%, -100 -> 42%. Used to KE
 WINRATE_THRESHOLD = 0.42  # above this shrunk outright-win-rate the favorite is a REAL favorite
 WINRATE_P_LOW  = 0.48     # below threshold: coin-flip favorite (48% realized, n=327)
 WINRATE_P_HIGH = 0.74     # above threshold: strong favorite (74% realized, n=82)
+WINRATE_SIGMA  = 0.04     # steepness of the LOW->HIGH confidence sweep around the threshold:
+                          # a smooth p_est (0.48->0.74) so the stake sizes with confidence, not a binary band
 WINRATE_SHRINK = 15.0     # shrinkage prior weight toward the global mean (new/unknown players)
 KELLY_FRAC = 0.5          # half-Kelly (user sizes half-Kelly, not full)
 MIN_STAKE = 5.0
@@ -273,7 +275,11 @@ def picks():
                 dog_alias = away_a if home_a == f['alias'] else home_a
                 gap = elo.get(f['alias'], BASE) - elo.get(dog_alias, BASE)
                 wr_fav = winrates.get(f['alias'], wr_gmean)
-                p_est = WINRATE_P_HIGH if wr_fav >= WINRATE_THRESHOLD else WINRATE_P_LOW
+                # continuous confidence: smooth 0.48 -> 0.74 around the win-rate threshold,
+                # so a weak favorite sizes small and a strong one tops the $ cap.
+                z = (wr_fav - WINRATE_THRESHOLD) / WINRATE_SIGMA
+                s = 1.0 / (1.0 + math.exp(-z))
+                p_est = WINRATE_P_LOW + (WINRATE_P_HIGH - WINRATE_P_LOW) * s
                 ev = p_est * f['dec'] - 1.0
                 kelly = ev / (f['dec'] - 1.0) if f['dec'] > 1.0 else 0.0
                 half = kelly * KELLY_FRAC

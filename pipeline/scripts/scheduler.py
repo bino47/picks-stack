@@ -845,6 +845,9 @@ FIFA_SPREAD_P_WIN = 0.52      # favorite_spread win rate, relaxed from the old 0
 FIFA_SPREAD_KELLY_FRAC = 0.50  # HALF-Kelly (user: full Kelly would get him limited at the book)
 FIFA_SPREAD_FLOOR = 5.0
 FIFA_SPREAD_CAP = 50.0        # hard cap, halved from $80 (2026-12-16): the lane was bleeding through the cold streak
+FIFA_KELLY_BANKROLL = 250.0   # Kelly sizing reference so the $50 cap is the STRONG-confidence top and
+                              # weaker favorites scale DOWN instead of all hitting the cap: half-Kelly at
+                              # p_est ~0.48 -> ~$19, ~0.55 -> ~$34, ~0.61 -> ~$46, >=0.69 -> $50 (cap).
 
 
 def _fifa_bankroll():
@@ -859,7 +862,7 @@ def _fifa_spread_stake(dec, bankroll=None, p_est=None):
     p_est (optional) = the Elo-gap win prob from fd_h2h_picks (logistic fit n=396);
     it replaces the flat FIFA_SPREAD_P_WIN so the stake scales with confidence
     (deep-neg gap -> small, strong Elo favorite -> up to the $80 cap)."""
-    br = bankroll if bankroll is not None else _fifa_bankroll()
+    br = bankroll if bankroll is not None else FIFA_KELLY_BANKROLL
     if not dec or dec <= 1 or not br or br <= 0:
         return 20.0                 # fall back to the old flat
     p = p_est if (p_est is not None and 0 < p_est < 1) else FIFA_SPREAD_P_WIN
