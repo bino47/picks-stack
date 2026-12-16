@@ -1,9 +1,9 @@
-cycle 2026-12-16T10:49:09Z
+cycle 2026-12-16T10:59:14Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2787, forecasting...
-edges: forecast 67.8s (nA=114)
-edges: feed 0.2s (13 fixtures)
+edges: forecast 38.4s (nA=114)
+edges: feed 0.2s (12 fixtures)
 EV  +67.1%  PHX Suns (ABYSS) - MEM Grizzlies (ALUCARD)   TOTAL   U 127.5                      @-125  p=0.928
 EV  +48.3%  LA Lakers (TD24) - OKC Thunder (EXO)         TOTAL   U 118.5                      @-115  p=0.793
 EV  +32.4%  PHX Suns (ABYSS) - CLE Cavaliers (RAY)       TOTAL   U 117.5                      @-115  p=0.708
