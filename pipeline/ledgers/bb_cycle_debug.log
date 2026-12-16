@@ -1,17 +1,17 @@
-cycle 2026-12-16T08:48:59Z
+cycle 2026-12-16T08:59:04Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2773, forecasting...
-edges: forecast 78.9s (nA=114)
-edges: feed 0.2s (12 fixtures)
-EV  +48.8%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    TOTAL   U 127.5                      @-120  p=0.812
+edges: forecast 64.4s (nA=114)
+edges: feed 0.2s (11 fixtures)
 EV  +35.3%  NY Knicks (HOGGY) - LA Lakers (TD24)         TOTAL   U 120.5                      @-125  p=0.752
-EV  +32.6%  DEN Nuggets (SAINT JR) - CHA Hornets (DEFIAN TOTAL   U 124.5                      @-120  p=0.723
+EV  +35.1%  DEN Nuggets (SAINT JR) - CHA Hornets (DEFIAN TOTAL   U 125.5                      @-120  p=0.737
+EV  +33.5%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    TOTAL   U 125.5                      @-120  p=0.728
 EV  +30.8%  MEM Grizzlies (ALUCARD) - PHX Suns (ABYSS)   TOTAL   U 117.5                      @-125  p=0.727
 EV  +25.1%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      SPREAD  MIL Bucks (BURST) (+6.5)     @-125  p=0.695
+EV  +16.8%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    SPREAD  BOS Celtics (CARNAGE) (+9.5) @-110  p=0.612
 EV   +6.9%  NY Knicks (HOGGY) - LA Lakers (TD24)         SPREAD  NY Knicks (HOGGY) (-2.5)     @-120  p=0.583
 EV   +6.9%  MEM Grizzlies (ALUCARD) - PHX Suns (ABYSS)   SPREAD  MEM Grizzlies (ALUCARD) (+3. @-120  p=0.583
-EV   +4.4%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    SPREAD  BOS Celtics (CARNAGE) (+8.5) @-125  p=0.580
 EV   +3.6%  MIA Heat (PUNISHER) - BKN Nets (MIST)        TOTAL   U 109.5                      @-120  p=0.565
 EV   +2.4%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      TOTAL   O 103.5                      @-120  p=0.558
 rows: 8 (with odds: 7)
