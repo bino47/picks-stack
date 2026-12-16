@@ -1,15 +1,15 @@
-cycle 2026-12-16T05:19:01Z
+cycle 2026-12-16T05:29:06Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2759, forecasting...
-edges: forecast 64.9s (nA=114)
+edges: forecast 26.6s (nA=114)
 edges: feed 0.3s (13 fixtures)
 EV  +43.3%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK TOTAL   U 111.5                      @-120  p=0.782
 EV  +37.5%  CHA Hornets (BULLSEYE) - ORL Magic (CURSE)   TOTAL   U 119.5                      @-120  p=0.750
-EV  +30.4%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) ML      DAL Mavericks (PRODIGY)      @145  p=0.532
 EV  +28.0%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) TOTAL   O 103.5                      @-120  p=0.698
 EV  +25.0%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   TOTAL   O 105.5                      @-120  p=0.682
 EV  +16.4%  NY Knicks (HORROR) - BOS Celtics (OREZ)      TOTAL   O 109.5                      @-120  p=0.635
+EV  +11.8%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) ML      DAL Mavericks (PRODIGY)      @110  p=0.532
 EV  +11.4%  CHA Hornets (BULLSEYE) - ORL Magic (CURSE)   SPREAD  CHA Hornets (BULLSEYE) (+1.5 @-110  p=0.583
 EV   +9.1%  NY Knicks (HORROR) - LA Lakers (LANCE)       TOTAL   O 108.5                      @-115  p=0.583
 EV   +7.5%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   SPREAD  CHA Hornets (MYTH) (+3.5)    @-110  p=0.563
