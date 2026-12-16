@@ -1,9 +1,9 @@
-cycle 2026-12-16T12:29:04Z
+cycle 2026-12-16T12:39:10Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2799, forecasting...
-edges: forecast 54.5s (nA=114)
-edges: feed 0.3s (12 fixtures)
+edges: forecast 51.4s (nA=114)
+edges: feed 0.2s (12 fixtures)
 EV  +63.0%  DEN Nuggets (HOGGY) - DAL Mavericks (EXO)    TOTAL   U 134.5                      @-115  p=0.872
 EV  +10.3%  TOR Raptors (ORDER) - BKN Nets (MIST)        TOTAL   U 110.5                      @-120  p=0.602
 EV  +10.1%  TOR Raptors (ORDER) - BKN Nets (MIST)        SPREAD  BKN Nets (MIST) (+4.5)       @-110  p=0.577
@@ -12,8 +12,8 @@ EV   +3.6%  CHA Hornets (TD24) - ORL Magic (CARNAGE)     SPREAD  ORL Magic (CARN
 EV   +1.4%  CHA Hornets (TD24) - ORL Magic (CARNAGE)     TOTAL   O 113.5                      @-125  p=0.563
 EV   -0.7%  DEN Nuggets (HOGGY) - DAL Mavericks (EXO)    SPREAD  DAL Mavericks (EXO) (+1.5)   @-120  p=0.542
 EV   -1.5%  MIA Heat (DOC) - TOR Raptors (SAINT JR)      SPREAD  MIA Heat (DOC) (+1.5)        @-130  p=0.557
+EV   -3.6%  DAL Mavericks (RIDER) - DEN Nuggets (PUNISHE SPREAD  DEN Nuggets (PUNISHER) (-2.5 @-130  p=0.545
 EV   -3.7%  PHX Suns (ABYSS) - MIL Bucks (BURST)         SPREAD  PHX Suns (ABYSS) (+1.5)      @-135  p=0.553
-EV   -5.0%  MIA Heat (DOC) - TOR Raptors (SAINT JR)      TOTAL   U 112.5                      @-120  p=0.518
 rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 7)
