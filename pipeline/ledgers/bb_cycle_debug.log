@@ -1,16 +1,12 @@
-cycle 2026-12-16T06:09:26Z
+cycle 2026-12-16T06:19:31Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2765, forecasting...
-edges: forecast 64.1s (nA=114)
-edges: feed 0.2s (5 fixtures)
-EV  +24.1%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   TOTAL   O 105.5                      @-120  p=0.677
-EV   +9.4%  NY Knicks (HORROR) - LA Lakers (LANCE)       TOTAL   O 108.5                      @-115  p=0.585
-EV   +4.4%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   SPREAD  CHA Hornets (MYTH) (+3.5)    @-110  p=0.547
-EV   -4.7%  NY Knicks (HORROR) - LA Lakers (LANCE)       SPREAD  NY Knicks (HORROR) (-2.5)    @-120  p=0.520
-rows: 2 (with odds: 2)
+edges: corpus=2767, forecasting...
+edges: forecast 56.4s (nA=114)
+edges: feed 0.3s (3 fixtures)
+rows: 0 (with odds: 0)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 2)
+bb pick: no edges scan available
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
