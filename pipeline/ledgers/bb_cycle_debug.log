@@ -1,1 +1,19 @@
-cycle 2026-12-16T11:49:39Z
+cycle 2026-12-16T11:59:44Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2795, forecasting...
+edges: forecast 52.9s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +67.8%  MIL Bucks (BURST) - CLE Cavaliers (RAY)      ML      MIL Bucks (BURST)            @215  p=0.533
+EV  +55.8%  BOS Celtics (CARNAGE) - OKC Thunder (EXO)    TOTAL   U 129.5                      @-120  p=0.850
+EV  +30.5%  MIL Bucks (BURST) - CLE Cavaliers (RAY)      SPREAD  MIL Bucks (BURST) (+6.5)     @-125  p=0.725
+EV  +23.8%  CHA Hornets (DEFIANT) - DEN Nuggets (SAINT J TOTAL   U 123.5                      @-120  p=0.675
+EV  +22.8%  BKN Nets (MIST) - MIA Heat (PUNISHER)        SPREAD  BKN Nets (MIST) (+7.5)       @-110  p=0.643
+EV  +16.1%  TOR Raptors (ORDER) - BKN Nets (MIST)        TOTAL   U 110.5                      @-120  p=0.633
+EV  +13.4%  BKN Nets (MIST) - MIA Heat (PUNISHER)        TOTAL   O 105.5                      @-120  p=0.618
+EV  +10.1%  TOR Raptors (ORDER) - BKN Nets (MIST)        SPREAD  BKN Nets (MIST) (+4.5)       @-110  p=0.577
+EV   +7.7%  BOS Celtics (CARNAGE) - OKC Thunder (EXO)    SPREAD  BOS Celtics (CARNAGE) (+8.5) @-125  p=0.598
+EV   +7.6%  PHX Suns (ABYSS) - MIL Bucks (BURST)         TOTAL   U 115.5                      @-120  p=0.587
+rows: 8 (with odds: 7)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 8)
