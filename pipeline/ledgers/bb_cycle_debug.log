@@ -1,22 +1,20 @@
-cycle 2026-12-16T17:36:25Z
+cycle 2026-12-16T17:46:30Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2833, forecasting...
-edges: forecast 28.2s (nA=114)
-edges: feed 0.1s (10 fixtures)
-EV  +56.1%  ORL Magic (ORDER) - CHA Hornets (MIST)       TOTAL   U 120.5                      @-120  p=0.852
-EV  +38.3%  NY Knicks (ABYSS) - LA Lakers (RAY)          TOTAL   U 113.5                      @-125  p=0.768
-EV  +31.4%  NY Knicks (ABYSS) - BOS Celtics (BURST)      TOTAL   U 111.5                      @-125  p=0.730
-EV  +28.7%  NY Knicks (ABYSS) - LA Lakers (RAY)          SPREAD  NY Knicks (ABYSS) (+7.5)     @-125  p=0.715
-EV  +20.6%  BKN Nets (PROWLER) - TOR Raptors (SAINT JR)  SPREAD  BKN Nets (PROWLER) (+2.5)    @-110  p=0.632
+edges: corpus=2835, forecasting...
+edges: forecast 26.8s (nA=114)
+edges: feed 0.2s (8 fixtures)
+EV  +56.4%  ORL Magic (ORDER) - CHA Hornets (MIST)       TOTAL   U 120.5                      @-120  p=0.853
+EV  +31.1%  NY Knicks (ABYSS) - BOS Celtics (BURST)      TOTAL   U 111.5                      @-125  p=0.728
 EV  +17.4%  CHA Hornets (TD24) - ORL Magic (CARNAGE)     SPREAD  ORL Magic (CARNAGE) (+4.5)   @-110  p=0.615
-EV  +11.4%  ORL Magic (ORDER) - CHA Hornets (MIST)       SPREAD  CHA Hornets (MIST) (+4.5)    @-110  p=0.583
+EV  +11.7%  ORL Magic (ORDER) - CHA Hornets (MIST)       SPREAD  CHA Hornets (MIST) (+4.5)    @-110  p=0.585
 EV  +10.0%  BKN Nets (PROWLER) - CHI Bulls (DEFIANT)     TOTAL   U 118.5                      @-120  p=0.600
-EV   +2.7%  ORL Magic (ORDER) - DEN Nuggets (PUNISHER)   ML      DEN Nuggets (PUNISHER)       @-105  p=0.526
 EV   +1.1%  CHA Hornets (TD24) - ORL Magic (CARNAGE)     TOTAL   U 116.5                      @-120  p=0.552
-rows: 7 (with odds: 7)
+EV   +0.8%  NY Knicks (ABYSS) - BOS Celtics (BURST)      SPREAD  NY Knicks (ABYSS) (+3.5)     @-120  p=0.550
+EV   -7.1%  BKN Nets (PROWLER) - CHI Bulls (DEFIANT)     SPREAD  CHI Bulls (DEFIANT) (-1.5)   @-110  p=0.487
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
