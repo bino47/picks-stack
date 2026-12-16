@@ -1,14 +1,14 @@
-cycle 2026-12-16T00:23:14Z
+cycle 2026-12-16T00:32:24Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2714, forecasting...
-edges: forecast 25.2s (nA=114)
-edges: feed 0.5s (6 fixtures)
-EV  +17.0%  MIL Bucks (SPOOKY) - MEM Grizzlies (MYTH)    TOTAL   U 110.5                      @-120  p=0.638
-EV   -6.8%  MIL Bucks (SPOOKY) - MEM Grizzlies (MYTH)    SPREAD  MIL Bucks (SPOOKY) (+1.5)    @-130  p=0.527
-rows: 2 (with odds: 1)
+edges: corpus=2716, forecasting...
+edges: forecast 25.7s (nA=114)
+edges: feed 0.2s (6 fixtures)
+EV   -3.4%  CHA Hornets (BULLSEYE) - DAL Mavericks (LANE TOTAL   U 115.5                      @-120  p=0.527
+EV   -5.5%  CHA Hornets (BULLSEYE) - DAL Mavericks (LANE SPREAD  DAL Mavericks (LANES) (+1.5) @-110  p=0.495
+rows: 1 (with odds: 1)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 2)
+bb new picks: 0 (scan rows: 1)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
