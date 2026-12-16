@@ -1,21 +1,24 @@
-cycle 2026-12-16T17:56:35Z
+cycle 2026-12-16T18:06:40Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2835, forecasting...
-edges: forecast 27.2s (nA=114)
-edges: feed 0.2s (8 fixtures)
+edges: corpus=2836, forecasting...
+edges: forecast 10.1s (nA=114)
+edges: feed 0.3s (9 fixtures)
 EV  +56.4%  ORL Magic (ORDER) - CHA Hornets (MIST)       TOTAL   U 120.5                      @-120  p=0.853
+EV  +44.6%  BOS Celtics (HOLLOW) - OKC Thunder (CURSE)   TOTAL   U 114.5                      @-125  p=0.803
 EV  +31.1%  NY Knicks (ABYSS) - BOS Celtics (BURST)      TOTAL   U 111.5                      @-125  p=0.728
-EV  +17.4%  CHA Hornets (TD24) - ORL Magic (CARNAGE)     SPREAD  ORL Magic (CARNAGE) (+4.5)   @-110  p=0.615
+EV  +25.1%  MIA Heat (CHIEF) - BKN Nets (OCEAN)          ML      BKN Nets (OCEAN)             @125  p=0.556
 EV  +11.7%  ORL Magic (ORDER) - CHA Hornets (MIST)       SPREAD  CHA Hornets (MIST) (+4.5)    @-110  p=0.585
 EV  +10.0%  BKN Nets (PROWLER) - CHI Bulls (DEFIANT)     TOTAL   U 118.5                      @-120  p=0.600
-EV   +1.1%  CHA Hornets (TD24) - ORL Magic (CARNAGE)     TOTAL   U 116.5                      @-120  p=0.552
-EV   +0.8%  NY Knicks (ABYSS) - BOS Celtics (BURST)      SPREAD  NY Knicks (ABYSS) (+3.5)     @-120  p=0.550
-EV   -7.1%  BKN Nets (PROWLER) - CHI Bulls (DEFIANT)     SPREAD  CHI Bulls (DEFIANT) (-1.5)   @-110  p=0.487
-rows: 4 (with odds: 4)
+EV   +7.9%  MIA Heat (LANCE) - BKN Nets (OREZ)           SPREAD  MIA Heat (LANCE) (-2.5)      @-120  p=0.588
+EV   +7.1%  BOS Celtics (HOLLOW) - OKC Thunder (CURSE)   SPREAD  BOS Celtics (HOLLOW) (+2.5)  @-125  p=0.595
+EV   +4.4%  MIA Heat (CHIEF) - BKN Nets (OCEAN)          SPREAD  BKN Nets (OCEAN) (+2.5)      @-110  p=0.547
+EV   +3.2%  MIA Heat (LANCE) - BKN Nets (OREZ)           TOTAL   O 109.5                      @-125  p=0.573
+rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+NEW bb | MIA Heat (CHIEF) - BKN Nets (OCEAN) | ML BKN Nets (OCEAN) @125 | p=0.556 EV=+25.1% | stake $21.17
+bb new picks: 1 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1449 settled 752W-692L-5P  ROI=-0.3%  pnl=$-153.33  open=1
+bb ledger: 1449 settled 752W-692L-5P  ROI=-0.3%  pnl=$-153.33  open=2
