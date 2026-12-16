@@ -361,6 +361,10 @@ FRIEND_MIRROR_ONLY = False
 # 2026-12-10: user asked to take the friend's picks OFF the board entirely.
 # Gate every friend-mirror block (NBA singles/parlays, FIFA, TT) behind this.
 FRIEND_PICKS = False
+# 2026-12-15: 2K/NBA -> mirror the FRIEND's picks, paper the user's own. FIFA stays
+# on the user's own model (the friend FIFA mirror stays gated by FRIEND_PICKS=False).
+FRIEND_NBA = True       # relay the friend's NBA/2K singles + parlays
+SELF_2K_ON = False      # user's own 2K (self2kou + esb_bb ridge) -> paper-only, off the board
 # 2026-12-11: the desktop self-picks model is DEAD (goal-rate decay + new teams).
 # Stop relaying its self_site_picks onto the board — the cloud models (elo 3-way,
 # ridge totals) are the source now. Lane data (arb/kalshi/bestbook) is unaffected.
@@ -1350,10 +1354,13 @@ def board_bets():
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
                      'web': web or '', 'app': app or ''})
     # ---- self 2K O/U (ridge_engine fair_p vs FanDuel totals) ----
-    try:
-        s2k_rows = [json.loads(x) for x in (read(os.path.join(HIST, 'self_2k_ou_ledger.jsonl')) or '').splitlines() if x.strip()]
-    except Exception:
+    if not SELF_2K_ON:
         s2k_rows = []
+    else:
+        try:
+            s2k_rows = [json.loads(x) for x in (read(os.path.join(HIST, 'self_2k_ou_ledger.jsonl')) or '').splitlines() if x.strip()]
+        except Exception:
+            s2k_rows = []
     for o in s2k_rows:
         if o.get('status') != 'open' or not o.get('web'):
             continue
@@ -1543,10 +1550,13 @@ def board_bets():
     # friend card only posts a couple of totals fixtures a night, these supply
     # the 2K volume (ML/Spread/Total). Open paper-ledger rows only; twins at
     # both Entain books like the esoccer rows (ids shared, price is MGM's).
-    try:
-        bbrows = [json.loads(x) for x in (read(os.path.join(HIST, 'esb_bb_paper_ledger.jsonl')) or '').splitlines() if x.strip()]
-    except Exception:
+    if not SELF_2K_ON:
         bbrows = []
+    else:
+        try:
+            bbrows = [json.loads(x) for x in (read(os.path.join(HIST, 'esb_bb_paper_ledger.jsonl')) or '').splitlines() if x.strip()]
+        except Exception:
+            bbrows = []
     for o in bbrows:
         if o.get('status') != 'open':
             continue
@@ -1667,7 +1677,7 @@ def board_bets():
     # observer's verdict attached (armed = in the profitable >=64% band).
     # (friend card fetched once here: FD nba rows join it by key for exact
     # slip links, and the fifa section below reuses the same lookup)
-    friend = (_friend_card() if FRIEND_PICKS else {}) or {}
+    friend = (_friend_card() if (FRIEND_PICKS or FRIEND_NBA) else {}) or {}
     fby = {b.get('key'): b for b in (friend.get('bets') or [])}
     # 2026-11-29: mirror the friend's LIVE nba (2K) + fifa bets directly, exactly
     # like the TT section below. The old path read scored_card.json (observer's
@@ -1682,8 +1692,8 @@ def board_bets():
     # snapshot keeps every row seen until FRIEND_GRACE_MIN expires it.
     friend_gg = [b for b in (friend.get('bets') or [])
                  if (b.get('league') or '') in ('nba', 'fifa')]
-    friend_snap = _friend_snapshot_merge(friend_gg) if FRIEND_PICKS else {}
-    friend_nba = [f for f in friend_snap.values() if (f.get('league') or '') == 'nba']
+    friend_snap = _friend_snapshot_merge(friend_gg) if (FRIEND_PICKS or FRIEND_NBA) else {}
+    friend_nba = [f for f in friend_snap.values() if (f.get('league') or '') == 'nba'] if (FRIEND_PICKS or FRIEND_NBA) else []
     best_ff = {}
     fd_ff = {}
     best_parl = {}
@@ -1785,7 +1795,7 @@ def board_bets():
     # like nba + tt. The observer-scored fifa section below only picks up keys the
     # rescore has already digested; mirroring `friend.bets` verbatim keeps FIFA on
     # the board the moment he posts. Singles + parlays, with his one-click slips.
-    for fb in friend_snap.values():
+    for fb in (friend_snap.values() if FRIEND_PICKS else []):
         if (fb.get('league') or '') != 'fifa':
             continue
         if _friend_stale(fb, FRIEND_GRACE_MIN['fifa']):
