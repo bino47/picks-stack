@@ -1,1 +1,23 @@
-cycle 2026-12-16T20:43:16Z
+cycle 2026-12-16T20:48:27Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2858, forecasting...
+edges: forecast 12.0s (nA=114)
+edges: feed 0.2s (11 fixtures)
+EV  +65.1%  NY Knicks (MALICE) - LA Lakers (CYPHER)      TOTAL   U 117.5                      @-115  p=0.883
+EV  +65.0%  MIA Heat (CHIEF) - TOR Raptors (SPARKZ)      TOTAL   U 127.5                      @-120  p=0.900
+EV  +63.5%  MEM Grizzlies (ARCHITECT) - PHX Suns (SPOOKY TOTAL   U 125.5                      @-120  p=0.892
+EV  +40.6%  NY Knicks (MALICE) - LA Lakers (CYPHER)      SPREAD  LA Lakers (CYPHER) (+4.5)    @-120  p=0.767
+EV  +36.8%  BOS Celtics (HOLLOW) - LA Lakers (TAAPZ)     TOTAL   U 118.5                      @-115  p=0.732
+EV  +17.8%  MEM Grizzlies (ARCHITECT) - PHX Suns (SPOOKY SPREAD  MEM Grizzlies (ARCHITECT) (+ @-115  p=0.630
+EV  +15.4%  MIA Heat (LANCE) - TOR Raptors (SILVER)      ML      TOR Raptors (SILVER)         @130  p=0.502
+EV  +15.0%  MIA Heat (CHIEF) - TOR Raptors (SPARKZ)      SPREAD  TOR Raptors (SPARKZ) (+7.5)  @-115  p=0.615
+EV  +10.1%  OKC Thunder (CURSE) - NY Knicks (BULLSEYE)   SPREAD  NY Knicks (BULLSEYE) (+3.5)  @-125  p=0.612
+EV   +6.6%  MIA Heat (LANCE) - TOR Raptors (SILVER)      TOTAL   O 107.5                      @-115  p=0.570
+rows: 6 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 6)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1456 settled 755W-696L-5P  ROI=-0.3%  pnl=$-163.96  open=1
