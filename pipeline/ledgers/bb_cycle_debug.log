@@ -1,23 +1,25 @@
-cycle 2026-12-16T09:29:23Z
+cycle 2026-12-16T09:39:28Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2777, forecasting...
-edges: forecast 31.3s (nA=114)
-edges: feed 0.4s (14 fixtures)
+edges: corpus=2779, forecasting...
+edges: forecast 72.2s (nA=114)
+edges: feed 0.3s (13 fixtures)
 EV  +78.2%  OKC Thunder (EXO) - NY Knicks (HOGGY)        TOTAL   U 138.5                      @-115  p=0.953
-EV  +75.4%  BOS Celtics (CARNAGE) - NY Knicks (HOGGY)    TOTAL   U 138.5                      @-115  p=0.938
-EV  +33.5%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    TOTAL   U 125.5                      @-120  p=0.728
+EV  +75.7%  BOS Celtics (CARNAGE) - NY Knicks (HOGGY)    TOTAL   U 138.5                      @-115  p=0.940
 EV  +24.5%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      SPREAD  MIL Bucks (BURST) (+6.5)     @-125  p=0.692
-EV  +17.4%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    SPREAD  BOS Celtics (CARNAGE) (+9.5) @-110  p=0.615
-EV  +15.2%  DEN Nuggets (SAINT JR) - CHA Hornets (DEFIAN TOTAL   U 122.5                      @-120  p=0.628
+EV  +16.8%  BKN Nets (MIST) - CHI Bulls (RIDER)          SPREAD  BKN Nets (MIST) (+1.5)       @-110  p=0.612
+EV  +13.7%  BKN Nets (MIST) - CHI Bulls (RIDER)          ML      BKN Nets (MIST)              @110  p=0.541
 EV  +10.9%  CLE Cavaliers (RAY) - MEM Grizzlies (ALUCARD SPREAD  MEM Grizzlies (ALUCARD) (+6. @-130  p=0.627
 EV  +10.0%  CLE Cavaliers (RAY) - MEM Grizzlies (ALUCARD TOTAL   U 107.5                      @-115  p=0.588
-EV   +5.9%  BOS Celtics (CARNAGE) - NY Knicks (HOGGY)    SPREAD  BOS Celtics (CARNAGE) (+7.5) @-130  p=0.598
-EV   +3.6%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      TOTAL   O 103.5                      @-120  p=0.565
+EV   +8.8%  MIL Bucks (BURST) - MEM Grizzlies (ALUCARD)  ML      MEM Grizzlies (ALUCARD)      @115  p=0.506
+EV   +7.2%  MIL Bucks (BURST) - MEM Grizzlies (ALUCARD)  TOTAL   U 107.5                      @-115  p=0.573
+EV   +6.7%  BOS Celtics (CARNAGE) - NY Knicks (HOGGY)    SPREAD  BOS Celtics (CARNAGE) (+7.5) @-130  p=0.603
 rows: 10 (with odds: 10)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 10)
+NEW bb | MIL Bucks (BURST) - MEM Grizzlies (ALUCARD) | ML MEM Grizzlies (ALUCARD) @115 | p=0.506 EV=+8.8% | stake $15.36
+NEW bb | BKN Nets (MIST) - CHI Bulls (RIDER) | ML BKN Nets (MIST) @110 | p=0.541 EV=+13.7% | stake $20.04
+bb new picks: 2 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
-bb: nothing to settle
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1441 settled 747W-689L-5P  ROI=-0.4%  pnl=$-198.36  open=0
+bb ledger: 1441 settled 747W-689L-5P  ROI=-0.4%  pnl=$-198.36  open=2
