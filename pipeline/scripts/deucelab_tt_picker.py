@@ -76,6 +76,32 @@ def _kelly_stake(p_win, am):
     stake = TT_BANK * q * TT_KELLY_FRAC
     return round(max(TT_STAKE_FLOOR, min(stake, TT_STAKE_CAP)), 2)
 
+
+# DeuceLab ML moneyline: empirical win-prob calibration (raw model % -> observed
+# win %), fit on 2,423 graded picks scraped 2026-12. Monotone piecewise-linear
+# anchors at the 10-pt band midpoints. DeuceLab is ~identity for 30-90% (only a
+# +1-3pt lift at 40-55%), over-rates deep dogs (15%->11%, 25%->20%), slightly
+# under-confident in the 55-65% range. Kelly must see the CALIBRATED prob so the
+# stake reflects observed behaviour, not the model's self-report.
+_ML_CAL = (
+    (0.15, 0.1136), (0.25, 0.2044), (0.35, 0.3640), (0.45, 0.4799),
+    (0.55, 0.5858), (0.65, 0.6658), (0.75, 0.7598), (0.85, 0.8615),
+)
+
+
+def _ml_cal_prob(p):
+    """Map DeuceLab raw win-prob -> band-calibrated win-prob (0-1). p>0.85
+    returns unchanged (tiny n up there, don't over-correct)."""
+    if p is None:
+        return None
+    if p <= _ML_CAL[0][0]:
+        return p * (_ML_CAL[0][1] / _ML_CAL[0][0])
+    for (x0, y0), (x1, y1) in zip(_ML_CAL, _ML_CAL[1:]):
+        if p <= x1:
+            return y0 + (y1 - y0) * (p - x0) / (x1 - x0)
+    return p
+
+
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0'}
 UA_RSC = {'RSC': '1', 'Accept': 'text/x-component', 'User-Agent': UA['User-Agent']}
 FD_HDR = {'User-Agent': UA['User-Agent'], 'x-sportsbook-region': 'nj'}
@@ -552,7 +578,7 @@ def pick():
                                 'market': 'Moneyline', 'side': side,
                                 'elo': max(o.get('elo1') or 0, o.get('elo2') or 0),
                                 'edge': round(edge, 4), 'price_am': pick_am,
-                                'stake': _kelly_stake(pick_p, pick_am),
+                                'stake': _kelly_stake(_ml_cal_prob(pick_p), pick_am),
                                 'model': 'deucelab', 'status': 'open', 'book': 'fanduel',
                                 'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                                 'start': o.get('start'),
@@ -638,7 +664,7 @@ def pick():
                                     'market': 'Moneyline', 'side': side,
                                     'elo': max(o.get('elo1') or 0, o.get('elo2') or 0),
                                     'edge': round(edge, 4), 'price_am': am,
-                                    'stake': _kelly_stake(pick_prob, am),
+                                    'stake': _kelly_stake(_ml_cal_prob(pick_prob), am),
                                     'model': 'deucelab', 'status': 'open', 'book': bk_key,
                                     'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                                     'start': o.get('start'),
