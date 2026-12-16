@@ -960,6 +960,9 @@ def _unbook(key):
 # inside a bettable range. Higher-conviction picks still size above lower ones
 # — just capped here instead of at $700.
 MAX_STAKE = 50.0
+HR_MAX_STAKE = 700.0   # Hard Rock has never limited the user — let its twins keep
+                       # the full source size (up to the $700 model ceiling) so the
+                       # bankroll there can grow, unlike the ~$50-limited books.
 
 # ---- FanDuel exact-event resolver (public, unauthenticated feed) ------------
 # 2026-12-10: FanDuel esoccer/eBasketball exact-event links ARE cloud-buildable.
@@ -2417,7 +2420,12 @@ def board_bets():
             # Elo-gap win prob with its own $80 cap (_fifa_spread_stake), and the
             # other fd_h2h types are flat $5 — so don't crush that lane with the
             # global flat ceiling; let it keep the $80 confidence scale.
-            cap = FIFA_SPREAD_CAP if b.get('kind') == 'fd_h2h' else MAX_STAKE
+            if b.get('book') == 'hardrock':
+                cap = HR_MAX_STAKE
+            elif b.get('kind') == 'fd_h2h':
+                cap = FIFA_SPREAD_CAP
+            else:
+                cap = MAX_STAKE
             if float(b.get('stake') or 0) > cap:
                 b['stake'] = cap
         except (TypeError, ValueError):

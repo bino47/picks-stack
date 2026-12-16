@@ -257,8 +257,10 @@ function stake(b){
   var s = (Number(b.stake) || 0) * scaleFactor(b);
   if (BOOST15) s = s * 1.5;
   // FIFA favorite_spread (kind fd_h2h) scales on confidence up to $80; every
-  // other lane keeps the flat $50 ceiling. Match the backend cap, not $50.
-  var cap = (b && b.kind === "fd_h2h") ? 80 : 50;
+  // other lane keeps the flat $50 ceiling. Hard Rock never limits the user, so
+  // its stakes show the model's full size up to $700 instead of the $50 cap.
+  var cap = (b && b.book === "hardrock") ? 700
+          : (b && b.kind === "fd_h2h") ? 80 : 50;
   s = Math.min(s, cap);
   return Math.round(s * 100) / 100;
 }
