@@ -1,22 +1,22 @@
-cycle 2026-12-16T09:09:09Z
+cycle 2026-12-16T09:19:18Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2775, forecasting...
-edges: forecast 70.8s (nA=114)
-edges: feed 0.2s (13 fixtures)
+edges: corpus=2777, forecasting...
+edges: forecast 58.7s (nA=114)
+edges: feed 0.2s (12 fixtures)
 EV  +78.2%  OKC Thunder (EXO) - NY Knicks (HOGGY)        TOTAL   U 138.5                      @-115  p=0.953
 EV  +33.5%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    TOTAL   U 125.5                      @-120  p=0.728
-EV  +24.8%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      SPREAD  MIL Bucks (BURST) (+6.5)     @-125  p=0.693
+EV  +24.5%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      SPREAD  MIL Bucks (BURST) (+6.5)     @-125  p=0.692
 EV  +17.4%  OKC Thunder (EXO) - BOS Celtics (CARNAGE)    SPREAD  BOS Celtics (CARNAGE) (+9.5) @-110  p=0.615
 EV  +15.2%  DEN Nuggets (SAINT JR) - CHA Hornets (DEFIAN TOTAL   U 122.5                      @-120  p=0.628
-EV  +11.6%  CLE Cavaliers (RAY) - MEM Grizzlies (ALUCARD TOTAL   U 107.5                      @-115  p=0.597
-EV  +10.3%  CLE Cavaliers (RAY) - MEM Grizzlies (ALUCARD SPREAD  MEM Grizzlies (ALUCARD) (+6. @-130  p=0.623
-EV   +3.6%  MIA Heat (PUNISHER) - BKN Nets (MIST)        TOTAL   U 109.5                      @-120  p=0.565
+EV  +10.9%  CLE Cavaliers (RAY) - MEM Grizzlies (ALUCARD SPREAD  MEM Grizzlies (ALUCARD) (+6. @-130  p=0.627
+EV  +10.0%  CLE Cavaliers (RAY) - MEM Grizzlies (ALUCARD TOTAL   U 107.5                      @-115  p=0.588
+EV   +3.6%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      TOTAL   O 103.5                      @-120  p=0.565
+EV   +3.0%  MIA Heat (PUNISHER) - BKN Nets (MIST)        TOTAL   U 109.5                      @-120  p=0.562
 EV   +2.4%  MIA Heat (PUNISHER) - CHI Bulls (RIDER)      TOTAL   U 107.5                      @-120  p=0.558
-EV   +2.4%  CLE Cavaliers (RAY) - MIL Bucks (BURST)      TOTAL   O 103.5                      @-120  p=0.558
-rows: 9 (with odds: 9)
+rows: 8 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
