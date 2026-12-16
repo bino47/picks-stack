@@ -1,23 +1,25 @@
-cycle 2026-12-16T19:28:52Z
+cycle 2026-12-16T19:38:57Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2845, forecasting...
-edges: forecast 28.6s (nA=114)
-edges: feed 0.2s (10 fixtures)
-EV  +56.0%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    TOTAL   U 115.5                      @-125  p=0.867
-EV  +37.2%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   TOTAL   U 114.5                      @-120  p=0.748
-EV  +33.0%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       ML      CHI Bulls (PRODIGY)          @155  p=0.521
-EV  +19.7%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    SPREAD  LA Lakers (CYPHER) (+1.5)    @-115  p=0.640
-EV  +17.4%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.615
-EV  +11.5%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 118.5                      @-120  p=0.608
-EV   +7.7%  MIA Heat (LANCE) - TOR Raptors (SILVER)      TOTAL   O 106.5                      @-125  p=0.598
-EV   +5.1%  MIL Bucks (COMMANDER) - PHX Suns (SPOOKY)    TOTAL   O 107.5                      @-120  p=0.573
-EV   +4.5%  BOS Celtics (HOLLOW) - NY Knicks (BULLSEYE)  TOTAL   U 116.5                      @-120  p=0.570
-EV   +2.1%  MIA Heat (LANCE) - TOR Raptors (SILVER)      SPREAD  TOR Raptors (SILVER) (+3.5)  @-120  p=0.557
-rows: 6 (with odds: 6)
+edges: corpus=2847, forecasting...
+edges: forecast 24.1s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +43.6%  NY Knicks (MALICE) - BOS Celtics (DAGGER)    TOTAL   U 115.5                      @-115  p=0.768
+EV  +35.5%  MEM Grizzlies (ARCHITECT) - MIL Bucks (COMMA SPREAD  MEM Grizzlies (ARCHITECT) (+ @-110  p=0.710
+EV  +21.2%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    TOTAL   U 109.5                      @-125  p=0.673
+EV  +20.3%  OKC Thunder (CURSE) - LA Lakers (TAAPZ)      TOTAL   U 111.5                      @-125  p=0.668
+EV  +19.3%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    SPREAD  LA Lakers (CYPHER) (+1.5)    @-115  p=0.638
+EV  +15.5%  BOS Celtics (HOLLOW) - NY Knicks (BULLSEYE)  TOTAL   U 117.5                      @-120  p=0.630
+EV  +14.7%  BKN Nets (OREZ) - MIA Heat (LANCE)           ML      BKN Nets (OREZ)              @115  p=0.533
+EV  +14.0%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 118.5                      @-120  p=0.622
+EV  +12.6%  MEM Grizzlies (ARCHITECT) - MIL Bucks (COMMA ML      MEM Grizzlies (ARCHITECT)    @110  p=0.536
+EV  +11.0%  NY Knicks (MALICE) - BOS Celtics (DAGGER)    SPREAD  BOS Celtics (DAGGER) (+2.5)  @-125  p=0.617
+rows: 7 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | MEM Grizzlies (ARCHITECT) - MIL Bucks (COMMANDER) | ML MEM Grizzlies (ARCHITECT) @110 | p=0.536 EV=+12.6% | stake $20.66
+NEW bb | BKN Nets (OREZ) - MIA Heat (LANCE) | ML BKN Nets (OREZ) @115 | p=0.533 EV=+14.7% | stake $20.66
+bb new picks: 2 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1450 settled 752W-693L-5P  ROI=-0.3%  pnl=$-173.78  open=4
+bb ledger: 1452 settled 753W-694L-5P  ROI=-0.3%  pnl=$-173.26  open=4
