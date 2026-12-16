@@ -1,19 +1,24 @@
-cycle 2026-12-16T18:58:37Z
+cycle 2026-12-16T19:08:42Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2843, forecasting...
-edges: forecast 28.8s (nA=114)
-edges: feed 0.2s (10 fixtures)
+edges: forecast 19.5s (nA=114)
+edges: feed 0.2s (12 fixtures)
 EV  +56.0%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    TOTAL   U 115.5                      @-125  p=0.867
 EV  +40.2%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   TOTAL   U 114.5                      @-120  p=0.765
-EV  +34.4%  MEM Grizzlies (ARCHITECT) - CLE Cavaliers (K TOTAL   U 114.5                      @-120  p=0.733
-EV  +21.5%  MIA Heat (LANCE) - BKN Nets (OREZ)           TOTAL   O 107.5                      @-125  p=0.675
+EV  +33.0%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       ML      CHI Bulls (PRODIGY)          @155  p=0.521
 EV  +20.9%  MIA Heat (LANCE) - TOR Raptors (SILVER)      TOTAL   O 106.5                      @-125  p=0.672
 EV  +19.7%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    SPREAD  LA Lakers (CYPHER) (+1.5)    @-115  p=0.640
 EV  +19.0%  MIA Heat (LANCE) - TOR Raptors (SILVER)      ML      TOR Raptors (SILVER)         @135  p=0.506
 EV  +16.4%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.610
-EV   +8.8%  MEM Grizzlies (ARCHITECT) - CLE Cavaliers (K SPREAD  MEM Grizzlies (ARCHITECT) (+ @-130  p=0.615
-EV   +7.9%  MIA Heat (LANCE) - BKN Nets (OREZ)           SPREAD  MIA Heat (LANCE) (-2.5)      @-120  p=0.588
+EV  +12.4%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 118.5                      @-120  p=0.613
+EV   +5.1%  MIL Bucks (COMMANDER) - PHX Suns (SPOOKY)    TOTAL   O 107.5                      @-120  p=0.573
+EV   +5.1%  BOS Celtics (HOLLOW) - NY Knicks (BULLSEYE)  TOTAL   U 116.5                      @-120  p=0.573
 rows: 8 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+NEW bb | MIA Heat (CHIEF) - CHI Bulls (PRODIGY) | ML CHI Bulls (PRODIGY) @155 | p=0.521 EV=+33.0% | stake $20.66
+bb new picks: 1 (scan rows: 8)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1450 settled 752W-693L-5P  ROI=-0.3%  pnl=$-173.78  open=4
