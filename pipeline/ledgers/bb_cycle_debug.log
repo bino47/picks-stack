@@ -1,8 +1,8 @@
-cycle 2026-12-16T17:46:30Z
+cycle 2026-12-16T17:56:35Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2835, forecasting...
-edges: forecast 26.8s (nA=114)
+edges: forecast 27.2s (nA=114)
 edges: feed 0.2s (8 fixtures)
 EV  +56.4%  ORL Magic (ORDER) - CHA Hornets (MIST)       TOTAL   U 120.5                      @-120  p=0.853
 EV  +31.1%  NY Knicks (ABYSS) - BOS Celtics (BURST)      TOTAL   U 111.5                      @-125  p=0.728
