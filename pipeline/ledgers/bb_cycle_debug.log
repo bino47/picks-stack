@@ -1,22 +1,22 @@
-cycle 2026-12-16T19:18:47Z
+cycle 2026-12-16T19:28:52Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2843, forecasting...
-edges: forecast 34.2s (nA=114)
-edges: feed 0.2s (11 fixtures)
+edges: corpus=2845, forecasting...
+edges: forecast 28.6s (nA=114)
+edges: feed 0.2s (10 fixtures)
 EV  +56.0%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    TOTAL   U 115.5                      @-125  p=0.867
-EV  +40.2%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   TOTAL   U 114.5                      @-120  p=0.765
+EV  +37.2%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   TOTAL   U 114.5                      @-120  p=0.748
 EV  +33.0%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       ML      CHI Bulls (PRODIGY)          @155  p=0.521
-EV  +20.9%  MIA Heat (LANCE) - TOR Raptors (SILVER)      TOTAL   O 106.5                      @-125  p=0.672
 EV  +19.7%  BOS Celtics (DAGGER) - LA Lakers (CYPHER)    SPREAD  LA Lakers (CYPHER) (+1.5)    @-115  p=0.640
-EV  +19.0%  MIA Heat (LANCE) - TOR Raptors (SILVER)      ML      TOR Raptors (SILVER)         @135  p=0.506
-EV  +16.4%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.610
-EV  +12.4%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 118.5                      @-120  p=0.613
+EV  +17.4%  CHI Bulls (PRODIGY) - TOR Raptors (SPARKZ)   SPREAD  TOR Raptors (SPARKZ) (+4.5)  @-110  p=0.615
+EV  +11.5%  MIA Heat (CHIEF) - CHI Bulls (PRODIGY)       TOTAL   U 118.5                      @-120  p=0.608
+EV   +7.7%  MIA Heat (LANCE) - TOR Raptors (SILVER)      TOTAL   O 106.5                      @-125  p=0.598
 EV   +5.1%  MIL Bucks (COMMANDER) - PHX Suns (SPOOKY)    TOTAL   O 107.5                      @-120  p=0.573
-EV   +5.1%  BOS Celtics (HOLLOW) - NY Knicks (BULLSEYE)  TOTAL   U 116.5                      @-120  p=0.573
-rows: 7 (with odds: 7)
+EV   +4.5%  BOS Celtics (HOLLOW) - NY Knicks (BULLSEYE)  TOTAL   U 116.5                      @-120  p=0.570
+EV   +2.1%  MIA Heat (LANCE) - TOR Raptors (SILVER)      SPREAD  TOR Raptors (SILVER) (+3.5)  @-120  p=0.557
+rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
