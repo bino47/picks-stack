@@ -1,8 +1,8 @@
-cycle 2026-12-16T11:59:44Z
+cycle 2026-12-16T12:09:49Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2795, forecasting...
-edges: forecast 52.9s (nA=114)
+edges: forecast 47.7s (nA=114)
 edges: feed 0.2s (12 fixtures)
 EV  +67.8%  MIL Bucks (BURST) - CLE Cavaliers (RAY)      ML      MIL Bucks (BURST)            @215  p=0.533
 EV  +55.8%  BOS Celtics (CARNAGE) - OKC Thunder (EXO)    TOTAL   U 129.5                      @-120  p=0.850
@@ -17,3 +17,7 @@ EV   +7.6%  PHX Suns (ABYSS) - MIL Bucks (BURST)         TOTAL   U 115.5        
 rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 8)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1445 settled 749W-691L-5P  ROI=-0.4%  pnl=$-198.57  open=1
