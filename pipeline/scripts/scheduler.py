@@ -844,7 +844,7 @@ FIFA_SPREAD_P_WIN = 0.52      # favorite_spread win rate, relaxed from the old 0
                               # +10.8pt ~3.5σ). Keep ~2pt below realized for regression safety.
 FIFA_SPREAD_KELLY_FRAC = 0.50  # HALF-Kelly (user: full Kelly would get him limited at the book)
 FIFA_SPREAD_FLOOR = 5.0
-FIFA_SPREAD_CAP = 80.0        # hard cap ~ half-Kelly at the current roll; below FanDuel's stake limit
+FIFA_SPREAD_CAP = 50.0        # hard cap, halved from $80 (2026-12-16): the lane was bleeding through the cold streak
 
 
 def _fifa_bankroll():
