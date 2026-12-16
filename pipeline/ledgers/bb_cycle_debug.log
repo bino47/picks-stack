@@ -1,22 +1,22 @@
-cycle 2026-12-16T13:58:57Z
+cycle 2026-12-16T14:09:02Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2809, forecasting...
-edges: forecast 70.9s (nA=114)
-edges: feed 0.2s (10 fixtures)
+edges: forecast 71.0s (nA=114)
+edges: feed 0.3s (12 fixtures)
 EV  +58.6%  DEN Nuggets (HOGGY) - ORL Magic (CARNAGE)    TOTAL   U 136.5                      @-120  p=0.865
+EV  +39.2%  LA Lakers (RAY) - NY Knicks (ABYSS)          TOTAL   U 113.5                      @-125  p=0.773
 EV  +38.4%  DAL Mavericks (RIDER) - CHA Hornets (MIST)   TOTAL   U 117.5                      @-120  p=0.755
-EV  +30.5%  CHA Hornets (MIST) - ORL Magic (ORDER)       TOTAL   U 115.5                      @-120  p=0.712
 EV  +26.5%  DAL Mavericks (EXO) - CHA Hornets (TD24)     TOTAL   U 117.5                      @-115  p=0.677
 EV  +24.7%  MIA Heat (DOC) - CHI Bulls (DEFIANT)         TOTAL   U 124.5                      @-120  p=0.680
+EV  +20.6%  LA Lakers (RAY) - NY Knicks (ABYSS)          SPREAD  NY Knicks (ABYSS) (+7.5)     @-130  p=0.682
 EV  +13.0%  MIA Heat (DOC) - CHI Bulls (DEFIANT)         ML      MIA Heat (DOC)               @120  p=0.513
 EV   +8.0%  DEN Nuggets (HOGGY) - ORL Magic (CARNAGE)    SPREAD  ORL Magic (CARNAGE) (+5.5)   @-125  p=0.600
-EV   +6.6%  CHA Hornets (MIST) - ORL Magic (ORDER)       SPREAD  CHA Hornets (MIST) (+3.5)    @-110  p=0.558
+EV   +4.8%  DEN Nuggets (PUNISHER) - ORL Magic (ORDER)   TOTAL   U 106.5                      @-120  p=0.572
 EV   -3.4%  DAL Mavericks (EXO) - CHA Hornets (TD24)     SPREAD  DAL Mavericks (EXO) (-2.5)   @-115  p=0.517
-EV   -7.1%  DAL Mavericks (RIDER) - CHA Hornets (MIST)   SPREAD  DAL Mavericks (RIDER) (+1.5) @-110  p=0.487
-rows: 6 (with odds: 5)
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
