@@ -1,25 +1,26 @@
-cycle 2026-12-16T02:37:00Z
+cycle 2026-12-16T02:47:05Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2735, forecasting...
-edges: forecast 35.8s (nA=114)
-edges: feed 0.3s (15 fixtures)
+edges: forecast 39.6s (nA=114)
+edges: feed 0.2s (19 fixtures)
 EV  +61.0%  DAL Mavericks (SPOOKY) - ORL Magic (NIGHTHAW TOTAL   U 115.5                      @-120  p=0.878
 EV  +54.9%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK TOTAL   U 114.5                      @-120  p=0.845
 EV  +38.4%  OKC Thunder (UNDERRATED) - NY Knicks (HORROR TOTAL   U 118.5                      @-120  p=0.755
 EV  +34.1%  ORL Magic (CURSE) - CHA Hornets (BULLSEYE)   TOTAL   U 117.5                      @-120  p=0.732
+EV  +30.5%  ORL Magic (CURSE) - DAL Mavericks (LANES)    TOTAL   U 108.5                      @-120  p=0.712
 EV  +24.9%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK ML      DAL Mavericks (SPOOKY)       @125  p=0.555
+EV  +21.8%  BOS Celtics (OREZ) - LA Lakers (LANCE)       TOTAL   O 105.5                      @-125  p=0.677
+EV  +20.1%  BOS Celtics (OREZ) - LA Lakers (LANCE)       SPREAD  LA Lakers (LANCE) (+2.5)     @-120  p=0.655
+EV  +19.5%  ORL Magic (CURSE) - DAL Mavericks (LANES)    ML      DAL Mavericks (LANES)        @125  p=0.531
 EV  +19.1%  OKC Thunder (UNDERRATED) - NY Knicks (HORROR SPREAD  NY Knicks (HORROR) (+2.5)    @-125  p=0.662
-EV  +19.0%  ORL Magic (CURSE) - CHA Hornets (BULLSEYE)   SPREAD  ORL Magic (CURSE) (+3.5)     @-110  p=0.623
-EV  +14.5%  DEN Nuggets (MARINE) - ORL Magic (HUNCHO)    ML      DEN Nuggets (MARINE)         @110  p=0.545
-EV  +13.8%  DAL Mavericks (SPOOKY) - ORL Magic (NIGHTHAW ML      DAL Mavericks (SPOOKY)       @105  p=0.555
-EV   +6.2%  BOS Celtics (OREZ) - NY Knicks (HORROR)      TOTAL   U 114.5                      @-115  p=0.568
-rows: 11 (with odds: 8)
+rows: 14 (with odds: 12)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DAL Mavericks (SPOOKY) - ORL Magic (NIGHTHAWK) | ML DAL Mavericks (SPOOKY) @105 | p=0.555 EV=+13.8% | stake $24.69
-NEW bb | ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOKY) | ML DAL Mavericks (SPOOKY) @125 | p=0.555 EV=+24.9% | stake $24.69
-bb new picks: 2 (scan rows: 11)
+NEW bb | ORL Magic (CURSE) - DAL Mavericks (LANES) | ML DAL Mavericks (LANES) @125 | p=0.531 EV=+19.5% | stake $24.69
+NEW bb | BOS Celtics (OREZ) - LA Lakers (LANCE) | ML LA Lakers (LANCE) @110 | p=0.514 EV=+7.9% | stake $17.78
+NEW bb | CHA Hornets (MYTH) - ORL Magic (NIGHTHAWK) | ML CHA Hornets (MYTH) @110 | p=0.560 EV=+17.5% | stake $24.69
+bb new picks: 3 (scan rows: 14)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1427 settled 744W-678L-5P  ROI=-0.0%  pnl=$-12.22  open=9
+bb ledger: 1427 settled 744W-678L-5P  ROI=-0.0%  pnl=$-12.22  open=12
