@@ -1,8 +1,8 @@
-cycle 2026-12-16T07:19:09Z
+cycle 2026-12-16T07:29:14Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2770, forecasting...
-edges: forecast 72.8s (nA=114)
+edges: forecast 62.0s (nA=114)
 edges: feed 0.2s (0 fixtures)
 rows: 0 (with odds: 0)
 [bb:esb_bb_picker.py] rc=0
