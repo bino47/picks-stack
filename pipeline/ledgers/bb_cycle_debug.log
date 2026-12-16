@@ -1,23 +1,23 @@
-cycle 2026-12-16T22:08:12Z
+cycle 2026-12-16T22:18:17Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2870, forecasting...
-edges: forecast 23.5s (nA=114)
-edges: feed 0.2s (13 fixtures)
-EV  +56.1%  CLE Cavaliers (KOBRA) - MEM Grizzlies (ARCHI TOTAL   U 118.5                      @-120  p=0.852
-EV  +36.6%  BOS Celtics (DAGGER) - NY Knicks (MALICE)    TOTAL   U 115.5                      @-120  p=0.745
+edges: corpus=2872, forecasting...
+edges: forecast 16.3s (nA=114)
+edges: feed 0.2s (10 fixtures)
+EV  +36.3%  BOS Celtics (DAGGER) - NY Knicks (MALICE)    TOTAL   U 115.5                      @-120  p=0.743
 EV  +28.4%  OKC Thunder (KARMA) - NY Knicks (MALICE)     SPREAD  OKC Thunder (KARMA) (+1.5)   @-115  p=0.687
+EV  +27.0%  MIA Heat (LANCE) - BKN Nets (OREZ)           ML      BKN Nets (OREZ)              @130  p=0.552
 EV  +25.7%  BOS Celtics (DAGGER) - NY Knicks (MALICE)    SPREAD  BOS Celtics (DAGGER) (+3.5)  @-110  p=0.658
-EV  +17.2%  OKC Thunder (KARMA) - NY Knicks (MALICE)     TOTAL   U 110.5                      @-115  p=0.627
-EV  +16.6%  MIA Heat (LANCE) - BKN Nets (OREZ)           ML      BKN Nets (OREZ)              @130  p=0.507
-EV  +14.6%  BKN Nets (OREZ) - TOR Raptors (SILVER)       SPREAD  TOR Raptors (SILVER) (+1.5)  @-120  p=0.625
+EV  +17.5%  OKC Thunder (KARMA) - NY Knicks (MALICE)     TOTAL   U 110.5                      @-115  p=0.628
 EV  +13.7%  CHI Bulls (PRODIGY) - MIA Heat (CHIEF)       TOTAL   O 112.5                      @-120  p=0.620
 EV  +11.6%  NY Knicks (BULLSEYE) - BOS Celtics (HOLLOW)  SPREAD  NY Knicks (BULLSEYE) (+2.5)  @-125  p=0.620
-EV  +10.0%  BKN Nets (OCEAN) - MIA Heat (CHIEF)          TOTAL   O 109.5                      @-120  p=0.600
-rows: 9 (with odds: 9)
+EV   +6.0%  MIL Bucks (COMMANDER) - MEM Grizzlies (ARCHI TOTAL   U 108.5                      @-120  p=0.578
+EV   +1.9%  CHI Bulls (PRODIGY) - MIA Heat (CHIEF)       ML      CHI Bulls (PRODIGY)          @-105  p=0.522
+EV   -0.4%  NY Knicks (BULLSEYE) - BOS Celtics (HOLLOW)  TOTAL   O 113.5                      @-120  p=0.543
+rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1457 settled 755W-697L-5P  ROI=-0.3%  pnl=$-185.33  open=5
+bb ledger: 1459 settled 756W-698L-5P  ROI=-0.3%  pnl=$-174.88  open=3
