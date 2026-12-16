@@ -1,8 +1,8 @@
-cycle 2026-12-16T09:49:33Z
+cycle 2026-12-16T09:59:38Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2781, forecasting...
-edges: forecast 47.1s (nA=114)
+edges: forecast 75.2s (nA=114)
 edges: feed 0.2s (12 fixtures)
 EV  +78.2%  OKC Thunder (EXO) - NY Knicks (HOGGY)        TOTAL   U 138.5                      @-115  p=0.953
 EV  +75.7%  BOS Celtics (CARNAGE) - NY Knicks (HOGGY)    TOTAL   U 138.5                      @-115  p=0.940
