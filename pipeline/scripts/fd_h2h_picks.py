@@ -234,6 +234,12 @@ def picks():
                 if ev <= 0.0:
                     continue
                 better = ((f['dec'] - fav3['dec']) / fav3['dec']) if (fav3 and fav3['dec']) else 0.0
+                # skip DOMINATED spreads: if the -0.5 pays <= the 3-way favorite for the
+                # same "win outright" outcome, take the 3-way instead. Verified on the
+                # full settled ledger: edge<0 = 16% win (-$1,711), edge>0 = 53% (+$5,307).
+                # The leak vs the 3-way IS the edge; a raw dec>2.6 gate alone lets these through.
+                if better <= 0.0:
+                    continue
                 out.append({'type': 'favorite_spread', 'eventId': eid,
                             'home': home_nm, 'away': away_nm,
                             'side': f['alias'], 'dec': f['dec'], 'edge': better,
