@@ -64,8 +64,6 @@ WINRATE_THRESHOLD = 0.42  # above this shrunk outright-win-rate the favorite is 
 WINRATE_P_LOW  = 0.48     # below threshold: coin-flip favorite (48% realized, n=327)
 WINRATE_P_HIGH = 0.74     # above threshold: strong favorite (74% realized, n=82)
 WINRATE_SHRINK = 15.0     # shrinkage prior weight toward the global mean (new/unknown players)
-FAV_SKIP_ALIASES = {'DANTE'}  # hard-faded favorites: never bet as -0.5, regardless of price.
-                              # DANTE: 38.3% all-time outright (~at the 38.5% floor break-even), ~30% last-30.
 KELLY_FRAC = 0.5          # half-Kelly (user sizes half-Kelly, not full)
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
@@ -269,8 +267,6 @@ def picks():
                 if r['alias'] and r['alias'] == f['alias']:
                     fav3 = r
             if f['dec'] and f['dec'] > FAV_SPREAD_DEC_MIN:
-                if f['alias'] in FAV_SKIP_ALIASES:
-                    continue  # hard fade: never back this player as the -0.5 favorite
                 # Outright-win-rate -> win-prob -> half-Kelly. The Elo gap is flat; the WR LEVEL
                 # separates (48% below WINRATE_THRESHOLD, 74% above — measured on 409 settled).
                 home_a = _alias(home_nm); away_a = _alias(away_nm)
