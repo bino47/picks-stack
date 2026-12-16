@@ -1,8 +1,8 @@
-cycle 2026-12-16T14:39:18Z
+cycle 2026-12-16T14:49:23Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2813, forecasting...
-edges: forecast 42.0s (nA=114)
+edges: forecast 48.8s (nA=114)
 edges: feed 0.2s (12 fixtures)
 EV  +53.6%  DEN Nuggets (HOGGY) - CHA Hornets (TD24)     TOTAL   U 128.5                      @-115  p=0.822
 EV  +38.3%  LA Lakers (RAY) - NY Knicks (ABYSS)          TOTAL   U 113.5                      @-125  p=0.768
@@ -10,7 +10,7 @@ EV  +26.5%  DAL Mavericks (EXO) - CHA Hornets (TD24)     TOTAL   U 117.5        
 EV  +20.9%  LA Lakers (RAY) - NY Knicks (ABYSS)          SPREAD  NY Knicks (ABYSS) (+7.5)     @-130  p=0.683
 EV  +18.7%  DEN Nuggets (PUNISHER) - ORL Magic (ORDER)   SPREAD  DEN Nuggets (PUNISHER) (+3.5 @-110  p=0.622
 EV   +7.0%  DAL Mavericks (EXO) - CHA Hornets (TD24)     ML      CHA Hornets (TD24)           @110  p=0.510
-EV   +2.4%  DAL Mavericks (RIDER) - ORL Magic (ORDER)    TOTAL   O 101.5                      @-120  p=0.558
+EV   +6.0%  DAL Mavericks (RIDER) - ORL Magic (ORDER)    TOTAL   U 105.5                      @-120  p=0.578
 EV   -4.7%  DEN Nuggets (PUNISHER) - ORL Magic (ORDER)   TOTAL   U 105.5                      @-120  p=0.520
 EV   -5.5%  DEN Nuggets (HOGGY) - CHA Hornets (TD24)     SPREAD  CHA Hornets (TD24) (+2.5)    @-110  p=0.495
 EV   -6.8%  DAL Mavericks (RIDER) - ORL Magic (ORDER)    SPREAD  ORL Magic (ORDER) (-3.5)     @-130  p=0.527
