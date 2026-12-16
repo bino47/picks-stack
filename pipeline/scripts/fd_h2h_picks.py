@@ -57,6 +57,13 @@ FAV_SPREAD_DEC_MIN = 2.6  # loose-priced favorite gate: fire -0.5 only when dec 
                           # 2.2-2.6 moderate favorites through (43%, break-even → the -$160 leak)
 ELO_K_SLOPE = 0.003190    # logistic fit of win-prob vs mean-reversion Elo gap (n=396): p_est = sigmoid(slope*gap + int)
 ELO_K_INT = 0.010200      #   gap +100 -> 58%, 0 -> 50%, -100 -> 42%. Used to KELLY-size, not hard-gate.
+# 2026-12-16: favorite_spread sizing is keyed to the favorite's OUTRIGHT win rate, not the Elo
+# gap (the gap is flat; the win-rate LEVEL separates — see WINRATE_THRESHOLD). A draw earns NO
+# credit ("no elo for a tie"): outright win = one side outscores, a draw counts as nobody winning.
+WINRATE_THRESHOLD = 0.42  # above this shrunk outright-win-rate the favorite is a REAL favorite
+WINRATE_P_LOW  = 0.48     # below threshold: coin-flip favorite (48% realized, n=327)
+WINRATE_P_HIGH = 0.74     # above threshold: strong favorite (74% realized, n=82)
+WINRATE_SHRINK = 15.0     # shrinkage prior weight toward the global mean (new/unknown players)
 KELLY_FRAC = 0.5          # half-Kelly (user sizes half-Kelly, not full)
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
@@ -148,6 +155,43 @@ def mean_reversion_elo():
     return elo
 
 
+def outright_win_rates():
+    """-> (dict alias->shrunk outright-win-rate, global_mean).
+
+    Draw = NO credit to either side ("no elo for a tie"): the metric is the share of games a
+    player WINS OUTRIGHT, which is what the -0.5 favorite bet pays on. Small samples are shrunk
+    toward the global mean so an unknown player reads ~coin-flip, never an extreme.
+    """
+    if not os.path.exists(REAL):
+        return {}, 0.40
+    real = json.load(open(REAL, encoding='utf-8'))
+    wins = {}; games = {}
+    for day, gs in real.get('by_date', {}).items():
+        for g in gs:
+            if g.get('league') != 'fifa':
+                continue
+            al = g.get('aliases') or []; sc = g.get('score') or []
+            if len(al) != 2 or len(sc) != 2:
+                continue
+            try:
+                sa, sb = int(sc[0]), int(sc[1])
+            except Exception:
+                continue
+            a, b = str(al[0]).upper(), str(al[1]).upper()
+            games[a] = games.get(a, 0) + 1
+            games[b] = games.get(b, 0) + 1
+            if sa > sb:
+                wins[a] = wins.get(a, 0) + 1
+            elif sb > sa:
+                wins[b] = wins.get(b, 0) + 1
+    tw = sum(wins.values()); tg = sum(games.values())
+    gmean = (tw / tg) if tg else 0.40
+    out = {}
+    for a, n in games.items():
+        out[a] = (wins.get(a, 0) + gmean * WINRATE_SHRINK) / (n + WINRATE_SHRINK)
+    return out, gmean
+
+
 def _gpg():
     """Load h2h gpg state (via esb_model_h2h) for the totals model."""
     try:
@@ -173,6 +217,7 @@ def _link(market_id, sel, handicap=None):
 def picks():
     """-> list of pick dicts {type, side, dec, edge, deeplink, ...}"""
     elo = mean_reversion_elo()
+    winrates, wr_gmean = outright_win_rates()
     gpg = _gpg()
     out = []
     for eid in esoccer_events():
@@ -222,12 +267,13 @@ def picks():
                 if r['alias'] and r['alias'] == f['alias']:
                     fav3 = r
             if f['dec'] and f['dec'] > FAV_SPREAD_DEC_MIN:
-                # Elo-gap -> win-prob -> half-Kelly. Sizes by confidence instead of a hard cut:
-                # deep-negative gap -> tiny stake (near zero), strong Elo favorite -> big stake.
+                # Outright-win-rate -> win-prob -> half-Kelly. The Elo gap is flat; the WR LEVEL
+                # separates (48% below WINRATE_THRESHOLD, 74% above — measured on 409 settled).
                 home_a = _alias(home_nm); away_a = _alias(away_nm)
                 dog_alias = away_a if home_a == f['alias'] else home_a
                 gap = elo.get(f['alias'], BASE) - elo.get(dog_alias, BASE)
-                p_est = 1.0 / (1.0 + math.exp(-(ELO_K_SLOPE * gap + ELO_K_INT)))
+                wr_fav = winrates.get(f['alias'], wr_gmean)
+                p_est = WINRATE_P_HIGH if wr_fav >= WINRATE_THRESHOLD else WINRATE_P_LOW
                 ev = p_est * f['dec'] - 1.0
                 kelly = ev / (f['dec'] - 1.0) if f['dec'] > 1.0 else 0.0
                 half = kelly * KELLY_FRAC
@@ -244,7 +290,7 @@ def picks():
                             'home': home_nm, 'away': away_nm,
                             'side': f['alias'], 'dec': f['dec'], 'edge': better,
                             'hl3': (fav3['dec'] if fav3 else None), 'handicap': f['handicap'],
-                            'elo_gap': round(gap, 0), 'p_est': round(p_est, 4),
+                            'elo_gap': round(gap, 0), 'p_est': round(p_est, 4), 'fav_wr': round(wr_fav, 4),
                             'kelly': round(half, 4),
                             'deeplink': _link(f['marketId'], f['sel'], f['handicap'])})
         # ---------------- 3. totals (Total Goals) ----------------
