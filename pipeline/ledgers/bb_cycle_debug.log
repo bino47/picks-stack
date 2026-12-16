@@ -1,8 +1,8 @@
-cycle 2026-12-16T16:17:42Z
+cycle 2026-12-16T16:18:05Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2825, forecasting...
-edges: forecast 53.9s (nA=114)
+edges: forecast 46.6s (nA=114)
 edges: feed 0.2s (8 fixtures)
 EV  +63.8%  DAL Mavericks (EXO) - DEN Nuggets (HOGGY)    TOTAL   U 137.5                      @-125  p=0.910
 EV  +32.2%  TOR Raptors (SAINT JR) - MIA Heat (DOC)      ML      MIA Heat (DOC)               @140  p=0.551
