@@ -1,22 +1,22 @@
-cycle 2026-12-16T10:28:58Z
+cycle 2026-12-16T10:39:04Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2784, forecasting...
-edges: forecast 94.6s (nA=114)
-edges: feed 0.3s (12 fixtures)
-EV  +65.0%  BOS Celtics (CARNAGE) - NY Knicks (HOGGY)    TOTAL   U 135.5                      @-120  p=0.900
-EV  +48.6%  LA Lakers (TD24) - OKC Thunder (EXO)         TOTAL   U 118.5                      @-115  p=0.795
+edges: corpus=2786, forecasting...
+edges: forecast 59.9s (nA=114)
+edges: feed 0.3s (10 fixtures)
+EV  +48.3%  LA Lakers (TD24) - OKC Thunder (EXO)         TOTAL   U 118.5                      @-115  p=0.793
 EV  +39.9%  PHX Suns (ABYSS) - CLE Cavaliers (RAY)       TOTAL   U 119.5                      @-115  p=0.748
 EV  +17.6%  MIL Bucks (BURST) - MEM Grizzlies (ALUCARD)  ML      MEM Grizzlies (ALUCARD)      @115  p=0.547
 EV  +17.4%  BKN Nets (MIST) - CHI Bulls (RIDER)          SPREAD  BKN Nets (MIST) (+1.5)       @-110  p=0.615
 EV  +17.0%  PHX Suns (ABYSS) - CLE Cavaliers (RAY)       SPREAD  PHX Suns (ABYSS) (+4.5)      @-125  p=0.650
 EV  +16.4%  BKN Nets (MIST) - CHI Bulls (RIDER)          ML      BKN Nets (MIST)              @110  p=0.554
-EV  +16.1%  BOS Celtics (CARNAGE) - NY Knicks (HOGGY)    SPREAD  BOS Celtics (CARNAGE) (+7.5) @-110  p=0.608
-EV  +11.9%  LA Lakers (TD24) - OKC Thunder (EXO)         SPREAD  OKC Thunder (EXO) (-1.5)     @-115  p=0.598
+EV  +14.7%  LA Lakers (TD24) - OKC Thunder (EXO)         SPREAD  OKC Thunder (EXO) (-1.5)     @-115  p=0.613
 EV   +8.8%  TOR Raptors (ORDER) - MIA Heat (PUNISHER)    SPREAD  MIA Heat (PUNISHER) (+1.5)   @-130  p=0.615
-rows: 8 (with odds: 7)
+EV   +6.6%  TOR Raptors (ORDER) - MIA Heat (PUNISHER)    ML      MIA Heat (PUNISHER)          @-105  p=0.546
+EV   +5.6%  MIL Bucks (BURST) - MEM Grizzlies (ALUCARD)  TOTAL   U 107.5                      @-115  p=0.565
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
