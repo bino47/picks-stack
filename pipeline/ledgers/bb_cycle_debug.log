@@ -1,23 +1,23 @@
-cycle 2026-12-16T04:59:45Z
+cycle 2026-12-16T05:08:55Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2753, forecasting...
-edges: forecast 53.0s (nA=114)
-edges: feed 0.3s (17 fixtures)
-EV  +43.6%  CHA Hornets (BULLSEYE) - ORL Magic (CURSE)   TOTAL   U 119.5                      @-120  p=0.783
-EV  +40.9%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK TOTAL   U 111.5                      @-120  p=0.768
-EV  +36.8%  CHA Hornets (MYTH) - DAL Mavericks (SPOOKY)  SPREAD  CHA Hornets (MYTH) (+4.5)    @-110  p=0.717
+edges: corpus=2756, forecasting...
+edges: forecast 88.7s (nA=114)
+edges: feed 0.3s (14 fixtures)
+EV  +42.4%  CHA Hornets (BULLSEYE) - ORL Magic (CURSE)   TOTAL   U 119.5                      @-120  p=0.777
+EV  +40.6%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK TOTAL   U 111.5                      @-120  p=0.767
+EV  +35.9%  CHA Hornets (MYTH) - DAL Mavericks (SPOOKY)  SPREAD  CHA Hornets (MYTH) (+4.5)    @-110  p=0.712
 EV  +30.4%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) ML      DAL Mavericks (PRODIGY)      @145  p=0.532
 EV  +28.0%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) TOTAL   O 103.5                      @-120  p=0.698
 EV  +24.4%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   TOTAL   O 105.5                      @-120  p=0.678
-EV  +21.6%  LA Lakers (LANCE) - OKC Thunder (UNDERRATED) TOTAL   O 105.5                      @-120  p=0.663
-EV  +21.2%  LA Lakers (LANCE) - OKC Thunder (UNDERRATED) SPREAD  LA Lakers (LANCE) (+3.5)     @-110  p=0.635
-EV  +18.1%  DAL Mavericks (PRODIGY) - DEN Nuggets (MARIN SPREAD  DEN Nuggets (MARINE) (+2.5)  @-110  p=0.618
-EV  +15.2%  NY Knicks (HORROR) - BOS Celtics (OREZ)      TOTAL   O 109.5                      @-120  p=0.628
-rows: 13 (with odds: 10)
+EV  +16.1%  NY Knicks (HORROR) - BOS Celtics (OREZ)      TOTAL   O 109.5                      @-120  p=0.633
+EV  +13.4%  CHA Hornets (MYTH) - DAL Mavericks (SPOOKY)  TOTAL   O 104.5                      @-120  p=0.618
+EV  +11.4%  CHA Hornets (BULLSEYE) - ORL Magic (CURSE)   SPREAD  CHA Hornets (BULLSEYE) (+1.5 @-110  p=0.583
+EV   +9.1%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   SPREAD  CHA Hornets (MYTH) (+3.5)    @-110  p=0.572
+rows: 11 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 13)
+bb new picks: 0 (scan rows: 11)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1435 settled 746W-684L-5P  ROI=-0.2%  pnl=$-112.57  open=9
+bb ledger: 1437 settled 747W-685L-5P  ROI=-0.2%  pnl=$-104.11  open=7
