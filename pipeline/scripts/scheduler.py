@@ -2000,7 +2000,7 @@ def board_bets():
     except Exception:
         seen_led = set()
     new_led = []
-    for c in card.get('card', []):
+    for c in (card.get('card', []) if FRIEND_PICKS else []):
         if c.get('league') != 'fifa' or not c.get('bet'):
             continue
         if c.get('key') in mirrored_keys:
