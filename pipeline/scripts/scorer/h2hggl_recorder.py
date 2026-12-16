@@ -69,6 +69,7 @@ def parse_day(day_json):
             continue
         if a and b:
             games.append({"aliases": sorted([str(a).upper(), str(b).upper()]),
+                          "aliases_feed": [str(a).upper(), str(b).upper()],
                           "score": [sa, sb], "teams": (str(ta or ""), str(tb or "")),
                           "status": m.get("matchStatus"), "start": m.get("startDate")})
     return games

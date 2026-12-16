@@ -86,6 +86,7 @@ def fetch(days, pages):
                     continue
                 by_date.setdefault(st[:10], []).append({
                     'aliases': sorted([mh.group(2).upper(), ma.group(2).upper()]),
+                    'aliases_feed': [mh.group(2).upper(), ma.group(2).upper()],
                     'score': [sa, sb],
                     'teams': (mh.group(1), ma.group(1)),
                     'status': 'MATCH_ENDED', 'start': st,

@@ -66,6 +66,10 @@ WINRATE_P_HIGH = 0.74     # above threshold: strong favorite (74% realized, n=82
 WINRATE_SIGMA  = 0.04     # steepness of the LOW->HIGH confidence sweep around the threshold:
                           # a smooth p_est (0.48->0.74) so the stake sizes with confidence, not a binary band
 WINRATE_SHRINK = 15.0     # shrinkage prior weight toward the global mean (new/unknown players)
+CONF_FLOOR = 0.70         # non-draw Elo win-prob floor for the -0.5 favorite. Only fire when Elo
+                          # is >=70% sure the favorite wins OUTRIGHT. Backtest (post-Dec-7, n=860):
+                          # conf>=0.70 -> 65.5% win / +94% ROI vs 48% / +44% loose-price-only
+                          # (the coin-flip tail at 0.35-0.60 pred is what bled -$792 forward).
 KELLY_FRAC = 0.5          # half-Kelly (user sizes half-Kelly, not full)
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
@@ -157,6 +161,57 @@ def mean_reversion_elo():
     return elo
 
 
+def non_draw_elo(recent_days=14):
+    """-> {alias: Elo} rating players on OUTRIGHT wins only (draws skipped).
+
+    The -0.5 favorite bet pays on 'wins outright, draw loses', so the rating that
+    predicts it must be built on non-draw results only -- a draw carries no signal
+    about who wins outright, and mixing it in (0.5/0.5) is what made
+    mean_reversion_elo anti-predictive. Fit on the RECENT window: the scoring regime
+    changed 2026-12-07 (winner dynamics flipped), so full-history mixes eras.
+    """
+    if not os.path.exists(REAL):
+        return {}
+    real = json.load(open(REAL, encoding='utf-8'))
+    hist = []
+    for day, gs in (real.get('by_date') or {}).items():
+        for g in gs:
+            if g.get('league') != 'fifa':
+                continue
+            al = g.get('aliases_feed') or g.get('aliases') or []
+            sc = g.get('score') or []
+            if len(al) != 2 or len(sc) != 2:
+                continue
+            try:
+                sa, sb = int(sc[0]), int(sc[1])
+            except Exception:
+                continue
+            if sa == sb:
+                continue  # draw: no outright-winner signal
+            hist.append((str(al[0]).upper(), str(al[1]).upper(), sa, sb, g.get('start') or ''))
+    hist.sort(key=lambda x: x[4])
+    if recent_days and hist:
+        last_ts = _ts(hist[-1][4])
+        if last_ts:
+            cutoff = last_ts - recent_days * 86400
+            hist = [h for h in hist if _ts(h[4]) >= cutoff]
+    K = 24.0
+    elo = {}
+    for a, b, sa, sb, _ in hist:
+        ra = elo.get(a, BASE); rb = elo.get(b, BASE)
+        ea = 1.0 / (1.0 + 10.0 ** ((rb - ra) / 400.0))
+        kg = K * (1.0 + min(abs(sa - sb), 5.0) / 5.0)
+        xa = 1.0 if sa > sb else 0.0
+        elo[a] = ra + kg * (xa - ea)
+        elo[b] = rb + kg * ((1.0 - xa) - (1.0 - ea))
+    return elo
+
+
+def _elo_win_prob(elo, a, b):
+    ra = elo.get(a, BASE); rb = elo.get(b, BASE)
+    return 1.0 / (1.0 + 10.0 ** ((rb - ra) / 400.0))
+
+
 def outright_win_rates():
     """-> (dict alias->shrunk outright-win-rate, global_mean).
 
@@ -219,6 +274,7 @@ def _link(market_id, sel, handicap=None):
 def picks():
     """-> list of pick dicts {type, side, dec, edge, deeplink, ...}"""
     elo = mean_reversion_elo()
+    nd_elo = non_draw_elo()
     winrates, wr_gmean = outright_win_rates()
     gpg = _gpg()
     out = []
@@ -245,17 +301,18 @@ def picks():
                 # (from the good historical data) priced as a heavy underdog.
                 # New players/teams get the league-average prior (the rotation fix),
                 # so an unknown only fires once it's genuinely raised above the prior.
-                gpg_map = gpg['gpg'] if gpg else {}
-                gpg_default = sum(gpg_map.values()) / len(gpg_map) if gpg_map else 1.6
-                und_skill = gpg_map.get(und_alias, gpg_default)
-                is_good = und_skill >= gpg_default * 1.05   # above-average scoring side
-                is_heavy_dog = und_impl <= 0.30             # +233 or better (~+300)
-                edge = 0.40 - und_impl                       # good team wins ~40% vs implied
-                if UNDERDOG_ON and is_good and is_heavy_dog:
+                # Elo favorite priced as the book's DOG: if the non-draw Elo says the 3-way
+                # underdog is actually the strong favorite (>= CONF_FLOOR), bet it. This is
+                # the 3-way mirror of favorite_spread (same 'wins outright' outcome). Replaces
+                # the old gpg 'good team at +300' gate, which priced a public signal the book
+                # already had (bled 2-for-37 forward). GATED OFF until forward paper confirms.
+                fav_alias = home['alias'] if und_alias != home['alias'] else away['alias']
+                p_und = _elo_win_prob(nd_elo, und_alias, fav_alias)
+                if UNDERDOG_ON and p_und >= CONF_FLOOR and (p_und * und_dec) > 1.0:
                     out.append({'type': 'underdog_3way', 'eventId': eid,
                                 'home': home_nm, 'away': away_nm,
-                                'side': und_alias, 'dec': und_dec, 'edge': edge,
-                                'implied': und_impl, 'skill': round(und_skill, 2),
+                                'side': und_alias, 'dec': und_dec, 'edge': round(p_und - und_impl, 4),
+                                'implied': und_impl, 'p_fav': round(p_und, 4),
                                 'deeplink': _link(und['marketId'], und['sel'])})
         # ---------------- 2. favorite -0.5 (2 Way Spread) ----------------
         sp = m.get('spread2') or []
@@ -273,6 +330,9 @@ def picks():
                 # separates (48% below WINRATE_THRESHOLD, 74% above — measured on 409 settled).
                 home_a = _alias(home_nm); away_a = _alias(away_nm)
                 dog_alias = away_a if home_a == f['alias'] else home_a
+                p_fav = _elo_win_prob(nd_elo, f['alias'], dog_alias)
+                if p_fav < CONF_FLOOR:
+                    continue  # coin-flip favorite at a loose price: the sharp end needs conf
                 gap = elo.get(f['alias'], BASE) - elo.get(dog_alias, BASE)
                 wr_fav = winrates.get(f['alias'], wr_gmean)
                 # continuous confidence: smooth 0.48 -> 0.74 around the win-rate threshold,
@@ -280,25 +340,30 @@ def picks():
                 z = (wr_fav - WINRATE_THRESHOLD) / WINRATE_SIGMA
                 s = 1.0 / (1.0 + math.exp(-z))
                 p_est = WINRATE_P_LOW + (WINRATE_P_HIGH - WINRATE_P_LOW) * s
-                ev = p_est * f['dec'] - 1.0
-                kelly = ev / (f['dec'] - 1.0) if f['dec'] > 1.0 else 0.0
+                # The -0.5 spread and the 3-way favorite ML are the SAME bet (favorite wins
+                # outright, draw loses). Route to whichever pays MORE: when the ML is looser
+                # than the spread, load the ML instead of dropping an otherwise +EV pick.
+                # (type stays 'favorite_spread' so the existing settle still grades it; the
+                # outcome is identical, only the market + price differ.)
+                if fav3 and fav3['dec'] and fav3['dec'] > f['dec']:
+                    bet_dec, bet_mkt, bet_sel, via = fav3['dec'], fav3['marketId'], fav3['sel'], 'ml'
+                else:
+                    bet_dec, bet_mkt, bet_sel, via = f['dec'], f['marketId'], f['sel'], 'spread'
+                ev = p_est * bet_dec - 1.0
+                kelly = ev / (bet_dec - 1.0) if bet_dec > 1.0 else 0.0
                 half = kelly * KELLY_FRAC
                 if ev <= 0.0:
                     continue
                 better = ((f['dec'] - fav3['dec']) / fav3['dec']) if (fav3 and fav3['dec']) else 0.0
-                # skip DOMINATED spreads: if the -0.5 pays <= the 3-way favorite for the
-                # same "win outright" outcome, take the 3-way instead. Verified on the
-                # full settled ledger: edge<0 = 16% win (-$1,711), edge>0 = 53% (+$5,307).
-                # The leak vs the 3-way IS the edge; a raw dec>2.6 gate alone lets these through.
-                if better <= 0.0:
-                    continue
                 out.append({'type': 'favorite_spread', 'eventId': eid,
                             'home': home_nm, 'away': away_nm,
-                            'side': f['alias'], 'dec': f['dec'], 'edge': better,
+                            'side': f['alias'], 'dec': bet_dec, 'edge': abs(better),
                             'hl3': (fav3['dec'] if fav3 else None), 'handicap': f['handicap'],
+                            'via': via,
                             'elo_gap': round(gap, 0), 'p_est': round(p_est, 4), 'fav_wr': round(wr_fav, 4),
+                            'p_fav': round(p_fav, 4),
                             'kelly': round(half, 4),
-                            'deeplink': _link(f['marketId'], f['sel'], f['handicap'])})
+                            'deeplink': _link(bet_mkt, bet_sel)})
         # ---------------- 3. totals (Total Goals) ----------------
         tg = m.get('total_goals') or []
         if TOTALS_ON and gpg and len(tg) == 2 and tw:
@@ -365,10 +430,12 @@ def main():
             row = {'key': key, 'book': 'fanduel', 'league': 'h2hggl8',
                    'eventId': p['eventId'], 'model': 'fd_h2h_all',
                    'type': p['type'], 'side': p['side'], 'price_dec': p['dec'],
+                   'via': p.get('via'),
                    'home': p.get('home'), 'away': p.get('away'),
                    'start': starts.get(p['eventId'], ''),
                    'edge': round(p['edge'], 4), 'deeplink': p.get('deeplink'),
                    'elo_gap': p.get('elo_gap'), 'p_est': p.get('p_est'),
+                   'p_fav': p.get('p_fav'),
                    'kelly': p.get('kelly'),
                    'status': 'open',
                    'placed': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
