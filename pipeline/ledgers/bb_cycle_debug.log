@@ -1,23 +1,24 @@
-cycle 2026-12-16T14:19:08Z
+cycle 2026-12-16T14:29:13Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2809, forecasting...
-edges: forecast 67.9s (nA=114)
-edges: feed 0.3s (11 fixtures)
-EV  +58.6%  DEN Nuggets (HOGGY) - ORL Magic (CARNAGE)    TOTAL   U 136.5                      @-120  p=0.865
-EV  +39.2%  LA Lakers (RAY) - NY Knicks (ABYSS)          TOTAL   U 113.5                      @-125  p=0.773
-EV  +38.4%  DAL Mavericks (RIDER) - CHA Hornets (MIST)   TOTAL   U 117.5                      @-120  p=0.755
+edges: corpus=2812, forecasting...
+edges: forecast 34.8s (nA=114)
+edges: feed 0.2s (13 fixtures)
+EV  +53.6%  DEN Nuggets (HOGGY) - CHA Hornets (TD24)     TOTAL   U 128.5                      @-115  p=0.822
+EV  +38.3%  LA Lakers (RAY) - NY Knicks (ABYSS)          TOTAL   U 113.5                      @-125  p=0.768
+EV  +38.1%  DAL Mavericks (RIDER) - CHA Hornets (MIST)   TOTAL   U 117.5                      @-120  p=0.753
 EV  +26.5%  DAL Mavericks (EXO) - CHA Hornets (TD24)     TOTAL   U 117.5                      @-115  p=0.677
-EV  +24.7%  MIA Heat (DOC) - CHI Bulls (DEFIANT)         TOTAL   U 124.5                      @-120  p=0.680
-EV  +20.6%  LA Lakers (RAY) - NY Knicks (ABYSS)          SPREAD  NY Knicks (ABYSS) (+7.5)     @-130  p=0.682
-EV  +13.0%  MIA Heat (DOC) - CHI Bulls (DEFIANT)         ML      MIA Heat (DOC)               @120  p=0.513
-EV   +8.0%  DEN Nuggets (HOGGY) - ORL Magic (CARNAGE)    SPREAD  ORL Magic (CARNAGE) (+5.5)   @-125  p=0.600
-EV   +3.1%  DEN Nuggets (PUNISHER) - ORL Magic (ORDER)   SPREAD  DEN Nuggets (PUNISHER) (+1.5 @-110  p=0.540
-EV   -3.4%  DAL Mavericks (EXO) - CHA Hornets (TD24)     SPREAD  DAL Mavericks (EXO) (-2.5)   @-115  p=0.517
-rows: 7 (with odds: 6)
+EV  +21.2%  LA Lakers (RAY) - NY Knicks (ABYSS)          SPREAD  NY Knicks (ABYSS) (+7.5)     @-130  p=0.685
+EV  +18.4%  DEN Nuggets (PUNISHER) - ORL Magic (ORDER)   SPREAD  DEN Nuggets (PUNISHER) (+3.5 @-110  p=0.620
+EV   +7.0%  DAL Mavericks (EXO) - CHA Hornets (TD24)     ML      CHA Hornets (TD24)           @110  p=0.510
+EV   +2.4%  DAL Mavericks (RIDER) - ORL Magic (ORDER)    TOTAL   O 101.5                      @-120  p=0.558
+EV   -4.1%  DEN Nuggets (PUNISHER) - ORL Magic (ORDER)   TOTAL   U 105.5                      @-120  p=0.523
+EV   -5.5%  DEN Nuggets (HOGGY) - CHA Hornets (TD24)     SPREAD  CHA Hornets (TD24) (+2.5)    @-110  p=0.495
+rows: 8 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+NEW bb | DAL Mavericks (EXO) - CHA Hornets (TD24) | ML CHA Hornets (TD24) @110 | p=0.510 EV=+7.0% | stake $12.53
+bb new picks: 1 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1446 settled 749W-692L-5P  ROI=-0.4%  pnl=$-219.16  open=1
+bb ledger: 1446 settled 749W-692L-5P  ROI=-0.4%  pnl=$-219.16  open=2
