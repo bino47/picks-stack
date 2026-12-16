@@ -1,1 +1,23 @@
-cycle 2026-12-16T16:56:05Z
+cycle 2026-12-16T17:06:10Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2830, forecasting...
+edges: forecast 15.2s (nA=114)
+edges: feed 0.3s (10 fixtures)
+EV  +38.6%  NY Knicks (ABYSS) - LA Lakers (RAY)          TOTAL   U 113.5                      @-125  p=0.770
+EV  +28.7%  NY Knicks (ABYSS) - LA Lakers (RAY)          SPREAD  NY Knicks (ABYSS) (+7.5)     @-125  p=0.715
+EV  +27.7%  CHA Hornets (TD24) - DAL Mavericks (EXO)     SPREAD  DAL Mavericks (EXO) (+4.5)   @-120  p=0.697
+EV  +20.3%  BKN Nets (PROWLER) - TOR Raptors (SAINT JR)  SPREAD  BKN Nets (PROWLER) (+2.5)    @-110  p=0.630
+EV  +11.5%  CHA Hornets (MIST) - DAL Mavericks (RIDER)   TOTAL   U 113.5                      @-120  p=0.608
+EV  +11.1%  CHA Hornets (MIST) - DAL Mavericks (RIDER)   SPREAD  CHA Hornets (MIST) (+1.5)    @-140  p=0.648
+EV   +5.3%  ORL Magic (ORDER) - DEN Nuggets (PUNISHER)   SPREAD  ORL Magic (ORDER) (+1.5)     @-130  p=0.595
+EV   -0.7%  CHA Hornets (TD24) - DAL Mavericks (EXO)     TOTAL   O 111.5                      @-125  p=0.552
+EV   -2.7%  ORL Magic (ORDER) - DEN Nuggets (PUNISHER)   ML      DEN Nuggets (PUNISHER)       @-135  p=0.559
+EV   -3.4%  BKN Nets (PROWLER) - TOR Raptors (SAINT JR)  TOTAL   U 108.5                      @-120  p=0.527
+rows: 5 (with odds: 5)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 5)
+[bb:esb_bb_picker.py] rc=0
+bb settled 1, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1449 settled 752W-692L-5P  ROI=-0.3%  pnl=$-153.33  open=1
