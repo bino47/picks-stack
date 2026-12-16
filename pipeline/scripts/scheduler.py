@@ -1297,7 +1297,9 @@ def _dedupe_board_bets(bets):
             seen_ids, first = set(), None
             for r in rows:
                 mid = _board_mid(r)
-                ident = ('mid', mid) if mid else ('line', str(r.get('side') or ''))
+                # book-aware fallback so cross-book twins (bet365 vs hardrock etc.)
+                # survive; only a same-BOOK duplicate is a genuine double-stake.
+                ident = ('mid', mid) if mid else ('line', str(r.get('book') or '') + '|' + str(r.get('side') or ''))
                 if ident in seen_ids:
                     continue
                 seen_ids.add(ident)
