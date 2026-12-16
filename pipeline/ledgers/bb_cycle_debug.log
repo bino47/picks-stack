@@ -1,1 +1,23 @@
-cycle 2026-12-16T15:47:27Z
+cycle 2026-12-16T15:57:32Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2821, forecasting...
+edges: forecast 48.3s (nA=114)
+edges: feed 0.2s (11 fixtures)
+EV  +63.8%  DAL Mavericks (EXO) - DEN Nuggets (HOGGY)    TOTAL   U 137.5                      @-125  p=0.910
+EV  +44.5%  TOR Raptors (SAINT JR) - CHI Bulls (DEFIANT) TOTAL   U 120.5                      @-120  p=0.788
+EV  +17.9%  TOR Raptors (SAINT JR) - MIA Heat (DOC)      TOTAL   U 115.5                      @-120  p=0.643
+EV  +14.9%  DAL Mavericks (EXO) - DEN Nuggets (HOGGY)    SPREAD  DAL Mavericks (EXO) (+3.5)   @-125  p=0.638
+EV  +14.9%  DEN Nuggets (PUNISHER) - DAL Mavericks (RIDE TOTAL   O 101.5                      @-120  p=0.627
+EV  +13.0%  TOR Raptors (SAINT JR) - MIA Heat (DOC)      SPREAD  MIA Heat (DOC) (+3.5)        @-110  p=0.592
+EV  +10.3%  TOR Raptors (SAINT JR) - CHI Bulls (DEFIANT) SPREAD  CHI Bulls (DEFIANT) (+1.5)   @-130  p=0.623
+EV   +8.8%  DEN Nuggets (PUNISHER) - DAL Mavericks (RIDE SPREAD  DEN Nuggets (PUNISHER) (-1.5 @-130  p=0.615
+EV   +7.3%  LA Lakers (RAY) - BOS Celtics (BURST)        SPREAD  BOS Celtics (BURST) (+2.5)   @-130  p=0.607
+EV   +4.2%  DEN Nuggets (PUNISHER) - CHA Hornets (MIST)  TOTAL   U 114.5                      @-120  p=0.568
+rows: 6 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 6)
+[bb:esb_bb_picker.py] rc=0
+bb: nothing to settle
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1448 settled 751W-692L-5P  ROI=-0.3%  pnl=$-181.96  open=0
