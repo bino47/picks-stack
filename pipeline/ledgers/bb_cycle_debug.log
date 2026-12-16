@@ -1,23 +1,23 @@
-cycle 2026-12-16T05:29:06Z
+cycle 2026-12-16T05:39:11Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2759, forecasting...
-edges: forecast 26.6s (nA=114)
-edges: feed 0.3s (13 fixtures)
-EV  +43.3%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK TOTAL   U 111.5                      @-120  p=0.782
-EV  +37.5%  CHA Hornets (BULLSEYE) - ORL Magic (CURSE)   TOTAL   U 119.5                      @-120  p=0.750
-EV  +28.0%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) TOTAL   O 103.5                      @-120  p=0.698
+edges: corpus=2760, forecasting...
+edges: forecast 41.1s (nA=114)
+edges: feed 0.2s (11 fixtures)
+EV  +43.0%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK TOTAL   U 111.5                      @-120  p=0.780
+EV  +27.7%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) TOTAL   O 103.5                      @-120  p=0.697
 EV  +25.0%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   TOTAL   O 105.5                      @-120  p=0.682
+EV  +16.9%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) ML      DAL Mavericks (PRODIGY)      @110  p=0.557
 EV  +16.4%  NY Knicks (HORROR) - BOS Celtics (OREZ)      TOTAL   O 109.5                      @-120  p=0.635
-EV  +11.8%  ORL Magic (HUNCHO) - DAL Mavericks (PRODIGY) ML      DAL Mavericks (PRODIGY)      @110  p=0.532
-EV  +11.4%  CHA Hornets (BULLSEYE) - ORL Magic (CURSE)   SPREAD  CHA Hornets (BULLSEYE) (+1.5 @-110  p=0.583
 EV   +9.1%  NY Knicks (HORROR) - LA Lakers (LANCE)       TOTAL   O 108.5                      @-115  p=0.583
 EV   +7.5%  ORL Magic (NIGHTHAWK) - CHA Hornets (MYTH)   SPREAD  CHA Hornets (MYTH) (+3.5)    @-110  p=0.563
-EV   +7.0%  ORL Magic (HUNCHO) - CHA Hornets (OCEAN)     SPREAD  CHA Hornets (OCEAN) (+1.5)   @-130  p=0.605
-rows: 9 (with odds: 7)
+EV   +6.0%  NY Knicks (HORROR) - BOS Celtics (OREZ)      SPREAD  NY Knicks (HORROR) (-2.5)    @-120  p=0.578
+EV   +3.4%  ORL Magic (NIGHTHAWK) - DAL Mavericks (SPOOK SPREAD  DAL Mavericks (SPOOKY) (+3.5 @-110  p=0.542
+EV   -6.8%  NY Knicks (HORROR) - LA Lakers (LANCE)       SPREAD  NY Knicks (HORROR) (-2.5)    @-120  p=0.508
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1437 settled 747W-685L-5P  ROI=-0.2%  pnl=$-104.11  open=7
+bb ledger: 1439 settled 747W-687L-5P  ROI=-0.3%  pnl=$-151.69  open=5
