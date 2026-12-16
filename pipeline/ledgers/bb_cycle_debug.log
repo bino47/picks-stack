@@ -1,12 +1,14 @@
-cycle 2026-12-16T08:09:34Z
+cycle 2026-12-16T08:19:39Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2771, forecasting...
-edges: forecast 61.7s (nA=114)
-edges: feed 0.2s (2 fixtures)
-rows: 0 (with odds: 0)
+edges: forecast 41.2s (nA=114)
+edges: feed 0.2s (3 fixtures)
+EV   -1.3%  MIA Heat (PUNISHER) - TOR Raptors (ORDER)    TOTAL   U 105.5                      @-120  p=0.538
+EV   -3.9%  MIA Heat (PUNISHER) - TOR Raptors (ORDER)    SPREAD  MIA Heat (PUNISHER) (-1.5)   @-130  p=0.543
+rows: 1 (with odds: 1)
 [bb:esb_bb_picker.py] rc=0
-bb pick: no edges scan available
+bb new picks: 0 (scan rows: 1)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
