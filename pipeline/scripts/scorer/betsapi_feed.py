@@ -133,11 +133,21 @@ def _migrate_and_restore(cur):
     except Exception:
         seed = {}
     added = 0
+    upgraded = 0
     for day, gs in seed.get('by_date', {}).items():
         bucket = cur['by_date'].setdefault(day, [])
         for g in gs:
             sig = (day, tuple(g.get('aliases') or []), g.get('start'))
             if sig in seen:
+                # same (day, sorted-aliases, start) already present but the stale
+                # sort lost home/away order: backfill aliases_feed from the seed so
+                # the non-draw Elo is built on correctly-aligned player<->score.
+                if 'aliases_feed' in g:
+                    for old in bucket:
+                        if ((day, tuple(old.get('aliases') or []), old.get('start')) == sig
+                                and 'aliases_feed' not in old):
+                            old['aliases_feed'] = g['aliases_feed']
+                            upgraded += 1
                 continue
             lg = _infer_league(g)
             if lg:
@@ -145,7 +155,7 @@ def _migrate_and_restore(cur):
             bucket.append(g)
             seen.add(sig)
             added += 1
-    return fixed, added
+    return fixed, added, upgraded
 
 
 def main():
@@ -169,9 +179,9 @@ def main():
         cur = json.load(open(OUT, encoding='utf-8'))
     except Exception:
         cur = {'by_date': {}}
-    fixed, restored = _migrate_and_restore(cur)
-    if fixed or restored:
-        print(f'betsapi_feed: back-filled league on {fixed} rows, restored {restored} from seed')
+    fixed, restored, upgraded = _migrate_and_restore(cur)
+    if fixed or restored or upgraded:
+        print(f'betsapi_feed: league-fixed {fixed}, restored {restored}, aliases_feed-upgraded {upgraded}')
     merged = 0
     sig_seen = set()
     for day, games in cur.get('by_date', {}).items():
