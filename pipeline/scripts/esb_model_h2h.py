@@ -26,7 +26,8 @@ ROOT = os.environ.get('SCORER_HISTORY_DIR', HERE)
 SRC = os.path.join(ROOT, 'history', 'real_games.json')
 SRC_ALT = os.path.join(ROOT, 'real_games.json')   # manual/cold-start fallback
 STATE = os.path.join(ROOT, 'esb_h2h_state.json')
-RECENT_DAYS = 21   # build gpg on a recent window so it tracks the current ~2-goal rate
+RECENT_DAYS = 7   # build gpg on a recent window so it tracks the current ~2.4-goal
+                  # rate, not the older ~3.2-era (scoring regime changed 2026-12-07)
 
 
 def load_games():
@@ -113,7 +114,7 @@ def build():
     gpg = build_gpg(games)
     residual = []
     for g in games:
-        pred = gpg.get(g['a'], 1.6) + gpg.get(g['b'], 1.6)
+        pred = gpg.get(g['a'], 1.2) + gpg.get(g['b'], 1.2)
         residual.append((g['sa'] + g['sb']) - pred)
     import statistics
     sd = statistics.pstdev(residual) if residual else 1.4
@@ -135,7 +136,7 @@ def p_over(st, pa, pb, line):
     """P(total > line) via normal tail on (gpg_sum - line) / resid_sd."""
     import math
     gpg = st['gpg']; sd = st['resid_sd']
-    default = sum(gpg.values()) / len(gpg) if gpg else 1.6
+    default = sum(gpg.values()) / len(gpg) if gpg else 1.2
     mu = gpg.get(pa, default) + gpg.get(pb, default)
     z = (line - mu) / sd
     return 1.0 - 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))

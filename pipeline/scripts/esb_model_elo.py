@@ -31,6 +31,11 @@ BASE = 1500.0
 K = 24.0
 K_MARGIN_SCALE = 5.0
 MIN_GPG = 5          # min games before a gamer's goal-rate is trusted (5, not 25)
+RECENT_DAYS = 7      # goal-rate window: the scoring regime changed 2026-12-07
+                     # (league mean 3.23 -> 2.44 goals/match), so a full-history gpg
+                     # averages the old era into the current one and fires Over into
+                     # a now-Under market. Fit gpg + resid_std on recent only; Elo
+                     # (win prob) still walks the full history for stable ratings.
 
 
 def load_games():
@@ -62,18 +67,25 @@ def _elu_update(ra, rb, sa, sb):
 
 def build(games=None):
     games = games or load_games()
+    # Elo: walk-forward over FULL history (ratings stabilize over months). The
+    # win/draw/away split is unchanged by the Dec-7 scoring change, so Elo is
+    # still valid and needs the long window it already had.
     elo = {}
-    gpg = {}          # (league, gamer) -> {'n':int, 'sum':float}
-    resid = {}        # league -> list of (actual_total - pred_total) for spread
     for g in games:
         lg = g['league']
         ra = elo.get((lg, g['a']), BASE)
         rb = elo.get((lg, g['b']), BASE)
-        # goal-rate residual (pre-update, walk-forward)
-        ga = gpg.get((lg, g['a'])); gb = gpg.get((lg, g['b']))
-        if ga and gb and ga['n'] >= MIN_GPG and gb['n'] >= MIN_GPG:
-            pred = (ga['sum'] / ga['n'] + gb['sum'] / gb['n']) / 2.0
-            resid.setdefault(lg, []).append((g['sa'] + g['sb']) - pred)
+        na, nb = _elu_update(ra, rb, g['sa'], g['sb'])
+        elo[(lg, g['a'])] = na
+        elo[(lg, g['b'])] = nb
+    # GOAL RATE + residual: RECENT window only (see RECENT_DAYS). The per-gamer
+    # goal rate must track the current ~2.44-goal regime, not the old ~3.23 era.
+    max_t = max((g['time'] for g in games), default=0)
+    cutoff = max_t - RECENT_DAYS * 86400
+    recent = [g for g in games if g['time'] >= cutoff] or games
+    gpg = {}          # (league, gamer) -> {'n':int, 'sum':float}
+    for g in recent:
+        lg = g['league']
         actual = g['sa'] + g['sb']
         for gm in ((lg, g['a']), (lg, g['b'])):
             e = gpg.get(gm)
@@ -81,12 +93,16 @@ def build(games=None):
                 e = gpg[gm] = {'n': 0, 'sum': 0.0}
             e['n'] += 1
             e['sum'] += actual
-        # elo update
-        na, nb = _elu_update(ra, rb, g['sa'], g['sb'])
-        elo[(lg, g['a'])] = na
-        elo[(lg, g['b'])] = nb
     cal = {}
-    for lg, rr in resid.items():
+    for lg in {g['league'] for g in recent}:
+        rr = []
+        for g in recent:
+            if g['league'] != lg:
+                continue
+            ga = gpg.get((lg, g['a'])); gb = gpg.get((lg, g['b']))
+            if ga and gb and ga['n'] >= MIN_GPG and gb['n'] >= MIN_GPG:
+                pred = (ga['sum'] / ga['n'] + gb['sum'] / gb['n']) / 2.0
+                rr.append((g['sa'] + g['sb']) - pred)
         cal[lg] = {'resid_std': float(np.std(rr)) if len(rr) >= 30 else 2.5}
     state = {
         'elo': {'%s::%s' % (lg, a): r for (lg, a), r in elo.items()},
