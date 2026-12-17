@@ -1,24 +1,24 @@
-cycle 2026-12-17T20:34:58Z
+cycle 2026-12-17T20:45:04Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3049, forecasting...
-edges: forecast 51.0s (nA=114)
-edges: feed 0.2s (12 fixtures)
-EV  +59.5%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       TOTAL   U 122.5                      @-120  p=0.870
-EV  +31.2%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          TOTAL   O 98.5                       @-130  p=0.742
+edges: corpus=3051, forecasting...
+edges: forecast 31.6s (nA=114)
+edges: feed 0.2s (11 fixtures)
+EV  +59.8%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       TOTAL   U 122.5                      @-120  p=0.872
+EV  +40.8%  BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) ML      BOS Celtics (PRODIGY)        @175  p=0.512
+EV  +30.3%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          TOTAL   O 98.5                       @-130  p=0.737
 EV  +22.1%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     TOTAL   U 117.5                      @-125  p=0.678
-EV  +21.2%  MIL Bucks (SURGEON) - MEM Grizzlies (CYPHER) SPREAD  MIL Bucks (SURGEON) (-1.5)   @-110  p=0.635
-EV  +20.1%  CLE Cavaliers (DAGGER) - MEM Grizzlies (CYPH TOTAL   U 111.5                      @-120  p=0.655
-EV  +17.3%  MIL Bucks (SURGEON) - MEM Grizzlies (CYPHER) TOTAL   U 110.5                      @-120  p=0.640
-EV  +14.6%  TOR Raptors (THOR) - BKN Nets (MYTH)         SPREAD  TOR Raptors (THOR) (+1.5)    @-120  p=0.625
+EV  +18.1%  BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) TOTAL   U 114.5                      @-115  p=0.632
+EV  +16.1%  CLE Cavaliers (DAGGER) - MEM Grizzlies (CYPH TOTAL   U 111.5                      @-120  p=0.633
 EV  +11.9%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       ML      CHI Bulls (MALICE)           @120  p=0.509
-EV   +2.3%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          SPREAD  CHI Bulls (KOBRA) (+1.5)     @-125  p=0.568
+EV   +0.5%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          SPREAD  CHI Bulls (KOBRA) (+1.5)     @-125  p=0.558
 EV   -1.2%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     SPREAD  NY Knicks (BULLSEYE) (-1.5)  @-115  p=0.528
-rows: 8 (with odds: 6)
+EV   -1.8%  CLE Cavaliers (DAGGER) - MEM Grizzlies (CYPH SPREAD  MEM Grizzlies (CYPHER) (-1.5 @-130  p=0.555
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | MIA Heat (SPARKZ) - CHI Bulls (MALICE) | ML CHI Bulls (MALICE) @120 | p=0.509 EV=+11.9% | stake $16.51
-bb new picks: 1 (scan rows: 8)
+NEW bb | BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) | ML BOS Celtics (PRODIGY) @175 | p=0.512 EV=+40.8% | stake $16.63
+bb new picks: 1 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1482 settled 762W-715L-5P  ROI=-0.6%  pnl=$-334.76  open=2
+bb ledger: 1482 settled 762W-715L-5P  ROI=-0.6%  pnl=$-334.76  open=3
