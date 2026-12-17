@@ -1,1 +1,23 @@
-cycle 2026-12-17T00:33:16Z
+cycle 2026-12-17T00:43:21Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=2894, forecasting...
+edges: forecast 19.5s (nA=114)
+edges: feed 0.2s (14 fixtures)
+EV  +64.7%  ORL Magic (ARCHITECT) - DAL Mavericks (KOBRA TOTAL   U 116.5                      @-120  p=0.898
+EV  +32.0%  OKC Thunder (SILVER) - NY Knicks (OREZ)      TOTAL   O 103.5                      @-125  p=0.733
+EV  +30.5%  ORL Magic (CHIEF) - CHA Hornets (OCEAN)      TOTAL   O 107.5                      @-120  p=0.712
+EV  +25.4%  OKC Thunder (SILVER) - NY Knicks (OREZ)      SPREAD  OKC Thunder (SILVER) (+2.5)  @-125  p=0.697
+EV  +20.9%  TOR Raptors (SILVER) - MIA Heat (LANCE)      TOTAL   O 104.5                      @-125  p=0.672
+EV  +16.1%  DAL Mavericks (SPARKZ) - DEN Nuggets (PRODIG SPREAD  DAL Mavericks (SPARKZ) (+2.5 @-110  p=0.608
+EV  +14.9%  LA Lakers (CYPHER) - BOS Celtics (DAGGER)    SPREAD  LA Lakers (CYPHER) (+1.5)    @-140  p=0.670
+EV  +14.1%  TOR Raptors (SILVER) - MIA Heat (LANCE)      SPREAD  TOR Raptors (SILVER) (+5.5)  @-130  p=0.645
+EV  +14.0%  CHA Hornets (TAAPZ) - DAL Mavericks (BULLSEY TOTAL   U 119.5                      @-120  p=0.622
+EV  +12.3%  ORL Magic (ARCHITECT) - DAL Mavericks (KOBRA SPREAD  ORL Magic (ARCHITECT) (-1.5) @-110  p=0.588
+rows: 10 (with odds: 10)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 10)
+[bb:esb_bb_picker.py] rc=0
+bb settled 1, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1463 settled 757W-701L-5P  ROI=-0.4%  pnl=$-213.21  open=1
