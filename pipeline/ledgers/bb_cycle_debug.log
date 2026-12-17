@@ -1,18 +1,22 @@
-cycle 2026-12-17T06:37:15Z
+cycle 2026-12-17T06:47:19Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2949, forecasting...
-edges: forecast 29.5s (nA=114)
-edges: feed 0.2s (8 fixtures)
+edges: corpus=2951, forecasting...
+edges: forecast 31.7s (nA=114)
+edges: feed 0.2s (9 fixtures)
 EV  +36.6%  ORL Magic (CARNAGE) - CHA Hornets (JD)       TOTAL   U 122.5                      @-120  p=0.745
+EV  +33.5%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   TOTAL   U 121.5                      @-120  p=0.728
 EV  +19.7%  CHI Bulls (ALUCARD) - MIA Heat (LION)        SPREAD  MIA Heat (LION) (+1.5)       @-130  p=0.677
-EV  +18.8%  LA Lakers (HYPER) - OKC Thunder (TD24)       TOTAL   O 102.5                      @-130  p=0.672
-EV  +13.4%  LA Lakers (HYPER) - OKC Thunder (TD24)       SPREAD  OKC Thunder (TD24) (+1.5)    @-120  p=0.618
+EV  +18.5%  LA Lakers (HYPER) - OKC Thunder (TD24)       TOTAL   O 102.5                      @-130  p=0.670
+EV  +13.7%  LA Lakers (HYPER) - OKC Thunder (TD24)       SPREAD  OKC Thunder (TD24) (+1.5)    @-120  p=0.620
+EV   +9.4%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   SPREAD  ORL Magic (CARNAGE) (+1.5)   @-140  p=0.638
+EV   +8.9%  BOS Celtics (SHELL) - NY Knicks (HOGGY)      SPREAD  BOS Celtics (SHELL) (+2.5)   @-125  p=0.605
+EV   +6.3%  BKN Nets (ABYSS) - TOR Raptors (THIEF)       TOTAL   U 114.5                      @-120  p=0.580
 EV   +4.7%  ORL Magic (CARNAGE) - CHA Hornets (JD)       SPREAD  ORL Magic (CARNAGE) (+1.5)   @-130  p=0.592
-EV   -6.7%  CHI Bulls (ALUCARD) - MIA Heat (LION)        ML      CHI Bulls (ALUCARD)          @-135  p=0.536
-rows: 3 (with odds: 3)
+EV   -4.8%  BKN Nets (ABYSS) - TOR Raptors (THIEF)       SPREAD  BKN Nets (ABYSS) (+1.5)      @-130  p=0.538
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 3)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
