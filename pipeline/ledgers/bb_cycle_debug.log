@@ -1,23 +1,23 @@
-cycle 2026-12-17T16:39:30Z
+cycle 2026-12-17T16:49:35Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3022, forecasting...
-edges: forecast 32.2s (nA=114)
-edges: feed 0.2s (8 fixtures)
+edges: forecast 21.8s (nA=114)
+edges: feed 0.2s (15 fixtures)
+EV  +54.2%  CHA Hornets (HOGGY) - ORL Magic (TD24)       TOTAL   U 124.5                      @-115  p=0.825
 EV  +46.1%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  TOTAL   O 98.5                       @-120  p=0.797
 EV  +40.6%  TOR Raptors (RAMZ) - CHI Bulls (CARNAGE)     TOTAL   U 125.5                      @-120  p=0.767
 EV  +28.9%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  SPREAD  DEN Nuggets (SHELL) (+7.5)   @-130  p=0.728
+EV  +17.9%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  TOTAL   U 117.5                      @-120  p=0.643
 EV  +16.9%  TOR Raptors (RAMZ) - CHI Bulls (CARNAGE)     SPREAD  CHI Bulls (CARNAGE) (+5.5)   @-115  p=0.625
-EV  +16.5%  ORL Magic (LION) - DEN Nuggets (ALUCARD)     SPREAD  ORL Magic (LION) (-3.5)      @-130  p=0.658
-EV   +9.1%  ORL Magic (LION) - DEN Nuggets (ALUCARD)     TOTAL   O 103.5                      @-120  p=0.595
+EV   +8.8%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  SPREAD  CHA Hornets (THIEF) (+3.5)   @-110  p=0.570
+EV   +8.2%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    SPREAD  DEN Nuggets (SHELL) (+3.5)   @-120  p=0.590
+EV   +6.9%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    TOTAL   U 120.5                      @-115  p=0.572
 EV   +6.5%  BOS Celtics (TRANQUILITY) - OKC Thunder (BUR SPREAD  BOS Celtics (TRANQUILITY) (+ @-130  p=0.602
-EV   +0.2%  DAL Mavericks (ABYSS) - DEN Nuggets (ALUCARD SPREAD  DEN Nuggets (ALUCARD) (+3.5) @-110  p=0.525
-EV   +0.2%  BOS Celtics (TRANQUILITY) - OKC Thunder (BUR TOTAL   U 102.5                      @-125  p=0.557
-EV   -7.4%  DAL Mavericks (ABYSS) - DEN Nuggets (ALUCARD TOTAL   O 107.5                      @-120  p=0.505
-rows: 5 (with odds: 5)
+rows: 11 (with odds: 9)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 11)
 [bb:esb_bb_picker.py] rc=0
-bb settled 2, expired 0 (ended pool 200)
+bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1480 settled 761W-714L-5P  ROI=-0.6%  pnl=$-343.79  open=0
