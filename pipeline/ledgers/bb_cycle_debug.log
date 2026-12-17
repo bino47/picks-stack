@@ -1,15 +1,15 @@
-cycle 2026-12-17T06:27:10Z
+cycle 2026-12-17T06:37:15Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2948, forecasting...
-edges: forecast 38.2s (nA=114)
-edges: feed 0.2s (9 fixtures)
+edges: corpus=2949, forecasting...
+edges: forecast 29.5s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +36.6%  ORL Magic (CARNAGE) - CHA Hornets (JD)       TOTAL   U 122.5                      @-120  p=0.745
+EV  +19.7%  CHI Bulls (ALUCARD) - MIA Heat (LION)        SPREAD  MIA Heat (LION) (+1.5)       @-130  p=0.677
 EV  +18.8%  LA Lakers (HYPER) - OKC Thunder (TD24)       TOTAL   O 102.5                      @-130  p=0.672
-EV  +17.0%  CHI Bulls (ALUCARD) - MIA Heat (LION)        SPREAD  MIA Heat (LION) (-1.5)       @100  p=0.585
 EV  +13.4%  LA Lakers (HYPER) - OKC Thunder (TD24)       SPREAD  OKC Thunder (TD24) (+1.5)    @-120  p=0.618
 EV   +4.7%  ORL Magic (CARNAGE) - CHA Hornets (JD)       SPREAD  ORL Magic (CARNAGE) (+1.5)   @-130  p=0.592
-EV   -1.7%  CHI Bulls (ALUCARD) - MIA Heat (LION)        ML      CHI Bulls (ALUCARD)          @-120  p=0.536
+EV   -6.7%  CHI Bulls (ALUCARD) - MIA Heat (LION)        ML      CHI Bulls (ALUCARD)          @-135  p=0.536
 rows: 3 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 3)
