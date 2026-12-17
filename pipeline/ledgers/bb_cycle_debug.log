@@ -1,19 +1,19 @@
-cycle 2026-12-17T02:50:15Z
+cycle 2026-12-17T03:00:20Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2913, forecasting...
-edges: forecast 69.7s (nA=114)
-edges: feed 0.2s (13 fixtures)
-EV  +55.2%  ORL Magic (CURSE) - CHA Hornets (TAAPZ)      TOTAL   U 119.5                      @-115  p=0.830
-EV  +41.8%  CHA Hornets (OCEAN) - DAL Mavericks (SPARKZ) TOTAL   O 99.5                       @-120  p=0.773
+edges: corpus=2916, forecasting...
+edges: forecast 64.3s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +46.1%  CHA Hornets (MALICE) - DEN Nuggets (CYPHER)  TOTAL   U 118.5                      @-110  p=0.765
+EV  +25.6%  ORL Magic (ARCHITECT) - DEN Nuggets (SPOOKY) TOTAL   U 114.5                      @-120  p=0.685
 EV  +24.5%  ORL Magic (KARMA) - DEN Nuggets (CYPHER)     TOTAL   O 100.5                      @-125  p=0.692
 EV  +21.3%  DAL Mavericks (KOBRA) - DEN Nuggets (SPOOKY) TOTAL   U 109.5                      @-120  p=0.662
+EV  +20.3%  ORL Magic (ARCHITECT) - DEN Nuggets (SPOOKY) SPREAD  ORL Magic (ARCHITECT) (-1.5) @-110  p=0.630
+EV  +20.0%  CHA Hornets (MALICE) - DEN Nuggets (CYPHER)  SPREAD  DEN Nuggets (CYPHER) (+1.5)  @-125  p=0.667
 EV  +13.1%  NY Knicks (OREZ) - OKC Thunder (SILVER)      TOTAL   O 106.5                      @-125  p=0.628
 EV  +12.3%  ORL Magic (KARMA) - DEN Nuggets (CYPHER)     SPREAD  DEN Nuggets (CYPHER) (+3.5)  @-130  p=0.635
-EV  +10.3%  ORL Magic (CHIEF) - DAL Mavericks (SPARKZ)   TOTAL   U 112.5                      @-120  p=0.602
-EV   +9.5%  LA Lakers (LANCE) - OKC Thunder (SILVER)     TOTAL   O 103.5                      @-125  p=0.608
-EV   +3.1%  NY Knicks (OREZ) - OKC Thunder (SILVER)      ML      NY Knicks (OREZ)             @-105  p=0.528
-EV   +0.9%  DAL Mavericks (KOBRA) - DEN Nuggets (SPOOKY) SPREAD  DAL Mavericks (KOBRA) (+1.5) @-140  p=0.588
+EV  +11.2%  ORL Magic (CHIEF) - DAL Mavericks (SPARKZ)   TOTAL   U 112.5                      @-120  p=0.607
+EV   +9.2%  LA Lakers (LANCE) - OKC Thunder (SILVER)     TOTAL   O 103.5                      @-125  p=0.607
 rows: 8 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 8)
