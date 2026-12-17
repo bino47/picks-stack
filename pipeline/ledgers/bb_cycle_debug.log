@@ -1,24 +1,22 @@
-cycle 2026-12-17T15:28:55Z
+cycle 2026-12-17T15:39:00Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3013, forecasting...
-edges: forecast 25.2s (nA=114)
-edges: feed 0.2s (10 fixtures)
-EV  +61.6%  CHI Bulls (CARNAGE) - TOR Raptors (RAMZ)     TOTAL   U 129.5                      @-120  p=0.882
+edges: corpus=3014, forecasting...
+edges: forecast 29.8s (nA=114)
+edges: feed 0.2s (7 fixtures)
 EV  +56.1%  ORL Magic (TD24) - DEN Nuggets (SHELL)       TOTAL   O 93.5                       @-120  p=0.852
-EV  +44.8%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  TOTAL   U 122.5                      @-120  p=0.790
-EV  +41.6%  NY Knicks (PUNISHER) - BOS Celtics (TRANQUIL SPREAD  NY Knicks (PUNISHER) (+3.5)  @-125  p=0.787
-EV  +21.3%  NY Knicks (PUNISHER) - BOS Celtics (TRANQUIL TOTAL   U 104.5                      @-120  p=0.662
+EV  +42.2%  NY Knicks (PUNISHER) - BOS Celtics (TRANQUIL SPREAD  NY Knicks (PUNISHER) (+3.5)  @-125  p=0.790
+EV  +22.2%  NY Knicks (PUNISHER) - BOS Celtics (TRANQUIL TOTAL   U 104.5                      @-120  p=0.667
 EV  +19.5%  TOR Raptors (RAMZ) - MIA Heat (JD)           TOTAL   O 106.5                      @-120  p=0.652
-EV  +14.4%  CHI Bulls (CARNAGE) - TOR Raptors (RAMZ)     SPREAD  CHI Bulls (CARNAGE) (+3.5)   @-115  p=0.612
-EV  +13.0%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  SPREAD  CHA Hornets (THIEF) (+2.5)   @-110  p=0.592
 EV   +6.7%  TOR Raptors (RAMZ) - MIA Heat (JD)           SPREAD  MIA Heat (JD) (+1.5)         @-130  p=0.603
 EV   +5.9%  ORL Magic (LION) - DAL Mavericks (ABYSS)     SPREAD  ORL Magic (LION) (-2.5)      @-130  p=0.598
-rows: 7 (with odds: 6)
+EV   -2.4%  ORL Magic (TD24) - DEN Nuggets (SHELL)       SPREAD  DEN Nuggets (SHELL) (+2.5)   @-130  p=0.552
+EV   -7.4%  ORL Magic (LION) - DAL Mavericks (ABYSS)     TOTAL   U 104.5                      @-120  p=0.505
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | TOR Raptors (RAMZ) - MIA Heat (JD) | ML MIA Heat (JD) @-105 | p=0.540 EV=+5.5% | stake $9.99
-bb new picks: 1 (scan rows: 7)
+NEW bb | NY Knicks (PUNISHER) - BOS Celtics (TRANQUILITY) | ML NY Knicks (PUNISHER) @130 | p=0.501 EV=+15.2% | stake $17.08
+bb new picks: 1 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1478 settled 761W-712L-5P  ROI=-0.6%  pnl=$-316.72  open=1
+bb ledger: 1478 settled 761W-712L-5P  ROI=-0.6%  pnl=$-316.72  open=2
