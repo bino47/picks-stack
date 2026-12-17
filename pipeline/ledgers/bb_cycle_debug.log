@@ -1,23 +1,24 @@
-cycle 2026-12-17T23:35:38Z
+cycle 2026-12-17T23:45:43Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3076, forecasting...
-edges: forecast 45.7s (nA=114)
-edges: feed 0.3s (15 fixtures)
-EV  +62.6%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     TOTAL   U 121.5                      @-120  p=0.887
-EV  +59.8%  TOR Raptors (SPOOKY) - CHI Bulls (MALICE)    TOTAL   U 120.5                      @-120  p=0.872
+edges: corpus=3078, forecasting...
+edges: forecast 55.1s (nA=114)
+edges: feed 0.2s (18 fixtures)
+EV  +62.9%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT TOTAL   U 123.5                      @-120  p=0.888
+EV  +60.7%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     TOTAL   U 121.5                      @-120  p=0.877
+EV  +59.8%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  TOTAL   U 118.5                      @-120  p=0.872
 EV  +42.1%  PHX Suns (ARCHITECT) - MIL Bucks (SURGEON)   TOTAL   U 123.5                      @-120  p=0.775
-EV  +38.0%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    SPREAD  BOS Celtics (PRODIGY) (+7.5) @-115  p=0.738
+EV  +38.4%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    SPREAD  BOS Celtics (PRODIGY) (+7.5) @-115  p=0.740
+EV  +33.3%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT ML      MEM Grizzlies (CYPHER)       @135  p=0.567
+EV  +27.5%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+6. @-125  p=0.708
 EV  +27.1%  TOR Raptors (THOR) - CHI Bulls (KOBRA)       TOTAL   U 109.5                      @-115  p=0.680
-EV  +23.1%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     SPREAD  TOR Raptors (SPOOKY) (+1.5)  @-110  p=0.645
+EV  +24.8%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 99.5                       @-125  p=0.693
 EV  +20.6%  LA Lakers (BREAKER) - OKC Thunder (WAVE)     SPREAD  LA Lakers (BREAKER) (+6.5)   @-125  p=0.670
-EV  +20.6%  LA Lakers (BREAKER) - OKC Thunder (WAVE)     TOTAL   U 103.5                      @-115  p=0.645
-EV  +18.7%  NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) SPREAD  BOS Celtics (PRODIGY) (+6.5) @-115  p=0.635
-EV  +17.6%  TOR Raptors (THOR) - BKN Nets (MYTH)         SPREAD  TOR Raptors (THOR) (+3.5)    @-125  p=0.653
-rows: 10 (with odds: 9)
+rows: 13 (with odds: 11)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 10)
+NEW bb | MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT) | ML MEM Grizzlies (CYPHER) @135 | p=0.567 EV=+33.3% | stake $16.21
+bb new picks: 1 (scan rows: 13)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1488 settled 764W-719L-5P  ROI=-0.6%  pnl=$-351.43  open=2
+bb ledger: 1488 settled 764W-719L-5P  ROI=-0.6%  pnl=$-351.43  open=3
