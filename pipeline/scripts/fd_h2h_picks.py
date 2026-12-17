@@ -20,7 +20,7 @@ Usage:
   python fd_h2h_picks.py            # print current value
   python fd_h2h_picks.py pick       # append to ledger (paper)
 """
-import json, os, re, sys, time, math
+import json, os, re, sys, time, math, calendar
 import urllib.request
 from collections import defaultdict
 
@@ -73,6 +73,9 @@ CONF_FLOOR = 0.65         # non-draw Elo win-prob floor for the -0.5 favorite. O
 KELLY_FRAC = 0.5          # half-Kelly (user sizes half-Kelly, not full)
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
+PREGAME_LEAD_S = 120       # only pick games with >=2min to kickoff — never already-live
+                           # (before this, picks() scanned the whole slate incl. started games,
+                           # so FIFA picks kept landing on the board AFTER kickoff)
 
 
 def _ts(s):
@@ -278,7 +281,18 @@ def picks():
     winrates, wr_gmean = outright_win_rates()
     gpg = _gpg()
     out = []
-    for eid in esoccer_events():
+    starts = esoccer_events()
+    now = time.time()
+    for eid, open_date in starts.items():
+        # pre-match gate: skip any game already kicked off or <2min out, so picks
+        # surface before the (8-min) game starts — not after. openDate is UTC '...Z',
+        # so parse UTC (calendar.timegm) rather than the local-tz _ts().
+        try:
+            ks = calendar.timegm(time.strptime(str(open_date)[:19], '%Y-%m-%dT%H:%M:%S'))
+        except Exception:
+            ks = 0
+        if not ks or ks - now < PREGAME_LEAD_S:
+            continue
         m = event_markets(eid)
         tw = m.get('three_way') or []
         home_nm = next((r['name'] for r in tw if r['name'].lower() != 'draw'), '')

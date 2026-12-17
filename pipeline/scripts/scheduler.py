@@ -193,7 +193,7 @@ JOBS = [
     ('hr_recorder', 300, 'hr_feed.py', ['--snap']),   # Hard Rock Bet odds (public feed, no key)
     ('kalshi_recorder', 7200, 'kalshi_esports_recorder.py', []),
     ('scorer_cycle', 600, '', []),
-    ('fd_h2h_picks', 600, 'fd_h2h_picks.py', ['pick']),
+    ('fd_h2h_picks', 180, 'fd_h2h_picks.py', ['pick']),   # 3min (was 10m): surface pre-match picks before the 8-min game kicks off
     ('self_2k_ou', 600, 'self_2k_ou.py', ['cycle']),   # ridge_engine fair_p vs FanDuel 2K O/U
 ]
 
