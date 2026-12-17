@@ -1,22 +1,22 @@
-cycle 2026-12-17T02:30:59Z
+cycle 2026-12-17T02:40:10Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2911, forecasting...
-edges: forecast 75.2s (nA=114)
-edges: feed 0.4s (10 fixtures)
+edges: corpus=2913, forecasting...
+edges: forecast 105.3s (nA=114)
+edges: feed 0.2s (10 fixtures)
 EV  +55.2%  ORL Magic (CURSE) - CHA Hornets (TAAPZ)      TOTAL   U 119.5                      @-115  p=0.830
-EV  +41.5%  CHA Hornets (OCEAN) - DAL Mavericks (SPARKZ) TOTAL   O 99.5                       @-120  p=0.772
-EV  +39.9%  CHA Hornets (MALICE) - DAL Mavericks (DAGGER TOTAL   U 118.5                      @-120  p=0.763
-EV  +20.7%  DAL Mavericks (KOBRA) - DEN Nuggets (SPOOKY) TOTAL   U 109.5                      @-120  p=0.658
-EV  +20.4%  CHA Hornets (MALICE) - DAL Mavericks (DAGGER SPREAD  DAL Mavericks (DAGGER) (+3.5 @-120  p=0.657
+EV  +41.8%  CHA Hornets (OCEAN) - DAL Mavericks (SPARKZ) TOTAL   O 99.5                       @-120  p=0.773
+EV  +24.5%  ORL Magic (KARMA) - DEN Nuggets (CYPHER)     TOTAL   O 100.5                      @-125  p=0.692
+EV  +21.3%  DAL Mavericks (KOBRA) - DEN Nuggets (SPOOKY) TOTAL   U 109.5                      @-120  p=0.662
 EV  +13.1%  NY Knicks (OREZ) - OKC Thunder (SILVER)      TOTAL   O 106.5                      @-125  p=0.628
-EV  +12.6%  ORL Magic (ARCHITECT) - CHA Hornets (COMMAND SPREAD  ORL Magic (ARCHITECT) (-4.5) @-130  p=0.637
-EV   +3.3%  ORL Magic (ARCHITECT) - CHA Hornets (COMMAND TOTAL   U 108.5                      @-120  p=0.563
+EV   +3.8%  ORL Magic (KARMA) - DEN Nuggets (CYPHER)     SPREAD  DEN Nuggets (CYPHER) (+1.5)  @-125  p=0.577
 EV   +3.1%  NY Knicks (OREZ) - OKC Thunder (SILVER)      ML      NY Knicks (OREZ)             @-105  p=0.528
-EV   +1.1%  DAL Mavericks (KOBRA) - DEN Nuggets (SPOOKY) SPREAD  DAL Mavericks (KOBRA) (+1.5) @-140  p=0.590
-rows: 6 (with odds: 6)
+EV   +0.9%  DAL Mavericks (KOBRA) - DEN Nuggets (SPOOKY) SPREAD  DAL Mavericks (KOBRA) (+1.5) @-140  p=0.588
+EV   -0.9%  ORL Magic (CURSE) - CHA Hornets (TAAPZ)      SPREAD  ORL Magic (CURSE) (+4.5)     @-130  p=0.560
+EV   -2.9%  CHA Hornets (OCEAN) - DAL Mavericks (SPARKZ) SPREAD  DAL Mavericks (SPARKZ) (+5.5 @-110  p=0.508
+rows: 5 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
