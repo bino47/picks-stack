@@ -1,23 +1,22 @@
-cycle 2026-12-17T20:45:04Z
+cycle 2026-12-17T20:55:08Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3051, forecasting...
-edges: forecast 31.6s (nA=114)
+edges: corpus=3052, forecasting...
+edges: forecast 45.5s (nA=114)
 edges: feed 0.2s (11 fixtures)
-EV  +59.8%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       TOTAL   U 122.5                      @-120  p=0.872
+EV  +61.3%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       TOTAL   U 123.5                      @-120  p=0.880
 EV  +40.8%  BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) ML      BOS Celtics (PRODIGY)        @175  p=0.512
-EV  +30.3%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          TOTAL   O 98.5                       @-130  p=0.737
-EV  +22.1%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     TOTAL   U 117.5                      @-125  p=0.678
+EV  +30.6%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          TOTAL   O 98.5                       @-130  p=0.738
+EV  +21.8%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     TOTAL   U 117.5                      @-125  p=0.677
 EV  +18.1%  BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) TOTAL   U 114.5                      @-115  p=0.632
 EV  +16.1%  CLE Cavaliers (DAGGER) - MEM Grizzlies (CYPH TOTAL   U 111.5                      @-120  p=0.633
-EV  +11.9%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       ML      CHI Bulls (MALICE)           @120  p=0.509
+EV   +4.3%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       ML      CHI Bulls (MALICE)           @105  p=0.509
 EV   +0.5%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          SPREAD  CHI Bulls (KOBRA) (+1.5)     @-125  p=0.558
 EV   -1.2%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     SPREAD  NY Knicks (BULLSEYE) (-1.5)  @-115  p=0.528
-EV   -1.8%  CLE Cavaliers (DAGGER) - MEM Grizzlies (CYPH SPREAD  MEM Grizzlies (CYPHER) (-1.5 @-130  p=0.555
-rows: 7 (with odds: 5)
+EV   -2.1%  CLE Cavaliers (DAGGER) - MEM Grizzlies (CYPH SPREAD  MEM Grizzlies (CYPHER) (-1.5 @-130  p=0.553
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) | ML BOS Celtics (PRODIGY) @175 | p=0.512 EV=+40.8% | stake $16.63
-bb new picks: 1 (scan rows: 7)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
