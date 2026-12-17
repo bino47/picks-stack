@@ -1,23 +1,23 @@
-cycle 2026-12-17T16:29:25Z
+cycle 2026-12-17T16:39:30Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3018, forecasting...
-edges: forecast 29.7s (nA=114)
-edges: feed 0.2s (10 fixtures)
-EV  +44.9%  NY Knicks (PUNISHER) - OKC Thunder (BURST)   SPREAD  NY Knicks (PUNISHER) (+6.5)  @-125  p=0.805
-EV  +44.8%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  TOTAL   O 98.5                       @-120  p=0.790
+edges: corpus=3022, forecasting...
+edges: forecast 32.2s (nA=114)
+edges: feed 0.2s (8 fixtures)
+EV  +46.1%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  TOTAL   O 98.5                       @-120  p=0.797
 EV  +40.6%  TOR Raptors (RAMZ) - CHI Bulls (CARNAGE)     TOTAL   U 125.5                      @-120  p=0.767
-EV  +28.6%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  SPREAD  DEN Nuggets (SHELL) (+7.5)   @-130  p=0.727
-EV  +28.3%  MIA Heat (JD) - CHI Bulls (CARNAGE)          TOTAL   U 120.5                      @-120  p=0.700
-EV  +17.5%  TOR Raptors (RAMZ) - CHI Bulls (CARNAGE)     SPREAD  CHI Bulls (CARNAGE) (+5.5)   @-115  p=0.628
-EV  +16.2%  ORL Magic (LION) - DEN Nuggets (ALUCARD)     SPREAD  ORL Magic (LION) (-3.5)      @-130  p=0.657
-EV   +7.9%  ORL Magic (LION) - DEN Nuggets (ALUCARD)     TOTAL   O 103.5                      @-120  p=0.588
-EV   +7.5%  MIA Heat (JD) - CHI Bulls (CARNAGE)          SPREAD  CHI Bulls (CARNAGE) (+4.5)   @-110  p=0.563
-EV   +5.9%  BOS Celtics (TRANQUILITY) - OKC Thunder (BUR SPREAD  BOS Celtics (TRANQUILITY) (+ @-130  p=0.598
-rows: 7 (with odds: 7)
+EV  +28.9%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  SPREAD  DEN Nuggets (SHELL) (+7.5)   @-130  p=0.728
+EV  +16.9%  TOR Raptors (RAMZ) - CHI Bulls (CARNAGE)     SPREAD  CHI Bulls (CARNAGE) (+5.5)   @-115  p=0.625
+EV  +16.5%  ORL Magic (LION) - DEN Nuggets (ALUCARD)     SPREAD  ORL Magic (LION) (-3.5)      @-130  p=0.658
+EV   +9.1%  ORL Magic (LION) - DEN Nuggets (ALUCARD)     TOTAL   O 103.5                      @-120  p=0.595
+EV   +6.5%  BOS Celtics (TRANQUILITY) - OKC Thunder (BUR SPREAD  BOS Celtics (TRANQUILITY) (+ @-130  p=0.602
+EV   +0.2%  DAL Mavericks (ABYSS) - DEN Nuggets (ALUCARD SPREAD  DEN Nuggets (ALUCARD) (+3.5) @-110  p=0.525
+EV   +0.2%  BOS Celtics (TRANQUILITY) - OKC Thunder (BUR TOTAL   U 102.5                      @-125  p=0.557
+EV   -7.4%  DAL Mavericks (ABYSS) - DEN Nuggets (ALUCARD TOTAL   O 107.5                      @-120  p=0.505
+rows: 5 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 2, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1478 settled 761W-712L-5P  ROI=-0.6%  pnl=$-316.72  open=2
+bb ledger: 1480 settled 761W-714L-5P  ROI=-0.6%  pnl=$-343.79  open=0
