@@ -1,23 +1,23 @@
-cycle 2026-12-17T07:37:45Z
+cycle 2026-12-17T07:47:50Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2956, forecasting...
-edges: forecast 27.7s (nA=114)
-edges: feed 0.2s (11 fixtures)
+edges: corpus=2957, forecasting...
+edges: forecast 31.6s (nA=114)
+edges: feed 0.2s (10 fixtures)
 EV  +37.2%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      TOTAL   U 116.5                      @-120  p=0.748
-EV  +34.7%  OKC Thunder (TD24) - NY Knicks (HOGGY)       TOTAL   U 118.5                      @-125  p=0.748
-EV  +28.9%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       TOTAL   U 111.5                      @-120  p=0.703
+EV  +34.4%  OKC Thunder (TD24) - NY Knicks (HOGGY)       TOTAL   U 118.5                      @-125  p=0.747
+EV  +29.2%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       TOTAL   U 111.5                      @-120  p=0.705
 EV  +27.4%  CHA Hornets (JD) - ORL Magic (CARNAGE)       TOTAL   U 121.5                      @-120  p=0.695
 EV  +21.5%  LA Lakers (HYPER) - BOS Celtics (SHELL)      SPREAD  BOS Celtics (SHELL) (+4.5)   @-130  p=0.687
 EV  +20.0%  LA Lakers (HYPER) - BOS Celtics (SHELL)      TOTAL   O 101.5                      @-125  p=0.667
 EV  +18.5%  OKC Thunder (TD24) - NY Knicks (HOGGY)       SPREAD  NY Knicks (HOGGY) (+4.5)     @-125  p=0.658
 EV   -0.9%  CHA Hornets (JD) - ORL Magic (CARNAGE)       SPREAD  CHA Hornets (JD) (+1.5)      @-140  p=0.578
-EV   -1.4%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      SPREAD  CHA Hornets (JD) (-1.5)      @-110  p=0.517
-EV   -5.5%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       SPREAD  BKN Nets (ABYSS) (+1.5)      @-110  p=0.495
+EV   -1.7%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      SPREAD  CHA Hornets (JD) (-1.5)      @-110  p=0.515
+EV   -4.9%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       SPREAD  BKN Nets (ABYSS) (+1.5)      @-110  p=0.498
 rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1468 settled 758W-705L-5P  ROI=-0.5%  pnl=$-259.60  open=1
+bb ledger: 1469 settled 758W-706L-5P  ROI=-0.5%  pnl=$-278.11  open=0
