@@ -1,18 +1,18 @@
-cycle 2026-12-17T08:07:05Z
+cycle 2026-12-17T08:17:10Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2960, forecasting...
-edges: forecast 17.9s (nA=114)
-edges: feed 0.1s (6 fixtures)
+edges: corpus=2961, forecasting...
+edges: forecast 29.2s (nA=114)
+edges: feed 0.2s (7 fixtures)
 EV  +50.9%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      TOTAL   U 118.5                      @-120  p=0.823
-EV  +34.7%  OKC Thunder (TD24) - NY Knicks (HOGGY)       TOTAL   U 118.5                      @-125  p=0.748
-EV  +29.2%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       TOTAL   U 111.5                      @-120  p=0.705
+EV  +42.4%  LA Lakers (HYPER) - NY Knicks (HOGGY)        TOTAL   U 125.5                      @-120  p=0.777
+EV  +21.2%  OKC Thunder (TD24) - NY Knicks (HOGGY)       TOTAL   U 116.5                      @-125  p=0.673
 EV  +19.4%  OKC Thunder (TD24) - NY Knicks (HOGGY)       SPREAD  NY Knicks (HOGGY) (+4.5)     @-125  p=0.663
+EV  +17.6%  LA Lakers (HYPER) - NY Knicks (HOGGY)        SPREAD  NY Knicks (HOGGY) (+2.5)     @-120  p=0.642
 EV   -2.9%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      SPREAD  CHA Hornets (JD) (-1.5)      @-110  p=0.508
-EV   -4.9%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       SPREAD  BKN Nets (ABYSS) (+1.5)      @-110  p=0.498
-rows: 4 (with odds: 3)
+rows: 3 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+bb new picks: 0 (scan rows: 3)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
