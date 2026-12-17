@@ -1,9 +1,9 @@
-cycle 2026-12-17T18:21:36Z
+cycle 2026-12-17T18:31:41Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3033, forecasting...
-edges: forecast 33.4s (nA=114)
-edges: feed 0.3s (9 fixtures)
+edges: forecast 35.9s (nA=114)
+edges: feed 0.2s (9 fixtures)
 EV  +54.3%  CHI Bulls (MALICE) - TOR Raptors (SPOOKY)    TOTAL   U 118.5                      @-120  p=0.842
 EV  +44.5%  CLE Cavaliers (DAGGER) - MIL Bucks (SURGEON) TOTAL   O 104.5                      @-120  p=0.788
 EV  +18.8%  CLE Cavaliers (DAGGER) - MIL Bucks (SURGEON) SPREAD  MIL Bucks (SURGEON) (-2.5)   @-130  p=0.672
