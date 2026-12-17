@@ -1,19 +1,17 @@
-cycle 2026-12-17T10:47:30Z
+cycle 2026-12-17T10:57:35Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2979, forecasting...
-edges: forecast 29.9s (nA=114)
-edges: feed 0.2s (7 fixtures)
+edges: corpus=2980, forecasting...
+edges: forecast 35.5s (nA=114)
+edges: feed 0.1s (7 fixtures)
 EV  +53.9%  NY Knicks (HOGGY) - OKC Thunder (TD24)       TOTAL   U 120.5                      @-115  p=0.823
 EV  +49.7%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      TOTAL   U 118.5                      @-120  p=0.817
-EV  +22.8%  BKN Nets (ABYSS) - CHI Bulls (ALUCARD)       SPREAD  BKN Nets (ABYSS) (+5.5)      @-110  p=0.643
 EV  +16.4%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      SPREAD  CHA Hornets (JD) (+2.5)      @-110  p=0.610
-EV  +11.5%  BKN Nets (ABYSS) - CHI Bulls (ALUCARD)       TOTAL   U 109.5                      @-120  p=0.608
 EV   -5.5%  NY Knicks (HOGGY) - OKC Thunder (TD24)       SPREAD  OKC Thunder (TD24) (+1.5)    @-125  p=0.525
-rows: 4 (with odds: 3)
+rows: 3 (with odds: 2)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+bb new picks: 0 (scan rows: 3)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1473 settled 759W-709L-5P  ROI=-0.6%  pnl=$-306.99  open=0
