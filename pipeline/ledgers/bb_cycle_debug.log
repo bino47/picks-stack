@@ -1,15 +1,15 @@
-cycle 2026-12-17T08:37:20Z
+cycle 2026-12-17T08:47:25Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2964, forecasting...
-edges: forecast 19.3s (nA=114)
-edges: feed 0.2s (6 fixtures)
+edges: corpus=2965, forecasting...
+edges: forecast 34.7s (nA=114)
+edges: feed 0.1s (8 fixtures)
 EV  +43.3%  LA Lakers (HYPER) - NY Knicks (HOGGY)        TOTAL   U 125.5                      @-120  p=0.782
 EV  +42.7%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   TOTAL   U 122.5                      @-120  p=0.778
 EV  +24.4%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   SPREAD  ORL Magic (CARNAGE) (+2.5)   @-110  p=0.652
 EV  +18.9%  LA Lakers (HYPER) - NY Knicks (HOGGY)        SPREAD  NY Knicks (HOGGY) (+2.5)     @-120  p=0.648
-EV  +13.6%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    SPREAD  TOR Raptors (THIEF) (+2.5)   @-110  p=0.595
-EV  +13.6%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    ML      TOR Raptors (THIEF)          @125  p=0.505
+EV  +11.7%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    SPREAD  TOR Raptors (THIEF) (+2.5)   @-110  p=0.585
+EV   +4.8%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    TOTAL   U 110.5                      @-120  p=0.572
 rows: 3 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 3)
