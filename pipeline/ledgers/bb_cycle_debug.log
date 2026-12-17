@@ -1,9 +1,9 @@
-cycle 2026-12-17T17:09:44Z
+cycle 2026-12-17T17:11:01Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3025, forecasting...
-edges: forecast 15.3s (nA=114)
-edges: feed 0.3s (13 fixtures)
+edges: forecast 90.1s (nA=114)
+edges: feed 0.2s (12 fixtures)
 EV  +53.9%  CHA Hornets (HOGGY) - ORL Magic (TD24)       TOTAL   U 124.5                      @-115  p=0.823
 EV  +17.9%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  TOTAL   U 117.5                      @-120  p=0.643
 EV   +8.5%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  SPREAD  CHA Hornets (THIEF) (+3.5)   @-110  p=0.568
