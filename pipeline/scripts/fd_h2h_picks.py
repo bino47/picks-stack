@@ -49,12 +49,20 @@ TOTALS_BAR = 0.04         # min gpg edge vs no-vig before taking the UNDER
 TOTALS_BAR_OVER = 0.08    # overs need a richer edge: settled record shows overs bleed
 OVERS_ON = False          # 2026-12 gate: FIFA totals_over settled -40.7% (n=20, 30% WR)
                           # even at the 0.08 bar — the h2h gpg over-bias bleeds. Overs off.
-UNDERDOG_ON = False       # 2026-12 gate: automated underdog gate bleeds (8/73=11%, -$140) and
-                          # does NOT reproduce the user's manual mean-reversion edge. Off.
-TOTALS_ON = False         # 2026-12 gate: leave favorite_spread as the ONLY active pick.
-FAV_SPREAD_DEC_MIN = 2.6  # loose-priced favorite gate: fire -0.5 only when dec > 2.6 (+160).
-                          # Those win 51-83% vs ~38% break-even; the old 2%-vs-3way leak let
-                          # 2.2-2.6 moderate favorites through (43%, break-even → the -$160 leak)
+UNDERDOG_ON = True        # 2026-12-17: re-enable the underdog MIRROR — bet the book's dog ONLY when
+                          # the non-draw Elo actually favors the dog (p_und >= CONF_FLOOR). That is
+                          # the +EV 'book misprices WHO the favorite is' play, NOT the old gpg
+                          # mean-reversion fade (which bet deep +600+ dogs and bled 8/73). The Elo
+                          # gate naturally excludes those deep dogs.
+TOTALS_ON = False         # 2026-12 gate: leave winner side (favorite + underdog) as active picks.
+FAV_SPREAD_DEC_MIN = 1.5  # sanity floor only — the REAL gate is EV (p_outright * dec - 1 > EV_MIN).
+                          # FanDuel re-sharpened the -0.5 line 2026-12-17 (now dec ~1.65-2.54, down
+                          # from the old 2.6-3.0 loose leak), so a hard dec>2.6 gate fired ~nothing.
+                          # The mispricing is still there (Elo favorite realizes ~57-60% outright vs
+                          # the book's ~41-48% implied) — capture it with EV, not a price band.
+DOG_DEC_MAX = 4.0         # underdog price ceiling (safety net; the Elo gate does the real filtering
+                          # and excludes the +600+ deep dogs the old fade lane bet).
+EV_MIN = 0.03             # minimum positive edge (3%) to fire a winner-side pick.
 ELO_K_SLOPE = 0.003190    # logistic fit of win-prob vs mean-reversion Elo gap (n=396): p_est = sigmoid(slope*gap + int)
 ELO_K_INT = 0.010200      #   gap +100 -> 58%, 0 -> 50%, -100 -> 42%. Used to KELLY-size, not hard-gate.
 # 2026-12-16: favorite_spread sizing is keyed to the favorite's OUTRIGHT win rate, not the Elo
@@ -76,6 +84,19 @@ EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past k
 PREGAME_LEAD_S = 120       # only pick games with >=2min to kickoff — never already-live
                            # (before this, picks() scanned the whole slate incl. started games,
                            # so FIFA picks kept landing on the board AFTER kickoff)
+
+
+def _p_outright(p_fav):
+    """non-draw Elo win-prob -> outright (draw=LOSS) win prob.
+
+    The draw rate is NOT uniform ~27%: a lopsided game (clear favorite) draws far
+    less than a coin-flip. Measured post-Dec-7 on the aligned corpus (draw=lose):
+    a side the non-draw Elo rates >=0.65 wins outright ~57.5%, >=0.70 ~59.3%,
+    plateauing ~60%. Encode that as a linear map capped at 0.60, so a confident
+    favorite's true outright probability is honest (never the raw p_fav, which
+    over-states by forgetting ~15% of lopsided games still end level).
+    """
+    return min(0.60, 0.5 * p_fav + 0.25)
 
 
 def _ts(s):
@@ -311,49 +332,44 @@ def picks():
                     und, und_dec, und_impl, und_alias = home, home['dec'], ph, home['alias']
                 else:
                     und, und_dec, und_impl, und_alias = away, away['dec'], pa, away['alias']
-                # "good team at +300": a side scoring above the league average
-                # (from the good historical data) priced as a heavy underdog.
-                # New players/teams get the league-average prior (the rotation fix),
-                # so an unknown only fires once it's genuinely raised above the prior.
-                # Elo favorite priced as the book's DOG: if the non-draw Elo says the 3-way
-                # underdog is actually the strong favorite (>= CONF_FLOOR), bet it. This is
-                # the 3-way mirror of favorite_spread (same 'wins outright' outcome). Replaces
-                # the old gpg 'good team at +300' gate, which priced a public signal the book
-                # already had (bled 2-for-37 forward). GATED OFF until forward paper confirms.
+                # Underdog MIRROR: bet the book's dog (3-way ML) only when the non-draw Elo
+                # actually favors the dog — the book misprices WHO the favorite is. p_und is
+                # the dog's chance to win; convert to a draw-adjusted outright probability and
+                # require a real +EV edge (not the raw p_und>implied test, which ignored the
+                # ~15-27% draw tax). The Elo gate + dec ceiling excludes the +600+ deep dogs
+                # the old gpg 'good team at +300' fade bet (which bled 8/73).
                 fav_alias = home['alias'] if und_alias != home['alias'] else away['alias']
                 p_und = _elo_win_prob(nd_elo, und_alias, fav_alias)
-                if UNDERDOG_ON and p_und >= CONF_FLOOR and (p_und * und_dec) > 1.0:
+                p_out = _p_outright(p_und)
+                ev = p_out * und_dec - 1.0
+                if (UNDERDOG_ON and p_und >= CONF_FLOOR and und_dec <= DOG_DEC_MAX
+                        and und_dec > 1.0 and ev > EV_MIN):
                     out.append({'type': 'underdog_3way', 'eventId': eid,
                                 'home': home_nm, 'away': away_nm,
-                                'side': und_alias, 'dec': und_dec, 'edge': round(p_und - und_impl, 4),
+                                'side': und_alias, 'dec': und_dec,
+                                'edge': round(ev, 4),
                                 'implied': und_impl, 'p_fav': round(p_und, 4),
+                                'p_out': round(p_out, 4), 'p_est': round(p_out, 4),
                                 'deeplink': _link(und['marketId'], und['sel'])})
         # ---------------- 2. favorite -0.5 (2 Way Spread) ----------------
         sp = m.get('spread2') or []
         fav_spread = [r for r in sp if r['handicap'] is not None and r['handicap'] < 0]
         if fav_spread and tw:
             f = fav_spread[0]  # the -0.5 runner (favorite)
-            # loose-priced favorite: gate on the -0.5 spread's OWN decimal, not the
-            # 2%-vs-3way leak (that let 2.2-2.6 moderate "favorites" through at 43% win).
             fav3 = None
             for r in tw:
                 if r['alias'] and r['alias'] == f['alias']:
                     fav3 = r
             if f['dec'] and f['dec'] > FAV_SPREAD_DEC_MIN:
-                # Outright-win-rate -> win-prob -> half-Kelly. The Elo gap is flat; the WR LEVEL
-                # separates (48% below WINRATE_THRESHOLD, 74% above — measured on 409 settled).
                 home_a = _alias(home_nm); away_a = _alias(away_nm)
                 dog_alias = away_a if home_a == f['alias'] else home_a
                 p_fav = _elo_win_prob(nd_elo, f['alias'], dog_alias)
                 if p_fav < CONF_FLOOR:
-                    continue  # coin-flip favorite at a loose price: the sharp end needs conf
+                    continue  # coin-flip favorite: the non-draw Elo must be >=65% sure of the W
                 gap = elo.get(f['alias'], BASE) - elo.get(dog_alias, BASE)
-                wr_fav = winrates.get(f['alias'], wr_gmean)
-                # continuous confidence: smooth 0.48 -> 0.74 around the win-rate threshold,
-                # so a weak favorite sizes small and a strong one tops the $ cap.
-                z = (wr_fav - WINRATE_THRESHOLD) / WINRATE_SIGMA
-                s = 1.0 / (1.0 + math.exp(-z))
-                p_est = WINRATE_P_LOW + (WINRATE_P_HIGH - WINRATE_P_LOW) * s
+                # draw-adjusted outright win prob from the non-draw Elo (the matchup signal),
+                # not the player-career win-rate sweep (which ignores who they're playing here).
+                p_out = _p_outright(p_fav)
                 # The -0.5 spread and the 3-way favorite ML are the SAME bet (favorite wins
                 # outright, draw loses). Route to whichever pays MORE: when the ML is looser
                 # than the spread, load the ML instead of dropping an otherwise +EV pick.
@@ -363,19 +379,19 @@ def picks():
                     bet_dec, bet_mkt, bet_sel, via = fav3['dec'], fav3['marketId'], fav3['sel'], 'ml'
                 else:
                     bet_dec, bet_mkt, bet_sel, via = f['dec'], f['marketId'], f['sel'], 'spread'
-                ev = p_est * bet_dec - 1.0
+                ev = p_out * bet_dec - 1.0
                 kelly = ev / (bet_dec - 1.0) if bet_dec > 1.0 else 0.0
                 half = kelly * KELLY_FRAC
-                if ev <= 0.0:
+                if ev <= EV_MIN:
                     continue
-                better = ((f['dec'] - fav3['dec']) / fav3['dec']) if (fav3 and fav3['dec']) else 0.0
                 out.append({'type': 'favorite_spread', 'eventId': eid,
                             'home': home_nm, 'away': away_nm,
-                            'side': f['alias'], 'dec': bet_dec, 'edge': abs(better),
+                            'side': f['alias'], 'dec': bet_dec, 'edge': round(ev, 4),
                             'hl3': (fav3['dec'] if fav3 else None), 'handicap': f['handicap'],
                             'via': via,
-                            'elo_gap': round(gap, 0), 'p_est': round(p_est, 4), 'fav_wr': round(wr_fav, 4),
-                            'p_fav': round(p_fav, 4),
+                            'elo_gap': round(gap, 0),
+                            'p_fav': round(p_fav, 4), 'p_out': round(p_out, 4),
+                            'p_est': round(p_out, 4),
                             'kelly': round(half, 4),
                             'deeplink': _link(bet_mkt, bet_sel)})
         # ---------------- 3. totals (Total Goals) ----------------
