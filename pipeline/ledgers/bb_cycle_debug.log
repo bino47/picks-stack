@@ -1,23 +1,23 @@
-cycle 2026-12-17T22:15:52Z
+cycle 2026-12-17T22:25:02Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3064, forecasting...
-edges: forecast 60.3s (nA=114)
-edges: feed 0.3s (12 fixtures)
-EV  +66.2%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       TOTAL   U 125.5                      @-120  p=0.907
+edges: corpus=3066, forecasting...
+edges: forecast 84.0s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +68.1%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       TOTAL   U 126.5                      @-120  p=0.917
+EV  +65.9%  MIA Heat (SPARKZ) - TOR Raptors (SPOOKY)     TOTAL   U 122.5                      @-120  p=0.905
+EV  +45.8%  NY Knicks (BULLSEYE) - LA Lakers (LANES)     TOTAL   U 121.5                      @-120  p=0.795
 EV  +41.1%  BOS Celtics (PRODIGY) - LA Lakers (LANES)    ML      BOS Celtics (PRODIGY)        @175  p=0.513
-EV  +40.0%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) SPREAD  MIL Bucks (SURGEON) (-1.5)   @-110  p=0.733
-EV  +32.3%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) TOTAL   O 106.5                      @-120  p=0.722
+EV  +33.6%  NY Knicks (BULLSEYE) - LA Lakers (LANES)     SPREAD  NY Knicks (BULLSEYE) (+4.5)  @-130  p=0.755
 EV  +30.2%  BOS Celtics (PRODIGY) - LA Lakers (LANES)    SPREAD  BOS Celtics (PRODIGY) (+5.5) @-125  p=0.723
-EV  +15.9%  PHX Suns (ARCHITECT) - CLE Cavaliers (DAGGER SPREAD  PHX Suns (ARCHITECT) (-4.5)  @-130  p=0.655
-EV  +15.5%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          SPREAD  CHI Bulls (KOBRA) (+3.5)     @-120  p=0.630
-EV  +12.8%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       SPREAD  CHI Bulls (MALICE) (+5.5)    @-115  p=0.603
-EV   +5.3%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          TOTAL   O 102.5                      @-125  p=0.585
-EV   +4.5%  PHX Suns (ARCHITECT) - CLE Cavaliers (DAGGER TOTAL   U 118.5                      @-120  p=0.570
-rows: 7 (with odds: 5)
+EV  +17.6%  PHX Suns (ARCHITECT) - CLE Cavaliers (DAGGER SPREAD  PHX Suns (ARCHITECT) (-4.5)  @-130  p=0.665
+EV   +9.1%  CHI Bulls (KOBRA) - BKN Nets (MYTH)          SPREAD  CHI Bulls (KOBRA) (+2.5)     @-120  p=0.595
+EV   +4.4%  MIA Heat (SPARKZ) - CHI Bulls (MALICE)       SPREAD  CHI Bulls (MALICE) (+4.5)    @-115  p=0.558
+EV   +3.0%  PHX Suns (ARCHITECT) - CLE Cavaliers (DAGGER TOTAL   U 118.5                      @-120  p=0.562
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1486 settled 764W-717L-5P  ROI=-0.6%  pnl=$-317.34  open=2
