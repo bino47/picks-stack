@@ -1,22 +1,22 @@
-cycle 2026-12-17T16:59:40Z
+cycle 2026-12-17T17:09:44Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3023, forecasting...
-edges: forecast 10.5s (nA=114)
-edges: feed 0.3s (15 fixtures)
+edges: corpus=3025, forecasting...
+edges: forecast 15.3s (nA=114)
+edges: feed 0.3s (13 fixtures)
 EV  +53.9%  CHA Hornets (HOGGY) - ORL Magic (TD24)       TOTAL   U 124.5                      @-115  p=0.823
-EV  +46.4%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  TOTAL   O 98.5                       @-120  p=0.798
-EV  +40.6%  TOR Raptors (RAMZ) - CHI Bulls (CARNAGE)     TOTAL   U 125.5                      @-120  p=0.767
-EV  +28.0%  DEN Nuggets (SHELL) - DAL Mavericks (HYPER)  SPREAD  DEN Nuggets (SHELL) (+7.5)   @-130  p=0.723
 EV  +17.9%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  TOTAL   U 117.5                      @-120  p=0.643
-EV  +16.9%  TOR Raptors (RAMZ) - CHI Bulls (CARNAGE)     SPREAD  CHI Bulls (CARNAGE) (+5.5)   @-115  p=0.625
 EV   +8.5%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  SPREAD  CHA Hornets (THIEF) (+3.5)   @-110  p=0.568
 EV   +8.2%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    SPREAD  DEN Nuggets (SHELL) (+3.5)   @-120  p=0.590
 EV   +6.9%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    TOTAL   U 120.5                      @-115  p=0.572
-EV   +6.5%  BOS Celtics (TRANQUILITY) - OKC Thunder (BUR SPREAD  BOS Celtics (TRANQUILITY) (+ @-130  p=0.602
-rows: 12 (with odds: 10)
+EV   +2.9%  MIA Heat (JD) - TOR Raptors (RAMZ)           SPREAD  MIA Heat (JD) (+1.5)         @-140  p=0.600
+EV   +1.8%  TOR Raptors (RAMZ) - MIA Heat (JD)           ML      TOR Raptors (RAMZ)           @-120  p=0.555
+EV   +1.8%  MIA Heat (JD) - TOR Raptors (RAMZ)           ML      TOR Raptors (RAMZ)           @-120  p=0.555
+EV   +1.4%  CHA Hornets (THIEF) - ORL Magic (LION)       TOTAL   O 110.5                      @-120  p=0.553
+EV   +0.2%  DAL Mavericks (ABYSS) - DEN Nuggets (ALUCARD SPREAD  DEN Nuggets (ALUCARD) (+3.5) @-110  p=0.525
+rows: 9 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 12)
+bb new picks: 0 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
