@@ -1,19 +1,24 @@
-cycle 2026-12-17T12:27:25Z
+cycle 2026-12-17T12:37:30Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2989, forecasting...
-edges: forecast 24.1s (nA=114)
-edges: feed 0.2s (8 fixtures)
+edges: corpus=2991, forecasting...
+edges: forecast 25.0s (nA=114)
+edges: feed 0.3s (12 fixtures)
 EV  +48.8%  TOR Raptors (RAMZ) - MIA Heat (JD)           TOTAL   U 118.5                      @-120  p=0.812
-EV  +38.1%  TOR Raptors (THIEF) - BKN Nets (ABYSS)       TOTAL   U 118.5                      @-120  p=0.753
-EV   +8.2%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    SPREAD  DEN Nuggets (SHELL) (+3.5)   @-120  p=0.590
-EV   +6.5%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    TOTAL   O 116.5                      @-130  p=0.602
-EV   +1.8%  TOR Raptors (THIEF) - BKN Nets (ABYSS)       SPREAD  BKN Nets (ABYSS) (+2.5)      @-110  p=0.533
-EV   -3.1%  TOR Raptors (RAMZ) - MIA Heat (JD)           ML      MIA Heat (JD)                @-135  p=0.556
-rows: 4 (with odds: 3)
+EV  +43.6%  CHI Bulls (CARNAGE) - MIA Heat (JD)          TOTAL   U 123.5                      @-120  p=0.783
+EV  +42.2%  DAL Mavericks (HYPER) - ORL Magic (TD24)     TOTAL   O 97.5                       @-110  p=0.745
+EV  +36.0%  TOR Raptors (THIEF) - BKN Nets (ABYSS)       TOTAL   U 118.5                      @-120  p=0.742
+EV  +33.5%  OKC Thunder (BURST) - NY Knicks (PUNISHER)   TOTAL   U 107.5                      @-120  p=0.728
+EV  +28.7%  OKC Thunder (BURST) - NY Knicks (PUNISHER)   SPREAD  NY Knicks (PUNISHER) (+4.5)  @-125  p=0.715
+EV  +20.0%  DEN Nuggets (ALUCARD) - ORL Magic (LION)     SPREAD  ORL Magic (LION) (-1.5)      @-130  p=0.678
+EV  +20.0%  CHI Bulls (CARNAGE) - MIA Heat (JD)          SPREAD  CHI Bulls (CARNAGE) (+5.5)   @-115  p=0.642
+EV  +13.7%  DEN Nuggets (ALUCARD) - ORL Magic (LION)     ML      DEN Nuggets (ALUCARD)        @110  p=0.541
+EV  +13.1%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    SPREAD  DEN Nuggets (SHELL) (+4.5)   @-120  p=0.617
+rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+NEW bb | DEN Nuggets (ALUCARD) - ORL Magic (LION) | ML DEN Nuggets (ALUCARD) @110 | p=0.541 EV=+13.7% | stake $17.33
+bb new picks: 1 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1473 settled 759W-709L-5P  ROI=-0.6%  pnl=$-306.99  open=2
+bb ledger: 1473 settled 759W-709L-5P  ROI=-0.6%  pnl=$-306.99  open=3
