@@ -1,19 +1,24 @@
-cycle 2026-12-17T08:47:25Z
+cycle 2026-12-17T08:57:30Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2965, forecasting...
-edges: forecast 34.7s (nA=114)
-edges: feed 0.1s (8 fixtures)
+edges: forecast 29.0s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +46.1%  MEM Grizzlies (PUNISHER) - MIL Bucks (TRANQU SPREAD  MEM Grizzlies (PUNISHER) (+3 @-125  p=0.812
 EV  +43.3%  LA Lakers (HYPER) - NY Knicks (HOGGY)        TOTAL   U 125.5                      @-120  p=0.782
 EV  +42.7%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   TOTAL   U 122.5                      @-120  p=0.778
-EV  +24.4%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   SPREAD  ORL Magic (CARNAGE) (+2.5)   @-110  p=0.652
+EV  +39.4%  MIA Heat (LION) - BKN Nets (ABYSS)           SPREAD  MIA Heat (LION) (+1.5)       @-110  p=0.730
+EV  +21.3%  MIA Heat (LION) - BKN Nets (ABYSS)           TOTAL   O 105.5                      @-120  p=0.662
 EV  +18.9%  LA Lakers (HYPER) - NY Knicks (HOGGY)        SPREAD  NY Knicks (HOGGY) (+2.5)     @-120  p=0.648
+EV  +18.2%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      TOTAL   U 113.5                      @-120  p=0.645
+EV  +16.8%  OKC Thunder (TD24) - BOS Celtics (SHELL)     ML      OKC Thunder (TD24)           @130  p=0.508
+EV  +15.8%  OKC Thunder (TD24) - BOS Celtics (SHELL)     SPREAD  OKC Thunder (TD24) (+3.5)    @-125  p=0.643
 EV  +11.7%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    SPREAD  TOR Raptors (THIEF) (+2.5)   @-110  p=0.585
-EV   +4.8%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    TOTAL   U 110.5                      @-120  p=0.572
-rows: 3 (with odds: 3)
+rows: 7 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 3)
+NEW bb | OKC Thunder (TD24) - BOS Celtics (SHELL) | ML OKC Thunder (TD24) @130 | p=0.508 EV=+16.8% | stake $18.05
+bb new picks: 1 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1469 settled 758W-706L-5P  ROI=-0.5%  pnl=$-278.11  open=1
+bb ledger: 1469 settled 758W-706L-5P  ROI=-0.5%  pnl=$-278.11  open=2
