@@ -1,9 +1,9 @@
-cycle 2026-12-17T19:45:29Z
+cycle 2026-12-17T19:55:34Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3042, forecasting...
-edges: forecast 29.0s (nA=114)
-edges: feed 0.2s (11 fixtures)
+edges: forecast 32.8s (nA=114)
+edges: feed 0.3s (10 fixtures)
 EV  +63.2%  CHI Bulls (MALICE) - MIA Heat (SPARKZ)       TOTAL   U 123.5                      @-120  p=0.890
 EV  +23.4%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    TOTAL   O 103.5                      @-115  p=0.660
 EV  +22.7%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 100.5                      @-125  p=0.682
@@ -18,6 +18,6 @@ rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1480 settled 761W-714L-5P  ROI=-0.6%  pnl=$-343.79  open=2
+bb ledger: 1481 settled 761W-715L-5P  ROI=-0.6%  pnl=$-360.20  open=1
