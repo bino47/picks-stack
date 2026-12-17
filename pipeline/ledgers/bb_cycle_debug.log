@@ -1,9 +1,9 @@
-cycle 2026-12-17T09:07:35Z
+cycle 2026-12-17T09:17:40Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2968, forecasting...
-edges: forecast 31.3s (nA=114)
-edges: feed 0.2s (9 fixtures)
+edges: forecast 27.3s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +44.6%  MEM Grizzlies (PUNISHER) - MIL Bucks (TRANQU SPREAD  MEM Grizzlies (PUNISHER) (+3 @-125  p=0.803
 EV  +39.7%  MIA Heat (LION) - BKN Nets (ABYSS)           SPREAD  MIA Heat (LION) (+1.5)       @-110  p=0.732
 EV  +33.2%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      TOTAL   U 115.5                      @-120  p=0.727
@@ -11,13 +11,10 @@ EV  +28.2%  MEM Grizzlies (PUNISHER) - MIL Bucks (TRANQU ML      MEM Grizzlies (
 EV  +23.3%  OKC Thunder (TD24) - BOS Celtics (SHELL)     ML      OKC Thunder (TD24)           @130  p=0.536
 EV  +21.0%  MIA Heat (LION) - BKN Nets (ABYSS)           TOTAL   O 105.5                      @-120  p=0.660
 EV  +14.6%  OKC Thunder (TD24) - BOS Celtics (SHELL)     SPREAD  OKC Thunder (TD24) (+3.5)    @-125  p=0.637
-EV  +12.3%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    SPREAD  TOR Raptors (THIEF) (+2.5)   @-110  p=0.588
-EV   +3.9%  CHI Bulls (ALUCARD) - TOR Raptors (THIEF)    TOTAL   U 110.5                      @-120  p=0.567
 EV   +1.8%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      SPREAD  DAL Mavericks (RAMZ) (+1.5)  @-110  p=0.533
-rows: 5 (with odds: 5)
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | MEM Grizzlies (PUNISHER) - MIL Bucks (TRANQUILITY) | ML MEM Grizzlies (PUNISHER) @130 | p=0.557 EV=+28.2% | stake $18.05
-bb new picks: 1 (scan rows: 5)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
