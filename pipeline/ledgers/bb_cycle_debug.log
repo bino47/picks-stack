@@ -1,23 +1,22 @@
-cycle 2026-12-17T22:55:18Z
+cycle 2026-12-17T23:05:23Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3070, forecasting...
-edges: forecast 53.3s (nA=114)
-edges: feed 0.2s (11 fixtures)
+edges: corpus=3071, forecasting...
+edges: forecast 77.7s (nA=114)
+edges: feed 0.2s (15 fixtures)
 EV  +65.9%  MIA Heat (SPARKZ) - TOR Raptors (SPOOKY)     TOTAL   U 122.5                      @-120  p=0.905
+EV  +60.1%  TOR Raptors (SPOOKY) - CHI Bulls (MALICE)    TOTAL   U 120.5                      @-120  p=0.873
 EV  +45.8%  NY Knicks (BULLSEYE) - LA Lakers (LANES)     TOTAL   U 121.5                      @-120  p=0.795
-EV  +40.8%  CHI Bulls (KOBRA) - TOR Raptors (THOR)       TOTAL   U 111.5                      @-115  p=0.753
+EV  +40.5%  CHI Bulls (KOBRA) - TOR Raptors (THOR)       TOTAL   U 111.5                      @-115  p=0.752
 EV  +35.9%  NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) ML      BOS Celtics (PRODIGY)        @170  p=0.503
 EV  +33.0%  NY Knicks (BULLSEYE) - LA Lakers (LANES)     SPREAD  NY Knicks (BULLSEYE) (+4.5)  @-130  p=0.752
 EV  +20.9%  MEM Grizzlies (CYPHER) - MIL Bucks (SURGEON) SPREAD  MIL Bucks (SURGEON) (+1.5)   @-130  p=0.683
+EV  +18.2%  TOR Raptors (THOR) - BKN Nets (MYTH)         SPREAD  TOR Raptors (THOR) (+3.5)    @-125  p=0.657
+EV  +16.7%  MEM Grizzlies (CYPHER) - CLE Cavaliers (DAGG TOTAL   U 111.5                      @-120  p=0.637
 EV  +12.4%  CHI Bulls (KOBRA) - TOR Raptors (THOR)       SPREAD  TOR Raptors (THOR) (+2.5)    @-120  p=0.613
-EV  +11.1%  NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) SPREAD  BOS Celtics (PRODIGY) (+4.5) @-110  p=0.582
-EV   -0.1%  MEM Grizzlies (CYPHER) - MIL Bucks (SURGEON) TOTAL   U 108.5                      @-120  p=0.545
-EV   -3.9%  MIA Heat (SPARKZ) - TOR Raptors (SPOOKY)     SPREAD  TOR Raptors (SPOOKY) (-1.5)  @-110  p=0.503
-rows: 6 (with odds: 5)
+rows: 10 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) | ML BOS Celtics (PRODIGY) @170 | p=0.503 EV=+35.9% | stake $16.64
-bb new picks: 1 (scan rows: 6)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
