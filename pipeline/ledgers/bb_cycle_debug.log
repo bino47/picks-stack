@@ -1,20 +1,18 @@
-cycle 2026-12-17T07:57:55Z
+cycle 2026-12-17T08:07:05Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2958, forecasting...
-edges: forecast 27.0s (nA=114)
-edges: feed 0.4s (8 fixtures)
-EV  +37.2%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      TOTAL   U 116.5                      @-120  p=0.748
+edges: corpus=2960, forecasting...
+edges: forecast 17.9s (nA=114)
+edges: feed 0.1s (6 fixtures)
+EV  +50.9%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      TOTAL   U 118.5                      @-120  p=0.823
 EV  +34.7%  OKC Thunder (TD24) - NY Knicks (HOGGY)       TOTAL   U 118.5                      @-125  p=0.748
 EV  +29.2%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       TOTAL   U 111.5                      @-120  p=0.705
-EV  +27.4%  CHA Hornets (JD) - ORL Magic (CARNAGE)       TOTAL   U 121.5                      @-120  p=0.695
-EV  +19.7%  OKC Thunder (TD24) - NY Knicks (HOGGY)       SPREAD  NY Knicks (HOGGY) (+4.5)     @-125  p=0.665
-EV   -1.1%  CHA Hornets (JD) - ORL Magic (CARNAGE)       SPREAD  CHA Hornets (JD) (+1.5)      @-140  p=0.577
-EV   -1.4%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      SPREAD  CHA Hornets (JD) (-1.5)      @-110  p=0.517
+EV  +19.4%  OKC Thunder (TD24) - NY Knicks (HOGGY)       SPREAD  NY Knicks (HOGGY) (+4.5)     @-125  p=0.663
+EV   -2.9%  CHA Hornets (JD) - DAL Mavericks (RAMZ)      SPREAD  CHA Hornets (JD) (-1.5)      @-110  p=0.508
 EV   -4.9%  CHI Bulls (ALUCARD) - BKN Nets (ABYSS)       SPREAD  BKN Nets (ABYSS) (+1.5)      @-110  p=0.498
-rows: 5 (with odds: 4)
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
