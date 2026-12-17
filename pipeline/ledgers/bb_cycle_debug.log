@@ -1,23 +1,24 @@
-cycle 2026-12-17T15:19:45Z
+cycle 2026-12-17T15:28:55Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3011, forecasting...
-edges: forecast 22.5s (nA=114)
-edges: feed 0.2s (12 fixtures)
+edges: corpus=3013, forecasting...
+edges: forecast 25.2s (nA=114)
+edges: feed 0.2s (10 fixtures)
 EV  +61.6%  CHI Bulls (CARNAGE) - TOR Raptors (RAMZ)     TOTAL   U 129.5                      @-120  p=0.882
-EV  +55.2%  ORL Magic (TD24) - DEN Nuggets (SHELL)       TOTAL   O 93.5                       @-120  p=0.847
+EV  +56.1%  ORL Magic (TD24) - DEN Nuggets (SHELL)       TOTAL   O 93.5                       @-120  p=0.852
 EV  +44.8%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  TOTAL   U 122.5                      @-120  p=0.790
 EV  +41.6%  NY Knicks (PUNISHER) - BOS Celtics (TRANQUIL SPREAD  NY Knicks (PUNISHER) (+3.5)  @-125  p=0.787
-EV  +41.6%  DAL Mavericks (HYPER) - CHA Hornets (HOGGY)  SPREAD  CHA Hornets (HOGGY) (+9.5)   @-125  p=0.787
-EV  +32.3%  DAL Mavericks (HYPER) - CHA Hornets (HOGGY)  TOTAL   U 125.5                      @-125  p=0.735
 EV  +21.3%  NY Knicks (PUNISHER) - BOS Celtics (TRANQUIL TOTAL   U 104.5                      @-120  p=0.662
-EV  +21.0%  TOR Raptors (RAMZ) - MIA Heat (JD)           TOTAL   O 106.5                      @-120  p=0.660
-EV  +13.7%  CHI Bulls (CARNAGE) - TOR Raptors (RAMZ)     SPREAD  CHI Bulls (CARNAGE) (+3.5)   @-115  p=0.608
-EV  +12.3%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  SPREAD  CHA Hornets (THIEF) (+2.5)   @-110  p=0.588
-rows: 8 (with odds: 7)
+EV  +19.5%  TOR Raptors (RAMZ) - MIA Heat (JD)           TOTAL   O 106.5                      @-120  p=0.652
+EV  +14.4%  CHI Bulls (CARNAGE) - TOR Raptors (RAMZ)     SPREAD  CHI Bulls (CARNAGE) (+3.5)   @-115  p=0.612
+EV  +13.0%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  SPREAD  CHA Hornets (THIEF) (+2.5)   @-110  p=0.592
+EV   +6.7%  TOR Raptors (RAMZ) - MIA Heat (JD)           SPREAD  MIA Heat (JD) (+1.5)         @-130  p=0.603
+EV   +5.9%  ORL Magic (LION) - DAL Mavericks (ABYSS)     SPREAD  ORL Magic (LION) (-2.5)      @-130  p=0.598
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+NEW bb | TOR Raptors (RAMZ) - MIA Heat (JD) | ML MIA Heat (JD) @-105 | p=0.540 EV=+5.5% | stake $9.99
+bb new picks: 1 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1477 settled 761W-711L-5P  ROI=-0.6%  pnl=$-306.63  open=1
+bb ledger: 1478 settled 761W-712L-5P  ROI=-0.6%  pnl=$-316.72  open=1
