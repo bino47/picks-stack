@@ -353,7 +353,13 @@ def picks():
                                 'deeplink': _link(und['marketId'], und['sel'])})
         # ---------------- 2. favorite -0.5 (2 Way Spread) ----------------
         sp = m.get('spread2') or []
-        fav_spread = [r for r in sp if r['handicap'] is not None and r['handicap'] < 0]
+        # ONLY the -0.5 line is "wins outright" (draw loses) — the same outcome as the
+        # 3-way ML favorite. FanDuel shifts the spread to -1.5/-2.5 for STRONG favorites,
+        # and "win by 2+" is a HARDER bet than "win outright"; grabbing any negative
+        # handicap (old: handicap < 0) priced those -1.5/-2.5 spreads with the wins-outright
+        # probability and mis-routed them over the (correct) ML. Filter to exactly -0.5.
+        fav_spread = [r for r in sp if r['handicap'] is not None
+                      and abs(float(r['handicap']) + 0.5) < 0.01]
         if fav_spread and tw:
             f = fav_spread[0]  # the -0.5 runner (favorite)
             fav3 = None
