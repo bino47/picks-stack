@@ -1,14 +1,16 @@
-cycle 2026-12-17T11:07:40Z
+cycle 2026-12-17T11:17:45Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=2980, forecasting...
-edges: forecast 33.1s (nA=114)
-edges: feed 0.3s (6 fixtures)
-EV  +53.9%  NY Knicks (HOGGY) - OKC Thunder (TD24)       TOTAL   U 120.5                      @-115  p=0.823
-EV  +49.7%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      TOTAL   U 118.5                      @-120  p=0.817
-EV  +16.4%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      SPREAD  CHA Hornets (JD) (+2.5)      @-110  p=0.610
-EV   -5.5%  NY Knicks (HOGGY) - OKC Thunder (TD24)       SPREAD  OKC Thunder (TD24) (+1.5)    @-125  p=0.525
-rows: 3 (with odds: 2)
+edges: corpus=2983, forecasting...
+edges: forecast 28.6s (nA=114)
+edges: feed 0.1s (8 fixtures)
+EV  +65.0%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   TOTAL   U 128.5                      @-120  p=0.900
+EV  +40.2%  TOR Raptors (THIEF) - CHI Bulls (ALUCARD)    TOTAL   U 115.5                      @-120  p=0.765
+EV  +39.0%  NY Knicks (HOGGY) - LA Lakers (HYPER)        TOTAL   U 124.5                      @-120  p=0.758
+EV  +38.7%  NY Knicks (HOGGY) - LA Lakers (HYPER)        SPREAD  NY Knicks (HOGGY) (+5.5)     @-120  p=0.757
+EV  +18.1%  ORL Magic (CARNAGE) - DAL Mavericks (RAMZ)   SPREAD  ORL Magic (CARNAGE) (+2.5)   @-115  p=0.632
+EV   +4.7%  TOR Raptors (THIEF) - CHI Bulls (ALUCARD)    SPREAD  TOR Raptors (THIEF) (+1.5)   @-110  p=0.548
+rows: 3 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 3)
 [bb:esb_bb_picker.py] rc=0
