@@ -1,23 +1,24 @@
-cycle 2026-12-17T21:25:23Z
+cycle 2026-12-17T21:35:29Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3056, forecasting...
-edges: forecast 67.4s (nA=114)
-edges: feed 0.3s (10 fixtures)
+edges: corpus=3057, forecasting...
+edges: forecast 67.9s (nA=114)
+edges: feed 0.2s (13 fixtures)
+EV  +66.2%  TOR Raptors (SPOOKY) - CHI Bulls (MALICE)    TOTAL   U 122.5                      @-120  p=0.907
 EV  +65.9%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     TOTAL   U 122.5                      @-120  p=0.905
-EV  +53.1%  BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) ML      BOS Celtics (PRODIGY)        @175  p=0.557
+EV  +48.4%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    ML      BOS Celtics (PRODIGY)        @175  p=0.540
+EV  +44.2%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) SPREAD  MIL Bucks (SURGEON) (+1.5)   @-130  p=0.815
 EV  +38.1%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     ML      TOR Raptors (SPOOKY)         @155  p=0.542
+EV  +32.3%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) TOTAL   O 106.5                      @-120  p=0.722
+EV  +28.2%  TOR Raptors (THOR) - BKN Nets (MYTH)         SPREAD  TOR Raptors (THOR) (+3.5)    @-110  p=0.672
+EV  +27.1%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    SPREAD  BOS Celtics (PRODIGY) (+5.5) @-120  p=0.693
 EV  +24.0%  TOR Raptors (THOR) - CHI Bulls (KOBRA)       TOTAL   U 108.5                      @-115  p=0.663
 EV  +20.3%  MIL Bucks (SURGEON) - PHX Suns (ARCHITECT)   SPREAD  MIL Bucks (SURGEON) (+3.5)   @-110  p=0.630
-EV  +18.1%  BOS Celtics (PRODIGY) - NY Knicks (BULLSEYE) TOTAL   U 114.5                      @-115  p=0.632
-EV  +17.1%  OKC Thunder (WAVE) - LA Lakers (BREAKER)     TOTAL   U 103.5                      @-130  p=0.662
-EV  +14.9%  TOR Raptors (THOR) - CHI Bulls (KOBRA)       SPREAD  TOR Raptors (THOR) (+1.5)    @-120  p=0.627
-EV  +14.9%  MIL Bucks (SURGEON) - PHX Suns (ARCHITECT)   TOTAL   U 119.5                      @-120  p=0.627
-EV   -1.0%  OKC Thunder (WAVE) - LA Lakers (BREAKER)     SPREAD  OKC Thunder (WAVE) (-1.5)    @-120  p=0.540
-rows: 5 (with odds: 5)
+rows: 9 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+NEW bb | LA Lakers (LANES) - BOS Celtics (PRODIGY) | ML BOS Celtics (PRODIGY) @175 | p=0.540 EV=+48.4% | stake $17.25
+bb new picks: 1 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1483 settled 763W-715L-5P  ROI=-0.6%  pnl=$-309.98  open=3
+bb ledger: 1484 settled 763W-716L-5P  ROI=-0.6%  pnl=$-326.49  open=3
