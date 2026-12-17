@@ -1336,7 +1336,39 @@ def board_bets():
     except Exception:
         fh_rows = []
     for o in fh_rows:
-        if o.get('status') != 'open':
+        status = o.get('status')
+        # 2026-12-17: recently-settled FIFA picks stay visible (dimmed, no slip)
+        # for 45 min — the open window on 8-min games is so short the FIFA tab
+        # looked empty even while the lane was firing every ~30 min.
+        if status == 'graded':
+            try:
+                ga = dt.datetime.strptime(str(o.get('graded_at') or '')[:19], '%Y-%m-%dT%H:%M:%S')
+                age_min = (dt.datetime.utcnow() - ga).total_seconds() / 60.0
+            except Exception:
+                continue
+            if age_min > 45:
+                continue
+            dec = o.get('price_dec') or 0
+            try:
+                am = round(100 * (dec - 1)) if dec >= 2 else round(-100 / (dec - 1))
+            except Exception:
+                am = 0
+            mt = {'underdog_3way': 'Moneyline (3 way)', 'favorite_spread': '2 Way Spread (-0.5)',
+                  'totals_over': 'Total Goals', 'totals_under': 'Total Goals'}.get(o.get('type'), o.get('type'))
+            pnl = o.get('pnl') or 0
+            res = (o.get('result') or 'settled').upper()
+            bets.append({'key': 'fdh2h:%s' % o.get('key'), 'kind': 'fd_h2h', 'league': 'fifa',
+                         'lgName': 'FanDuel eSoccer H2H GG — model picks (settled)',
+                         'match': '%s v %s' % (o.get('home'), o.get('away')),
+                         'ga': o.get('home'), 'gb': o.get('away'),
+                         'market': mt, 'side': o.get('side'),
+                         'price': am, 'stake': 5, 'start': (o.get('start') or ''),
+                         'note': 'settled %s %s$%.2f · %sZ' % (
+                             res, '+' if pnl >= 0 else '\u2212', abs(pnl), str(o.get('graded_at'))[:16]),
+                         'armed': False, 'book': 'fanduel', 'line': '', 'legs': [],
+                         'web': '', 'app': ''})
+            continue
+        if status != 'open':
             continue
         dec = o.get('price_dec') or 0
         try:
