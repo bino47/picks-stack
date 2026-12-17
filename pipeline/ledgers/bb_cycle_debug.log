@@ -1,20 +1,18 @@
-cycle 2026-12-17T14:59:35Z
+cycle 2026-12-17T15:09:40Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3010, forecasting...
-edges: forecast 33.5s (nA=114)
-edges: feed 0.2s (9 fixtures)
+edges: corpus=3011, forecasting...
+edges: forecast 12.4s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +61.6%  CHI Bulls (CARNAGE) - TOR Raptors (RAMZ)     TOTAL   U 129.5                      @-120  p=0.882
-EV  +44.5%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  TOTAL   U 122.5                      @-120  p=0.788
-EV  +41.9%  DAL Mavericks (HYPER) - CHA Hornets (HOGGY)  SPREAD  CHA Hornets (HOGGY) (+9.5)   @-125  p=0.788
+EV  +44.8%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  TOTAL   U 122.5                      @-120  p=0.790
+EV  +41.6%  DAL Mavericks (HYPER) - CHA Hornets (HOGGY)  SPREAD  CHA Hornets (HOGGY) (+9.5)   @-125  p=0.787
 EV  +32.3%  DAL Mavericks (HYPER) - CHA Hornets (HOGGY)  TOTAL   U 125.5                      @-125  p=0.735
-EV  +25.0%  ORL Magic (LION) - CHA Hornets (THIEF)       TOTAL   U 116.5                      @-120  p=0.682
-EV  +17.6%  ORL Magic (LION) - CHA Hornets (THIEF)       SPREAD  ORL Magic (LION) (-2.5)      @-130  p=0.665
 EV  +13.7%  CHI Bulls (CARNAGE) - TOR Raptors (RAMZ)     SPREAD  CHI Bulls (CARNAGE) (+3.5)   @-115  p=0.608
-EV  +11.1%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  SPREAD  CHA Hornets (THIEF) (+2.5)   @-110  p=0.582
-rows: 6 (with odds: 4)
+EV  +12.3%  DEN Nuggets (ALUCARD) - CHA Hornets (THIEF)  SPREAD  CHA Hornets (THIEF) (+2.5)   @-110  p=0.588
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
