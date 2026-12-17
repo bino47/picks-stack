@@ -66,10 +66,10 @@ WINRATE_P_HIGH = 0.74     # above threshold: strong favorite (74% realized, n=82
 WINRATE_SIGMA  = 0.04     # steepness of the LOW->HIGH confidence sweep around the threshold:
                           # a smooth p_est (0.48->0.74) so the stake sizes with confidence, not a binary band
 WINRATE_SHRINK = 15.0     # shrinkage prior weight toward the global mean (new/unknown players)
-CONF_FLOOR = 0.70         # non-draw Elo win-prob floor for the -0.5 favorite. Only fire when Elo
-                          # is >=70% sure the favorite wins OUTRIGHT. Backtest (post-Dec-7, n=860):
-                          # conf>=0.70 -> 65.5% win / +94% ROI vs 48% / +44% loose-price-only
-                          # (the coin-flip tail at 0.35-0.60 pred is what bled -$792 forward).
+CONF_FLOOR = 0.65         # non-draw Elo win-prob floor for the -0.5 favorite. Only fire when Elo
+                          # is >=65% sure the favorite wins OUTRIGHT. Backtest (post-Dec-7, n=860):
+                          # conf>=0.65 -> 59.6% win / +78.3% ROI (0.70 = +94% but fires too sparse
+                          # live). Lowered from 0.70 to raise the fire rate for forward testing.
 KELLY_FRAC = 0.5          # half-Kelly (user sizes half-Kelly, not full)
 MIN_STAKE = 5.0
 EXPIRE_AFTER_S = 15 * 60   # esoccer games run ~8 min; drop a pick 15 min past kickoff
