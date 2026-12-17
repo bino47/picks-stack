@@ -1,1 +1,23 @@
-cycle 2026-12-17T19:25:18Z
+cycle 2026-12-17T19:35:23Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=3040, forecasting...
+edges: forecast 45.0s (nA=114)
+edges: feed 0.2s (11 fixtures)
+EV  +63.2%  CHI Bulls (MALICE) - MIA Heat (SPARKZ)       TOTAL   U 123.5                      @-120  p=0.890
+EV  +54.0%  PHX Suns (ARCHITECT) - MEM Grizzlies (CYPHER TOTAL   U 120.5                      @-120  p=0.840
+EV  +31.5%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    TOTAL   O 102.5                      @-115  p=0.703
+EV  +30.7%  PHX Suns (ARCHITECT) - MEM Grizzlies (CYPHER ML      MEM Grizzlies (CYPHER)       @155  p=0.512
+EV  +22.7%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 100.5                      @-125  p=0.682
+EV  +12.8%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    SPREAD  BOS Celtics (PRODIGY) (+2.5) @-125  p=0.627
+EV  +10.3%  CLE Cavaliers (DAGGER) - PHX Suns (ARCHITECT TOTAL   U 118.5                      @-120  p=0.602
+EV  +10.3%  CLE Cavaliers (DAGGER) - PHX Suns (ARCHITECT SPREAD  PHX Suns (ARCHITECT) (-4.5)  @-130  p=0.623
+EV   +7.9%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          SPREAD  BKN Nets (MYTH) (+1.5)       @-120  p=0.588
+EV   +5.6%  CHI Bulls (MALICE) - MIA Heat (SPARKZ)       SPREAD  CHI Bulls (MALICE) (+3.5)    @-115  p=0.565
+rows: 7 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 7)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1480 settled 761W-714L-5P  ROI=-0.6%  pnl=$-343.79  open=2
