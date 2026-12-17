@@ -1,16 +1,16 @@
-cycle 2026-12-17T18:31:41Z
+cycle 2026-12-17T18:41:46Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3033, forecasting...
-edges: forecast 35.9s (nA=114)
-edges: feed 0.2s (9 fixtures)
+edges: corpus=3036, forecasting...
+edges: forecast 86.2s (nA=114)
+edges: feed 0.3s (6 fixtures)
 EV  +54.3%  CHI Bulls (MALICE) - TOR Raptors (SPOOKY)    TOTAL   U 118.5                      @-120  p=0.842
 EV  +44.5%  CLE Cavaliers (DAGGER) - MIL Bucks (SURGEON) TOTAL   O 104.5                      @-120  p=0.788
 EV  +18.8%  CLE Cavaliers (DAGGER) - MIL Bucks (SURGEON) SPREAD  MIL Bucks (SURGEON) (-2.5)   @-130  p=0.672
-EV  +15.2%  CHI Bulls (MALICE) - TOR Raptors (SPOOKY)    SPREAD  TOR Raptors (SPOOKY) (-1.5)  @-110  p=0.603
+EV  +14.9%  CHI Bulls (MALICE) - TOR Raptors (SPOOKY)    SPREAD  TOR Raptors (SPOOKY) (-1.5)  @-110  p=0.602
 EV   +9.4%  BKN Nets (MYTH) - TOR Raptors (THOR)         SPREAD  TOR Raptors (THOR) (+1.5)    @-120  p=0.597
-EV   +6.5%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     TOTAL   O 110.5                      @-125  p=0.592
-EV   -1.0%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     SPREAD  LA Lakers (LANES) (+3.5)     @-120  p=0.540
+EV   +6.8%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     TOTAL   O 110.5                      @-125  p=0.593
+EV   -1.6%  LA Lakers (LANES) - NY Knicks (BULLSEYE)     SPREAD  LA Lakers (LANES) (+3.5)     @-120  p=0.537
 EV   -4.3%  BKN Nets (MYTH) - TOR Raptors (THOR)         TOTAL   U 104.5                      @-115  p=0.512
 rows: 5 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
