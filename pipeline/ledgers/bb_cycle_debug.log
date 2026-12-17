@@ -1,1 +1,19 @@
-cycle 2026-12-17T17:51:21Z
+cycle 2026-12-17T18:01:26Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=3030, forecasting...
+edges: forecast 17.9s (nA=114)
+edges: feed 0.3s (8 fixtures)
+EV  +19.2%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  TOTAL   U 117.5                      @-120  p=0.650
+EV   +8.2%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    SPREAD  DEN Nuggets (SHELL) (+3.5)   @-120  p=0.590
+EV   +7.2%  CHA Hornets (THIEF) - DAL Mavericks (ABYSS)  SPREAD  CHA Hornets (THIEF) (+3.5)   @-110  p=0.562
+EV   +7.2%  CHA Hornets (HOGGY) - DEN Nuggets (SHELL)    TOTAL   U 120.5                      @-115  p=0.573
+EV   +4.3%  MIA Heat (JD) - TOR Raptors (RAMZ)           ML      TOR Raptors (RAMZ)           @-120  p=0.569
+EV   +2.9%  MIA Heat (JD) - TOR Raptors (RAMZ)           SPREAD  MIA Heat (JD) (+1.5)         @-140  p=0.600
+rows: 4 (with odds: 3)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 4)
+[bb:esb_bb_picker.py] rc=0
+bb: nothing to settle
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1480 settled 761W-714L-5P  ROI=-0.6%  pnl=$-343.79  open=0
