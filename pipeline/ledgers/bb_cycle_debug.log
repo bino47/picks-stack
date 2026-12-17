@@ -1,9 +1,9 @@
-cycle 2026-12-17T10:57:35Z
+cycle 2026-12-17T11:07:40Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=2980, forecasting...
-edges: forecast 35.5s (nA=114)
-edges: feed 0.1s (7 fixtures)
+edges: forecast 33.1s (nA=114)
+edges: feed 0.3s (6 fixtures)
 EV  +53.9%  NY Knicks (HOGGY) - OKC Thunder (TD24)       TOTAL   U 120.5                      @-115  p=0.823
 EV  +49.7%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      TOTAL   U 118.5                      @-120  p=0.817
 EV  +16.4%  DAL Mavericks (RAMZ) - CHA Hornets (JD)      SPREAD  CHA Hornets (JD) (+2.5)      @-110  p=0.610
