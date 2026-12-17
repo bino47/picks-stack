@@ -1,23 +1,22 @@
-cycle 2026-12-17T21:45:34Z
+cycle 2026-12-17T21:55:42Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3059, forecasting...
-edges: forecast 70.4s (nA=114)
-edges: feed 0.3s (13 fixtures)
+edges: corpus=3061, forecasting...
+edges: forecast 33.9s (nA=114)
+edges: feed 0.2s (11 fixtures)
 EV  +65.6%  TOR Raptors (SPOOKY) - CHI Bulls (MALICE)    TOTAL   U 122.5                      @-120  p=0.903
 EV  +48.4%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    ML      BOS Celtics (PRODIGY)        @175  p=0.540
 EV  +48.4%  BOS Celtics (PRODIGY) - LA Lakers (LANES)    ML      BOS Celtics (PRODIGY)        @175  p=0.540
-EV  +44.2%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) SPREAD  MIL Bucks (SURGEON) (+1.5)   @-130  p=0.815
-EV  +32.3%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) TOTAL   O 106.5                      @-120  p=0.722
+EV  +45.1%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) SPREAD  MIL Bucks (SURGEON) (+1.5)   @-130  p=0.820
 EV  +31.1%  BOS Celtics (PRODIGY) - LA Lakers (LANES)    SPREAD  BOS Celtics (PRODIGY) (+5.5) @-125  p=0.728
 EV  +28.5%  TOR Raptors (THOR) - BKN Nets (MYTH)         SPREAD  TOR Raptors (THOR) (+3.5)    @-110  p=0.673
 EV  +27.1%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    SPREAD  BOS Celtics (PRODIGY) (+5.5) @-120  p=0.693
 EV  +21.2%  TOR Raptors (SPOOKY) - CHI Bulls (MALICE)    SPREAD  TOR Raptors (SPOOKY) (-1.5)  @-110  p=0.635
-EV  +17.1%  OKC Thunder (WAVE) - LA Lakers (BREAKER)     TOTAL   U 103.5                      @-130  p=0.662
-rows: 7 (with odds: 6)
+EV  +19.5%  MIL Bucks (SURGEON) - CLE Cavaliers (DAGGER) TOTAL   O 108.5                      @-120  p=0.652
+EV   -1.2%  TOR Raptors (THOR) - BKN Nets (MYTH)         TOTAL   U 105.5                      @-115  p=0.528
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | BOS Celtics (PRODIGY) - LA Lakers (LANES) | ML BOS Celtics (PRODIGY) @175 | p=0.540 EV=+48.4% | stake $16.84
-bb new picks: 1 (scan rows: 7)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
