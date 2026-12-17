@@ -1,23 +1,24 @@
-cycle 2026-12-17T19:55:34Z
+cycle 2026-12-17T20:05:38Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3042, forecasting...
-edges: forecast 32.8s (nA=114)
-edges: feed 0.3s (10 fixtures)
-EV  +63.2%  CHI Bulls (MALICE) - MIA Heat (SPARKZ)       TOTAL   U 123.5                      @-120  p=0.890
-EV  +23.4%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    TOTAL   O 103.5                      @-115  p=0.660
-EV  +22.7%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 100.5                      @-125  p=0.682
-EV  +18.5%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    SPREAD  BOS Celtics (PRODIGY) (+3.5) @-125  p=0.658
+edges: corpus=3044, forecasting...
+edges: forecast 55.6s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +60.7%  TOR Raptors (SPOOKY) - CHI Bulls (MALICE)    TOTAL   U 120.5                      @-120  p=0.877
+EV  +37.5%  NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) ML      BOS Celtics (PRODIGY)        @155  p=0.539
+EV  +27.4%  TOR Raptors (SPOOKY) - CHI Bulls (MALICE)    SPREAD  TOR Raptors (SPOOKY) (+1.5)  @-130  p=0.720
+EV  +23.1%  MIL Bucks (SURGEON) - MEM Grizzlies (CYPHER) SPREAD  MIL Bucks (SURGEON) (-1.5)   @-110  p=0.645
+EV  +18.2%  MIL Bucks (SURGEON) - MEM Grizzlies (CYPHER) TOTAL   U 110.5                      @-120  p=0.645
+EV  +13.7%  TOR Raptors (THOR) - BKN Nets (MYTH)         SPREAD  TOR Raptors (THOR) (+1.5)    @-120  p=0.620
 EV  +10.3%  CLE Cavaliers (DAGGER) - PHX Suns (ARCHITECT TOTAL   U 118.5                      @-120  p=0.602
 EV  +10.0%  CLE Cavaliers (DAGGER) - PHX Suns (ARCHITECT SPREAD  PHX Suns (ARCHITECT) (-4.5)  @-130  p=0.622
-EV   +9.4%  NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) TOTAL   O 108.5                      @-115  p=0.585
-EV   +7.9%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          SPREAD  BKN Nets (MYTH) (+1.5)       @-120  p=0.588
-EV   +5.9%  CHI Bulls (MALICE) - MIA Heat (SPARKZ)       SPREAD  CHI Bulls (MALICE) (+3.5)    @-115  p=0.567
-EV   -4.9%  NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) SPREAD  BOS Celtics (PRODIGY) (+2.5) @-125  p=0.528
-rows: 6 (with odds: 5)
+EV   +9.2%  NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) SPREAD  BOS Celtics (PRODIGY) (+4.5) @-125  p=0.607
+EV   -5.6%  TOR Raptors (THOR) - BKN Nets (MYTH)         TOTAL   U 104.5                      @-115  p=0.505
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | NY Knicks (BULLSEYE) - BOS Celtics (PRODIGY) | ML BOS Celtics (PRODIGY) @155 | p=0.539 EV=+37.5% | stake $15.99
+bb new picks: 1 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1481 settled 761W-715L-5P  ROI=-0.6%  pnl=$-360.20  open=1
+bb ledger: 1481 settled 761W-715L-5P  ROI=-0.6%  pnl=$-360.20  open=2
