@@ -844,10 +844,11 @@ FIFA_SPREAD_P_WIN = 0.52      # favorite_spread win rate, relaxed from the old 0
                               # +10.8pt ~3.5σ). Keep ~2pt below realized for regression safety.
 FIFA_SPREAD_KELLY_FRAC = 0.50  # HALF-Kelly (user: full Kelly would get him limited at the book)
 FIFA_SPREAD_FLOOR = 5.0
-FIFA_SPREAD_CAP = 50.0        # hard cap, halved from $80 (2026-12-16): the lane was bleeding through the cold streak
-FIFA_KELLY_BANKROLL = 250.0   # Kelly sizing reference so the $50 cap is the STRONG-confidence top and
-                              # weaker favorites scale DOWN instead of all hitting the cap: half-Kelly at
-                              # p_est ~0.48 -> ~$19, ~0.55 -> ~$34, ~0.61 -> ~$46, >=0.69 -> $50 (cap).
+FIFA_SPREAD_CAP = 100.0      # happy medium (2026-12-18, was $50): fifa was sizing too small;
+                             # bigger than the old cap, still ~$100 not $700. Half-Kelly still
+                             # scales weaker favorites DOWN to the floor.
+FIFA_KELLY_BANKROLL = 500.0  # Kelly reference so the $100 cap is the STRONG-confidence top:
+                             # p_est ~0.48 -> ~$30, ~0.55 -> ~$55, ~0.61 -> ~$75, >=0.69 -> $100.
 
 
 def _fifa_bankroll():
@@ -857,12 +858,14 @@ def _fifa_bankroll():
         return 1000.0
 
 
-def _fifa_spread_stake(dec, bankroll=None, p_est=None):
+def _fifa_spread_stake(dec, bankroll=None, p_est=None, cap=None):
     """Half-Kelly on the favorite_spread's win probability, floored and capped.
     p_est (optional) = the Elo-gap win prob from fd_h2h_picks (logistic fit n=396);
     it replaces the flat FIFA_SPREAD_P_WIN so the stake scales with confidence
-    (deep-neg gap -> small, strong Elo favorite -> up to the $80 cap)."""
+    (deep-neg gap -> small, strong Elo favorite -> up to the cap). `cap` defaults
+    to FIFA_SPREAD_CAP; Hard Rock passes HR_MAX_STAKE (its own higher ceiling)."""
     br = bankroll if bankroll is not None else FIFA_KELLY_BANKROLL
+    cap = cap if cap is not None else FIFA_SPREAD_CAP
     if not dec or dec <= 1 or not br or br <= 0:
         return 20.0                 # fall back to the old flat
     p = p_est if (p_est is not None and 0 < p_est < 1) else FIFA_SPREAD_P_WIN
@@ -870,7 +873,7 @@ def _fifa_spread_stake(dec, bankroll=None, p_est=None):
     if kelly <= 0:
         return FIFA_SPREAD_FLOOR
     stake = br * kelly * FIFA_SPREAD_KELLY_FRAC
-    return round(max(FIFA_SPREAD_FLOOR, min(stake, FIFA_SPREAD_CAP)), 2)
+    return round(max(FIFA_SPREAD_FLOOR, min(stake, cap)), 2)
 
 
 # ---- Hard Rock Bet deep-link resolver (public GraphQL feed, no key) --------
@@ -963,9 +966,8 @@ def _unbook(key):
 # inside a bettable range. Higher-conviction picks still size above lower ones
 # — just capped here instead of at $700.
 MAX_STAKE = 50.0
-HR_MAX_STAKE = 700.0   # Hard Rock has never limited the user — let its twins keep
-                       # the full source size (up to the $700 model ceiling) so the
-                       # bankroll there can grow, unlike the ~$50-limited books.
+HR_MAX_STAKE = 150.0   # Hard Rock never limits the user — its twins get a HIGHER ceiling
+                       # than FanDuel's $100, but still a sane happy medium (not the old $700).
 
 # ---- FanDuel exact-event resolver (public, unauthenticated feed) ------------
 # 2026-12-10: FanDuel esoccer/eBasketball exact-event links ARE cloud-buildable.
@@ -1389,7 +1391,9 @@ def board_bets():
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
                      'ga': o.get('home'), 'gb': o.get('away'),
                      'market': mt, 'side': o.get('side'),
-                     'price': am, 'stake': (_fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') in ('favorite_spread', 'underdog_3way') else 5), 'start': (o.get('start') or ''),
+                     'price': am, 'stake': (_fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') in ('favorite_spread', 'underdog_3way') else 5),
+                     'hr_stake': (_fifa_spread_stake(dec, p_est=o.get('p_est'), cap=HR_MAX_STAKE) if o.get('type') in ('favorite_spread', 'underdog_3way') else 5),
+                     'start': (o.get('start') or ''),
                      'note': 'model edge %+.1f%%' % (100 * (o.get('edge') or 0)),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
                      'web': web or '', 'app': app or ''})
@@ -2322,7 +2326,7 @@ def board_bets():
             'lgName': hr_name,
             'match': b.get('match'), 'ga': b.get('ga') or '', 'gb': b.get('gb') or '',
             'market': b.get('market'), 'side': b.get('side'),
-            'price': b.get('price'), 'stake': b.get('stake'),
+            'price': b.get('price'), 'stake': (b.get('hr_stake') if b.get('hr_stake') is not None else b.get('stake')),
             'start': b.get('start'), 'note': hr_note,
             'armed': True, 'book': 'hardrock',
             'line': (b.get('line') if b.get('line') is not None else ''),

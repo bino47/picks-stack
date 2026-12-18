@@ -381,7 +381,10 @@ def picks():
                 # than the spread, load the ML instead of dropping an otherwise +EV pick.
                 # (type stays 'favorite_spread' so the existing settle still grades it; the
                 # outcome is identical, only the market + price differ.)
-                if fav3 and fav3['dec'] and fav3['dec'] > f['dec']:
+                # Guard the ML switch: fav3 and f must be the SAME gamer's
+                # "win outright" price. A gross gap means the alias matched a
+                # different runner (book data glitch) — refuse to follow it.
+                if fav3 and fav3['dec'] and f['dec'] and f['dec'] < fav3['dec'] <= f['dec'] * 2.0:
                     bet_dec, bet_mkt, bet_sel, via = fav3['dec'], fav3['marketId'], fav3['sel'], 'ml'
                 else:
                     bet_dec, bet_mkt, bet_sel, via = f['dec'], f['marketId'], f['sel'], 'spread'
