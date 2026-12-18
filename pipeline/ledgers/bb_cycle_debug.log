@@ -1,22 +1,22 @@
-cycle 2026-12-18T03:35:56Z
+cycle 2026-12-18T03:45:06Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3113, forecasting...
-edges: forecast 45.8s (nA=114)
+edges: corpus=3114, forecasting...
+edges: forecast 82.3s (nA=114)
 edges: feed 0.2s (13 fixtures)
 EV  +72.0%  DEN Nuggets (SPOOKY) - DAL Mavericks (SPARKZ TOTAL   U 125.5                      @-120  p=0.938
 EV  +63.8%  DEN Nuggets (SPOOKY) - ORL Magic (MALICE)    TOTAL   U 124.5                      @-120  p=0.893
-EV  +39.0%  ORL Magic (WAVE) - DAL Mavericks (BREAKER)   TOTAL   U 105.5                      @-115  p=0.743
+EV  +49.9%  OKC Thunder (THOR) - LA Lakers (MYTH)        SPREAD  OKC Thunder (THOR) (+7.5)    @-110  p=0.785
+EV  +39.3%  ORL Magic (WAVE) - DAL Mavericks (BREAKER)   TOTAL   U 105.5                      @-115  p=0.745
 EV  +34.1%  OKC Thunder (THOR) - BOS Celtics (KOBRA)     TOTAL   U 108.5                      @-120  p=0.732
 EV  +31.7%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+8. @-125  p=0.732
 EV  +29.9%  DEN Nuggets (SURGEON) - DAL Mavericks (ARCHI TOTAL   U 115.5                      @-120  p=0.708
 EV  +29.0%  CHA Hornets (LANES) - DAL Mavericks (PRODIGY TOTAL   O 104.5                      @-115  p=0.690
-EV  +27.9%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    SPREAD  CHA Hornets (CYPHER) (+4.5)  @-110  p=0.670
 EV  +27.9%  DEN Nuggets (SPOOKY) - ORL Magic (MALICE)    SPREAD  DEN Nuggets (SPOOKY) (+2.5)  @-110  p=0.670
 EV  +24.4%  DEN Nuggets (SURGEON) - DAL Mavericks (ARCHI SPREAD  DEN Nuggets (SURGEON) (+5.5) @-110  p=0.652
-rows: 9 (with odds: 8)
+rows: 8 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
