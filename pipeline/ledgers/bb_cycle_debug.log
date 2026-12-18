@@ -1,18 +1,18 @@
-cycle 2026-12-18T13:25:29Z
+cycle 2026-12-18T13:35:34Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3181, forecasting...
-edges: forecast 63.3s (nA=114)
-edges: feed 0.2s (11 fixtures)
-EV  +41.2%  DAL Mavericks (DISTORTION) - DEN Nuggets (LI TOTAL   O 97.5                       @-120  p=0.770
-EV  +40.4%  DAL Mavericks (DISTORTION) - DEN Nuggets (LI SPREAD  DEN Nuggets (LION) (-1.5)    @105  p=0.685
+edges: corpus=3182, forecasting...
+edges: forecast 32.6s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +47.9%  DAL Mavericks (DISTORTION) - CHA Hornets (ME SPREAD  CHA Hornets (MECHANIC) (-1.5 @105  p=0.722
+EV  +38.1%  DAL Mavericks (DISTORTION) - CHA Hornets (ME TOTAL   O 95.5                       @-120  p=0.753
 EV  +27.4%  CHA Hornets (WOLVERINE) - DEN Nuggets (HAWK) SPREAD  CHA Hornets (WOLVERINE) (+1. @-135  p=0.732
 EV  +22.8%  CHA Hornets (WOLVERINE) - DEN Nuggets (HAWK) TOTAL   O 108.5                      @-115  p=0.657
 EV  +19.4%  DAL Mavericks (UNBREAKABLE) - CHA Hornets (W TOTAL   O 107.5                      @-130  p=0.675
 EV  +12.5%  LA Lakers (ABYSS) - BOS Celtics (BURST)      TOTAL   U 108.5                      @-115  p=0.602
 EV   +5.3%  BKN Nets (PUNISHER) - MIA Heat (ORDER)       SPREAD  BKN Nets (PUNISHER) (+1.5)   @-110  p=0.552
 EV   +0.8%  CHA Hornets (MECHANIC) - ORL Magic (SATURN)  TOTAL   O 104.5                      @-120  p=0.550
-EV   -1.4%  CHA Hornets (MECHANIC) - ORL Magic (SATURN)  SPREAD  ORL Magic (SATURN) (-1.5)    @-110  p=0.517
+EV   +0.2%  CHA Hornets (MECHANIC) - ORL Magic (SATURN)  SPREAD  ORL Magic (SATURN) (-1.5)    @-110  p=0.525
 EV   -1.4%  DAL Mavericks (UNBREAKABLE) - CHA Hornets (W SPREAD  CHA Hornets (WOLVERINE) (+1. @-140  p=0.575
 rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
