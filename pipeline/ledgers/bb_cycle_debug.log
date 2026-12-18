@@ -1,9 +1,9 @@
-cycle 2026-12-18T10:25:47Z
+cycle 2026-12-18T10:35:53Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3161, forecasting...
-edges: forecast 64.2s (nA=114)
-edges: feed 0.4s (12 fixtures)
+edges: forecast 69.6s (nA=114)
+edges: feed 0.4s (10 fixtures)
 EV  +31.4%  ORL Magic (ORDER) - DEN Nuggets (RAY)        SPREAD  ORL Magic (ORDER) (+1.5)     @-140  p=0.767
 EV  +19.7%  CLE Cavaliers (ABYSS) - MEM Grizzlies (ALUCA TOTAL   O 105.5                      @-130  p=0.677
 EV  +13.7%  NY Knicks (HAWK) - BOS Celtics (TRICKSTER)   TOTAL   U 103.5                      @-115  p=0.608
