@@ -1,23 +1,22 @@
-cycle 2026-12-18T04:45:36Z
+cycle 2026-12-18T04:55:41Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3124, forecasting...
-edges: forecast 62.2s (nA=114)
-edges: feed 0.3s (10 fixtures)
+edges: forecast 46.4s (nA=114)
+edges: feed 0.3s (13 fixtures)
 EV  +71.7%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  TOTAL   U 125.5                      @-120  p=0.937
 EV  +68.1%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 124.5                      @-120  p=0.917
 EV  +55.5%  DAL Mavericks (BREAKER) - CHA Hornets (CROCO ML      CHA Hornets (CROCODILE)      @180  p=0.555
 EV  +55.2%  DAL Mavericks (ARCHITECT) - ORL Magic (DAGGE TOTAL   U 117.5                      @-120  p=0.847
 EV  +36.2%  DAL Mavericks (BREAKER) - CHA Hornets (CROCO TOTAL   U 106.5                      @-110  p=0.713
+EV  +33.5%  CHA Hornets (CYPHER) - DEN Nuggets (SURGEON) TOTAL   O 105.5                      @-120  p=0.728
 EV  +27.9%  DAL Mavericks (ARCHITECT) - ORL Magic (DAGGE SPREAD  DAL Mavericks (ARCHITECT) (- @-110  p=0.670
 EV  +25.2%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY ML      DEN Nuggets (SPOOKY)         @120  p=0.569
-EV  +19.0%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  SPREAD  DAL Mavericks (SPARKZ) (+1.5 @-110  p=0.623
-EV   +6.5%  BOS Celtics (KOBRA) - LA Lakers (MYTH)       SPREAD  BOS Celtics (KOBRA) (+4.5)   @-130  p=0.602
-EV   +3.9%  BOS Celtics (KOBRA) - LA Lakers (MYTH)       TOTAL   O 103.5                      @-120  p=0.567
-rows: 5 (with odds: 5)
+EV  +22.4%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       SPREAD  DEN Nuggets (TOKYO) (+6.5)   @-125  p=0.680
+EV  +20.6%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       TOTAL   O 105.5                      @-125  p=0.670
+rows: 8 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY) | ML DEN Nuggets (SPOOKY) @120 | p=0.569 EV=+25.2% | stake $15.91
-bb new picks: 1 (scan rows: 5)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
