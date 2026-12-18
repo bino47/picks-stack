@@ -1,23 +1,24 @@
-cycle 2026-12-18T19:03:31Z
+cycle 2026-12-18T19:13:37Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3216, forecasting...
-edges: forecast 30.4s (nA=114)
-edges: feed 0.1s (8 fixtures)
+edges: forecast 93.9s (nA=114)
+edges: feed 0.4s (10 fixtures)
+EV  +76.0%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    TOTAL   U 131.5                      @-120  p=0.960
 EV  +50.0%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      TOTAL   U 121.5                      @-120  p=0.818
 EV  +41.9%  OKC Thunder (MALICE) - NY Knicks (HORROR)    SPREAD  NY Knicks (HORROR) (+5.5)    @-125  p=0.788
 EV  +40.7%  CHI Bulls (COMMANDER) - MIA Heat (GRAVITY)   TOTAL   O 102.5                      @-125  p=0.782
+EV  +24.7%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    SPREAD  LA Lakers (SPARKZ) (+4.5)    @-120  p=0.680
 EV  +20.4%  BKN Nets (MYTH) - MIA Heat (NIGHTHAWK)       TOTAL   O 102.5                      @-120  p=0.657
 EV  +10.7%  CHI Bulls (COMMANDER) - MIA Heat (GRAVITY)   SPREAD  CHI Bulls (COMMANDER) (+3.5) @-125  p=0.615
 EV   +3.2%  OKC Thunder (MALICE) - NY Knicks (HORROR)    TOTAL   U 113.5                      @-125  p=0.573
 EV   -1.8%  BKN Nets (MYTH) - MIA Heat (NIGHTHAWK)       SPREAD  BKN Nets (MYTH) (+1.5)       @-130  p=0.555
 EV   -2.9%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      SPREAD  CLE Cavaliers (QUEEN) (+3.5) @-110  p=0.508
-EV   -7.5%  BOS Celtics (DOMAIN) - LA Lakers (CLAW)      SPREAD  BOS Celtics (DOMAIN) (-3.5)  @-115  p=0.495
-EV   -8.0%  BOS Celtics (DOMAIN) - LA Lakers (CLAW)      TOTAL   U 107.5                      @-120  p=0.502
 rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | LA Lakers (SPARKZ) - OKC Thunder (MALICE) | ML LA Lakers (SPARKZ) @140 | p=0.500 EV=+20.1% | stake $16.20
+bb new picks: 1 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1503 settled 771W-727L-5P  ROI=-0.6%  pnl=$-352.03  open=1
+bb ledger: 1503 settled 771W-727L-5P  ROI=-0.6%  pnl=$-352.03  open=2
