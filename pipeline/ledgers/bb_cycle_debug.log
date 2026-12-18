@@ -1,9 +1,9 @@
-cycle 2026-12-18T09:45:27Z
+cycle 2026-12-18T09:55:32Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3157, forecasting...
-edges: forecast 61.6s (nA=114)
-edges: feed 0.1s (8 fixtures)
+edges: forecast 56.7s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +45.1%  MIA Heat (LION) - TOR Raptors (DISTORTION)   TOTAL   O 98.5                       @-120  p=0.792
 EV  +31.2%  MIA Heat (LION) - TOR Raptors (DISTORTION)   SPREAD  MIA Heat (LION) (-2.5)       @-130  p=0.742
 EV  +25.4%  BOS Celtics (TRICKSTER) - OKC Thunder (UNBRE ML      BOS Celtics (TRICKSTER)      @135  p=0.534
