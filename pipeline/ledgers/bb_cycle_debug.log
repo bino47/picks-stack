@@ -1,23 +1,20 @@
-cycle 2026-12-18T02:55:36Z
+cycle 2026-12-18T03:05:41Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3106, forecasting...
-edges: forecast 69.5s (nA=114)
-edges: feed 0.2s (11 fixtures)
-EV  +75.1%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  TOTAL   U 126.5                      @-120  p=0.955
-EV  +43.9%  DEN Nuggets (SPOOKY) - ORL Magic (MALICE)    TOTAL   U 119.5                      @-120  p=0.785
-EV  +41.5%  DEN Nuggets (SPOOKY) - ORL Magic (MALICE)    SPREAD  DEN Nuggets (SPOOKY) (+5.5)  @-115  p=0.757
-EV  +17.0%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    TOTAL   U 111.5                      @-120  p=0.638
-EV  +13.4%  OKC Thunder (THOR) - LA Lakers (MYTH)        SPREAD  OKC Thunder (THOR) (+2.5)    @-125  p=0.630
-EV  +12.3%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    SPREAD  CHA Hornets (CYPHER) (+1.5)  @-110  p=0.588
-EV   +9.7%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  SPREAD  DAL Mavericks (SPARKZ) (+1.5 @-130  p=0.620
-EV   +6.9%  OKC Thunder (THOR) - LA Lakers (MYTH)        TOTAL   U 107.5                      @-115  p=0.572
-EV   +6.0%  DEN Nuggets (SURGEON) - CHA Hornets (CYPHER) TOTAL   O 109.5                      @-120  p=0.578
-EV   +2.6%  DEN Nuggets (SURGEON) - CHA Hornets (CYPHER) SPREAD  DEN Nuggets (SURGEON) (-1.5) @-130  p=0.580
-rows: 7 (with odds: 5)
+edges: corpus=3108, forecasting...
+edges: forecast 61.8s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +74.8%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  TOTAL   U 126.5                      @-120  p=0.953
+EV  +30.8%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+8. @-125  p=0.727
+EV  +24.3%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS TOTAL   O 108.5                      @-115  p=0.665
+EV  +16.7%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    TOTAL   U 111.5                      @-120  p=0.637
+EV  +16.4%  BOS Celtics (KOBRA) - LA Lakers (MYTH)       SPREAD  BOS Celtics (KOBRA) (+5.5)   @-125  p=0.647
+EV  +11.7%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    SPREAD  CHA Hornets (CYPHER) (+1.5)  @-110  p=0.585
+EV   +7.8%  BOS Celtics (KOBRA) - LA Lakers (MYTH)       TOTAL   U 106.5                      @-115  p=0.577
+EV   +7.6%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  SPREAD  DAL Mavericks (SPARKZ) (+1.5 @-130  p=0.608
+rows: 6 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | OKC Thunder (THOR) - LA Lakers (MYTH) | ML OKC Thunder (THOR) @110 | p=0.509 EV=+6.9% | stake $10.06
-bb new picks: 1 (scan rows: 7)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
