@@ -1,23 +1,19 @@
-cycle 2026-12-18T07:55:23Z
+cycle 2026-12-18T08:05:28Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3143, forecasting...
-edges: forecast 60.8s (nA=114)
-edges: feed 0.3s (11 fixtures)
-EV  +37.1%  BOS Celtics (TRICKSTER) - NY Knicks (HAWK)   TOTAL   U 106.5                      @-115  p=0.733
+edges: corpus=3145, forecasting...
+edges: forecast 34.2s (nA=114)
+edges: feed 0.2s (9 fixtures)
+EV  +37.4%  BOS Celtics (TRICKSTER) - NY Knicks (HAWK)   TOTAL   U 106.5                      @-115  p=0.735
 EV  +30.3%  DEN Nuggets (RAY) - ORL Magic (ORDER)        SPREAD  ORL Magic (ORDER) (+1.5)     @-130  p=0.737
-EV  +28.1%  MEM Grizzlies (ALUCARD) - CLE Cavaliers (ABY TOTAL   U 114.5                      @-125  p=0.712
-EV  +24.5%  OKC Thunder (UNBREAKABLE) - LA Lakers (WOLVE TOTAL   O 104.5                      @-125  p=0.692
 EV  +23.8%  MIA Heat (LION) - BKN Nets (SATURN)          TOTAL   O 103.5                      @-120  p=0.675
 EV  +20.6%  MIA Heat (LION) - BKN Nets (SATURN)          SPREAD  BKN Nets (SATURN) (+5.5)     @-110  p=0.632
 EV  +12.4%  DEN Nuggets (RAY) - ORL Magic (ORDER)        TOTAL   U 108.5                      @-120  p=0.613
-EV   +8.2%  OKC Thunder (UNBREAKABLE) - LA Lakers (WOLVE SPREAD  LA Lakers (WOLVERINE) (+3.5) @-130  p=0.612
-EV   +0.8%  MEM Grizzlies (ALUCARD) - CLE Cavaliers (ABY SPREAD  MEM Grizzlies (ALUCARD) (+2. @-120  p=0.550
-EV   -0.6%  BOS Celtics (TRICKSTER) - NY Knicks (HAWK)   SPREAD  BOS Celtics (TRICKSTER) (+3. @-130  p=0.562
-rows: 7 (with odds: 5)
+EV   -2.4%  BOS Celtics (TRICKSTER) - NY Knicks (HAWK)   SPREAD  BOS Celtics (TRICKSTER) (+3. @-130  p=0.552
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1500 settled 769W-726L-5P  ROI=-0.6%  pnl=$-362.54  open=1
+bb ledger: 1501 settled 769W-727L-5P  ROI=-0.7%  pnl=$-378.48  open=0
