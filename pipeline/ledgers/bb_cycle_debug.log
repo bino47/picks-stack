@@ -1,23 +1,24 @@
-cycle 2026-12-18T21:03:37Z
+cycle 2026-12-18T21:13:42Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3232, forecasting...
-edges: forecast 54.5s (nA=115)
-edges: feed 0.2s (12 fixtures)
+edges: corpus=3236, forecasting...
+edges: forecast 101.3s (nA=115)
+edges: feed 0.3s (15 fixtures)
 EV  +77.6%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    TOTAL   U 127.5                      @-115  p=0.950
-EV  +36.8%  LA Lakers (CLAW) - NY Knicks (ADMIRAL)       TOTAL   O 106.5                      @-115  p=0.732
-EV  +25.6%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      SPREAD  CLE Cavaliers (QUEEN) (+5.5) @-115  p=0.672
-EV  +21.8%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     SPREAD  BKN Nets (COMBO) (+2.5)      @-125  p=0.677
-EV  +17.6%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    SPREAD  LA Lakers (SPARKZ) (+2.5)    @-120  p=0.642
-EV  +12.8%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      TOTAL   O 110.5                      @-125  p=0.627
-EV   +6.6%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      TOTAL   U 117.5                      @-120  p=0.582
-EV   +6.3%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     TOTAL   O 107.5                      @-120  p=0.580
-EV   +0.8%  TOR Raptors (ARCHITECT) - BKN Nets (MYTH)    TOTAL   U 108.5                      @-120  p=0.550
-EV   -1.5%  TOR Raptors (ARCHITECT) - BKN Nets (MYTH)    SPREAD  TOR Raptors (ARCHITECT) (-4. @-130  p=0.557
-rows: 8 (with odds: 6)
+EV  +39.6%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        ML      MIA Heat (GRAVITY)           @145  p=0.570
+EV  +27.1%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      SPREAD  CLE Cavaliers (QUEEN) (+5.5) @-115  p=0.680
+EV  +22.4%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     SPREAD  BKN Nets (COMBO) (+2.5)      @-125  p=0.680
+EV  +18.9%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    SPREAD  LA Lakers (SPARKZ) (+2.5)    @-120  p=0.648
+EV  +16.7%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        SPREAD  MIA Heat (GRAVITY) (+4.5)    @-125  p=0.648
+EV  +16.5%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      SPREAD  LA Lakers (CLAW) (+7.5)      @-130  p=0.658
+EV  +12.2%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      TOTAL   O 110.5                      @-125  p=0.623
+EV   +9.4%  LA Lakers (CLAW) - NY Knicks (ADMIRAL)       TOTAL   O 108.5                      @-115  p=0.585
+EV   +6.9%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      TOTAL   U 117.5                      @-120  p=0.583
+rows: 11 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+NEW bb | BKN Nets (COMBO) - MIA Heat (GRAVITY) | ML MIA Heat (GRAVITY) @145 | p=0.570 EV=+39.6% | stake $15.79
+bb new picks: 1 (scan rows: 11)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1505 settled 771W-728L-6P  ROI=-0.7%  pnl=$-368.23  open=1
+bb ledger: 1506 settled 772W-728L-6P  ROI=-0.6%  pnl=$-347.98  open=1
