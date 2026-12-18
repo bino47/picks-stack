@@ -1,9 +1,9 @@
-cycle 2026-12-18T22:24:17Z
+cycle 2026-12-18T22:33:28Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3246, forecasting...
-edges: forecast 51.0s (nA=115)
-edges: feed 0.2s (15 fixtures)
+edges: forecast 98.8s (nA=115)
+edges: feed 0.2s (14 fixtures)
 EV  +69.2%  OKC Thunder (MALICE) - LA Lakers (SPARKZ)    TOTAL   U 123.5                      @-115  p=0.905
 EV  +64.4%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      TOTAL   U 127.5                      @-120  p=0.897
 EV  +57.5%  CHI Bulls (COMMANDER) - BKN Nets (COMBO)     TOTAL   O 98.5                       @-125  p=0.875
