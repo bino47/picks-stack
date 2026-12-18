@@ -1,18 +1,16 @@
-cycle 2026-12-18T20:14:07Z
+cycle 2026-12-18T20:24:12Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3226, forecasting...
-edges: forecast 53.4s (nA=115)
-edges: feed 0.2s (11 fixtures)
+edges: forecast 44.8s (nA=115)
+edges: feed 0.2s (12 fixtures)
 EV  +17.8%  TOR Raptors (ARCHITECT) - MIA Heat (NIGHTHAW ML      MIA Heat (NIGHTHAWK)         @125  p=0.524
 EV  +15.5%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        TOTAL   O 116.5                      @-125  p=0.642
 EV  +12.5%  CHI Bulls (COMMANDER) - MIA Heat (GRAVITY)   TOTAL   U 111.5                      @-125  p=0.625
-EV  +11.9%  OKC Thunder (MALICE) - NY Knicks (HORROR)    TOTAL   O 109.5                      @-115  p=0.598
 EV  +10.0%  TOR Raptors (ARCHITECT) - MIA Heat (NIGHTHAW TOTAL   U 116.5                      @-120  p=0.600
 EV   +5.7%  CHI Bulls (COMMANDER) - MIA Heat (GRAVITY)   SPREAD  CHI Bulls (COMMANDER) (+3.5) @-120  p=0.577
-EV   +2.1%  OKC Thunder (MALICE) - NY Knicks (HORROR)    SPREAD  NY Knicks (HORROR) (-1.5)    @-120  p=0.557
 EV   -0.1%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        SPREAD  MIA Heat (GRAVITY) (+1.5)    @-120  p=0.545
-rows: 7 (with odds: 4)
+rows: 7 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
