@@ -1,23 +1,24 @@
-cycle 2026-12-18T22:04:07Z
+cycle 2026-12-18T22:14:12Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3242, forecasting...
-edges: forecast 22.8s (nA=115)
-edges: feed 0.2s (13 fixtures)
+edges: corpus=3244, forecasting...
+edges: forecast 54.2s (nA=115)
+edges: feed 0.2s (12 fixtures)
 EV  +69.2%  OKC Thunder (MALICE) - LA Lakers (SPARKZ)    TOTAL   U 123.5                      @-115  p=0.905
+EV  +28.7%  NY Knicks (HORROR) - OKC Thunder (MALICE)    SPREAD  NY Knicks (HORROR) (+1.5)    @-125  p=0.715
 EV  +26.6%  OKC Thunder (MALICE) - LA Lakers (SPARKZ)    SPREAD  LA Lakers (SPARKZ) (+6.5)    @-125  p=0.703
 EV  +17.9%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      SPREAD  LA Lakers (CLAW) (+7.5)      @-130  p=0.667
-EV  +14.4%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        TOTAL   U 122.5                      @-115  p=0.612
-EV   +6.3%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        ML      MIA Heat (GRAVITY)           @-105  p=0.544
-EV   +0.5%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      SPREAD  NY Knicks (HORROR) (-1.5)    @-120  p=0.548
+EV   +9.7%  MIA Heat (NIGHTHAWK) - TOR Raptors (ARCHITEC TOTAL   U 117.5                      @-120  p=0.598
+EV   +6.8%  MIA Heat (NIGHTHAWK) - TOR Raptors (ARCHITEC ML      MIA Heat (NIGHTHAWK)         @105  p=0.521
+EV   +0.8%  NY Knicks (HORROR) - OKC Thunder (MALICE)    TOTAL   O 110.5                      @-125  p=0.560
 EV   -1.0%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      TOTAL   O 104.5                      @-125  p=0.550
-EV   -3.1%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      TOTAL   O 112.5                      @-125  p=0.538
-EV   -4.9%  NY Knicks (ADMIRAL) - BOS Celtics (DOMAIN)   SPREAD  NY Knicks (ADMIRAL) (+2.5)   @-110  p=0.498
+EV   -4.2%  NY Knicks (ADMIRAL) - BOS Celtics (DOMAIN)   SPREAD  NY Knicks (ADMIRAL) (+2.5)   @-110  p=0.502
 EV   -7.1%  NY Knicks (ADMIRAL) - BOS Celtics (DOMAIN)   TOTAL   O 105.5                      @-115  p=0.497
-rows: 9 (with odds: 5)
+rows: 8 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+NEW bb | MIA Heat (NIGHTHAWK) - TOR Raptors (ARCHITECT) | ML MIA Heat (NIGHTHAWK) @105 | p=0.521 EV=+6.8% | stake $10.60
+bb new picks: 1 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1506 settled 772W-728L-6P  ROI=-0.6%  pnl=$-347.98  open=1
+bb ledger: 1506 settled 772W-728L-6P  ROI=-0.6%  pnl=$-347.98  open=2
