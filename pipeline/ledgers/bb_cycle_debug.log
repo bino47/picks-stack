@@ -1,16 +1,22 @@
-cycle 2026-12-18T14:05:49Z
+cycle 2026-12-18T14:14:59Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3185, forecasting...
-edges: forecast 73.5s (nA=114)
-edges: feed 0.4s (8 fixtures)
+edges: forecast 80.5s (nA=114)
+edges: feed 0.2s (12 fixtures)
 EV  +48.6%  DAL Mavericks (DISTORTION) - CHA Hornets (ME SPREAD  CHA Hornets (MECHANIC) (-1.5 @105  p=0.725
+EV  +37.8%  CHI Bulls (RAY) - MIA Heat (ORDER)           SPREAD  MIA Heat (ORDER) (+4.5)      @-110  p=0.722
 EV  +36.6%  DAL Mavericks (DISTORTION) - CHA Hornets (ME TOTAL   O 95.5                       @-120  p=0.745
+EV  +36.0%  CHI Bulls (RAY) - MIA Heat (ORDER)           TOTAL   U 112.5                      @-120  p=0.742
 EV  +19.7%  DAL Mavericks (UNBREAKABLE) - CHA Hornets (W TOTAL   O 107.5                      @-130  p=0.677
+EV  +18.2%  ORL Magic (TRICKSTER) - DEN Nuggets (HAWK)   TOTAL   U 107.5                      @-120  p=0.645
+EV  +17.0%  DEN Nuggets (LION) - ORL Magic (SATURN)      SPREAD  ORL Magic (SATURN) (-1.5)    @100  p=0.585
+EV  +13.4%  DEN Nuggets (LION) - ORL Magic (SATURN)      TOTAL   O 105.5                      @-120  p=0.618
+EV   +1.4%  ORL Magic (TRICKSTER) - DEN Nuggets (HAWK)   SPREAD  ORL Magic (TRICKSTER) (+1.5) @-140  p=0.592
 EV   -0.6%  DAL Mavericks (UNBREAKABLE) - CHA Hornets (W SPREAD  CHA Hornets (WOLVERINE) (+1. @-140  p=0.580
-rows: 3 (with odds: 2)
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 3)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
