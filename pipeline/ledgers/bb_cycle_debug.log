@@ -1,23 +1,25 @@
-cycle 2026-12-18T00:45:19Z
+cycle 2026-12-18T00:55:24Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3086, forecasting...
-edges: forecast 52.5s (nA=114)
-edges: feed 0.2s (10 fixtures)
+edges: corpus=3088, forecasting...
+edges: forecast 76.2s (nA=114)
+edges: feed 0.2s (12 fixtures)
 EV  +63.2%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT TOTAL   U 123.5                      @-120  p=0.890
-EV  +59.8%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  TOTAL   U 118.5                      @-120  p=0.872
-EV  +52.2%  ORL Magic (MALICE) - DEN Nuggets (SPOOKY)    TOTAL   O 103.5                      @-120  p=0.830
-EV  +26.0%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 99.5                       @-125  p=0.700
-EV  +12.2%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          SPREAD  CHI Bulls (KOBRA) (+4.5)     @-125  p=0.623
+EV  +38.4%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   SPREAD  DEN Nuggets (SURGEON) (+2.5) @-110  p=0.725
+EV  +26.6%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   ML      DEN Nuggets (SURGEON)        @125  p=0.563
+EV  +17.5%  LA Lakers (MYTH) - OKC Thunder (THOR)        ML      OKC Thunder (THOR)           @130  p=0.511
+EV  +16.7%  LA Lakers (MYTH) - OKC Thunder (THOR)        SPREAD  OKC Thunder (THOR) (+3.5)    @-125  p=0.648
+EV   +5.6%  ORL Magic (MALICE) - DEN Nuggets (SPOOKY)    SPREAD  ORL Magic (MALICE) (+2.5)    @-110  p=0.553
 EV   +3.3%  CHA Hornets (LANES) - DEN Nuggets (BULLSEYE) SPREAD  CHA Hornets (LANES) (+2.5)   @-120  p=0.563
-EV   +2.8%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  SPREAD  ORL Magic (MALICE) (+2.5)    @-110  p=0.538
 EV   +0.5%  CHA Hornets (LANES) - DEN Nuggets (BULLSEYE) TOTAL   U 120.5                      @-125  p=0.558
-EV   -3.1%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT SPREAD  PHX Suns (ARCHITECT) (-3.5)  @-125  p=0.538
-EV   -4.2%  ORL Magic (MALICE) - DEN Nuggets (SPOOKY)    SPREAD  ORL Magic (MALICE) (+1.5)    @-110  p=0.502
-rows: 6 (with odds: 5)
+EV   -2.8%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT SPREAD  PHX Suns (ARCHITECT) (-3.5)  @-125  p=0.540
+EV   -2.8%  ORL Magic (MALICE) - DEN Nuggets (SPOOKY)    TOTAL   U 112.5                      @-120  p=0.530
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+NEW bb | LA Lakers (MYTH) - OKC Thunder (THOR) | ML OKC Thunder (THOR) @130 | p=0.511 EV=+17.5% | stake $15.80
+NEW bb | ORL Magic (DAGGER) - DEN Nuggets (SURGEON) | ML DEN Nuggets (SURGEON) @125 | p=0.563 EV=+26.6% | stake $15.80
+bb new picks: 2 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1489 settled 764W-720L-5P  ROI=-0.7%  pnl=$-368.07  open=2
+bb ledger: 1490 settled 765W-720L-5P  ROI=-0.6%  pnl=$-351.05  open=3
