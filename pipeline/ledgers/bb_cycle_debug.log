@@ -1,23 +1,20 @@
-cycle 2026-12-18T10:35:53Z
+cycle 2026-12-18T10:45:03Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3161, forecasting...
-edges: forecast 69.6s (nA=114)
-edges: feed 0.4s (10 fixtures)
-EV  +31.4%  ORL Magic (ORDER) - DEN Nuggets (RAY)        SPREAD  ORL Magic (ORDER) (+1.5)     @-140  p=0.767
-EV  +19.7%  CLE Cavaliers (ABYSS) - MEM Grizzlies (ALUCA TOTAL   O 105.5                      @-130  p=0.677
-EV  +13.7%  NY Knicks (HAWK) - BOS Celtics (TRICKSTER)   TOTAL   U 103.5                      @-115  p=0.608
-EV  +11.7%  NY Knicks (HAWK) - BOS Celtics (TRICKSTER)   SPREAD  NY Knicks (HAWK) (+1.5)      @-140  p=0.652
-EV   +9.7%  LA Lakers (WOLVERINE) - OKC Thunder (UNBREAK TOTAL   O 107.5                      @-115  p=0.587
-EV   +9.2%  LA Lakers (WOLVERINE) - OKC Thunder (UNBREAK SPREAD  LA Lakers (WOLVERINE) (+3.5) @-125  p=0.607
-EV   +7.7%  CLE Cavaliers (ABYSS) - MEM Grizzlies (ALUCA SPREAD  CLE Cavaliers (ABYSS) (+1.5) @-140  p=0.628
+edges: corpus=3163, forecasting...
+edges: forecast 65.4s (nA=114)
+edges: feed 0.3s (9 fixtures)
+EV  +32.3%  ORL Magic (ORDER) - DEN Nuggets (RAY)        SPREAD  ORL Magic (ORDER) (+1.5)     @-140  p=0.772
+EV  +13.1%  NY Knicks (HAWK) - BOS Celtics (TRICKSTER)   TOTAL   U 103.5                      @-115  p=0.605
+EV  +11.1%  NY Knicks (HAWK) - BOS Celtics (TRICKSTER)   SPREAD  NY Knicks (HAWK) (+1.5)      @-140  p=0.648
+EV   +5.5%  BKN Nets (SATURN) - MIA Heat (LION)          ML      BKN Nets (SATURN)            @110  p=0.502
 EV   +4.5%  BKN Nets (SATURN) - MIA Heat (LION)          TOTAL   O 105.5                      @-120  p=0.570
-EV   +4.1%  ORL Magic (ORDER) - DEN Nuggets (RAY)        ML      DEN Nuggets (RAY)            @-120  p=0.568
-EV   -6.3%  BKN Nets (SATURN) - MIA Heat (LION)          SPREAD  MIA Heat (LION) (-1.5)       @100  p=0.468
-rows: 7 (with odds: 5)
+EV   +1.4%  ORL Magic (ORDER) - DEN Nuggets (RAY)        TOTAL   U 107.5                      @-120  p=0.553
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+NEW bb | BKN Nets (SATURN) - MIA Heat (LION) | ML BKN Nets (SATURN) @110 | p=0.502 EV=+5.5% | stake $7.80
+bb new picks: 1 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1501 settled 769W-727L-5P  ROI=-0.7%  pnl=$-378.48  open=1
+bb ledger: 1502 settled 770W-727L-5P  ROI=-0.6%  pnl=$-360.61  open=1
