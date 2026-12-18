@@ -1,22 +1,22 @@
-cycle 2026-12-18T21:33:52Z
+cycle 2026-12-18T21:43:57Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3237, forecasting...
-edges: forecast 83.5s (nA=115)
-edges: feed 0.2s (14 fixtures)
-EV  +39.6%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        ML      MIA Heat (GRAVITY)           @145  p=0.570
+edges: corpus=3238, forecasting...
+edges: forecast 55.5s (nA=115)
+edges: feed 0.5s (12 fixtures)
 EV  +27.1%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      SPREAD  CLE Cavaliers (QUEEN) (+5.5) @-115  p=0.680
-EV  +22.7%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     SPREAD  BKN Nets (COMBO) (+2.5)      @-125  p=0.682
 EV  +17.1%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      SPREAD  LA Lakers (CLAW) (+7.5)      @-130  p=0.662
-EV  +16.7%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        SPREAD  MIA Heat (GRAVITY) (+4.5)    @-125  p=0.648
-EV  +12.2%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      TOTAL   O 110.5                      @-125  p=0.623
+EV  +15.3%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        TOTAL   U 122.5                      @-115  p=0.617
+EV  +11.2%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        ML      MIA Heat (GRAVITY)           @-105  p=0.570
 EV   +9.4%  LA Lakers (CLAW) - NY Knicks (ADMIRAL)       TOTAL   O 108.5                      @-115  p=0.585
 EV   +6.9%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      TOTAL   U 117.5                      @-120  p=0.583
-EV   +6.6%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     TOTAL   O 107.5                      @-120  p=0.582
 EV   -1.9%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      TOTAL   O 104.5                      @-125  p=0.545
-rows: 9 (with odds: 7)
+EV   -3.4%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      TOTAL   O 112.5                      @-125  p=0.537
+EV   -4.0%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      SPREAD  LA Lakers (SPARKZ) (+3.5)    @-125  p=0.533
+EV   -6.0%  LA Lakers (CLAW) - NY Knicks (ADMIRAL)       SPREAD  LA Lakers (CLAW) (+1.5)      @-140  p=0.548
+rows: 8 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
