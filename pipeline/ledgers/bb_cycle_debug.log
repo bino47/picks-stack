@@ -1,23 +1,13 @@
-cycle 2026-12-18T05:05:46Z
+cycle 2026-12-18T05:15:51Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3126, forecasting...
-edges: forecast 72.6s (nA=114)
-edges: feed 0.2s (11 fixtures)
-EV  +68.1%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 124.5                      @-120  p=0.917
-EV  +55.5%  DAL Mavericks (BREAKER) - CHA Hornets (CROCO ML      CHA Hornets (CROCODILE)      @180  p=0.555
-EV  +55.2%  DAL Mavericks (ARCHITECT) - ORL Magic (DAGGE TOTAL   U 117.5                      @-120  p=0.847
-EV  +36.5%  DAL Mavericks (BREAKER) - CHA Hornets (CROCO TOTAL   U 106.5                      @-110  p=0.715
-EV  +33.5%  CHA Hornets (CYPHER) - DEN Nuggets (SURGEON) TOTAL   O 105.5                      @-120  p=0.728
-EV  +28.2%  DAL Mavericks (ARCHITECT) - ORL Magic (DAGGE SPREAD  DAL Mavericks (ARCHITECT) (- @-110  p=0.672
-EV  +22.7%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       SPREAD  DEN Nuggets (TOKYO) (+6.5)   @-125  p=0.682
-EV  +21.2%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       TOTAL   O 105.5                      @-125  p=0.673
-EV  +18.9%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY ML      DEN Nuggets (SPOOKY)         @120  p=0.540
-EV   +9.7%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     TOTAL   O 100.5                      @-130  p=0.620
-rows: 7 (with odds: 7)
+edges: corpus=3129, forecasting...
+edges: forecast 68.9s (nA=114)
+edges: feed 0.3s (2 fixtures)
+rows: 0 (with odds: 0)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb pick: no edges scan available
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1496 settled 767W-724L-5P  ROI=-0.7%  pnl=$-363.51  open=4
+bb ledger: 1497 settled 767W-725L-5P  ROI=-0.7%  pnl=$-379.42  open=3
