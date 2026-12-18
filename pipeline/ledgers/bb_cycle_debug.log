@@ -1,18 +1,14 @@
-cycle 2026-12-18T18:14:01Z
+cycle 2026-12-18T18:24:06Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3211, forecasting...
-edges: forecast 69.0s (nA=114)
-edges: feed 0.4s (9 fixtures)
-EV  +75.4%  OKC Thunder (MALICE) - LA Lakers (SPARKZ)    TOTAL   U 126.5                      @-115  p=0.938
-EV  +14.9%  CHI Bulls (COMMANDER) - BKN Nets (COMBO)     SPREAD  CHI Bulls (COMMANDER) (+4.5) @-125  p=0.638
-EV  +12.6%  OKC Thunder (MALICE) - LA Lakers (SPARKZ)    ML      LA Lakers (SPARKZ)           @125  p=0.500
-EV   +7.9%  CHI Bulls (COMMANDER) - BKN Nets (COMBO)     TOTAL   U 111.5                      @-120  p=0.588
-EV   +3.6%  ORL Magic (SATURN) - CHA Hornets (MECHANIC)  TOTAL   O 102.5                      @-120  p=0.565
-EV   -6.1%  ORL Magic (SATURN) - CHA Hornets (MECHANIC)  SPREAD  CHA Hornets (MECHANIC) (+4.5 @-110  p=0.492
-rows: 5 (with odds: 3)
+edges: corpus=3212, forecasting...
+edges: forecast 43.7s (nA=114)
+edges: feed 0.2s (6 fixtures)
+EV   +5.7%  BOS Celtics (DOMAIN) - LA Lakers (CLAW)      TOTAL   U 109.5                      @-120  p=0.577
+EV   -6.8%  BOS Celtics (DOMAIN) - LA Lakers (CLAW)      SPREAD  BOS Celtics (DOMAIN) (-3.5)  @-115  p=0.498
+rows: 2 (with odds: 1)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 2)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
