@@ -1,23 +1,23 @@
-cycle 2026-12-18T00:15:04Z
+cycle 2026-12-18T00:25:09Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3081, forecasting...
-edges: forecast 65.3s (nA=114)
-edges: feed 0.3s (13 fixtures)
+edges: corpus=3083, forecasting...
+edges: forecast 60.0s (nA=114)
+edges: feed 0.3s (12 fixtures)
 EV  +62.9%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT TOTAL   U 123.5                      @-120  p=0.888
-EV  +60.7%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     TOTAL   U 121.5                      @-120  p=0.877
 EV  +59.8%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  TOTAL   U 118.5                      @-120  p=0.872
-EV  +42.1%  PHX Suns (ARCHITECT) - MIL Bucks (SURGEON)   TOTAL   U 123.5                      @-120  p=0.775
-EV  +40.0%  TOR Raptors (THOR) - CHI Bulls (KOBRA)       TOTAL   U 111.5                      @-110  p=0.733
 EV  +33.3%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT ML      MEM Grizzlies (CYPHER)       @135  p=0.567
-EV  +33.0%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     SPREAD  TOR Raptors (SPOOKY) (+3.5)  @-110  p=0.697
-EV  +26.9%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+6. @-125  p=0.705
-EV  +25.7%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 99.5                       @-125  p=0.698
-EV  +24.9%  TOR Raptors (THOR) - CHI Bulls (KOBRA)       SPREAD  TOR Raptors (THOR) (+3.5)    @-115  p=0.668
-rows: 9 (with odds: 8)
+EV  +26.6%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+6. @-125  p=0.703
+EV  +26.0%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 99.5                       @-125  p=0.700
+EV  +14.7%  LA Lakers (BREAKER) - OKC Thunder (WAVE)     TOTAL   U 103.5                      @-115  p=0.613
+EV  +12.2%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          SPREAD  CHI Bulls (KOBRA) (+4.5)     @-125  p=0.623
+EV   +3.1%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  SPREAD  ORL Magic (MALICE) (+2.5)    @-110  p=0.540
+EV   +2.7%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS TOTAL   O 111.5                      @-120  p=0.560
+EV   -2.8%  LA Lakers (BREAKER) - OKC Thunder (WAVE)     SPREAD  LA Lakers (BREAKER) (+2.5)   @-120  p=0.530
+rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1489 settled 764W-720L-5P  ROI=-0.7%  pnl=$-368.07  open=2
