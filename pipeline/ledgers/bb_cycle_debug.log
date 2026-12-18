@@ -1,23 +1,22 @@
-cycle 2026-12-18T19:43:52Z
+cycle 2026-12-18T19:53:57Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3221, forecasting...
-edges: forecast 30.1s (nA=114)
-edges: feed 0.2s (12 fixtures)
+edges: forecast 49.8s (nA=114)
+edges: feed 0.2s (11 fixtures)
 EV  +78.2%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    TOTAL   U 127.5                      @-115  p=0.953
 EV  +21.8%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    SPREAD  LA Lakers (SPARKZ) (+4.5)    @-125  p=0.677
 EV  +20.7%  TOR Raptors (ARCHITECT) - MIA Heat (NIGHTHAW TOTAL   U 114.5                      @-120  p=0.658
-EV  +17.9%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     TOTAL   O 105.5                      @-125  p=0.655
 EV  +17.0%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        TOTAL   O 116.5                      @-125  p=0.650
 EV  +13.1%  TOR Raptors (ARCHITECT) - MIA Heat (NIGHTHAW ML      MIA Heat (NIGHTHAWK)         @125  p=0.503
 EV   +8.6%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     SPREAD  BKN Nets (COMBO) (+1.5)      @-140  p=0.633
+EV   -1.6%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     TOTAL   O 107.5                      @-125  p=0.547
 EV   -3.1%  BOS Celtics (DOMAIN) - NY Knicks (ADMIRAL)   SPREAD  NY Knicks (ADMIRAL) (+3.5)   @-125  p=0.538
 EV   -4.0%  BOS Celtics (DOMAIN) - NY Knicks (ADMIRAL)   TOTAL   O 104.5                      @-125  p=0.533
 EV   -6.2%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        SPREAD  MIA Heat (GRAVITY) (+1.5)    @-120  p=0.512
 rows: 8 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | TOR Raptors (ARCHITECT) - MIA Heat (NIGHTHAWK) | ML MIA Heat (NIGHTHAWK) @125 | p=0.503 EV=+13.1% | stake $16.20
-bb new picks: 1 (scan rows: 8)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
