@@ -1,16 +1,16 @@
-cycle 2026-12-18T12:55:14Z
+cycle 2026-12-18T13:05:19Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3177, forecasting...
-edges: forecast 32.7s (nA=114)
+edges: corpus=3178, forecasting...
+edges: forecast 39.2s (nA=114)
 edges: feed 0.2s (8 fixtures)
 EV  +41.2%  DAL Mavericks (DISTORTION) - DEN Nuggets (LI TOTAL   O 97.5                       @-120  p=0.770
-EV  +39.7%  DAL Mavericks (DISTORTION) - DEN Nuggets (LI SPREAD  DEN Nuggets (LION) (-1.5)    @105  p=0.682
-EV  +36.9%  DAL Mavericks (UNBREAKABLE) - ORL Magic (TRI SPREAD  DAL Mavericks (UNBREAKABLE)  @-120  p=0.747
+EV  +40.4%  DAL Mavericks (DISTORTION) - DEN Nuggets (LI SPREAD  DEN Nuggets (LION) (-1.5)    @105  p=0.685
+EV  +36.6%  DAL Mavericks (UNBREAKABLE) - ORL Magic (TRI SPREAD  DAL Mavericks (UNBREAKABLE)  @-120  p=0.745
 EV   -8.3%  DAL Mavericks (UNBREAKABLE) - ORL Magic (TRI TOTAL   O 103.5                      @-120  p=0.500
-rows: 4 (with odds: 2)
+rows: 3 (with odds: 2)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+bb new picks: 0 (scan rows: 3)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
