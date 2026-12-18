@@ -1,22 +1,22 @@
-cycle 2026-12-18T01:15:37Z
+cycle 2026-12-18T01:25:42Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3091, forecasting...
-edges: forecast 70.9s (nA=114)
-edges: feed 0.3s (14 fixtures)
-EV  +70.8%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 124.5                      @-120  p=0.932
-EV  +45.4%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY ML      DEN Nuggets (SPOOKY)         @155  p=0.570
-EV  +38.1%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   SPREAD  DEN Nuggets (SURGEON) (+2.5) @-110  p=0.723
+edges: corpus=3092, forecasting...
+edges: forecast 55.2s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +63.8%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 121.5                      @-120  p=0.893
+EV  +37.8%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   SPREAD  DEN Nuggets (SURGEON) (+2.5) @-110  p=0.722
 EV  +36.0%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     TOTAL   U 108.5                      @-120  p=0.742
-EV  +35.5%  DEN Nuggets (BULLSEYE) - DAL Mavericks (PROD SPREAD  DAL Mavericks (PRODIGY) (+8. @-110  p=0.710
 EV  +26.6%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP ML      CHA Hornets (CYPHER)         @125  p=0.562
+EV  +25.0%  DEN Nuggets (BULLSEYE) - DAL Mavericks (PROD SPREAD  DAL Mavericks (PRODIGY) (+8. @-130  p=0.707
 EV  +22.6%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   ML      DEN Nuggets (SURGEON)        @125  p=0.545
-EV  +17.9%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP TOTAL   U 110.5                      @-120  p=0.643
-EV  +17.5%  LA Lakers (MYTH) - OKC Thunder (THOR)        ML      OKC Thunder (THOR)           @130  p=0.511
-EV  +16.7%  LA Lakers (MYTH) - OKC Thunder (THOR)        SPREAD  OKC Thunder (THOR) (+3.5)    @-125  p=0.648
-rows: 10 (with odds: 8)
+EV  +18.7%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY SPREAD  DEN Nuggets (SPOOKY) (+3.5)  @-110  p=0.622
+EV  +18.2%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP TOTAL   U 110.5                      @-120  p=0.645
+EV  +18.2%  DEN Nuggets (BULLSEYE) - DAL Mavericks (PROD TOTAL   O 109.5                      @-125  p=0.657
+EV  +14.6%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     SPREAD  BOS Celtics (KOBRA) (+5.5)   @-120  p=0.625
+rows: 7 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 10)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
