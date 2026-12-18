@@ -1,9 +1,9 @@
-cycle 2026-12-18T13:35:34Z
+cycle 2026-12-18T13:45:39Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3182, forecasting...
-edges: forecast 32.6s (nA=114)
-edges: feed 0.2s (12 fixtures)
+edges: forecast 57.5s (nA=114)
+edges: feed 0.2s (11 fixtures)
 EV  +47.9%  DAL Mavericks (DISTORTION) - CHA Hornets (ME SPREAD  CHA Hornets (MECHANIC) (-1.5 @105  p=0.722
 EV  +38.1%  DAL Mavericks (DISTORTION) - CHA Hornets (ME TOTAL   O 95.5                       @-120  p=0.753
 EV  +27.4%  CHA Hornets (WOLVERINE) - DEN Nuggets (HAWK) SPREAD  CHA Hornets (WOLVERINE) (+1. @-135  p=0.732
