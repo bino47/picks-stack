@@ -1,23 +1,21 @@
-cycle 2026-12-18T19:23:42Z
+cycle 2026-12-18T19:33:47Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3217, forecasting...
-edges: forecast 64.1s (nA=114)
-edges: feed 0.3s (12 fixtures)
+edges: corpus=3219, forecasting...
+edges: forecast 55.9s (nA=114)
+edges: feed 0.2s (10 fixtures)
 EV  +78.2%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    TOTAL   U 127.5                      @-115  p=0.953
 EV  +49.7%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      TOTAL   U 121.5                      @-120  p=0.817
-EV  +41.0%  CHI Bulls (COMMANDER) - MIA Heat (GRAVITY)   TOTAL   O 102.5                      @-125  p=0.783
-EV  +40.1%  OKC Thunder (MALICE) - NY Knicks (HORROR)    SPREAD  NY Knicks (HORROR) (+5.5)    @-125  p=0.778
 EV  +24.4%  LA Lakers (SPARKZ) - OKC Thunder (MALICE)    SPREAD  LA Lakers (SPARKZ) (+4.5)    @-120  p=0.678
-EV  +20.1%  BKN Nets (MYTH) - MIA Heat (NIGHTHAWK)       TOTAL   O 102.5                      @-120  p=0.655
-EV  +10.7%  CHI Bulls (COMMANDER) - MIA Heat (GRAVITY)   SPREAD  CHI Bulls (COMMANDER) (+3.5) @-125  p=0.615
-EV   +6.2%  OKC Thunder (MALICE) - NY Knicks (HORROR)    TOTAL   U 113.5                      @-125  p=0.590
+EV  +17.9%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     TOTAL   O 105.5                      @-125  p=0.655
+EV   +8.6%  BKN Nets (COMBO) - CHI Bulls (COMMANDER)     SPREAD  BKN Nets (COMBO) (+1.5)      @-140  p=0.633
 EV   -1.2%  BOS Celtics (DOMAIN) - NY Knicks (ADMIRAL)   TOTAL   U 106.5                      @-115  p=0.528
-EV   -1.5%  BKN Nets (MYTH) - MIA Heat (NIGHTHAWK)       SPREAD  BKN Nets (MYTH) (+1.5)       @-130  p=0.557
-rows: 8 (with odds: 6)
+EV   -3.3%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      SPREAD  CLE Cavaliers (QUEEN) (+3.5) @-110  p=0.507
+EV   -3.4%  BOS Celtics (DOMAIN) - NY Knicks (ADMIRAL)   SPREAD  NY Knicks (ADMIRAL) (+3.5)   @-125  p=0.537
+rows: 6 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1504 settled 771W-727L-6P  ROI=-0.6%  pnl=$-352.03  open=1
