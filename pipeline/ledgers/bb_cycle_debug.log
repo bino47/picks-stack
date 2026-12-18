@@ -1,22 +1,22 @@
-cycle 2026-12-18T17:33:40Z
+cycle 2026-12-18T17:43:46Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3207, forecasting...
-edges: forecast 78.9s (nA=114)
-edges: feed 0.2s (10 fixtures)
+edges: corpus=3209, forecasting...
+edges: forecast 33.7s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +39.5%  DEN Nuggets (HAWK) - CHA Hornets (WOLVERINE) SPREAD  CHA Hornets (WOLVERINE) (+5. @-130  p=0.788
-EV  +27.7%  MIA Heat (ORDER) - CHI Bulls (RAY)           TOTAL   U 110.5                      @-120  p=0.697
-EV  +20.9%  MIA Heat (ORDER) - CHI Bulls (RAY)           SPREAD  MIA Heat (ORDER) (+1.5)      @-130  p=0.683
-EV  +18.8%  BOS Celtics (BURST) - NY Knicks (DOUBLEFOUR) SPREAD  NY Knicks (DOUBLEFOUR) (+5.5 @-125  p=0.660
 EV  +16.4%  DEN Nuggets (HAWK) - CHA Hornets (WOLVERINE) TOTAL   U 114.5                      @-110  p=0.610
-EV   +5.7%  BOS Celtics (BURST) - LA Lakers (ABYSS)      TOTAL   O 103.5                      @-120  p=0.577
-EV   +4.7%  ORL Magic (SATURN) - DEN Nuggets (LION)      SPREAD  DEN Nuggets (LION) (+6.5)    @-110  p=0.548
-EV   +4.5%  ORL Magic (SATURN) - DEN Nuggets (LION)      TOTAL   U 108.5                      @-120  p=0.570
-EV   +4.4%  BOS Celtics (BURST) - LA Lakers (ABYSS)      SPREAD  LA Lakers (ABYSS) (+6.5)     @-125  p=0.580
+EV   +5.1%  ORL Magic (SATURN) - DEN Nuggets (LION)      TOTAL   U 108.5                      @-120  p=0.573
+EV   +4.8%  BOS Celtics (BURST) - LA Lakers (ABYSS)      TOTAL   O 103.5                      @-120  p=0.572
+EV   +4.7%  BOS Celtics (BURST) - LA Lakers (ABYSS)      SPREAD  LA Lakers (ABYSS) (+6.5)     @-125  p=0.582
+EV   +3.7%  ORL Magic (SATURN) - DEN Nuggets (LION)      SPREAD  DEN Nuggets (LION) (+6.5)    @-110  p=0.543
+EV   +3.0%  MIA Heat (ORDER) - BKN Nets (PUNISHER)       TOTAL   O 101.5                      @-120  p=0.562
 EV   +2.7%  ORL Magic (SATURN) - CHA Hornets (MECHANIC)  TOTAL   O 102.5                      @-120  p=0.560
-rows: 7 (with odds: 7)
+EV   +1.9%  MIA Heat (ORDER) - BKN Nets (PUNISHER)       SPREAD  MIA Heat (ORDER) (+1.5)      @-145  p=0.603
+EV   -2.9%  ORL Magic (SATURN) - CHA Hornets (MECHANIC)  SPREAD  CHA Hornets (MECHANIC) (+4.5 @-110  p=0.508
+rows: 5 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
