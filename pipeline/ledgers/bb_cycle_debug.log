@@ -1,20 +1,16 @@
-cycle 2026-12-18T13:55:44Z
+cycle 2026-12-18T14:05:49Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3184, forecasting...
-edges: forecast 77.0s (nA=114)
-edges: feed 0.2s (9 fixtures)
-EV  +47.9%  DAL Mavericks (DISTORTION) - CHA Hornets (ME SPREAD  CHA Hornets (MECHANIC) (-1.5 @105  p=0.722
-EV  +38.1%  DAL Mavericks (DISTORTION) - CHA Hornets (ME TOTAL   O 95.5                       @-120  p=0.753
-EV  +20.0%  DAL Mavericks (UNBREAKABLE) - CHA Hornets (W TOTAL   O 107.5                      @-130  p=0.678
-EV  +12.5%  LA Lakers (ABYSS) - BOS Celtics (BURST)      TOTAL   U 108.5                      @-115  p=0.602
-EV   +0.8%  CHA Hornets (MECHANIC) - ORL Magic (SATURN)  TOTAL   O 104.5                      @-120  p=0.550
-EV   +0.2%  CHA Hornets (MECHANIC) - ORL Magic (SATURN)  SPREAD  ORL Magic (SATURN) (-1.5)    @-110  p=0.525
+edges: corpus=3185, forecasting...
+edges: forecast 73.5s (nA=114)
+edges: feed 0.4s (8 fixtures)
+EV  +48.6%  DAL Mavericks (DISTORTION) - CHA Hornets (ME SPREAD  CHA Hornets (MECHANIC) (-1.5 @105  p=0.725
+EV  +36.6%  DAL Mavericks (DISTORTION) - CHA Hornets (ME TOTAL   O 95.5                       @-120  p=0.745
+EV  +19.7%  DAL Mavericks (UNBREAKABLE) - CHA Hornets (W TOTAL   O 107.5                      @-130  p=0.677
 EV   -0.6%  DAL Mavericks (UNBREAKABLE) - CHA Hornets (W SPREAD  CHA Hornets (WOLVERINE) (+1. @-140  p=0.580
-EV   -8.2%  LA Lakers (ABYSS) - BOS Celtics (BURST)      SPREAD  LA Lakers (ABYSS) (+3.5)     @-125  p=0.510
-rows: 5 (with odds: 4)
+rows: 3 (with odds: 2)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 3)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
