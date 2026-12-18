@@ -1,22 +1,22 @@
-cycle 2026-12-18T04:55:41Z
+cycle 2026-12-18T05:05:46Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3124, forecasting...
-edges: forecast 46.4s (nA=114)
-edges: feed 0.3s (13 fixtures)
-EV  +71.7%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  TOTAL   U 125.5                      @-120  p=0.937
+edges: corpus=3126, forecasting...
+edges: forecast 72.6s (nA=114)
+edges: feed 0.2s (11 fixtures)
 EV  +68.1%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 124.5                      @-120  p=0.917
 EV  +55.5%  DAL Mavericks (BREAKER) - CHA Hornets (CROCO ML      CHA Hornets (CROCODILE)      @180  p=0.555
 EV  +55.2%  DAL Mavericks (ARCHITECT) - ORL Magic (DAGGE TOTAL   U 117.5                      @-120  p=0.847
-EV  +36.2%  DAL Mavericks (BREAKER) - CHA Hornets (CROCO TOTAL   U 106.5                      @-110  p=0.713
+EV  +36.5%  DAL Mavericks (BREAKER) - CHA Hornets (CROCO TOTAL   U 106.5                      @-110  p=0.715
 EV  +33.5%  CHA Hornets (CYPHER) - DEN Nuggets (SURGEON) TOTAL   O 105.5                      @-120  p=0.728
-EV  +27.9%  DAL Mavericks (ARCHITECT) - ORL Magic (DAGGE SPREAD  DAL Mavericks (ARCHITECT) (- @-110  p=0.670
-EV  +25.2%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY ML      DEN Nuggets (SPOOKY)         @120  p=0.569
-EV  +22.4%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       SPREAD  DEN Nuggets (TOKYO) (+6.5)   @-125  p=0.680
-EV  +20.6%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       TOTAL   O 105.5                      @-125  p=0.670
-rows: 8 (with odds: 8)
+EV  +28.2%  DAL Mavericks (ARCHITECT) - ORL Magic (DAGGE SPREAD  DAL Mavericks (ARCHITECT) (- @-110  p=0.672
+EV  +22.7%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       SPREAD  DEN Nuggets (TOKYO) (+6.5)   @-125  p=0.682
+EV  +21.2%  DEN Nuggets (TOKYO) - ORL Magic (WAVE)       TOTAL   O 105.5                      @-125  p=0.673
+EV  +18.9%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY ML      DEN Nuggets (SPOOKY)         @120  p=0.540
+EV   +9.7%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     TOTAL   O 100.5                      @-130  p=0.620
+rows: 7 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
