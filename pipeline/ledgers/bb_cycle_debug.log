@@ -1,23 +1,23 @@
-cycle 2026-12-18T01:25:42Z
+cycle 2026-12-18T01:35:47Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3092, forecasting...
-edges: forecast 55.2s (nA=114)
-edges: feed 0.2s (12 fixtures)
+edges: corpus=3095, forecasting...
+edges: forecast 66.8s (nA=114)
+edges: feed 0.3s (13 fixtures)
+EV  +64.4%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  TOTAL   U 120.5                      @-120  p=0.897
 EV  +63.8%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 121.5                      @-120  p=0.893
-EV  +37.8%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   SPREAD  DEN Nuggets (SURGEON) (+2.5) @-110  p=0.722
 EV  +36.0%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     TOTAL   U 108.5                      @-120  p=0.742
-EV  +26.6%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP ML      CHA Hornets (CYPHER)         @125  p=0.562
-EV  +25.0%  DEN Nuggets (BULLSEYE) - DAL Mavericks (PROD SPREAD  DAL Mavericks (PRODIGY) (+8. @-130  p=0.707
-EV  +22.6%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   ML      DEN Nuggets (SURGEON)        @125  p=0.545
-EV  +18.7%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY SPREAD  DEN Nuggets (SPOOKY) (+3.5)  @-110  p=0.622
-EV  +18.2%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP TOTAL   U 110.5                      @-120  p=0.645
+EV  +22.4%  LA Lakers (MYTH) - BOS Celtics (KOBRA)       TOTAL   O 100.5                      @-125  p=0.680
+EV  +21.2%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  SPREAD  ORL Magic (MALICE) (+4.5)    @-110  p=0.635
+EV  +19.6%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY SPREAD  DEN Nuggets (SPOOKY) (+3.5)  @-110  p=0.627
 EV  +18.2%  DEN Nuggets (BULLSEYE) - DAL Mavericks (PROD TOTAL   O 109.5                      @-125  p=0.657
+EV  +15.5%  CHA Hornets (LANES) - DAL Mavericks (PRODIGY SPREAD  DAL Mavericks (PRODIGY) (+4. @-125  p=0.642
+EV  +15.0%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP ML      CHA Hornets (CYPHER)         @125  p=0.511
 EV  +14.6%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     SPREAD  BOS Celtics (KOBRA) (+5.5)   @-120  p=0.625
-rows: 7 (with odds: 5)
+rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1490 settled 765W-720L-5P  ROI=-0.6%  pnl=$-351.05  open=5
+bb ledger: 1491 settled 765W-721L-5P  ROI=-0.7%  pnl=$-367.26  open=4
