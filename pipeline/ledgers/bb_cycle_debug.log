@@ -1,22 +1,22 @@
-cycle 2026-12-17T23:55:48Z
+cycle 2026-12-18T00:04:58Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3079, forecasting...
-edges: forecast 85.6s (nA=114)
-edges: feed 0.2s (16 fixtures)
+edges: corpus=3080, forecasting...
+edges: forecast 81.7s (nA=114)
+edges: feed 0.2s (15 fixtures)
 EV  +62.9%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT TOTAL   U 123.5                      @-120  p=0.888
 EV  +60.7%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     TOTAL   U 121.5                      @-120  p=0.877
 EV  +59.8%  ORL Magic (MALICE) - DAL Mavericks (SPARKZ)  TOTAL   U 118.5                      @-120  p=0.872
-EV  +42.4%  PHX Suns (ARCHITECT) - MIL Bucks (SURGEON)   TOTAL   U 123.5                      @-120  p=0.777
+EV  +42.1%  PHX Suns (ARCHITECT) - MIL Bucks (SURGEON)   TOTAL   U 123.5                      @-120  p=0.775
+EV  +40.0%  TOR Raptors (THOR) - CHI Bulls (KOBRA)       TOTAL   U 111.5                      @-110  p=0.733
 EV  +38.4%  LA Lakers (LANES) - BOS Celtics (PRODIGY)    SPREAD  BOS Celtics (PRODIGY) (+7.5) @-115  p=0.740
 EV  +33.3%  MEM Grizzlies (CYPHER) - PHX Suns (ARCHITECT ML      MEM Grizzlies (CYPHER)       @135  p=0.567
+EV  +33.0%  TOR Raptors (SPOOKY) - MIA Heat (SPARKZ)     SPREAD  TOR Raptors (SPOOKY) (+3.5)  @-110  p=0.697
 EV  +27.5%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+6. @-125  p=0.708
 EV  +25.7%  BKN Nets (MYTH) - CHI Bulls (KOBRA)          TOTAL   O 99.5                       @-125  p=0.698
-EV  +23.1%  TOR Raptors (THOR) - CHI Bulls (KOBRA)       TOTAL   U 109.5                      @-115  p=0.658
-EV  +20.6%  LA Lakers (BREAKER) - OKC Thunder (WAVE)     SPREAD  LA Lakers (BREAKER) (+6.5)   @-125  p=0.670
-rows: 11 (with odds: 9)
+rows: 10 (with odds: 9)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 11)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
