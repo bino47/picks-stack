@@ -1,20 +1,22 @@
-cycle 2026-12-18T14:35:09Z
+cycle 2026-12-18T14:45:14Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3188, forecasting...
-edges: forecast 45.8s (nA=114)
-edges: feed 0.2s (8 fixtures)
+edges: corpus=3189, forecasting...
+edges: forecast 64.2s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +40.4%  DAL Mavericks (DISTORTION) - ORL Magic (SATU SPREAD  ORL Magic (SATURN) (-2.5)    @-130  p=0.793
 EV  +37.5%  CHI Bulls (RAY) - MIA Heat (ORDER)           SPREAD  MIA Heat (ORDER) (+4.5)      @-110  p=0.720
 EV  +36.0%  CHI Bulls (RAY) - MIA Heat (ORDER)           TOTAL   U 112.5                      @-120  p=0.742
-EV  +17.9%  ORL Magic (TRICKSTER) - DEN Nuggets (HAWK)   TOTAL   U 107.5                      @-120  p=0.643
-EV  +17.0%  DEN Nuggets (LION) - ORL Magic (SATURN)      SPREAD  ORL Magic (SATURN) (-1.5)    @100  p=0.585
-EV  +13.4%  DEN Nuggets (LION) - ORL Magic (SATURN)      TOTAL   O 105.5                      @-120  p=0.618
+EV  +29.9%  DAL Mavericks (UNBREAKABLE) - DEN Nuggets (H SPREAD  DAL Mavericks (UNBREAKABLE)  @-120  p=0.708
+EV  +18.2%  ORL Magic (TRICKSTER) - DEN Nuggets (HAWK)   TOTAL   U 107.5                      @-120  p=0.645
+EV  +17.7%  DEN Nuggets (LION) - ORL Magic (SATURN)      SPREAD  ORL Magic (SATURN) (-1.5)    @100  p=0.588
+EV  +13.1%  DEN Nuggets (LION) - ORL Magic (SATURN)      TOTAL   O 105.5                      @-120  p=0.617
+EV   +3.8%  DAL Mavericks (UNBREAKABLE) - DEN Nuggets (H TOTAL   O 105.5                      @-115  p=0.555
 EV   +2.4%  ORL Magic (TRICKSTER) - DEN Nuggets (HAWK)   ML      ORL Magic (TRICKSTER)        @-120  p=0.559
 EV   -5.4%  NY Knicks (DOUBLEFOUR) - BOS Celtics (BURST) SPREAD  NY Knicks (DOUBLEFOUR) (+1.5 @-140  p=0.552
-EV   -8.1%  NY Knicks (DOUBLEFOUR) - BOS Celtics (BURST) TOTAL   O 108.5                      @-115  p=0.492
-rows: 4 (with odds: 4)
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
