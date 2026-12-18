@@ -1,23 +1,24 @@
-cycle 2026-12-18T22:43:33Z
+cycle 2026-12-18T22:53:38Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3248, forecasting...
-edges: forecast 55.7s (nA=115)
-edges: feed 0.2s (14 fixtures)
-EV  +64.4%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      TOTAL   U 127.5                      @-120  p=0.897
-EV  +57.5%  CHI Bulls (COMMANDER) - BKN Nets (COMBO)     TOTAL   O 98.5                       @-125  p=0.875
+edges: corpus=3251, forecasting...
+edges: forecast 83.0s (nA=115)
+edges: feed 0.3s (13 fixtures)
+EV  +57.4%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      TOTAL   U 125.5                      @-120  p=0.858
 EV  +29.9%  NY Knicks (HORROR) - LA Lakers (SPARKZ)      SPREAD  NY Knicks (HORROR) (+1.5)    @-120  p=0.708
+EV  +28.4%  MIA Heat (GRAVITY) - BKN Nets (COMBO)        ML      MIA Heat (GRAVITY)           @150  p=0.514
 EV  +28.4%  NY Knicks (HORROR) - OKC Thunder (MALICE)    SPREAD  NY Knicks (HORROR) (+1.5)    @-125  p=0.713
-EV  +23.5%  CHI Bulls (COMMANDER) - BKN Nets (COMBO)     SPREAD  BKN Nets (COMBO) (+5.5)      @-130  p=0.698
+EV  +27.8%  MIA Heat (GRAVITY) - BKN Nets (COMBO)        SPREAD  MIA Heat (GRAVITY) (+4.5)    @-125  p=0.710
 EV  +10.9%  MIA Heat (NIGHTHAWK) - TOR Raptors (ARCHITEC TOTAL   U 117.5                      @-120  p=0.605
-EV   +2.5%  MIA Heat (GRAVITY) - CHI Bulls (COMMANDER)   ML      CHI Bulls (COMMANDER)        @100  p=0.512
-EV   -0.1%  MIA Heat (NIGHTHAWK) - TOR Raptors (ARCHITEC SPREAD  MIA Heat (NIGHTHAWK) (+1.5)  @-110  p=0.523
+EV   +5.3%  MIA Heat (GRAVITY) - CHI Bulls (COMMANDER)   SPREAD  MIA Heat (GRAVITY) (-1.5)    @100  p=0.527
+EV   -0.1%  MIA Heat (GRAVITY) - CHI Bulls (COMMANDER)   TOTAL   O 107.5                      @-125  p=0.555
+EV   -0.4%  MIA Heat (NIGHTHAWK) - TOR Raptors (ARCHITEC SPREAD  MIA Heat (NIGHTHAWK) (+1.5)  @-110  p=0.522
 EV   -0.9%  NY Knicks (HORROR) - OKC Thunder (MALICE)    TOTAL   U 112.5                      @-115  p=0.530
-EV   -2.8%  NY Knicks (HORROR) - LA Lakers (SPARKZ)      TOTAL   O 112.5                      @-125  p=0.540
-rows: 9 (with odds: 7)
+rows: 8 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 9)
+NEW bb | MIA Heat (GRAVITY) - BKN Nets (COMBO) | ML MIA Heat (GRAVITY) @150 | p=0.514 EV=+28.4% | stake $16.30
+bb new picks: 1 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1506 settled 772W-728L-6P  ROI=-0.6%  pnl=$-347.98  open=2
+bb ledger: 1507 settled 772W-729L-6P  ROI=-0.6%  pnl=$-363.77  open=2
