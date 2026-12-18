@@ -1,1 +1,23 @@
-cycle 2026-12-18T15:43:40Z
+cycle 2026-12-18T15:53:45Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=3195, forecasting...
+edges: forecast 37.9s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +51.3%  ORL Magic (TRICKSTER) - CHA Hornets (WOLVERI SPREAD  CHA Hornets (WOLVERINE) (+6. @-130  p=0.855
+EV  +37.5%  DEN Nuggets (LION) - DAL Mavericks (DISTORTI TOTAL   O 97.5                       @-120  p=0.750
+EV  +32.3%  DEN Nuggets (LION) - CHA Hornets (MECHANIC)  TOTAL   O 101.5                      @-120  p=0.722
+EV  +31.7%  CHI Bulls (RAY) - BKN Nets (PUNISHER)        SPREAD  BKN Nets (PUNISHER) (+3.5)   @-110  p=0.690
+EV  +25.3%  DEN Nuggets (LION) - DAL Mavericks (DISTORTI SPREAD  DEN Nuggets (LION) (-1.5)    @-130  p=0.708
+EV  +23.4%  ORL Magic (TRICKSTER) - DAL Mavericks (UNBRE SPREAD  DAL Mavericks (UNBREAKABLE)  @-120  p=0.673
+EV  +11.6%  ORL Magic (TRICKSTER) - CHA Hornets (WOLVERI TOTAL   U 112.5                      @-125  p=0.620
+EV   +8.5%  NY Knicks (DOUBLEFOUR) - LA Lakers (ABYSS)   SPREAD  NY Knicks (DOUBLEFOUR) (-1.5 @-120  p=0.592
+EV   +4.8%  DEN Nuggets (LION) - CHA Hornets (MECHANIC)  ML      DEN Nuggets (LION)           @-120  p=0.571
+EV   +3.9%  CHI Bulls (RAY) - BKN Nets (PUNISHER)        TOTAL   O 99.5                       @-120  p=0.567
+rows: 7 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 7)
+[bb:esb_bb_picker.py] rc=0
+bb: nothing to settle
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1503 settled 771W-727L-5P  ROI=-0.6%  pnl=$-352.03  open=0
