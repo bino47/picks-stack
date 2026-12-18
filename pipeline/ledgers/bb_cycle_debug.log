@@ -1,20 +1,18 @@
-cycle 2026-12-18T07:15:02Z
+cycle 2026-12-18T07:25:08Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3140, forecasting...
-edges: forecast 86.1s (nA=114)
-edges: feed 0.2s (12 fixtures)
-EV  +55.4%  LA Lakers (WOLVERINE) - NY Knicks (HAWK)     SPREAD  LA Lakers (WOLVERINE) (+6.5) @-130  p=0.878
+edges: corpus=3141, forecasting...
+edges: forecast 55.3s (nA=114)
+edges: feed 0.3s (11 fixtures)
 EV  +24.5%  OKC Thunder (UNBREAKABLE) - LA Lakers (WOLVE TOTAL   O 104.5                      @-125  p=0.692
 EV  +22.4%  MEM Grizzlies (ALUCARD) - CLE Cavaliers (ABY SPREAD  MEM Grizzlies (ALUCARD) (+6. @-125  p=0.680
 EV  +12.0%  DAL Mavericks (PUNISHER) - ORL Magic (ORDER) SPREAD  DAL Mavericks (PUNISHER) (+1 @-110  p=0.587
-EV   +8.5%  OKC Thunder (UNBREAKABLE) - LA Lakers (WOLVE SPREAD  LA Lakers (WOLVERINE) (+3.5) @-130  p=0.613
+EV   +8.8%  OKC Thunder (UNBREAKABLE) - LA Lakers (WOLVE SPREAD  LA Lakers (WOLVERINE) (+3.5) @-130  p=0.615
 EV   +8.2%  DAL Mavericks (PUNISHER) - ORL Magic (ORDER) ML      DAL Mavericks (PUNISHER)     @110  p=0.515
-EV   -0.7%  LA Lakers (WOLVERINE) - NY Knicks (HAWK)     TOTAL   U 107.5                      @-120  p=0.542
 EV   -3.4%  MEM Grizzlies (ALUCARD) - CLE Cavaliers (ABY TOTAL   U 110.5                      @-125  p=0.537
-rows: 7 (with odds: 4)
+rows: 6 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
