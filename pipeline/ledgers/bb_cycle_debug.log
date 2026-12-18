@@ -1,20 +1,18 @@
-cycle 2026-12-18T21:43:57Z
+cycle 2026-12-18T21:54:02Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3238, forecasting...
-edges: forecast 55.5s (nA=115)
-edges: feed 0.5s (12 fixtures)
-EV  +27.1%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      SPREAD  CLE Cavaliers (QUEEN) (+5.5) @-115  p=0.680
-EV  +17.1%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      SPREAD  LA Lakers (CLAW) (+7.5)      @-130  p=0.662
-EV  +15.3%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        TOTAL   U 122.5                      @-115  p=0.617
-EV  +11.2%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        ML      MIA Heat (GRAVITY)           @-105  p=0.570
-EV   +9.4%  LA Lakers (CLAW) - NY Knicks (ADMIRAL)       TOTAL   O 108.5                      @-115  p=0.585
-EV   +6.9%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      TOTAL   U 117.5                      @-120  p=0.583
-EV   -1.9%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      TOTAL   O 104.5                      @-125  p=0.545
+edges: corpus=3241, forecasting...
+edges: forecast 45.2s (nA=115)
+edges: feed 0.2s (13 fixtures)
+EV  +17.9%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      SPREAD  LA Lakers (CLAW) (+7.5)      @-130  p=0.667
+EV  +14.4%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        TOTAL   U 122.5                      @-115  p=0.612
+EV   +6.3%  BKN Nets (COMBO) - MIA Heat (GRAVITY)        ML      MIA Heat (GRAVITY)           @-105  p=0.544
+EV   -1.0%  LA Lakers (CLAW) - BOS Celtics (DOMAIN)      TOTAL   O 104.5                      @-125  p=0.550
 EV   -3.4%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      TOTAL   O 112.5                      @-125  p=0.537
 EV   -4.0%  LA Lakers (SPARKZ) - NY Knicks (HORROR)      SPREAD  LA Lakers (SPARKZ) (+3.5)    @-125  p=0.533
-EV   -6.0%  LA Lakers (CLAW) - NY Knicks (ADMIRAL)       SPREAD  LA Lakers (CLAW) (+1.5)      @-140  p=0.548
-rows: 8 (with odds: 5)
+EV   -4.9%  NY Knicks (ADMIRAL) - BOS Celtics (DOMAIN)   SPREAD  NY Knicks (ADMIRAL) (+2.5)   @-110  p=0.498
+EV   -7.1%  NY Knicks (ADMIRAL) - BOS Celtics (DOMAIN)   TOTAL   O 105.5                      @-115  p=0.497
+rows: 8 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
