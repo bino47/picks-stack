@@ -1,20 +1,22 @@
-cycle 2026-12-18T03:05:41Z
+cycle 2026-12-18T03:15:46Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3108, forecasting...
-edges: forecast 61.8s (nA=114)
-edges: feed 0.2s (12 fixtures)
-EV  +74.8%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  TOTAL   U 126.5                      @-120  p=0.953
-EV  +30.8%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+8. @-125  p=0.727
+edges: corpus=3110, forecasting...
+edges: forecast 53.3s (nA=114)
+edges: feed 0.2s (14 fixtures)
+EV  +72.0%  DEN Nuggets (SPOOKY) - DAL Mavericks (SPARKZ TOTAL   U 125.5                      @-120  p=0.938
+EV  +64.7%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  TOTAL   U 121.5                      @-120  p=0.898
+EV  +38.7%  ORL Magic (WAVE) - DAL Mavericks (BREAKER)   TOTAL   U 104.5                      @-110  p=0.727
+EV  +34.1%  OKC Thunder (THOR) - BOS Celtics (KOBRA)     TOTAL   U 108.5                      @-120  p=0.732
+EV  +30.5%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS SPREAD  DAL Mavericks (PRODIGY) (+8. @-125  p=0.725
+EV  +30.1%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  SPREAD  DAL Mavericks (SPARKZ) (+3.5 @-110  p=0.682
+EV  +27.9%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    SPREAD  CHA Hornets (CYPHER) (+4.5)  @-110  p=0.670
+EV  +24.7%  DEN Nuggets (SURGEON) - DAL Mavericks (ARCHI SPREAD  DEN Nuggets (SURGEON) (+5.5) @-110  p=0.653
 EV  +24.3%  DAL Mavericks (PRODIGY) - DEN Nuggets (BULLS TOTAL   O 108.5                      @-115  p=0.665
-EV  +16.7%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    TOTAL   U 111.5                      @-120  p=0.637
-EV  +16.4%  BOS Celtics (KOBRA) - LA Lakers (MYTH)       SPREAD  BOS Celtics (KOBRA) (+5.5)   @-125  p=0.647
-EV  +11.7%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    SPREAD  CHA Hornets (CYPHER) (+1.5)  @-110  p=0.585
-EV   +7.8%  BOS Celtics (KOBRA) - LA Lakers (MYTH)       TOTAL   U 106.5                      @-115  p=0.577
-EV   +7.6%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  SPREAD  DAL Mavericks (SPARKZ) (+1.5 @-130  p=0.608
-rows: 6 (with odds: 4)
+EV  +13.1%  DEN Nuggets (SPOOKY) - DAL Mavericks (SPARKZ SPREAD  DAL Mavericks (SPARKZ) (+3.5 @-115  p=0.605
+rows: 9 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
