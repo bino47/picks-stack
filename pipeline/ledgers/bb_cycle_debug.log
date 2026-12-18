@@ -1,1 +1,23 @@
-cycle 2026-12-18T02:35:26Z
+cycle 2026-12-18T02:45:31Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=3105, forecasting...
+edges: forecast 70.9s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +69.3%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  TOTAL   U 122.5                      @-120  p=0.923
+EV  +43.9%  DEN Nuggets (SPOOKY) - ORL Magic (MALICE)    TOTAL   U 119.5                      @-120  p=0.785
+EV  +41.5%  DEN Nuggets (SPOOKY) - ORL Magic (MALICE)    SPREAD  DEN Nuggets (SPOOKY) (+5.5)  @-115  p=0.757
+EV  +16.4%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    TOTAL   U 111.5                      @-120  p=0.635
+EV  +14.6%  DEN Nuggets (BULLSEYE) - CHA Hornets (LANES) TOTAL   O 115.5                      @-125  p=0.637
+EV  +13.0%  ORL Magic (DAGGER) - CHA Hornets (CYPHER)    SPREAD  CHA Hornets (CYPHER) (+1.5)  @-110  p=0.592
+EV   +9.7%  DAL Mavericks (SPARKZ) - ORL Magic (MALICE)  SPREAD  DAL Mavericks (SPARKZ) (+1.5 @-130  p=0.620
+EV   +7.4%  OKC Thunder (THOR) - LA Lakers (MYTH)        SPREAD  OKC Thunder (THOR) (+1.5)    @-125  p=0.597
+EV   +6.0%  DEN Nuggets (SURGEON) - CHA Hornets (CYPHER) TOTAL   O 109.5                      @-120  p=0.578
+EV   +3.2%  DEN Nuggets (BULLSEYE) - CHA Hornets (LANES) SPREAD  CHA Hornets (LANES) (+4.5)   @-130  p=0.583
+rows: 7 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+bb new picks: 0 (scan rows: 7)
+[bb:esb_bb_picker.py] rc=0
+bb: nothing to settle
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1495 settled 767W-723L-5P  ROI=-0.6%  pnl=$-353.45  open=0
