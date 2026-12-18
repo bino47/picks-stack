@@ -1,22 +1,18 @@
-cycle 2026-12-18T18:03:56Z
+cycle 2026-12-18T18:14:01Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3210, forecasting...
-edges: forecast 83.2s (nA=114)
-edges: feed 0.3s (10 fixtures)
+edges: corpus=3211, forecasting...
+edges: forecast 69.0s (nA=114)
+edges: feed 0.4s (9 fixtures)
 EV  +75.4%  OKC Thunder (MALICE) - LA Lakers (SPARKZ)    TOTAL   U 126.5                      @-115  p=0.938
-EV  +39.5%  DEN Nuggets (HAWK) - CHA Hornets (WOLVERINE) SPREAD  CHA Hornets (WOLVERINE) (+5. @-130  p=0.788
-EV  +16.4%  DEN Nuggets (HAWK) - CHA Hornets (WOLVERINE) TOTAL   U 114.5                      @-110  p=0.610
 EV  +14.9%  CHI Bulls (COMMANDER) - BKN Nets (COMBO)     SPREAD  CHI Bulls (COMMANDER) (+4.5) @-125  p=0.638
 EV  +12.6%  OKC Thunder (MALICE) - LA Lakers (SPARKZ)    ML      LA Lakers (SPARKZ)           @125  p=0.500
 EV   +7.9%  CHI Bulls (COMMANDER) - BKN Nets (COMBO)     TOTAL   U 111.5                      @-120  p=0.588
-EV   +4.8%  BOS Celtics (BURST) - LA Lakers (ABYSS)      TOTAL   O 103.5                      @-120  p=0.572
-EV   +4.7%  BOS Celtics (BURST) - LA Lakers (ABYSS)      SPREAD  LA Lakers (ABYSS) (+6.5)     @-125  p=0.582
 EV   +3.6%  ORL Magic (SATURN) - CHA Hornets (MECHANIC)  TOTAL   O 102.5                      @-120  p=0.565
-EV   +3.0%  MIA Heat (ORDER) - BKN Nets (PUNISHER)       TOTAL   O 101.5                      @-120  p=0.562
-rows: 7 (with odds: 6)
+EV   -6.1%  ORL Magic (SATURN) - CHA Hornets (MECHANIC)  SPREAD  CHA Hornets (MECHANIC) (+4.5 @-110  p=0.492
+rows: 5 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
