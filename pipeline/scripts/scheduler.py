@@ -527,7 +527,7 @@ def fd_h2h_settle():
         o['result'] = res
         dec = o.get('price_dec')
         if isinstance(dec, (int, float)) and dec > 0:
-            stk = _fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') == 'favorite_spread' else 5.0
+            stk = _fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') in ('favorite_spread', 'underdog_3way') else 5.0
             o['pnl'] = round(stk * (dec - 1), 2) if res == 'win' else (-stk if res == 'loss' else 0.0)
         o['graded_at'] = dt.datetime.utcnow().isoformat() + 'Z'
         changed += 1
@@ -1389,7 +1389,7 @@ def board_bets():
                      'match': '%s v %s' % (o.get('home'), o.get('away')),
                      'ga': o.get('home'), 'gb': o.get('away'),
                      'market': mt, 'side': o.get('side'),
-                     'price': am, 'stake': (_fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') == 'favorite_spread' else 5), 'start': (o.get('start') or ''),
+                     'price': am, 'stake': (_fifa_spread_stake(dec, p_est=o.get('p_est')) if o.get('type') in ('favorite_spread', 'underdog_3way') else 5), 'start': (o.get('start') or ''),
                      'note': 'model edge %+.1f%%' % (100 * (o.get('edge') or 0)),
                      'armed': True, 'book': 'fanduel', 'line': '', 'legs': [],
                      'web': web or '', 'app': app or ''})
