@@ -1,24 +1,22 @@
-cycle 2026-12-18T01:05:32Z
+cycle 2026-12-18T01:15:37Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3090, forecasting...
-edges: forecast 54.3s (nA=114)
-edges: feed 0.2s (15 fixtures)
-EV  +70.5%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 124.5                      @-120  p=0.930
+edges: corpus=3091, forecasting...
+edges: forecast 70.9s (nA=114)
+edges: feed 0.3s (14 fixtures)
+EV  +70.8%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY TOTAL   U 124.5                      @-120  p=0.932
 EV  +45.4%  DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY ML      DEN Nuggets (SPOOKY)         @155  p=0.570
 EV  +38.1%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   SPREAD  DEN Nuggets (SURGEON) (+2.5) @-110  p=0.723
-EV  +35.7%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     TOTAL   U 108.5                      @-120  p=0.740
+EV  +36.0%  BOS Celtics (KOBRA) - OKC Thunder (THOR)     TOTAL   U 108.5                      @-120  p=0.742
+EV  +35.5%  DEN Nuggets (BULLSEYE) - DAL Mavericks (PROD SPREAD  DAL Mavericks (PRODIGY) (+8. @-110  p=0.710
 EV  +26.6%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP ML      CHA Hornets (CYPHER)         @125  p=0.562
-EV  +23.0%  DEN Nuggets (BULLSEYE) - DAL Mavericks (PROD SPREAD  DAL Mavericks (PRODIGY) (+7. @-130  p=0.695
 EV  +22.6%  ORL Magic (DAGGER) - DEN Nuggets (SURGEON)   ML      DEN Nuggets (SURGEON)        @125  p=0.545
+EV  +17.9%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP TOTAL   U 110.5                      @-120  p=0.643
 EV  +17.5%  LA Lakers (MYTH) - OKC Thunder (THOR)        ML      OKC Thunder (THOR)           @130  p=0.511
-EV  +17.3%  DAL Mavericks (ARCHITECT) - CHA Hornets (CYP TOTAL   U 110.5                      @-120  p=0.640
 EV  +16.7%  LA Lakers (MYTH) - OKC Thunder (THOR)        SPREAD  OKC Thunder (THOR) (+3.5)    @-125  p=0.648
 rows: 10 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DAL Mavericks (ARCHITECT) - CHA Hornets (CYPHER) | ML CHA Hornets (CYPHER) @125 | p=0.562 EV=+26.6% | stake $16.22
-NEW bb | DAL Mavericks (SPARKZ) - DEN Nuggets (SPOOKY) | ML DEN Nuggets (SPOOKY) @155 | p=0.570 EV=+45.4% | stake $16.22
-bb new picks: 2 (scan rows: 10)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
