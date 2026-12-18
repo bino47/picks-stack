@@ -1,19 +1,19 @@
-cycle 2026-12-18T08:05:28Z
+cycle 2026-12-18T08:15:33Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3145, forecasting...
-edges: forecast 34.2s (nA=114)
-edges: feed 0.2s (9 fixtures)
+edges: corpus=3147, forecasting...
+edges: forecast 68.7s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +37.4%  BOS Celtics (TRICKSTER) - NY Knicks (HAWK)   TOTAL   U 106.5                      @-115  p=0.735
 EV  +30.3%  DEN Nuggets (RAY) - ORL Magic (ORDER)        SPREAD  ORL Magic (ORDER) (+1.5)     @-130  p=0.737
 EV  +23.8%  MIA Heat (LION) - BKN Nets (SATURN)          TOTAL   O 103.5                      @-120  p=0.675
-EV  +20.6%  MIA Heat (LION) - BKN Nets (SATURN)          SPREAD  BKN Nets (SATURN) (+5.5)     @-110  p=0.632
+EV  +20.0%  MIA Heat (LION) - BKN Nets (SATURN)          SPREAD  BKN Nets (SATURN) (+5.5)     @-110  p=0.628
 EV  +12.4%  DEN Nuggets (RAY) - ORL Magic (ORDER)        TOTAL   U 108.5                      @-120  p=0.613
 EV   -2.4%  BOS Celtics (TRICKSTER) - NY Knicks (HAWK)   SPREAD  BOS Celtics (TRICKSTER) (+3. @-130  p=0.552
-rows: 4 (with odds: 3)
+rows: 3 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+bb new picks: 0 (scan rows: 3)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1501 settled 769W-727L-5P  ROI=-0.7%  pnl=$-378.48  open=0
