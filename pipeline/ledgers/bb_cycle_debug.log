@@ -1,20 +1,18 @@
-cycle 2026-12-18T11:05:13Z
+cycle 2026-12-18T11:15:18Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3164, forecasting...
-edges: forecast 27.2s (nA=114)
-edges: feed 0.3s (11 fixtures)
-EV  +32.3%  ORL Magic (ORDER) - DEN Nuggets (RAY)        SPREAD  ORL Magic (ORDER) (+1.5)     @-140  p=0.772
-EV  +25.9%  NY Knicks (HAWK) - OKC Thunder (UNBREAKABLE) TOTAL   O 100.5                      @-115  p=0.673
+edges: corpus=3166, forecasting...
+edges: forecast 75.8s (nA=114)
+edges: feed 0.3s (9 fixtures)
+EV  +37.7%  BKN Nets (SATURN) - TOR Raptors (DISTORTION) SPREAD  BKN Nets (SATURN) (+1.5)     @-145  p=0.815
+EV  +28.0%  BKN Nets (SATURN) - TOR Raptors (DISTORTION) TOTAL   O 99.5                       @-120  p=0.698
+EV  +25.6%  NY Knicks (HAWK) - OKC Thunder (UNBREAKABLE) TOTAL   O 100.5                      @-115  p=0.672
 EV  +21.7%  NY Knicks (HAWK) - OKC Thunder (UNBREAKABLE) SPREAD  OKC Thunder (UNBREAKABLE) (- @-105  p=0.623
-EV  +13.1%  NY Knicks (HAWK) - BOS Celtics (TRICKSTER)   TOTAL   U 103.5                      @-115  p=0.605
-EV  +11.1%  NY Knicks (HAWK) - BOS Celtics (TRICKSTER)   SPREAD  NY Knicks (HAWK) (+1.5)      @-140  p=0.648
 EV   +4.5%  BKN Nets (SATURN) - MIA Heat (LION)          TOTAL   O 105.5                      @-120  p=0.570
 EV   +2.5%  BKN Nets (SATURN) - MIA Heat (LION)          SPREAD  BKN Nets (SATURN) (+1.5)     @-110  p=0.537
-EV   +1.4%  ORL Magic (ORDER) - DEN Nuggets (RAY)        TOTAL   U 107.5                      @-120  p=0.553
-rows: 5 (with odds: 4)
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
