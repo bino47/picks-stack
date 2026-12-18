@@ -1,13 +1,13 @@
-cycle 2026-12-18T05:15:51Z
+cycle 2026-12-18T05:25:01Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3129, forecasting...
-edges: forecast 68.9s (nA=114)
-edges: feed 0.3s (2 fixtures)
+edges: forecast 61.5s (nA=114)
+edges: feed 0.2s (0 fixtures)
 rows: 0 (with odds: 0)
 [bb:esb_bb_picker.py] rc=0
 bb pick: no edges scan available
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1497 settled 767W-725L-5P  ROI=-0.7%  pnl=$-379.42  open=3
