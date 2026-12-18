@@ -1,17 +1,17 @@
-cycle 2026-12-18T11:35:28Z
+cycle 2026-12-18T11:45:33Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3168, forecasting...
-edges: forecast 20.5s (nA=114)
-edges: feed 0.2s (10 fixtures)
-EV  +52.1%  DAL Mavericks (PUNISHER) - DEN Nuggets (RAY) SPREAD  DAL Mavericks (PUNISHER) (+2 @-110  p=0.797
+edges: corpus=3169, forecasting...
+edges: forecast 69.5s (nA=114)
+edges: feed 0.3s (9 fixtures)
+EV  +51.8%  DAL Mavericks (PUNISHER) - DEN Nuggets (RAY) SPREAD  DAL Mavericks (PUNISHER) (+2 @-110  p=0.795
 EV  +49.4%  LA Lakers (WOLVERINE) - BOS Celtics (TRICKST SPREAD  LA Lakers (WOLVERINE) (+2.5) @-120  p=0.815
 EV  +36.9%  BKN Nets (SATURN) - TOR Raptors (DISTORTION) SPREAD  BKN Nets (SATURN) (+1.5)     @-145  p=0.810
 EV  +28.6%  BKN Nets (SATURN) - TOR Raptors (DISTORTION) TOTAL   O 99.5                       @-120  p=0.702
-EV  +25.6%  NY Knicks (HAWK) - OKC Thunder (UNBREAKABLE) TOTAL   O 100.5                      @-115  p=0.672
-EV  +21.7%  NY Knicks (HAWK) - OKC Thunder (UNBREAKABLE) SPREAD  OKC Thunder (UNBREAKABLE) (- @-105  p=0.623
-EV  +21.6%  LA Lakers (WOLVERINE) - BOS Celtics (TRICKST TOTAL   U 109.5                      @-120  p=0.663
-EV   -6.2%  DAL Mavericks (PUNISHER) - DEN Nuggets (RAY) TOTAL   U 102.5                      @-120  p=0.512
+EV  +21.3%  LA Lakers (WOLVERINE) - BOS Celtics (TRICKST TOTAL   U 109.5                      @-120  p=0.662
+EV   +0.2%  CLE Cavaliers (ABYSS) - MIL Bucks (DOUBLEFOU SPREAD  CLE Cavaliers (ABYSS) (+3.5) @-120  p=0.547
+EV   -5.3%  CLE Cavaliers (ABYSS) - MIL Bucks (DOUBLEFOU TOTAL   U 116.5                      @-120  p=0.517
+EV   -6.5%  DAL Mavericks (PUNISHER) - DEN Nuggets (RAY) TOTAL   U 102.5                      @-120  p=0.510
 rows: 5 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 5)
