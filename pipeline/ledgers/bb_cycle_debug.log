@@ -1,20 +1,18 @@
-cycle 2026-12-18T09:35:22Z
+cycle 2026-12-18T09:45:27Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3154, forecasting...
-edges: forecast 40.9s (nA=114)
-edges: feed 0.4s (9 fixtures)
-EV  +45.8%  MIA Heat (LION) - TOR Raptors (DISTORTION)   TOTAL   O 98.5                       @-120  p=0.795
-EV  +31.8%  MIA Heat (LION) - TOR Raptors (DISTORTION)   SPREAD  MIA Heat (LION) (-2.5)       @-130  p=0.745
-EV  +23.1%  BOS Celtics (TRICKSTER) - OKC Thunder (UNBRE SPREAD  OKC Thunder (UNBREAKABLE) (- @-120  p=0.672
-EV  +14.7%  BOS Celtics (TRICKSTER) - OKC Thunder (UNBRE ML      BOS Celtics (TRICKSTER)      @115  p=0.534
-EV  +12.1%  MIL Bucks (DOUBLEFOUR) - MEM Grizzlies (ALUC TOTAL   U 115.5                      @-120  p=0.612
-EV   +1.0%  MIL Bucks (DOUBLEFOUR) - CLE Cavaliers (ABYS TOTAL   U 117.5                      @-115  p=0.540
-EV   -1.9%  MIL Bucks (DOUBLEFOUR) - CLE Cavaliers (ABYS SPREAD  CLE Cavaliers (ABYSS) (+4.5) @-125  p=0.545
-EV   -2.5%  MIL Bucks (DOUBLEFOUR) - MEM Grizzlies (ALUC SPREAD  MIL Bucks (DOUBLEFOUR) (-4.5 @-120  p=0.532
-rows: 6 (with odds: 4)
+edges: corpus=3157, forecasting...
+edges: forecast 61.6s (nA=114)
+edges: feed 0.1s (8 fixtures)
+EV  +45.1%  MIA Heat (LION) - TOR Raptors (DISTORTION)   TOTAL   O 98.5                       @-120  p=0.792
+EV  +31.2%  MIA Heat (LION) - TOR Raptors (DISTORTION)   SPREAD  MIA Heat (LION) (-2.5)       @-130  p=0.742
+EV  +25.4%  BOS Celtics (TRICKSTER) - OKC Thunder (UNBRE ML      BOS Celtics (TRICKSTER)      @135  p=0.534
+EV  +17.6%  BOS Celtics (TRICKSTER) - OKC Thunder (UNBRE SPREAD  OKC Thunder (UNBREAKABLE) (- @-120  p=0.642
+EV  +12.8%  MIL Bucks (DOUBLEFOUR) - MEM Grizzlies (ALUC TOTAL   U 115.5                      @-120  p=0.615
+EV   -3.1%  MIL Bucks (DOUBLEFOUR) - MEM Grizzlies (ALUC SPREAD  MIL Bucks (DOUBLEFOUR) (-4.5 @-120  p=0.528
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
