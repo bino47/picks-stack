@@ -1,9 +1,9 @@
-cycle 2026-12-18T18:44:16Z
+cycle 2026-12-18T18:53:26Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3215, forecasting...
-edges: forecast 63.7s (nA=114)
-edges: feed 0.2s (9 fixtures)
+edges: corpus=3216, forecasting...
+edges: forecast 92.5s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +50.0%  PHX Suns (WAVE) - CLE Cavaliers (QUEEN)      TOTAL   U 121.5                      @-120  p=0.818
 EV  +41.9%  OKC Thunder (MALICE) - NY Knicks (HORROR)    SPREAD  NY Knicks (HORROR) (+5.5)    @-125  p=0.788
 EV  +40.7%  CHI Bulls (COMMANDER) - MIA Heat (GRAVITY)   TOTAL   O 102.5                      @-125  p=0.782
