@@ -1,20 +1,16 @@
-cycle 2026-12-18T12:15:48Z
+cycle 2026-12-18T12:24:58Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3172, forecasting...
-edges: forecast 61.9s (nA=114)
-edges: feed 0.3s (10 fixtures)
-EV  +51.8%  DAL Mavericks (PUNISHER) - DEN Nuggets (RAY) SPREAD  DAL Mavericks (PUNISHER) (+2 @-110  p=0.795
+edges: corpus=3173, forecasting...
+edges: forecast 86.8s (nA=114)
+edges: feed 0.2s (8 fixtures)
 EV  +49.2%  DEN Nuggets (HAWK) - CHA Hornets (WOLVERINE) SPREAD  CHA Hornets (WOLVERINE) (+5. @-130  p=0.843
 EV  +18.5%  DEN Nuggets (HAWK) - CHA Hornets (WOLVERINE) TOTAL   U 115.5                      @-125  p=0.658
 EV   +3.0%  MIA Heat (ORDER) - BKN Nets (PUNISHER)       TOTAL   O 103.5                      @-120  p=0.562
 EV   +1.8%  MIA Heat (ORDER) - BKN Nets (PUNISHER)       SPREAD  BKN Nets (PUNISHER) (+1.5)   @-110  p=0.533
-EV   +0.8%  CLE Cavaliers (ABYSS) - MIL Bucks (DOUBLEFOU SPREAD  CLE Cavaliers (ABYSS) (+3.5) @-120  p=0.550
-EV   -5.3%  CLE Cavaliers (ABYSS) - MIL Bucks (DOUBLEFOU TOTAL   U 116.5                      @-120  p=0.517
-EV   -6.5%  DAL Mavericks (PUNISHER) - DEN Nuggets (RAY) TOTAL   U 102.5                      @-120  p=0.510
-rows: 6 (with odds: 4)
+rows: 3 (with odds: 2)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 3)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
