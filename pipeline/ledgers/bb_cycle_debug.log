@@ -1,17 +1,1 @@
-cycle 2026-12-18T08:45:52Z
-[bb:esb_bb_edges.py] rc=0
-edges: start
-edges: corpus=3151, forecasting...
-edges: forecast 50.1s (nA=114)
-edges: feed 0.2s (8 fixtures)
-EV  +37.2%  OKC Thunder (UNBREAKABLE) - NY Knicks (HAWK) SPREAD  OKC Thunder (UNBREAKABLE) (+ @-120  p=0.748
-EV  +36.3%  OKC Thunder (UNBREAKABLE) - NY Knicks (HAWK) TOTAL   O 98.5                       @-120  p=0.743
-EV  +27.1%  TOR Raptors (DISTORTION) - BKN Nets (SATURN) TOTAL   O 100.5                      @-120  p=0.693
-EV   +5.9%  TOR Raptors (DISTORTION) - BKN Nets (SATURN) SPREAD  BKN Nets (SATURN) (-4.5)     @-130  p=0.598
-rows: 3 (with odds: 2)
-[bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 3)
-[bb:esb_bb_picker.py] rc=0
-bb: nothing to settle
-[bb:esb_bb_picker.py] rc=0
-bb ledger: 1501 settled 769W-727L-5P  ROI=-0.7%  pnl=$-378.48  open=0
+cycle 2026-12-18T09:05:07Z
