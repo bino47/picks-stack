@@ -1,1 +1,24 @@
-cycle 2026-12-18T09:05:07Z
+cycle 2026-12-18T09:15:12Z
+[bb:esb_bb_edges.py] rc=0
+edges: start
+edges: corpus=3153, forecasting...
+edges: forecast 33.2s (nA=114)
+edges: feed 0.2s (12 fixtures)
+EV  +45.8%  MIA Heat (LION) - TOR Raptors (DISTORTION)   TOTAL   O 98.5                       @-120  p=0.795
+EV  +43.9%  BOS Celtics (TRICKSTER) - LA Lakers (WOLVERI SPREAD  LA Lakers (WOLVERINE) (+1.5) @-120  p=0.785
+EV  +31.8%  MIA Heat (LION) - TOR Raptors (DISTORTION)   SPREAD  MIA Heat (LION) (-2.5)       @-130  p=0.745
+EV  +23.1%  BOS Celtics (TRICKSTER) - OKC Thunder (UNBRE SPREAD  OKC Thunder (UNBREAKABLE) (- @-120  p=0.672
+EV  +20.5%  BOS Celtics (TRICKSTER) - OKC Thunder (UNBRE ML      BOS Celtics (TRICKSTER)      @115  p=0.560
+EV  +17.8%  BOS Celtics (TRICKSTER) - LA Lakers (WOLVERI TOTAL   U 108.5                      @-115  p=0.630
+EV  +15.3%  DEN Nuggets (RAY) - DAL Mavericks (PUNISHER) SPREAD  DAL Mavericks (PUNISHER) (-1 @-130  p=0.652
+EV  +12.4%  MIL Bucks (DOUBLEFOUR) - MEM Grizzlies (ALUC TOTAL   U 115.5                      @-120  p=0.613
+EV   +1.0%  MIL Bucks (DOUBLEFOUR) - CLE Cavaliers (ABYS TOTAL   U 117.5                      @-115  p=0.540
+EV   -1.9%  MIL Bucks (DOUBLEFOUR) - CLE Cavaliers (ABYS SPREAD  CLE Cavaliers (ABYSS) (+4.5) @-125  p=0.545
+rows: 8 (with odds: 6)
+[bb:esb_bb_picker.py] rc=0
+NEW bb | BOS Celtics (TRICKSTER) - OKC Thunder (UNBREAKABLE) | ML BOS Celtics (TRICKSTER) @115 | p=0.560 EV=+20.5% | stake $15.54
+bb new picks: 1 (scan rows: 8)
+[bb:esb_bb_picker.py] rc=0
+bb settled 0, expired 0 (ended pool 200)
+[bb:esb_bb_picker.py] rc=0
+bb ledger: 1501 settled 769W-727L-5P  ROI=-0.7%  pnl=$-378.48  open=1
