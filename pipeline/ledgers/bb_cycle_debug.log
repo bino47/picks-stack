@@ -1,19 +1,19 @@
-cycle 2026-12-19T19:54:11Z
+cycle 2026-12-19T20:04:17Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3415, forecasting...
-edges: forecast 34.3s (nA=116)
-edges: feed 0.2s (14 fixtures)
+edges: corpus=3417, forecasting...
+edges: forecast 71.7s (nA=116)
+edges: feed 0.1s (13 fixtures)
 EV  +45.8%  BOS Celtics (CROCODILE) - OKC Thunder (QUEEN TOTAL   U 109.5                      @-115  p=0.780
 EV  +39.4%  MIL Bucks (TOKYO) - CLE Cavaliers (BREAKER)  SPREAD  MIL Bucks (TOKYO) (+4.5)     @-110  p=0.730
 EV  +34.3%  TOR Raptors (GRAVITY) - MIA Heat (COMBO)     SPREAD  TOR Raptors (GRAVITY) (+6.5) @-115  p=0.718
+EV  +30.8%  LA Lakers (HORROR) - NY Knicks (OREZ)        SPREAD  LA Lakers (HORROR) (+2.5)    @-120  p=0.713
 EV  +24.7%  MIL Bucks (TOKYO) - CLE Cavaliers (BREAKER)  TOTAL   O 98.5                       @-120  p=0.680
 EV  +23.1%  BKN Nets (GENERAL) - CHI Bulls (DOMAIN)      SPREAD  BKN Nets (GENERAL) (+2.5)    @-120  p=0.672
-EV  +22.5%  MIL Bucks (TOKYO) - PHX Suns (WAVE)          SPREAD  MIL Bucks (TOKYO) (+1.5)     @-110  p=0.642
-EV  +21.3%  TOR Raptors (GRAVITY) - CHI Bulls (LAW)      TOTAL   O 105.5                      @-120  p=0.662
+EV  +22.2%  MIL Bucks (TOKYO) - PHX Suns (WAVE)          SPREAD  MIL Bucks (TOKYO) (+1.5)     @-110  p=0.640
+EV  +17.0%  TOR Raptors (GRAVITY) - MIA Heat (COMBO)     TOTAL   U 122.5                      @-120  p=0.638
 EV  +16.3%  BOS Celtics (CROCODILE) - OKC Thunder (QUEEN SPREAD  BOS Celtics (CROCODILE) (-1. @100  p=0.582
 EV  +14.9%  BKN Nets (GENERAL) - CHI Bulls (DOMAIN)      TOTAL   U 107.5                      @-110  p=0.602
-EV  +14.3%  BOS Celtics (COMMANDER) - NY Knicks (OREZ)   SPREAD  BOS Celtics (COMMANDER) (+3. @-125  p=0.635
 rows: 9 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 9)
