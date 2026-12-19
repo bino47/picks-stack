@@ -1,19 +1,19 @@
-cycle 2026-12-19T07:14:12Z
+cycle 2026-12-19T07:24:16Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3326, forecasting...
-edges: forecast 56.6s (nA=115)
-edges: feed 0.2s (12 fixtures)
+edges: forecast 24.5s (nA=115)
+edges: feed 0.2s (11 fixtures)
 EV  +37.8%  CHI Bulls (MECHANIC) - TOR Raptors (LION)    TOTAL   O 96.5                       @-120  p=0.752
 EV  +34.9%  CHI Bulls (MECHANIC) - TOR Raptors (LION)    SPREAD  CHI Bulls (MECHANIC) (+4.5)  @-110  p=0.707
-EV  +30.4%  TOR Raptors (LION) - BKN Nets (BURST)        SPREAD  TOR Raptors (LION) (+2.5)    @-110  p=0.683
-EV  +29.9%  TOR Raptors (LION) - BKN Nets (BURST)        TOTAL   O 98.5                       @-120  p=0.708
 EV  +26.9%  OKC Thunder (OUTLAW) - NY Knicks (EXO)       ML      OKC Thunder (OUTLAW)         @130  p=0.552
 EV  +22.8%  NY Knicks (EXO) - BOS Celtics (DOC)          TOTAL   U 122.5                      @-120  p=0.670
 EV  +16.6%  MEM Grizzlies (DECOY) - CLE Cavaliers (ZENIT ML      CLE Cavaliers (ZENITH)       @110  p=0.555
 EV  +15.2%  MIL Bucks (TRICKSTER) - MEM Grizzlies (DECOY SPREAD  MEM Grizzlies (DECOY) (+4.5) @-110  p=0.603
+EV  +14.7%  TOR Raptors (LION) - BKN Nets (BURST)        SPREAD  TOR Raptors (LION) (+1.5)    @-130  p=0.648
 EV  +14.4%  MIL Bucks (TRICKSTER) - MEM Grizzlies (DECOY TOTAL   U 106.5                      @-115  p=0.612
-EV  +14.1%  MEM Grizzlies (DECOY) - CLE Cavaliers (ZENIT TOTAL   O 99.5                       @-130  p=0.645
+EV  +14.0%  MEM Grizzlies (DECOY) - CLE Cavaliers (ZENIT SPREAD  CLE Cavaliers (ZENITH) (+2.5 @-125  p=0.633
+EV  +13.7%  OKC Thunder (OUTLAW) - NY Knicks (EXO)       TOTAL   U 118.5                      @-120  p=0.620
 rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 6)
