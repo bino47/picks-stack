@@ -1,20 +1,22 @@
-cycle 2026-12-19T10:13:52Z
+cycle 2026-12-19T10:23:57Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3348, forecasting...
-edges: forecast 59.7s (nA=116)
-edges: feed 0.2s (9 fixtures)
+edges: corpus=3349, forecasting...
+edges: forecast 40.7s (nA=116)
+edges: feed 0.3s (12 fixtures)
+EV  +60.7%  ORL Magic (SPECTER) - CHA Hornets (AXE)      TOTAL   U 129.5                      @-120  p=0.877
 EV  +33.4%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       TOTAL   O 110.5                      @-115  p=0.713
-EV  +26.6%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    SPREAD  CHI Bulls (MECHANIC) (+5.5)  @-110  p=0.663
+EV  +27.9%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    SPREAD  CHI Bulls (MECHANIC) (+5.5)  @-110  p=0.670
+EV  +26.8%  BOS Celtics (DOC) - LA Lakers (JD)           TOTAL   U 112.5                      @-115  p=0.678
+EV  +24.1%  BKN Nets (BURST) - MIA Heat (SATURN)         TOTAL   U 110.5                      @-120  p=0.677
+EV  +19.8%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    SPREAD  CLE Cavaliers (ZENITH) (+3.5 @-120  p=0.653
 EV  +16.8%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       ML      OKC Thunder (OUTLAW)         @115  p=0.543
-EV  +10.3%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     TOTAL   U 107.5                      @-120  p=0.602
-EV   +4.5%  MEM Grizzlies (DECOY) - MIL Bucks (TRICKSTER SPREAD  MEM Grizzlies (DECOY) (+1.5) @-120  p=0.570
-EV   +2.2%  MEM Grizzlies (DECOY) - MIL Bucks (TRICKSTER ML      MEM Grizzlies (DECOY)        @100  p=0.511
-EV   -0.7%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    TOTAL   U 103.5                      @-120  p=0.542
-EV   -7.7%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     SPREAD  CHI Bulls (MECHANIC) (+1.5)  @-110  p=0.483
-rows: 5 (with odds: 4)
+EV  +10.0%  BKN Nets (BURST) - MIA Heat (SATURN)         SPREAD  MIA Heat (SATURN) (+1.5)     @-130  p=0.622
+EV   +8.4%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    TOTAL   U 110.5                      @-115  p=0.580
+EV   +5.0%  BOS Celtics (DOC) - LA Lakers (JD)           SPREAD  BOS Celtics (DOC) (+3.5)     @-130  p=0.593
+rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
