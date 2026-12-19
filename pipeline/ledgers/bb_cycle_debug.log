@@ -1,15 +1,15 @@
-cycle 2026-12-19T10:23:57Z
+cycle 2026-12-19T10:34:02Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3349, forecasting...
-edges: forecast 40.7s (nA=116)
-edges: feed 0.3s (12 fixtures)
+edges: forecast 28.2s (nA=116)
+edges: feed 0.2s (11 fixtures)
 EV  +60.7%  ORL Magic (SPECTER) - CHA Hornets (AXE)      TOTAL   U 129.5                      @-120  p=0.877
-EV  +33.4%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       TOTAL   O 110.5                      @-115  p=0.713
 EV  +27.9%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    SPREAD  CHI Bulls (MECHANIC) (+5.5)  @-110  p=0.670
 EV  +26.8%  BOS Celtics (DOC) - LA Lakers (JD)           TOTAL   U 112.5                      @-115  p=0.678
 EV  +24.1%  BKN Nets (BURST) - MIA Heat (SATURN)         TOTAL   U 110.5                      @-120  p=0.677
 EV  +19.8%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    SPREAD  CLE Cavaliers (ZENITH) (+3.5 @-120  p=0.653
+EV  +18.1%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       TOTAL   O 112.5                      @-115  p=0.632
 EV  +16.8%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       ML      OKC Thunder (OUTLAW)         @115  p=0.543
 EV  +10.0%  BKN Nets (BURST) - MIA Heat (SATURN)         SPREAD  MIA Heat (SATURN) (+1.5)     @-130  p=0.622
 EV   +8.4%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    TOTAL   U 110.5                      @-115  p=0.580
