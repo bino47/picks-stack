@@ -1,22 +1,20 @@
-cycle 2026-12-19T12:54:18Z
+cycle 2026-12-19T13:03:28Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3367, forecasting...
-edges: forecast 18.5s (nA=116)
-edges: feed 0.3s (9 fixtures)
+edges: corpus=3368, forecasting...
+edges: forecast 30.7s (nA=116)
+edges: feed 0.3s (8 fixtures)
 EV  +48.2%  BKN Nets (HAWK) - CHI Bulls (AXE)            TOTAL   U 119.5                      @-120  p=0.808
 EV  +46.1%  LA Lakers (TRICKSTER) - BOS Celtics (RIDER)  SPREAD  BOS Celtics (RIDER) (+6.5)   @-110  p=0.765
 EV  +41.8%  LA Lakers (TRICKSTER) - BOS Celtics (RIDER)  TOTAL   U 110.5                      @-115  p=0.758
 EV  +32.6%  ORL Magic (MECHANIC) - DAL Mavericks (SATURN TOTAL   U 106.5                      @-120  p=0.723
-EV  +16.1%  BKN Nets (BURST) - TOR Raptors (LION)        SPREAD  TOR Raptors (LION) (+2.5)    @-110  p=0.608
 EV   +4.4%  ORL Magic (MECHANIC) - DAL Mavericks (SATURN SPREAD  DAL Mavericks (SATURN) (+2.5 @-110  p=0.547
 EV   +3.0%  DAL Mavericks (OUTLAW) - DEN Nuggets (JD)    TOTAL   O 107.5                      @-120  p=0.562
 EV   +2.0%  DAL Mavericks (OUTLAW) - DEN Nuggets (JD)    SPREAD  DAL Mavericks (OUTLAW) (+1.5 @-125  p=0.567
-EV   +1.8%  BKN Nets (BURST) - TOR Raptors (LION)        TOTAL   U 104.5                      @-120  p=0.555
 EV   -1.0%  BKN Nets (HAWK) - CHI Bulls (AXE)            SPREAD  CHI Bulls (AXE) (-1.5)       @100  p=0.495
-rows: 5 (with odds: 5)
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
