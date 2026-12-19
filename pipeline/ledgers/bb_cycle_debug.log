@@ -1,23 +1,21 @@
-cycle 2026-12-19T02:43:44Z
+cycle 2026-12-19T02:53:49Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3286, forecasting...
-edges: forecast 99.6s (nA=115)
-edges: feed 0.3s (13 fixtures)
+edges: corpus=3287, forecasting...
+edges: forecast 28.1s (nA=115)
+edges: feed 0.2s (13 fixtures)
 EV  +45.4%  DAL Mavericks (MALICE) - CHA Hornets (HORROR TOTAL   U 122.5                      @-120  p=0.793
-EV  +41.0%  ORL Magic (SPARKZ) - CHA Hornets (HORROR)    ML      CHA Hornets (HORROR)         @165  p=0.532
 EV  +32.9%  DAL Mavericks (MALICE) - CHA Hornets (HORROR SPREAD  CHA Hornets (HORROR) (+3.5)  @-125  p=0.738
 EV  +30.5%  DEN Nuggets (ARCHITECT) - DAL Mavericks (NIG TOTAL   U 119.5                      @-120  p=0.712
-EV  +19.0%  ORL Magic (SPARKZ) - CHA Hornets (HORROR)    SPREAD  CHA Hornets (HORROR) (+4.5)  @-110  p=0.623
 EV  +12.8%  LA Lakers (COMBO) - BOS Celtics (GRAVITY)    TOTAL   U 121.5                      @-125  p=0.627
 EV   +7.8%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY TOTAL   U 106.5                      @-115  p=0.577
 EV   +6.3%  LA Lakers (COMBO) - BOS Celtics (GRAVITY)    SPREAD  LA Lakers (COMBO) (+1.5)     @-120  p=0.580
 EV   +2.8%  DEN Nuggets (ARCHITECT) - DAL Mavericks (NIG SPREAD  DAL Mavericks (NIGHTHAWK) (+ @-110  p=0.538
 EV   +0.3%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY ML      NY Knicks (COMMANDER)        @100  p=0.501
-rows: 8 (with odds: 5)
+rows: 9 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+bb new picks: 0 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1513 settled 774W-733L-6P  ROI=-0.7%  pnl=$-376.36  open=4
+bb ledger: 1514 settled 774W-734L-6P  ROI=-0.7%  pnl=$-392.34  open=3
