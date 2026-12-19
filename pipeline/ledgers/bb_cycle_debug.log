@@ -1,23 +1,23 @@
-cycle 2026-12-19T04:23:39Z
+cycle 2026-12-19T04:33:44Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3301, forecasting...
-edges: forecast 64.9s (nA=115)
-edges: feed 0.2s (15 fixtures)
-EV  +35.2%  DAL Mavericks (MALICE) - CHA Hornets (HORROR TOTAL   U 120.5                      @-115  p=0.723
+edges: corpus=3303, forecasting...
+edges: forecast 68.9s (nA=115)
+edges: feed 0.2s (13 fixtures)
+EV  +34.6%  DAL Mavericks (MALICE) - CHA Hornets (HORROR TOTAL   U 120.5                      @-115  p=0.720
 EV  +34.0%  ORL Magic (CLAW) - CHA Hornets (DOMAIN)      TOTAL   U 116.5                      @-115  p=0.717
 EV  +29.9%  LA Lakers (COMBO) - BOS Celtics (GRAVITY)    TOTAL   U 122.5                      @-115  p=0.695
-EV  +26.0%  ORL Magic (SPARKZ) - CHA Hornets (HORROR)    SPREAD  CHA Hornets (HORROR) (+6.5)  @-125  p=0.700
 EV  +22.2%  DAL Mavericks (MALICE) - CHA Hornets (HORROR SPREAD  CHA Hornets (HORROR) (+1.5)  @-120  p=0.667
-EV   +4.7%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY TOTAL   O 103.5                      @-125  p=0.582
 EV   +4.1%  LA Lakers (COMBO) - BOS Celtics (GRAVITY)    SPREAD  BOS Celtics (GRAVITY) (+3.5) @-125  p=0.578
 EV   -1.6%  DEN Nuggets (ADMIRAL) - CHA Hornets (DOMAIN) TOTAL   O 111.5                      @-125  p=0.547
 EV   -4.0%  ORL Magic (CLAW) - CHA Hornets (DOMAIN)      SPREAD  CHA Hornets (DOMAIN) (+1.5)  @-125  p=0.533
 EV   -5.5%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY SPREAD  NY Knicks (COMMANDER) (+2.5) @-125  p=0.525
-rows: 10 (with odds: 6)
+EV   -6.2%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY TOTAL   U 105.5                      @-115  p=0.502
+EV   -6.2%  DEN Nuggets (ADMIRAL) - CHA Hornets (DOMAIN) SPREAD  DEN Nuggets (ADMIRAL) (+2.5) @-130  p=0.530
+rows: 8 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 10)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1517 settled 775W-736L-6P  ROI=-0.7%  pnl=$-406.27  open=4
+bb ledger: 1518 settled 775W-737L-6P  ROI=-0.7%  pnl=$-421.46  open=3
