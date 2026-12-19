@@ -1,23 +1,24 @@
-cycle 2026-12-19T00:23:28Z
+cycle 2026-12-19T00:33:33Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3265, forecasting...
-edges: forecast 57.2s (nA=115)
-edges: feed 0.2s (12 fixtures)
-EV  +62.9%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      TOTAL   U 127.5                      @-120  p=0.888
+edges: corpus=3266, forecasting...
+edges: forecast 38.9s (nA=115)
+edges: feed 0.1s (13 fixtures)
 EV  +35.4%  DAL Mavericks (NIGHTHAWK) - CHA Hornets (MYT TOTAL   O 99.5                       @-120  p=0.738
 EV  +32.3%  CHA Hornets (HORROR) - DAL Mavericks (MALICE SPREAD  CHA Hornets (HORROR) (+1.5)  @-135  p=0.760
-EV  +20.3%  CLE Cavaliers (QUEEN) - PHX Suns (WAVE)      SPREAD  PHX Suns (WAVE) (+3.5)       @-115  p=0.643
+EV  +12.8%  BOS Celtics (GRAVITY) - LA Lakers (COMBO)    TOTAL   U 121.5                      @-125  p=0.627
 EV  +12.2%  CHA Hornets (HORROR) - DAL Mavericks (MALICE TOTAL   O 112.5                      @-115  p=0.600
+EV  +11.3%  BOS Celtics (GRAVITY) - LA Lakers (COMBO)    ML      BOS Celtics (GRAVITY)        @100  p=0.557
 EV  +10.6%  CHA Hornets (HORROR) - ORL Magic (SPARKZ)    SPREAD  CHA Hornets (HORROR) (+1.5)  @-120  p=0.603
-EV  +10.3%  NY Knicks (ADMIRAL) - LA Lakers (CLAW)       TOTAL   U 113.5                      @-115  p=0.590
-EV   +8.8%  MIA Heat (GRAVITY) - CHI Bulls (COMMANDER)   TOTAL   U 110.5                      @-110  p=0.570
-EV   +5.4%  NY Knicks (ADMIRAL) - LA Lakers (CLAW)       SPREAD  LA Lakers (CLAW) (+4.5)      @-120  p=0.575
+EV   +9.1%  MIA Heat (GRAVITY) - CHI Bulls (COMMANDER)   TOTAL   U 110.5                      @-110  p=0.572
 EV   -1.0%  CHA Hornets (HORROR) - ORL Magic (SPARKZ)    TOTAL   U 117.5                      @-125  p=0.550
-rows: 8 (with odds: 6)
+EV   -2.2%  MIA Heat (GRAVITY) - CHI Bulls (COMMANDER)   SPREAD  MIA Heat (GRAVITY) (-1.5)    @-120  p=0.533
+EV   -5.3%  DAL Mavericks (NIGHTHAWK) - CHA Hornets (MYT SPREAD  DAL Mavericks (NIGHTHAWK) (- @-130  p=0.535
+rows: 8 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+NEW bb | BOS Celtics (GRAVITY) - LA Lakers (COMBO) | ML BOS Celtics (GRAVITY) @100 | p=0.557 EV=+11.3% | stake $16.25
+bb new picks: 1 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1509 settled 773W-730L-6P  ROI=-0.6%  pnl=$-349.92  open=1
+bb ledger: 1509 settled 773W-730L-6P  ROI=-0.6%  pnl=$-349.92  open=2
