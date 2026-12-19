@@ -1,23 +1,21 @@
-cycle 2026-12-19T09:53:42Z
+cycle 2026-12-19T10:13:52Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3346, forecasting...
-edges: forecast 33.6s (nA=116)
-edges: feed 0.3s (12 fixtures)
-EV  +36.9%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     TOTAL   U 117.5                      @-120  p=0.747
-EV  +35.9%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     SPREAD  PHX Suns (RIDER) (+4.5)      @-130  p=0.768
-EV  +31.5%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       TOTAL   O 110.5                      @-115  p=0.703
-EV  +30.2%  CHA Hornets (AXE) - DAL Mavericks (HAWK)     TOTAL   U 119.5                      @-120  p=0.710
+edges: corpus=3348, forecasting...
+edges: forecast 59.7s (nA=116)
+edges: feed 0.2s (9 fixtures)
+EV  +33.4%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       TOTAL   O 110.5                      @-115  p=0.713
 EV  +26.6%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    SPREAD  CHI Bulls (MECHANIC) (+5.5)  @-110  p=0.663
+EV  +16.8%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       ML      OKC Thunder (OUTLAW)         @115  p=0.543
 EV  +10.3%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     TOTAL   U 107.5                      @-120  p=0.602
 EV   +4.5%  MEM Grizzlies (DECOY) - MIL Bucks (TRICKSTER SPREAD  MEM Grizzlies (DECOY) (+1.5) @-120  p=0.570
-EV   +2.1%  MEM Grizzlies (DECOY) - MIL Bucks (TRICKSTER TOTAL   U 106.5                      @-120  p=0.557
-EV   +1.8%  LA Lakers (JD) - OKC Thunder (OUTLAW)        TOTAL   O 106.5                      @-110  p=0.533
+EV   +2.2%  MEM Grizzlies (DECOY) - MIL Bucks (TRICKSTER ML      MEM Grizzlies (DECOY)        @100  p=0.511
 EV   -0.7%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    TOTAL   U 103.5                      @-120  p=0.542
-rows: 8 (with odds: 7)
+EV   -7.7%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     SPREAD  CHI Bulls (MECHANIC) (+1.5)  @-110  p=0.483
+rows: 5 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 8)
+bb new picks: 0 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
-bb: nothing to settle
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1526 settled 776W-744L-6P  ROI=-0.9%  pnl=$-499.11  open=0
+bb ledger: 1526 settled 776W-744L-6P  ROI=-0.9%  pnl=$-499.11  open=2
