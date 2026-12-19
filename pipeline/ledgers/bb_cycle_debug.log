@@ -1,8 +1,8 @@
-cycle 2026-12-19T19:44:07Z
+cycle 2026-12-19T19:54:11Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3415, forecasting...
-edges: forecast 50.2s (nA=116)
+edges: forecast 34.3s (nA=116)
 edges: feed 0.2s (14 fixtures)
 EV  +45.8%  BOS Celtics (CROCODILE) - OKC Thunder (QUEEN TOTAL   U 109.5                      @-115  p=0.780
 EV  +39.4%  MIL Bucks (TOKYO) - CLE Cavaliers (BREAKER)  SPREAD  MIL Bucks (TOKYO) (+4.5)     @-110  p=0.730
@@ -18,6 +18,6 @@ rows: 9 (with odds: 8)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1541 settled 782W-752L-7P  ROI=-0.9%  pnl=$-505.74  open=0
