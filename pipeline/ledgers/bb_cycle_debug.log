@@ -1,23 +1,23 @@
-cycle 2026-12-19T18:24:20Z
+cycle 2026-12-19T18:33:30Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3406, forecasting...
-edges: forecast 74.7s (nA=116)
-edges: feed 0.2s (11 fixtures)
+edges: corpus=3407, forecasting...
+edges: forecast 23.3s (nA=116)
+edges: feed 0.3s (13 fixtures)
 EV  +38.7%  CHI Bulls (LAW) - MIA Heat (COMBO)           TOTAL   U 121.5                      @-120  p=0.757
+EV  +35.9%  CHI Bulls (DOMAIN) - TOR Raptors (CLAW)      TOTAL   U 116.5                      @-125  p=0.755
 EV  +26.3%  OKC Thunder (LANCE) - NY Knicks (OREZ)       TOTAL   U 110.5                      @-125  p=0.702
-EV  +21.7%  OKC Thunder (LANCE) - NY Knicks (OREZ)       SPREAD  OKC Thunder (LANCE) (-1.5)   @100  p=0.608
+EV  +24.1%  PHX Suns (WAVE) - CLE Cavaliers (BREAKER)    TOTAL   O 104.5                      @-120  p=0.677
+EV  +22.0%  OKC Thunder (LANCE) - NY Knicks (OREZ)       SPREAD  OKC Thunder (LANCE) (-1.5)   @100  p=0.610
 EV  +16.0%  CHI Bulls (LAW) - MIA Heat (COMBO)           SPREAD  MIA Heat (COMBO) (-1.5)      @100  p=0.580
 EV  +13.8%  CHI Bulls (LAW) - TOR Raptors (GRAVITY)      SPREAD  TOR Raptors (GRAVITY) (+1.5) @-130  p=0.643
 EV  +11.6%  PHX Suns (WAVE) - MIL Bucks (TOKYO)          ML      PHX Suns (WAVE)              @105  p=0.544
 EV  +10.8%  LA Lakers (HORROR) - BOS Celtics (COMMANDER) ML      BOS Celtics (COMMANDER)      @115  p=0.515
-EV   +6.3%  PHX Suns (WAVE) - MIL Bucks (TOKYO)          SPREAD  PHX Suns (WAVE) (+1.5)       @-110  p=0.557
-EV   +5.7%  LA Lakers (HORROR) - BOS Celtics (COMMANDER) SPREAD  LA Lakers (HORROR) (-2.5)    @-120  p=0.577
-EV   -4.4%  CHI Bulls (LAW) - TOR Raptors (GRAVITY)      TOTAL   U 110.5                      @-120  p=0.522
-rows: 7 (with odds: 5)
+EV   +7.9%  PHX Suns (WAVE) - CLE Cavaliers (BREAKER)    SPREAD  PHX Suns (WAVE) (+1.5)       @-130  p=0.610
+rows: 10 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1538 settled 781W-750L-7P  ROI=-0.9%  pnl=$-493.70  open=3
