@@ -1,19 +1,21 @@
-cycle 2026-12-19T00:53:43Z
+cycle 2026-12-19T01:03:48Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3268, forecasting...
-edges: forecast 57.2s (nA=115)
-edges: feed 0.2s (13 fixtures)
-EV  +28.0%  BOS Celtics (GRAVITY) - LA Lakers (COMBO)    ML      BOS Celtics (GRAVITY)        @130  p=0.557
-EV  +23.8%  BOS Celtics (GRAVITY) - LA Lakers (COMBO)    SPREAD  BOS Celtics (GRAVITY) (+3.5) @-120  p=0.675
+edges: corpus=3271, forecasting...
+edges: forecast 17.9s (nA=115)
+edges: feed 0.3s (11 fixtures)
+EV  +32.0%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY TOTAL   O 99.5                       @-120  p=0.720
+EV  +23.1%  BOS Celtics (GRAVITY) - LA Lakers (COMBO)    SPREAD  BOS Celtics (GRAVITY) (+3.5) @-120  p=0.672
+EV  +22.8%  BOS Celtics (GRAVITY) - LA Lakers (COMBO)    ML      BOS Celtics (GRAVITY)        @130  p=0.534
 EV  +17.0%  CHA Hornets (HORROR) - ORL Magic (SPARKZ)    SPREAD  CHA Hornets (HORROR) (+2.5)  @-125  p=0.650
 EV  +16.7%  CHA Hornets (DOMAIN) - ORL Magic (CLAW)      TOTAL   U 114.5                      @-125  p=0.648
 EV   +9.8%  CHA Hornets (HORROR) - ORL Magic (SPARKZ)    TOTAL   U 118.5                      @-125  p=0.610
-EV   +4.7%  CHA Hornets (DOMAIN) - ORL Magic (CLAW)      SPREAD  ORL Magic (CLAW) (+4.5)      @-130  p=0.592
-rows: 7 (with odds: 3)
+EV   +4.7%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY SPREAD  NY Knicks (COMMANDER) (+3.5) @-110  p=0.548
+EV   +3.8%  CHA Hornets (DOMAIN) - ORL Magic (CLAW)      SPREAD  ORL Magic (CLAW) (+4.5)      @-130  p=0.587
+rows: 6 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1509 settled 773W-730L-6P  ROI=-0.6%  pnl=$-349.92  open=2
+bb ledger: 1510 settled 773W-731L-6P  ROI=-0.6%  pnl=$-360.65  open=1
