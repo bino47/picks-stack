@@ -1,9 +1,9 @@
-cycle 2026-12-19T03:13:59Z
+cycle 2026-12-19T03:24:04Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3291, forecasting...
-edges: forecast 46.9s (nA=115)
-edges: feed 0.3s (14 fixtures)
+edges: forecast 49.0s (nA=115)
+edges: feed 0.2s (14 fixtures)
 EV  +57.5%  ORL Magic (SPARKZ) - DAL Mavericks (MALICE)  TOTAL   U 120.5                      @-125  p=0.875
 EV  +47.3%  DAL Mavericks (QUEEN) - CHA Hornets (WAVE)   TOTAL   U 119.5                      @-120  p=0.803
 EV  +33.1%  LA Lakers (COMBO) - NY Knicks (COMMANDER)    TOTAL   U 114.5                      @-115  p=0.712
@@ -12,13 +12,13 @@ EV  +26.4%  ORL Magic (SPARKZ) - DAL Mavericks (MALICE)  ML      DAL Mavericks (
 EV  +21.9%  DAL Mavericks (MALICE) - CHA Hornets (HORROR TOTAL   U 119.5                      @-120  p=0.665
 EV  +18.9%  DEN Nuggets (ARCHITECT) - CHA Hornets (MYTH) TOTAL   U 118.5                      @-120  p=0.648
 EV  +18.5%  DAL Mavericks (QUEEN) - CHA Hornets (WAVE)   ML      CHA Hornets (WAVE)           @135  p=0.504
+EV  +12.3%  ORL Magic (CLAW) - DEN Nuggets (ADMIRAL)     ML      DEN Nuggets (ADMIRAL)        @115  p=0.522
 EV   +7.2%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY TOTAL   U 106.5                      @-115  p=0.573
-EV   +3.1%  LA Lakers (COMBO) - NY Knicks (COMMANDER)    SPREAD  NY Knicks (COMMANDER) (+4.5) @-110  p=0.540
-rows: 9 (with odds: 6)
+rows: 10 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DAL Mavericks (QUEEN) - CHA Hornets (WAVE) | ML CHA Hornets (WAVE) @135 | p=0.504 EV=+18.5% | stake $14.79
-bb new picks: 1 (scan rows: 9)
+NEW bb | ORL Magic (CLAW) - DEN Nuggets (ADMIRAL) | ML DEN Nuggets (ADMIRAL) @115 | p=0.522 EV=+12.3% | stake $15.24
+bb new picks: 1 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
 bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1516 settled 775W-735L-6P  ROI=-0.7%  pnl=$-390.29  open=3
+bb ledger: 1517 settled 775W-736L-6P  ROI=-0.7%  pnl=$-406.27  open=3
