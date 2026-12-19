@@ -1,22 +1,22 @@
-cycle 2026-12-19T20:23:32Z
+cycle 2026-12-19T20:33:37Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3420, forecasting...
-edges: forecast 67.2s (nA=116)
-edges: feed 0.3s (15 fixtures)
+edges: corpus=3422, forecasting...
+edges: forecast 55.9s (nA=116)
+edges: feed 0.2s (12 fixtures)
 EV  +43.8%  MIL Bucks (TOKYO) - CLE Cavaliers (BREAKER)  SPREAD  MIL Bucks (TOKYO) (+4.5)     @-110  p=0.753
-EV  +35.5%  TOR Raptors (GRAVITY) - MIA Heat (COMBO)     SPREAD  TOR Raptors (GRAVITY) (+6.5) @-115  p=0.725
 EV  +32.3%  BKN Nets (GENERAL) - TOR Raptors (CLAW)      TOTAL   U 114.5                      @-125  p=0.735
-EV  +30.8%  LA Lakers (HORROR) - NY Knicks (OREZ)        SPREAD  LA Lakers (HORROR) (+2.5)    @-120  p=0.713
-EV  +17.3%  TOR Raptors (GRAVITY) - MIA Heat (COMBO)     TOTAL   U 122.5                      @-120  p=0.640
+EV  +30.2%  LA Lakers (HORROR) - NY Knicks (OREZ)        SPREAD  LA Lakers (HORROR) (+2.5)    @-120  p=0.710
 EV  +16.7%  MIL Bucks (TOKYO) - CLE Cavaliers (BREAKER)  TOTAL   O 98.5                       @-120  p=0.637
-EV  +14.6%  BOS Celtics (COMMANDER) - NY Knicks (OREZ)   SPREAD  BOS Celtics (COMMANDER) (+3. @-125  p=0.637
 EV   +6.3%  PHX Suns (WAVE) - CLE Cavaliers (BREAKER)    SPREAD  CLE Cavaliers (BREAKER) (+2. @-110  p=0.557
-EV   +5.8%  BKN Nets (GENERAL) - TOR Raptors (CLAW)      SPREAD  BKN Nets (GENERAL) (-1.5)    @-105  p=0.542
+EV   +6.1%  BKN Nets (GENERAL) - TOR Raptors (CLAW)      SPREAD  BKN Nets (GENERAL) (-1.5)    @-105  p=0.543
 EV   +3.0%  LA Lakers (HORROR) - NY Knicks (OREZ)        TOTAL   U 111.5                      @-120  p=0.562
-rows: 10 (with odds: 7)
+EV   -5.3%  CHI Bulls (LAW) - MIA Heat (COMBO)           SPREAD  MIA Heat (COMBO) (-2.5)      @-130  p=0.535
+EV   -5.9%  PHX Suns (WAVE) - CLE Cavaliers (BREAKER)    TOTAL   U 108.5                      @-120  p=0.513
+EV   -7.7%  CHI Bulls (LAW) - MIA Heat (COMBO)           TOTAL   U 114.5                      @-120  p=0.503
+rows: 8 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 10)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
