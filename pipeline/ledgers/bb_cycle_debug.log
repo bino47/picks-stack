@@ -1,18 +1,18 @@
-cycle 2026-12-19T09:14:17Z
+cycle 2026-12-19T09:23:27Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3341, forecasting...
-edges: forecast 20.3s (nA=116)
-edges: feed 0.2s (12 fixtures)
+edges: corpus=3342, forecasting...
+edges: forecast 48.8s (nA=116)
+edges: feed 0.2s (11 fixtures)
 EV  +36.8%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     SPREAD  PHX Suns (RIDER) (+4.5)      @-130  p=0.773
 EV  +35.7%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     TOTAL   U 117.5                      @-120  p=0.740
-EV  +30.2%  CHA Hornets (AXE) - DAL Mavericks (HAWK)     TOTAL   U 119.5                      @-120  p=0.710
+EV  +30.5%  CHA Hornets (AXE) - DAL Mavericks (HAWK)     TOTAL   U 119.5                      @-120  p=0.712
 EV  +27.4%  PHX Suns (RIDER) - MEM Grizzlies (DECOY)     SPREAD  PHX Suns (RIDER) (+1.5)      @-120  p=0.695
 EV  +19.4%  PHX Suns (RIDER) - MEM Grizzlies (DECOY)     TOTAL   O 106.5                      @-125  p=0.663
-EV  +15.5%  MIA Heat (SATURN) - TOR Raptors (LION)       SPREAD  TOR Raptors (LION) (+4.5)    @-110  p=0.605
-EV  +10.3%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     TOTAL   U 107.5                      @-120  p=0.602
+EV  +16.1%  MIA Heat (SATURN) - TOR Raptors (LION)       SPREAD  TOR Raptors (LION) (+4.5)    @-110  p=0.608
+EV   +9.7%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     TOTAL   U 107.5                      @-120  p=0.598
 EV   +1.8%  LA Lakers (JD) - OKC Thunder (OUTLAW)        TOTAL   O 106.5                      @-110  p=0.533
-EV   -0.4%  MIA Heat (SATURN) - TOR Raptors (LION)       TOTAL   O 106.5                      @-120  p=0.543
+EV   -0.1%  MIA Heat (SATURN) - TOR Raptors (LION)       TOTAL   O 106.5                      @-120  p=0.545
 EV   -0.9%  LA Lakers (JD) - OKC Thunder (OUTLAW)        SPREAD  LA Lakers (JD) (+1.5)        @-140  p=0.578
 rows: 7 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
