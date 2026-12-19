@@ -1,9 +1,9 @@
-cycle 2026-12-19T20:13:27Z
+cycle 2026-12-19T20:23:32Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3420, forecasting...
-edges: forecast 95.6s (nA=116)
-edges: feed 0.1s (15 fixtures)
+edges: forecast 67.2s (nA=116)
+edges: feed 0.3s (15 fixtures)
 EV  +43.8%  MIL Bucks (TOKYO) - CLE Cavaliers (BREAKER)  SPREAD  MIL Bucks (TOKYO) (+4.5)     @-110  p=0.753
 EV  +35.5%  TOR Raptors (GRAVITY) - MIA Heat (COMBO)     SPREAD  TOR Raptors (GRAVITY) (+6.5) @-115  p=0.725
 EV  +32.3%  BKN Nets (GENERAL) - TOR Raptors (CLAW)      TOTAL   U 114.5                      @-125  p=0.735
