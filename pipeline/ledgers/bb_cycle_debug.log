@@ -1,23 +1,21 @@
-cycle 2026-12-19T14:24:08Z
+cycle 2026-12-19T14:34:13Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3378, forecasting...
-edges: forecast 27.1s (nA=116)
-edges: feed 0.1s (9 fixtures)
-EV  +54.8%  BOS Celtics (RIDER) - OKC Thunder (ZENITH)   ML      OKC Thunder (ZENITH)         @185  p=0.543
+edges: corpus=3380, forecasting...
+edges: forecast 24.4s (nA=116)
+edges: feed 0.2s (8 fixtures)
+EV  +62.3%  BOS Celtics (RIDER) - OKC Thunder (ZENITH)   ML      OKC Thunder (ZENITH)         @185  p=0.569
 EV  +48.8%  CHI Bulls (AXE) - TOR Raptors (SPECTER)      TOTAL   U 125.5                      @-120  p=0.812
-EV  +39.5%  BOS Celtics (RIDER) - OKC Thunder (ZENITH)   SPREAD  OKC Thunder (ZENITH) (+5.5)  @-130  p=0.788
+EV  +39.8%  BOS Celtics (RIDER) - OKC Thunder (ZENITH)   SPREAD  OKC Thunder (ZENITH) (+5.5)  @-130  p=0.790
 EV  +30.8%  DAL Mavericks (SATURN) - CHA Hornets (BURST) SPREAD  DAL Mavericks (SATURN) (+2.5 @-110  p=0.685
-EV  +17.4%  ORL Magic (MECHANIC) - DEN Nuggets (LION)    SPREAD  ORL Magic (MECHANIC) (-1.5)  @-110  p=0.615
 EV  +14.9%  DEN Nuggets (JD) - ORL Magic (DOC)           TOTAL   U 112.5                      @-120  p=0.627
 EV  +10.9%  CHI Bulls (AXE) - TOR Raptors (SPECTER)      SPREAD  CHI Bulls (AXE) (+1.5)       @-140  p=0.647
-EV  +10.4%  LA Lakers (TRICKSTER) - NY Knicks (DECOY)    TOTAL   O 99.5                       @-125  p=0.613
-EV   +9.4%  ORL Magic (MECHANIC) - DEN Nuggets (LION)    TOTAL   O 100.5                      @-120  p=0.597
-EV   +3.9%  DAL Mavericks (SATURN) - CHA Hornets (BURST) TOTAL   U 108.5                      @-120  p=0.567
-rows: 7 (with odds: 6)
+EV   +2.7%  DAL Mavericks (SATURN) - CHA Hornets (BURST) TOTAL   U 108.5                      @-120  p=0.560
+EV   +0.2%  DEN Nuggets (JD) - ORL Magic (DOC)           SPREAD  ORL Magic (DOC) (+1.5)       @-120  p=0.547
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1530 settled 779W-745L-6P  ROI=-0.8%  pnl=$-476.89  open=3
+bb ledger: 1531 settled 779W-746L-6P  ROI=-0.9%  pnl=$-489.95  open=2
