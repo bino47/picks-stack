@@ -1,9 +1,9 @@
-cycle 2026-12-19T08:44:01Z
+cycle 2026-12-19T08:54:07Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3338, forecasting...
-edges: forecast 65.9s (nA=116)
-edges: feed 0.3s (11 fixtures)
+edges: forecast 44.8s (nA=116)
+edges: feed 0.2s (11 fixtures)
 EV  +46.0%  MIL Bucks (TRICKSTER) - CLE Cavaliers (ZENIT SPREAD  CLE Cavaliers (ZENITH) (+7.5 @-130  p=0.825
 EV  +30.8%  CHI Bulls (MECHANIC) - BKN Nets (BURST)      SPREAD  CHI Bulls (MECHANIC) (+2.5)  @-110  p=0.685
 EV  +26.8%  PHX Suns (RIDER) - MEM Grizzlies (DECOY)     SPREAD  PHX Suns (RIDER) (+1.5)      @-120  p=0.692
