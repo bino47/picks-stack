@@ -1,9 +1,9 @@
-cycle 2026-12-19T09:23:27Z
+cycle 2026-12-19T09:33:32Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3342, forecasting...
-edges: forecast 48.8s (nA=116)
-edges: feed 0.2s (11 fixtures)
+edges: corpus=3343, forecasting...
+edges: forecast 61.3s (nA=116)
+edges: feed 0.2s (9 fixtures)
 EV  +36.8%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     SPREAD  PHX Suns (RIDER) (+4.5)      @-130  p=0.773
 EV  +35.7%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     TOTAL   U 117.5                      @-120  p=0.740
 EV  +30.5%  CHA Hornets (AXE) - DAL Mavericks (HAWK)     TOTAL   U 119.5                      @-120  p=0.712
@@ -14,10 +14,10 @@ EV   +9.7%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     TOTAL   U 107.5        
 EV   +1.8%  LA Lakers (JD) - OKC Thunder (OUTLAW)        TOTAL   O 106.5                      @-110  p=0.533
 EV   -0.1%  MIA Heat (SATURN) - TOR Raptors (LION)       TOTAL   O 106.5                      @-120  p=0.545
 EV   -0.9%  LA Lakers (JD) - OKC Thunder (OUTLAW)        SPREAD  LA Lakers (JD) (+1.5)        @-140  p=0.578
-rows: 7 (with odds: 7)
+rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 0, expired 0 (ended pool 200)
+bb settled 1, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1525 settled 776W-743L-6P  ROI=-0.9%  pnl=$-486.69  open=1
+bb ledger: 1526 settled 776W-744L-6P  ROI=-0.9%  pnl=$-499.11  open=0
