@@ -1,22 +1,22 @@
-cycle 2026-12-19T09:43:37Z
+cycle 2026-12-19T09:53:42Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3345, forecasting...
-edges: forecast 46.5s (nA=116)
-edges: feed 0.2s (9 fixtures)
+edges: corpus=3346, forecasting...
+edges: forecast 33.6s (nA=116)
+edges: feed 0.3s (12 fixtures)
 EV  +36.9%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     TOTAL   U 117.5                      @-120  p=0.747
 EV  +35.9%  PHX Suns (RIDER) - MIL Bucks (TRICKSTER)     SPREAD  PHX Suns (RIDER) (+4.5)      @-130  p=0.768
+EV  +31.5%  NY Knicks (EXO) - OKC Thunder (OUTLAW)       TOTAL   O 110.5                      @-115  p=0.703
 EV  +30.2%  CHA Hornets (AXE) - DAL Mavericks (HAWK)     TOTAL   U 119.5                      @-120  p=0.710
-EV  +16.1%  MIA Heat (SATURN) - TOR Raptors (LION)       SPREAD  TOR Raptors (LION) (+4.5)    @-110  p=0.608
-EV   +9.7%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     TOTAL   U 107.5                      @-120  p=0.598
+EV  +26.6%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    SPREAD  CHI Bulls (MECHANIC) (+5.5)  @-110  p=0.663
+EV  +10.3%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     TOTAL   U 107.5                      @-120  p=0.602
+EV   +4.5%  MEM Grizzlies (DECOY) - MIL Bucks (TRICKSTER SPREAD  MEM Grizzlies (DECOY) (+1.5) @-120  p=0.570
+EV   +2.1%  MEM Grizzlies (DECOY) - MIL Bucks (TRICKSTER TOTAL   U 106.5                      @-120  p=0.557
 EV   +1.8%  LA Lakers (JD) - OKC Thunder (OUTLAW)        TOTAL   O 106.5                      @-110  p=0.533
-EV   -0.1%  MIA Heat (SATURN) - TOR Raptors (LION)       TOTAL   O 106.5                      @-120  p=0.545
-EV   -0.9%  LA Lakers (JD) - OKC Thunder (OUTLAW)        SPREAD  LA Lakers (JD) (+1.5)        @-140  p=0.578
-EV   -6.7%  CHA Hornets (AXE) - DAL Mavericks (HAWK)     ML      CHA Hornets (AXE)            @-120  p=0.509
-EV   -6.8%  MIA Heat (SATURN) - CHI Bulls (MECHANIC)     SPREAD  CHI Bulls (MECHANIC) (+1.5)  @-110  p=0.488
-rows: 5 (with odds: 5)
+EV   -0.7%  TOR Raptors (LION) - CHI Bulls (MECHANIC)    TOTAL   U 103.5                      @-120  p=0.542
+rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 5)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
