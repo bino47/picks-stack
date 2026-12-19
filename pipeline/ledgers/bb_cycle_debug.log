@@ -1,23 +1,23 @@
-cycle 2026-12-19T19:23:55Z
+cycle 2026-12-19T19:34:01Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3412, forecasting...
-edges: forecast 67.8s (nA=116)
-edges: feed 0.2s (10 fixtures)
-EV  +46.1%  BOS Celtics (CROCODILE) - OKC Thunder (QUEEN TOTAL   U 109.5                      @-115  p=0.782
+edges: corpus=3414, forecasting...
+edges: forecast 49.3s (nA=116)
+edges: feed 0.3s (9 fixtures)
+EV  +45.8%  BOS Celtics (CROCODILE) - OKC Thunder (QUEEN TOTAL   U 109.5                      @-115  p=0.780
+EV  +34.1%  TOR Raptors (GRAVITY) - CHI Bulls (LAW)      TOTAL   O 103.5                      @-120  p=0.732
+EV  +24.1%  BKN Nets (GENERAL) - CHI Bulls (DOMAIN)      TOTAL   U 110.5                      @-130  p=0.702
 EV  +24.1%  PHX Suns (WAVE) - CLE Cavaliers (BREAKER)    SPREAD  PHX Suns (WAVE) (+2.5)       @-110  p=0.650
-EV  +23.8%  BKN Nets (GENERAL) - CHI Bulls (DOMAIN)      TOTAL   U 110.5                      @-130  p=0.700
-EV  +21.6%  CHI Bulls (LAW) - MIA Heat (COMBO)           TOTAL   U 118.5                      @-120  p=0.663
 EV  +16.0%  BOS Celtics (CROCODILE) - OKC Thunder (QUEEN SPREAD  BOS Celtics (CROCODILE) (-1. @100  p=0.580
-EV  +11.4%  BKN Nets (GENERAL) - CHI Bulls (DOMAIN)      SPREAD  BKN Nets (GENERAL) (+1.5)    @-135  p=0.640
-EV  +11.1%  CHI Bulls (LAW) - MIA Heat (COMBO)           SPREAD  MIA Heat (COMBO) (-1.5)      @-110  p=0.582
+EV  +11.1%  BKN Nets (GENERAL) - CHI Bulls (DOMAIN)      SPREAD  BKN Nets (GENERAL) (+1.5)    @-135  p=0.638
+EV   +7.7%  LA Lakers (HORROR) - OKC Thunder (LANCE)     SPREAD  LA Lakers (HORROR) (+2.5)    @-125  p=0.598
 EV   +7.6%  PHX Suns (WAVE) - CLE Cavaliers (BREAKER)    TOTAL   O 106.5                      @-120  p=0.587
 EV   +7.5%  LA Lakers (HORROR) - OKC Thunder (LANCE)     TOTAL   U 109.5                      @-115  p=0.575
-EV   +7.4%  LA Lakers (HORROR) - OKC Thunder (LANCE)     SPREAD  LA Lakers (HORROR) (+2.5)    @-125  p=0.597
+EV   +4.7%  TOR Raptors (GRAVITY) - CHI Bulls (LAW)      SPREAD  TOR Raptors (GRAVITY) (-1.5) @-130  p=0.592
 rows: 6 (with odds: 5)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 6)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1540 settled 781W-752L-7P  ROI=-0.9%  pnl=$-519.23  open=1
