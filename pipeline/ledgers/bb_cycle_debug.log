@@ -1,22 +1,20 @@
-cycle 2026-12-19T07:24:16Z
+cycle 2026-12-19T07:34:21Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3326, forecasting...
-edges: forecast 24.5s (nA=115)
-edges: feed 0.2s (11 fixtures)
-EV  +37.8%  CHI Bulls (MECHANIC) - TOR Raptors (LION)    TOTAL   O 96.5                       @-120  p=0.752
-EV  +34.9%  CHI Bulls (MECHANIC) - TOR Raptors (LION)    SPREAD  CHI Bulls (MECHANIC) (+4.5)  @-110  p=0.707
-EV  +26.9%  OKC Thunder (OUTLAW) - NY Knicks (EXO)       ML      OKC Thunder (OUTLAW)         @130  p=0.552
-EV  +22.8%  NY Knicks (EXO) - BOS Celtics (DOC)          TOTAL   U 122.5                      @-120  p=0.670
-EV  +16.6%  MEM Grizzlies (DECOY) - CLE Cavaliers (ZENIT ML      CLE Cavaliers (ZENITH)       @110  p=0.555
-EV  +15.2%  MIL Bucks (TRICKSTER) - MEM Grizzlies (DECOY SPREAD  MEM Grizzlies (DECOY) (+4.5) @-110  p=0.603
+edges: corpus=3329, forecasting...
+edges: forecast 41.0s (nA=115)
+edges: feed 0.1s (9 fixtures)
+EV  +22.5%  CHI Bulls (MECHANIC) - TOR Raptors (LION)    SPREAD  CHI Bulls (MECHANIC) (+2.5)  @-110  p=0.642
 EV  +14.7%  TOR Raptors (LION) - BKN Nets (BURST)        SPREAD  TOR Raptors (LION) (+1.5)    @-130  p=0.648
-EV  +14.4%  MIL Bucks (TRICKSTER) - MEM Grizzlies (DECOY TOTAL   U 106.5                      @-115  p=0.612
-EV  +14.0%  MEM Grizzlies (DECOY) - CLE Cavaliers (ZENIT SPREAD  CLE Cavaliers (ZENITH) (+2.5 @-125  p=0.633
-EV  +13.7%  OKC Thunder (OUTLAW) - NY Knicks (EXO)       TOTAL   U 118.5                      @-120  p=0.620
-rows: 6 (with odds: 6)
+EV  +14.0%  MIL Bucks (TRICKSTER) - MEM Grizzlies (DECOY TOTAL   U 106.5                      @-115  p=0.610
+EV   +8.8%  CHI Bulls (MECHANIC) - TOR Raptors (LION)    TOTAL   O 100.5                      @-120  p=0.593
+EV   +6.6%  OKC Thunder (OUTLAW) - NY Knicks (EXO)       ML      OKC Thunder (OUTLAW)         @100  p=0.533
+EV   +3.0%  TOR Raptors (LION) - BKN Nets (BURST)        TOTAL   U 104.5                      @-120  p=0.562
+EV   -0.7%  OKC Thunder (OUTLAW) - NY Knicks (EXO)       TOTAL   U 116.5                      @-120  p=0.542
+EV   -3.2%  MIL Bucks (TRICKSTER) - MEM Grizzlies (DECOY ML      MIL Bucks (TRICKSTER)        @-135  p=0.556
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
