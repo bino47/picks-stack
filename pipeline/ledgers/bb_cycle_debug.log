@@ -1,23 +1,21 @@
-cycle 2026-12-19T11:13:27Z
+cycle 2026-12-19T11:23:33Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3355, forecasting...
-edges: forecast 89.5s (nA=116)
-edges: feed 0.3s (9 fixtures)
-EV  +53.3%  CLE Cavaliers (ZENITH) - MIL Bucks (TRICKSTE SPREAD  CLE Cavaliers (ZENITH) (+8.5 @-130  p=0.867
+edges: corpus=3357, forecasting...
+edges: forecast 27.4s (nA=116)
+edges: feed 0.1s (8 fixtures)
+EV  +52.7%  CLE Cavaliers (ZENITH) - MIL Bucks (TRICKSTE SPREAD  CLE Cavaliers (ZENITH) (+8.5 @-130  p=0.863
 EV  +45.7%  BKN Nets (BURST) - CHI Bulls (MECHANIC)      SPREAD  CHI Bulls (MECHANIC) (+6.5)  @-110  p=0.763
 EV  +31.7%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   TOTAL   U 113.5                      @-120  p=0.718
 EV  +30.5%  BKN Nets (BURST) - CHI Bulls (MECHANIC)      TOTAL   O 94.5                       @-120  p=0.712
-EV  +22.8%  BKN Nets (BURST) - MIA Heat (SATURN)         TOTAL   U 110.5                      @-120  p=0.670
-EV  +20.7%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    SPREAD  CLE Cavaliers (ZENITH) (+3.5 @-120  p=0.658
-EV   +9.1%  BKN Nets (BURST) - MIA Heat (SATURN)         SPREAD  MIA Heat (SATURN) (+1.5)     @-130  p=0.617
-EV   +8.5%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   SPREAD  DAL Mavericks (HAWK) (+3.5)  @-110  p=0.568
-EV   +7.8%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    TOTAL   U 110.5                      @-115  p=0.577
-EV   +5.4%  BOS Celtics (DOC) - OKC Thunder (OUTLAW)     TOTAL   O 109.5                      @-120  p=0.575
-rows: 6 (with odds: 6)
+EV   +8.8%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   SPREAD  DAL Mavericks (HAWK) (+3.5)  @-110  p=0.570
+EV   +5.1%  BOS Celtics (DOC) - OKC Thunder (OUTLAW)     SPREAD  BOS Celtics (DOC) (+3.5)     @-120  p=0.573
+EV   -7.1%  BOS Celtics (DOC) - OKC Thunder (OUTLAW)     TOTAL   O 111.5                      @-115  p=0.497
+EV   -7.5%  CLE Cavaliers (ZENITH) - MIL Bucks (TRICKSTE TOTAL   U 101.5                      @-115  p=0.495
+rows: 4 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 6)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1528 settled 778W-744L-6P  ROI=-0.8%  pnl=$-477.54  open=0
