@@ -1,23 +1,24 @@
-cycle 2026-12-19T16:14:09Z
+cycle 2026-12-19T16:24:14Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3392, forecasting...
-edges: forecast 17.4s (nA=116)
+edges: forecast 21.0s (nA=116)
 edges: feed 0.2s (11 fixtures)
+EV  +46.1%  DEN Nuggets (LION) - ORL Magic (MECHANIC)    TOTAL   O 95.5                       @-120  p=0.797
 EV  +34.1%  DAL Mavericks (SATURN) - ORL Magic (MECHANIC TOTAL   U 106.5                      @-120  p=0.732
 EV  +31.2%  BOS Celtics (RIDER) - LA Lakers (TRICKSTER)  TOTAL   U 108.5                      @-115  p=0.702
 EV  +31.1%  CHI Bulls (AXE) - BKN Nets (HAWK)            TOTAL   U 116.5                      @-120  p=0.715
 EV  +28.5%  DAL Mavericks (SATURN) - ORL Magic (MECHANIC SPREAD  DAL Mavericks (SATURN) (+4.5 @-110  p=0.673
 EV  +27.2%  BOS Celtics (RIDER) - LA Lakers (TRICKSTER)  SPREAD  BOS Celtics (RIDER) (+3.5)   @-125  p=0.707
 EV  +26.9%  CHA Hornets (EXO) - DAL Mavericks (OUTLAW)   SPREAD  CHA Hornets (EXO) (+1.5)     @-125  p=0.705
+EV  +25.8%  DEN Nuggets (LION) - ORL Magic (MECHANIC)    ML      DEN Nuggets (LION)           @150  p=0.503
 EV  +21.2%  NY Knicks (DECOY) - LA Lakers (TRICKSTER)    SPREAD  NY Knicks (DECOY) (+3.5)     @-125  p=0.673
 EV  +20.9%  NY Knicks (DECOY) - LA Lakers (TRICKSTER)    TOTAL   O 98.5                       @-125  p=0.672
-EV   +8.5%  CHI Bulls (AXE) - BKN Nets (HAWK)            SPREAD  CHI Bulls (AXE) (-1.5)       @-110  p=0.568
-EV   +7.5%  CHA Hornets (EXO) - DAL Mavericks (OUTLAW)   TOTAL   U 120.5                      @-115  p=0.575
-rows: 7 (with odds: 6)
+rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+NEW bb | DEN Nuggets (LION) - ORL Magic (MECHANIC) | ML DEN Nuggets (LION) @150 | p=0.503 EV=+25.8% | stake $12.77
+bb new picks: 1 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1534 settled 780W-748L-6P  ROI=-0.9%  pnl=$-489.18  open=2
+bb ledger: 1534 settled 780W-748L-6P  ROI=-0.9%  pnl=$-489.18  open=3
