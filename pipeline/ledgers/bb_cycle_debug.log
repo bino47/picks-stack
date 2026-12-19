@@ -1,23 +1,22 @@
-cycle 2026-12-19T16:24:14Z
+cycle 2026-12-19T16:34:19Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3392, forecasting...
-edges: forecast 21.0s (nA=116)
-edges: feed 0.2s (11 fixtures)
+edges: corpus=3393, forecasting...
+edges: forecast 16.9s (nA=116)
+edges: feed 0.3s (12 fixtures)
 EV  +46.1%  DEN Nuggets (LION) - ORL Magic (MECHANIC)    TOTAL   O 95.5                       @-120  p=0.797
+EV  +39.9%  TOR Raptors (SPECTER) - CHI Bulls (AXE)      TOTAL   U 123.5                      @-120  p=0.763
+EV  +37.4%  ORL Magic (DOC) - DEN Nuggets (JD)           TOTAL   U 115.5                      @-125  p=0.763
 EV  +34.1%  DAL Mavericks (SATURN) - ORL Magic (MECHANIC TOTAL   U 106.5                      @-120  p=0.732
 EV  +31.2%  BOS Celtics (RIDER) - LA Lakers (TRICKSTER)  TOTAL   U 108.5                      @-115  p=0.702
-EV  +31.1%  CHI Bulls (AXE) - BKN Nets (HAWK)            TOTAL   U 116.5                      @-120  p=0.715
 EV  +28.5%  DAL Mavericks (SATURN) - ORL Magic (MECHANIC SPREAD  DAL Mavericks (SATURN) (+4.5 @-110  p=0.673
 EV  +27.2%  BOS Celtics (RIDER) - LA Lakers (TRICKSTER)  SPREAD  BOS Celtics (RIDER) (+3.5)   @-125  p=0.707
 EV  +26.9%  CHA Hornets (EXO) - DAL Mavericks (OUTLAW)   SPREAD  CHA Hornets (EXO) (+1.5)     @-125  p=0.705
 EV  +25.8%  DEN Nuggets (LION) - ORL Magic (MECHANIC)    ML      DEN Nuggets (LION)           @150  p=0.503
 EV  +21.2%  NY Knicks (DECOY) - LA Lakers (TRICKSTER)    SPREAD  NY Knicks (DECOY) (+3.5)     @-125  p=0.673
-EV  +20.9%  NY Knicks (DECOY) - LA Lakers (TRICKSTER)    TOTAL   O 98.5                       @-125  p=0.672
 rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | DEN Nuggets (LION) - ORL Magic (MECHANIC) | ML DEN Nuggets (LION) @150 | p=0.503 EV=+25.8% | stake $12.77
-bb new picks: 1 (scan rows: 8)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
