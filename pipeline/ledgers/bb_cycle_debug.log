@@ -1,19 +1,19 @@
-cycle 2026-12-19T10:54:12Z
+cycle 2026-12-19T11:04:17Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3353, forecasting...
-edges: forecast 58.8s (nA=116)
-edges: feed 0.3s (10 fixtures)
+edges: forecast 43.8s (nA=116)
+edges: feed 0.2s (10 fixtures)
 EV  +60.7%  ORL Magic (SPECTER) - CHA Hornets (AXE)      TOTAL   U 129.5                      @-120  p=0.877
 EV  +31.4%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   TOTAL   U 113.5                      @-120  p=0.717
 EV  +27.4%  BOS Celtics (DOC) - LA Lakers (JD)           TOTAL   U 112.5                      @-115  p=0.682
 EV  +22.8%  BKN Nets (BURST) - MIA Heat (SATURN)         TOTAL   U 110.5                      @-120  p=0.670
 EV  +20.7%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    SPREAD  CLE Cavaliers (ZENITH) (+3.5 @-120  p=0.658
+EV   +9.1%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   SPREAD  DAL Mavericks (HAWK) (+3.5)  @-110  p=0.572
 EV   +9.1%  BKN Nets (BURST) - MIA Heat (SATURN)         SPREAD  MIA Heat (SATURN) (+1.5)     @-130  p=0.617
 EV   +7.8%  CLE Cavaliers (ZENITH) - PHX Suns (RIDER)    TOTAL   U 110.5                      @-115  p=0.577
 EV   +5.4%  BOS Celtics (DOC) - OKC Thunder (OUTLAW)     SPREAD  BOS Celtics (DOC) (+3.5)     @-120  p=0.575
 EV   +4.8%  BOS Celtics (DOC) - OKC Thunder (OUTLAW)     TOTAL   O 109.5                      @-120  p=0.572
-EV   +4.4%  BOS Celtics (DOC) - LA Lakers (JD)           SPREAD  BOS Celtics (DOC) (+3.5)     @-130  p=0.590
 rows: 6 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
 bb new picks: 0 (scan rows: 6)
