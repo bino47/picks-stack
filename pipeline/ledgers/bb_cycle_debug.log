@@ -1,24 +1,23 @@
-cycle 2026-12-19T16:53:34Z
+cycle 2026-12-19T17:03:39Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3396, forecasting...
-edges: forecast 25.4s (nA=116)
-edges: feed 0.2s (12 fixtures)
-EV  +47.6%  CHA Hornets (BURST) - DAL Mavericks (SATURN) TOTAL   O 98.5                       @-120  p=0.805
+edges: corpus=3397, forecasting...
+edges: forecast 62.8s (nA=116)
+edges: feed 0.3s (10 fixtures)
 EV  +40.2%  DEN Nuggets (LION) - ORL Magic (MECHANIC)    TOTAL   O 95.5                       @-120  p=0.765
-EV  +39.9%  TOR Raptors (SPECTER) - CHI Bulls (AXE)      TOTAL   U 123.5                      @-120  p=0.763
+EV  +39.3%  TOR Raptors (SPECTER) - CHI Bulls (AXE)      TOTAL   U 123.5                      @-120  p=0.760
+EV  +38.3%  ORL Magic (DOC) - DEN Nuggets (JD)           TOTAL   U 115.5                      @-125  p=0.768
 EV  +37.5%  DEN Nuggets (LION) - ORL Magic (MECHANIC)    ML      DEN Nuggets (LION)           @150  p=0.550
-EV  +37.4%  ORL Magic (DOC) - DEN Nuggets (JD)           TOTAL   U 115.5                      @-125  p=0.763
-EV  +31.2%  OKC Thunder (ZENITH) - BOS Celtics (RIDER)   TOTAL   U 104.5                      @-115  p=0.702
-EV  +27.5%  CHA Hornets (EXO) - DAL Mavericks (OUTLAW)   SPREAD  CHA Hornets (EXO) (+1.5)     @-125  p=0.708
+EV  +32.9%  CHA Hornets (BURST) - DAL Mavericks (SATURN) TOTAL   O 100.5                      @-120  p=0.725
 EV  +21.5%  NY Knicks (DECOY) - LA Lakers (TRICKSTER)    SPREAD  NY Knicks (DECOY) (+3.5)     @-125  p=0.675
 EV  +20.0%  NY Knicks (DECOY) - LA Lakers (TRICKSTER)    TOTAL   O 98.5                       @-125  p=0.667
-EV   +8.4%  CHA Hornets (EXO) - DAL Mavericks (OUTLAW)   TOTAL   U 120.5                      @-115  p=0.580
-rows: 8 (with odds: 7)
+EV  +17.5%  OKC Thunder (ZENITH) - BOS Celtics (RIDER)   TOTAL   U 102.5                      @-115  p=0.628
+EV   +6.0%  CHA Hornets (BURST) - DAL Mavericks (SATURN) ML      CHA Hornets (BURST)          @100  p=0.530
+EV   +5.9%  TOR Raptors (SPECTER) - CHI Bulls (AXE)      SPREAD  CHI Bulls (AXE) (+1.5)       @-110  p=0.555
+rows: 7 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | CHA Hornets (BURST) - DAL Mavericks (SATURN) | ML CHA Hornets (BURST) @100 | p=0.530 EV=+6.0% | stake $7.69
-bb new picks: 1 (scan rows: 8)
+bb new picks: 0 (scan rows: 7)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
 bb ledger: 1536 settled 781W-748L-7P  ROI=-0.8%  pnl=$-473.24  open=2
