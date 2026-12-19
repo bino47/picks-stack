@@ -1,8 +1,8 @@
-cycle 2026-12-19T13:33:43Z
+cycle 2026-12-19T13:43:48Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3372, forecasting...
-edges: forecast 49.7s (nA=116)
+edges: forecast 16.1s (nA=116)
 edges: feed 0.2s (12 fixtures)
 EV  +47.0%  NY Knicks (DECOY) - OKC Thunder (ZENITH)     TOTAL   O 91.5                       @-110  p=0.770
 EV  +35.2%  CHA Hornets (EXO) - ORL Magic (DOC)          TOTAL   U 124.5                      @-115  p=0.723
