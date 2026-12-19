@@ -1,23 +1,22 @@
-cycle 2026-12-19T01:34:03Z
+cycle 2026-12-19T01:44:08Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3276, forecasting...
-edges: forecast 72.4s (nA=115)
-edges: feed 0.2s (13 fixtures)
+edges: forecast 51.8s (nA=115)
+edges: feed 0.2s (15 fixtures)
 EV  +64.8%  ORL Magic (SPARKZ) - DAL Mavericks (MALICE)  TOTAL   U 121.5                      @-115  p=0.882
-EV  +61.6%  CHA Hornets (WAVE) - DAL Mavericks (QUEEN)   TOTAL   U 122.5                      @-120  p=0.882
-EV  +41.0%  DAL Mavericks (MALICE) - CHA Hornets (HORROR SPREAD  CHA Hornets (HORROR) (+4.5)  @-125  p=0.783
-EV  +34.7%  DAL Mavericks (MALICE) - CHA Hornets (HORROR ML      CHA Hornets (HORROR)         @150  p=0.539
-EV  +30.2%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY TOTAL   O 99.5                       @-120  p=0.710
+EV  +53.7%  CHA Hornets (WAVE) - DAL Mavericks (QUEEN)   TOTAL   U 120.5                      @-120  p=0.838
+EV  +34.4%  DAL Mavericks (MALICE) - CHA Hornets (HORROR SPREAD  CHA Hornets (HORROR) (+3.5)  @-125  p=0.747
+EV  +28.7%  CHA Hornets (DOMAIN) - DEN Nuggets (ADMIRAL) SPREAD  CHA Hornets (DOMAIN) (+2.5)  @-125  p=0.715
 EV  +26.8%  LA Lakers (COMBO) - NY Knicks (COMMANDER)    TOTAL   O 104.5                      @-120  p=0.692
+EV  +25.3%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY TOTAL   O 100.5                      @-120  p=0.683
 EV  +22.1%  CHA Hornets (WAVE) - DAL Mavericks (QUEEN)   ML      CHA Hornets (WAVE)           @120  p=0.555
-EV   +5.9%  NY Knicks (COMMANDER) - BOS Celtics (GRAVITY SPREAD  NY Knicks (COMMANDER) (+3.5) @-110  p=0.555
+EV  +21.2%  DAL Mavericks (MALICE) - CHA Hornets (HORROR ML      CHA Hornets (HORROR)         @125  p=0.539
+EV  +14.9%  CHA Hornets (DOMAIN) - DEN Nuggets (ADMIRAL) TOTAL   U 115.5                      @-120  p=0.627
 EV   +3.8%  LA Lakers (COMBO) - NY Knicks (COMMANDER)    SPREAD  NY Knicks (COMMANDER) (+5.5) @-125  p=0.577
-EV   -1.5%  CHA Hornets (MYTH) - DAL Mavericks (NIGHTHAW SPREAD  DAL Mavericks (NIGHTHAWK) (- @-130  p=0.557
-rows: 8 (with odds: 6)
+rows: 10 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | CHA Hornets (WAVE) - DAL Mavericks (QUEEN) | ML CHA Hornets (WAVE) @120 | p=0.555 EV=+22.1% | stake $15.98
-bb new picks: 1 (scan rows: 8)
+bb new picks: 0 (scan rows: 10)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
