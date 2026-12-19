@@ -1,22 +1,18 @@
-cycle 2026-12-19T11:43:43Z
+cycle 2026-12-19T11:53:48Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3358, forecasting...
-edges: forecast 25.1s (nA=116)
-edges: feed 0.1s (11 fixtures)
-EV  +52.7%  CLE Cavaliers (ZENITH) - MIL Bucks (TRICKSTE SPREAD  CLE Cavaliers (ZENITH) (+8.5 @-130  p=0.863
-EV  +45.7%  BKN Nets (BURST) - CHI Bulls (MECHANIC)      SPREAD  CHI Bulls (MECHANIC) (+6.5)  @-110  p=0.763
-EV  +31.4%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   TOTAL   U 113.5                      @-120  p=0.717
+edges: corpus=3360, forecasting...
+edges: forecast 31.4s (nA=116)
+edges: feed 0.2s (8 fixtures)
 EV  +30.8%  MEM Grizzlies (DECOY) - PHX Suns (RIDER)     SPREAD  PHX Suns (RIDER) (+3.5)      @-120  p=0.713
-EV  +30.5%  BKN Nets (BURST) - CHI Bulls (MECHANIC)      TOTAL   O 94.5                       @-120  p=0.712
 EV  +25.9%  NY Knicks (EXO) - LA Lakers (JD)             TOTAL   U 115.5                      @-115  p=0.673
-EV  +20.3%  TOR Raptors (LION) - MIA Heat (SATURN)       SPREAD  TOR Raptors (LION) (+3.5)    @-110  p=0.630
+EV  +20.6%  TOR Raptors (LION) - MIA Heat (SATURN)       SPREAD  TOR Raptors (LION) (+3.5)    @-110  p=0.632
 EV  +17.1%  NY Knicks (EXO) - LA Lakers (JD)             SPREAD  NY Knicks (EXO) (+1.5)       @-140  p=0.683
-EV   +9.1%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   SPREAD  DAL Mavericks (HAWK) (+3.5)  @-110  p=0.572
 EV   -4.4%  TOR Raptors (LION) - MIA Heat (SATURN)       TOTAL   O 107.5                      @-120  p=0.522
-rows: 7 (with odds: 6)
+EV   -6.2%  MEM Grizzlies (DECOY) - PHX Suns (RIDER)     TOTAL   O 110.5                      @-120  p=0.512
+rows: 4 (with odds: 3)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 4)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
