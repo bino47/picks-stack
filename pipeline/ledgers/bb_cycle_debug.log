@@ -1,22 +1,24 @@
-cycle 2026-12-19T17:54:05Z
+cycle 2026-12-19T18:04:10Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3403, forecasting...
-edges: forecast 35.4s (nA=116)
-edges: feed 0.4s (9 fixtures)
-EV  +27.6%  CHA Hornets (BURST) - DEN Nuggets (LION)     SPREAD  CHA Hornets (BURST) (+2.5)   @-110  p=0.668
+edges: corpus=3405, forecasting...
+edges: forecast 67.9s (nA=116)
+edges: feed 0.3s (12 fixtures)
+EV  +27.9%  CHA Hornets (BURST) - DEN Nuggets (LION)     SPREAD  CHA Hornets (BURST) (+2.5)   @-110  p=0.670
 EV  +18.3%  CHA Hornets (BURST) - DEN Nuggets (LION)     ML      CHA Hornets (BURST)          @125  p=0.526
+EV  +13.8%  CHI Bulls (LAW) - TOR Raptors (GRAVITY)      SPREAD  TOR Raptors (GRAVITY) (+1.5) @-130  p=0.643
+EV  +11.6%  PHX Suns (WAVE) - MIL Bucks (TOKYO)          ML      PHX Suns (WAVE)              @105  p=0.544
 EV  +10.8%  LA Lakers (HORROR) - BOS Celtics (COMMANDER) ML      BOS Celtics (COMMANDER)      @115  p=0.515
 EV   +7.8%  OKC Thunder (ZENITH) - NY Knicks (DECOY)     TOTAL   O 96.5                       @-115  p=0.577
+EV   +6.3%  PHX Suns (WAVE) - MIL Bucks (TOKYO)          SPREAD  PHX Suns (WAVE) (+1.5)       @-110  p=0.557
 EV   +5.7%  LA Lakers (HORROR) - BOS Celtics (COMMANDER) SPREAD  LA Lakers (HORROR) (-2.5)    @-120  p=0.577
-EV   +4.9%  ORL Magic (DOC) - CHA Hornets (EXO)          SPREAD  CHA Hornets (EXO) (+1.5)     @-140  p=0.612
-EV   +2.8%  OKC Thunder (ZENITH) - NY Knicks (DECOY)     SPREAD  OKC Thunder (ZENITH) (-4.5)  @-115  p=0.550
-EV   -1.6%  ORL Magic (DOC) - CHA Hornets (EXO)          TOTAL   O 117.5                      @-120  p=0.537
-rows: 5 (with odds: 4)
+EV   +4.6%  ORL Magic (DOC) - CHA Hornets (EXO)          SPREAD  CHA Hornets (EXO) (+1.5)     @-140  p=0.610
+EV   +3.1%  OKC Thunder (ZENITH) - NY Knicks (DECOY)     SPREAD  OKC Thunder (ZENITH) (-4.5)  @-115  p=0.552
+rows: 9 (with odds: 6)
 [bb:esb_bb_picker.py] rc=0
-NEW bb | LA Lakers (HORROR) - BOS Celtics (COMMANDER) | ML BOS Celtics (COMMANDER) @115 | p=0.515 EV=+10.8% | stake $12.36
-bb new picks: 1 (scan rows: 5)
+NEW bb | PHX Suns (WAVE) - MIL Bucks (TOKYO) | ML PHX Suns (WAVE) @105 | p=0.544 EV=+11.6% | stake $12.85
+bb new picks: 1 (scan rows: 9)
 [bb:esb_bb_picker.py] rc=0
-bb settled 1, expired 0 (ended pool 200)
+bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
-bb ledger: 1537 settled 781W-749L-7P  ROI=-0.9%  pnl=$-486.01  open=3
+bb ledger: 1537 settled 781W-749L-7P  ROI=-0.9%  pnl=$-486.01  open=4
