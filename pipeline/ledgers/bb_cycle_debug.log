@@ -1,20 +1,22 @@
-cycle 2026-12-19T11:23:33Z
+cycle 2026-12-19T11:33:38Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
 edges: corpus=3357, forecasting...
-edges: forecast 27.4s (nA=116)
-edges: feed 0.1s (8 fixtures)
+edges: forecast 31.4s (nA=116)
+edges: feed 0.2s (12 fixtures)
 EV  +52.7%  CLE Cavaliers (ZENITH) - MIL Bucks (TRICKSTE SPREAD  CLE Cavaliers (ZENITH) (+8.5 @-130  p=0.863
 EV  +45.7%  BKN Nets (BURST) - CHI Bulls (MECHANIC)      SPREAD  CHI Bulls (MECHANIC) (+6.5)  @-110  p=0.763
 EV  +31.7%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   TOTAL   U 113.5                      @-120  p=0.718
+EV  +30.8%  MEM Grizzlies (DECOY) - PHX Suns (RIDER)     SPREAD  PHX Suns (RIDER) (+3.5)      @-120  p=0.713
 EV  +30.5%  BKN Nets (BURST) - CHI Bulls (MECHANIC)      TOTAL   O 94.5                       @-120  p=0.712
+EV  +25.3%  NY Knicks (EXO) - LA Lakers (JD)             TOTAL   U 115.5                      @-115  p=0.670
+EV  +20.6%  TOR Raptors (LION) - MIA Heat (SATURN)       SPREAD  TOR Raptors (LION) (+3.5)    @-110  p=0.632
 EV   +8.8%  ORL Magic (SPECTER) - DAL Mavericks (HAWK)   SPREAD  DAL Mavericks (HAWK) (+3.5)  @-110  p=0.570
 EV   +5.1%  BOS Celtics (DOC) - OKC Thunder (OUTLAW)     SPREAD  BOS Celtics (DOC) (+3.5)     @-120  p=0.573
-EV   -7.1%  BOS Celtics (DOC) - OKC Thunder (OUTLAW)     TOTAL   O 111.5                      @-115  p=0.497
-EV   -7.5%  CLE Cavaliers (ZENITH) - MIL Bucks (TRICKSTE TOTAL   U 101.5                      @-115  p=0.495
-rows: 4 (with odds: 4)
+EV   +2.2%  NY Knicks (EXO) - LA Lakers (JD)             SPREAD  NY Knicks (EXO) (-2.5)       @-115  p=0.547
+rows: 8 (with odds: 7)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 4)
+bb new picks: 0 (scan rows: 8)
 [bb:esb_bb_picker.py] rc=0
 bb: nothing to settle
 [bb:esb_bb_picker.py] rc=0
