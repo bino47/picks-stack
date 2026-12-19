@@ -1,22 +1,20 @@
-cycle 2026-12-19T17:33:55Z
+cycle 2026-12-19T17:44:00Z
 [bb:esb_bb_edges.py] rc=0
 edges: start
-edges: corpus=3399, forecasting...
-edges: forecast 26.4s (nA=116)
-edges: feed 0.2s (11 fixtures)
-EV  +39.0%  TOR Raptors (SPECTER) - CHI Bulls (AXE)      TOTAL   U 123.5                      @-120  p=0.758
+edges: corpus=3402, forecasting...
+edges: forecast 61.4s (nA=116)
+edges: feed 0.2s (9 fixtures)
 EV  +32.9%  CHA Hornets (BURST) - DAL Mavericks (SATURN) TOTAL   O 100.5                      @-120  p=0.725
 EV  +27.3%  CHA Hornets (BURST) - DEN Nuggets (LION)     SPREAD  CHA Hornets (BURST) (+2.5)   @-110  p=0.667
 EV  +26.8%  CHA Hornets (BURST) - DEN Nuggets (LION)     TOTAL   O 104.5                      @-120  p=0.692
-EV  +17.5%  OKC Thunder (ZENITH) - BOS Celtics (RIDER)   TOTAL   U 102.5                      @-115  p=0.628
-EV   +6.9%  OKC Thunder (ZENITH) - NY Knicks (DECOY)     TOTAL   O 96.5                       @-115  p=0.572
-EV   +6.6%  TOR Raptors (SPECTER) - CHI Bulls (AXE)      SPREAD  CHI Bulls (AXE) (+1.5)       @-110  p=0.558
+EV   +7.8%  OKC Thunder (ZENITH) - NY Knicks (DECOY)     TOTAL   O 96.5                       @-115  p=0.577
 EV   +6.0%  CHA Hornets (BURST) - DAL Mavericks (SATURN) ML      CHA Hornets (BURST)          @100  p=0.530
 EV   +4.9%  ORL Magic (DOC) - CHA Hornets (EXO)          SPREAD  CHA Hornets (EXO) (+1.5)     @-140  p=0.612
-EV   +2.8%  OKC Thunder (ZENITH) - NY Knicks (DECOY)     SPREAD  OKC Thunder (ZENITH) (-4.5)  @-115  p=0.550
-rows: 7 (with odds: 6)
+EV   +3.5%  OKC Thunder (ZENITH) - NY Knicks (DECOY)     SPREAD  OKC Thunder (ZENITH) (-4.5)  @-115  p=0.553
+EV   -1.3%  ORL Magic (DOC) - CHA Hornets (EXO)          TOTAL   O 117.5                      @-120  p=0.538
+rows: 5 (with odds: 4)
 [bb:esb_bb_picker.py] rc=0
-bb new picks: 0 (scan rows: 7)
+bb new picks: 0 (scan rows: 5)
 [bb:esb_bb_picker.py] rc=0
 bb settled 0, expired 0 (ended pool 200)
 [bb:esb_bb_picker.py] rc=0
